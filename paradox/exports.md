@@ -151,7 +151,7 @@ Creates a registry that dispatches every authored event through one capability e
 
 Kind: `function`
 Module: `src/runtimeApiCapabilities.ts`
-Source: `src/runtimeApiCapabilities.ts:24:1`
+Source: `src/runtimeApiCapabilities.ts:39:1`
 
 Creates the canonical API capability adapter over Runtime's existing data-operation executor.
 
@@ -613,6 +613,32 @@ Source: `src/runtimeApiCapabilities.ts:16:1`
 | apis | property | `ApiDefinitionRegistry` | yes |  |
 | credentialResolver | property | `EndpointTestCredentialResolver \| undefined` | no | Resolves credential references only within a trusted host execution boundary. |
 | fetch | property | `EndpointTestFetch \| undefined` | no |  |
+| operationTransport | property | `RuntimeApiOperationTransport \| undefined` | no | Delegates one declared operation to a trusted host without disclosing its upstream target or credentials. |
+
+## RuntimeApiOperationTransport
+
+Kind: `unknown`
+Module: `src/runtimeApiCapabilities.ts`
+Source: `src/runtimeApiCapabilities.ts:34:1`
+
+A host-owned external-operation boundary that accepts identity and validated binding input only.
+
+## RuntimeApiOperationTransportInput
+
+Kind: `type`
+Module: `src/runtimeApiCapabilities.ts`
+Source: `src/runtimeApiCapabilities.ts:26:1`
+
+The only client-to-host data required to execute a declared external API operation.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| apiId | property | `string` | yes |  |
+| endpointId | property | `string` | yes |  |
+| input | property | `Readonly<Record<string, import("@ankhorage/contracts").SerializableValue>>` | yes |  |
+| operationId | property | `string` | yes |  |
 
 ## RuntimeAuthoringBounds
 

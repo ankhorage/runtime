@@ -201,6 +201,11 @@ graph LR
   module_src_runtimeManifest_ts --> export_RuntimeAdapterDescriptor
   export_RuntimeApiCapabilityExecutorOptions["RuntimeApiCapabilityExecutorOptions"]
   module_src_runtimeApiCapabilities_ts --> export_RuntimeApiCapabilityExecutorOptions
+  export_RuntimeApiCapabilityExecutorOptions -.-> export_RuntimeApiOperationTransport
+  export_RuntimeApiOperationTransport["RuntimeApiOperationTransport"]
+  module_src_runtimeApiCapabilities_ts --> export_RuntimeApiOperationTransport
+  export_RuntimeApiOperationTransportInput["RuntimeApiOperationTransportInput"]
+  module_src_runtimeApiCapabilities_ts --> export_RuntimeApiOperationTransportInput
   export_RuntimeAuthoringBounds["RuntimeAuthoringBounds"]
   module_src_runtimeAuthoringOverlay_ts --> export_RuntimeAuthoringBounds
   export_RuntimeAuthoringComponentIdentity["RuntimeAuthoringComponentIdentity"]

@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 5.7.2
+
+### Patch Changes
+
+- 9b1f118: Add a host-injected declared API operation transport that forwards only operation identity and validated binding input.
+
 ## 5.7.1
 
 ### Patch Changes

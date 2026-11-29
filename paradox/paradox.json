@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v5.7.1",
+      "value": "v5.7.2",
       "color": "cb3837"
     },
     {
@@ -202,7 +202,9 @@
       "dependencies": [],
       "exports": [
         "createRuntimeApiCapabilityExecutor",
-        "RuntimeApiCapabilityExecutorOptions"
+        "RuntimeApiCapabilityExecutorOptions",
+        "RuntimeApiOperationTransport",
+        "RuntimeApiOperationTransportInput"
       ]
     },
     {
@@ -222,6 +224,8 @@
         "resolveRuntimeBindingValue",
         "resolveRuntimeBindingValueSync",
         "RuntimeApiCapabilityExecutorOptions",
+        "RuntimeApiOperationTransport",
+        "RuntimeApiOperationTransportInput",
         "RuntimeBindingResolutionArgs",
         "RuntimeBindingResolutionContext",
         "RuntimeBindingResolutionResult",
@@ -362,6 +366,8 @@
         "RuntimeActionResolutionScope",
         "RuntimeAdapterDescriptor",
         "RuntimeApiCapabilityExecutorOptions",
+        "RuntimeApiOperationTransport",
+        "RuntimeApiOperationTransportInput",
         "RuntimeAuthoringBounds",
         "RuntimeAuthoringComponentIdentity",
         "RuntimeAuthoringGestureDisposition",
@@ -527,7 +533,9 @@
       ],
       "exports": [
         "createRuntimeApiCapabilityExecutor",
-        "RuntimeApiCapabilityExecutorOptions"
+        "RuntimeApiCapabilityExecutorOptions",
+        "RuntimeApiOperationTransport",
+        "RuntimeApiOperationTransportInput"
       ]
     },
     {
@@ -1495,7 +1503,7 @@
       "modulePath": "src/runtimeApiCapabilities.ts",
       "sourceLocation": {
         "filePath": "src/runtimeApiCapabilities.ts",
-        "line": 24,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -2856,7 +2864,9 @@
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [],
+      "relatedSymbols": [
+        "RuntimeApiOperationTransport"
+      ],
       "signatures": [],
       "members": [
         {
@@ -2878,6 +2888,86 @@
           "kind": "property",
           "type": "EndpointTestFetch | undefined",
           "required": false,
+          "description": null
+        },
+        {
+          "name": "operationTransport",
+          "kind": "property",
+          "type": "RuntimeApiOperationTransport | undefined",
+          "required": false,
+          "description": "Delegates one declared operation to a trusted host without disclosing its upstream target or credentials."
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "RuntimeApiOperationTransport",
+      "title": null,
+      "description": "A host-owned external-operation boundary that accepts identity and validated binding input only.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/runtimeApiCapabilities.ts",
+      "sourceLocation": {
+        "filePath": "src/runtimeApiCapabilities.ts",
+        "line": 34,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "RuntimeApiOperationTransportInput",
+      "title": null,
+      "description": "The only client-to-host data required to execute a declared external API operation.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/runtimeApiCapabilities.ts",
+      "sourceLocation": {
+        "filePath": "src/runtimeApiCapabilities.ts",
+        "line": 26,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "apiId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "endpointId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "input",
+          "kind": "property",
+          "type": "Readonly<Record<string, import(\"@ankhorage/contracts\").SerializableValue>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "operationId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
           "description": null
         }
       ],
@@ -5793,7 +5883,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/apiCapabilities.test.ts",
-        "line": 7,
+        "line": 11,
+        "column": 9
+      }
+    },
+    {
+      "name": "acceptsTransport",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/apiCapabilities.test.ts",
+        "line": 14,
+        "column": 9
+      }
+    },
+    {
+      "name": "acceptsTransportInput",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/apiCapabilities.test.ts",
+        "line": 17,
         "column": 9
       }
     },
@@ -6442,7 +6554,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeApiCapabilities.ts",
-        "line": 24,
+        "line": 39,
         "column": 1
       }
     },
@@ -6453,7 +6565,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeApiCapabilities.ts",
-        "line": 30,
+        "line": 45,
         "column": 1
       }
     },
@@ -6464,7 +6576,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeApiCapabilities.ts",
-        "line": 58,
+        "line": 86,
         "column": 1
       }
     },
@@ -6475,7 +6587,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeApiCapabilities.ts",
-        "line": 69,
+        "line": 97,
         "column": 1
       }
     },
@@ -6486,7 +6598,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeApiCapabilities.ts",
-        "line": 82,
+        "line": 110,
         "column": 1
       }
     },
@@ -6497,7 +6609,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeApiCapabilities.ts",
-        "line": 106,
+        "line": 134,
         "column": 1
       }
     },
@@ -6508,7 +6620,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeApiCapabilities.ts",
-        "line": 112,
+        "line": 140,
         "column": 1
       }
     },
@@ -6519,7 +6631,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeApiCapabilities.ts",
-        "line": 118,
+        "line": 146,
         "column": 1
       }
     },
@@ -6530,7 +6642,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeApiCapabilities.ts",
-        "line": 131,
+        "line": 159,
         "column": 1
       }
     },
@@ -9863,6 +9975,18 @@
       },
       {
         "fromSymbol": "executeRuntimeApiCapabilityAsync",
+        "toSymbol": "operationTransport",
+        "callExpression": "options.operationTransport",
+        "sourcePath": "src/runtimeApiCapabilities.ts"
+      },
+      {
+        "fromSymbol": "executeRuntimeApiCapabilityAsync",
+        "toSymbol": "remoteApiFailure",
+        "callExpression": "remoteApiFailure",
+        "sourcePath": "src/runtimeApiCapabilities.ts"
+      },
+      {
+        "fromSymbol": "executeRuntimeApiCapabilityAsync",
         "toSymbol": "testEndpoint",
         "callExpression": "testEndpoint",
         "sourcePath": "src/runtimeApiCapabilities.ts"
@@ -9871,12 +9995,6 @@
         "fromSymbol": "executeRuntimeApiCapabilityAsync",
         "toSymbol": "redactRuntimeApiDiagnostics",
         "callExpression": "redactRuntimeApiDiagnostics",
-        "sourcePath": "src/runtimeApiCapabilities.ts"
-      },
-      {
-        "fromSymbol": "executeRuntimeApiCapabilityAsync",
-        "toSymbol": "remoteApiFailure",
-        "callExpression": "remoteApiFailure",
         "sourcePath": "src/runtimeApiCapabilities.ts"
       },
       {
@@ -12491,6 +12609,21 @@
       {
         "fromSymbol": "RuntimeApiCapabilityExecutorOptions",
         "toType": "EndpointTestFetch",
+        "sourcePath": "src/runtimeApiCapabilities.ts"
+      },
+      {
+        "fromSymbol": "RuntimeApiCapabilityExecutorOptions",
+        "toType": "RuntimeApiOperationTransport",
+        "sourcePath": "src/runtimeApiCapabilities.ts"
+      },
+      {
+        "fromSymbol": "RuntimeApiOperationTransportInput",
+        "toType": "Readonly",
+        "sourcePath": "src/runtimeApiCapabilities.ts"
+      },
+      {
+        "fromSymbol": "RuntimeApiOperationTransportInput",
+        "toType": "SerializableValue",
         "sourcePath": "src/runtimeApiCapabilities.ts"
       },
       {
