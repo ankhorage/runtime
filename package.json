@@ -339,7 +339,7 @@
   },
   "peerDependencies": {
     "react": ">=19.2.0 <20",
-    "react-native": ">=0.86.0 <0.88",
+    "react-native": ">=0.86.0 <0.89",
     "react-native-web": "~0.21.3"
   },
   "peerDependenciesMeta": {
@@ -358,7 +358,7 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-test-renderer": "19.3.0",
-    "react-native": "0.87.1",
+    "react-native": "0.88.1",
     "react-native-web": "~0.21.3",
     "typescript": "~6.0.3"
   },
