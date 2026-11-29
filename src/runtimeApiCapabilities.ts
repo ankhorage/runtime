@@ -53,12 +53,16 @@ async function executeRuntimeApiCapabilityAsync(
     return invalidApiCapabilityInput(args.capability);
 
   if (options.operationTransport !== undefined) {
-    return options.operationTransport({
-      apiId: target.api.id,
-      endpointId: target.endpointId,
-      input: values ?? {},
-      operationId: target.operationId,
-    });
+    try {
+      return await options.operationTransport({
+        apiId: target.api.id,
+        endpointId: target.endpointId,
+        input: values ?? {},
+        operationId: target.operationId,
+      });
+    } catch {
+      return remoteApiFailure();
+    }
   }
 
   try {
