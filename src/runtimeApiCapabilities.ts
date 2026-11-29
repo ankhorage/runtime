@@ -18,7 +18,22 @@ export interface RuntimeApiCapabilityExecutorOptions {
   readonly fetch?: EndpointTestFetch;
   /*** Resolves credential references only within a trusted host execution boundary. */
   readonly credentialResolver?: EndpointTestCredentialResolver;
+  /*** Delegates one declared operation to a trusted host without disclosing its upstream target or credentials. */
+  readonly operationTransport?: RuntimeApiOperationTransport;
 }
+
+/*** The only client-to-host data required to execute a declared external API operation. */
+export interface RuntimeApiOperationTransportInput {
+  readonly apiId: string;
+  readonly endpointId: string;
+  readonly operationId: string;
+  readonly input: Readonly<Record<string, BindingValue>>;
+}
+
+/*** A host-owned external-operation boundary that accepts identity and validated binding input only. */
+export type RuntimeApiOperationTransport = (
+  input: RuntimeApiOperationTransportInput,
+) => Promise<RuntimeCapabilityExecutionResult>;
 
 /*** Creates the canonical API capability adapter over Runtime's existing data-operation executor. */
 export function createRuntimeApiCapabilityExecutor(
@@ -36,6 +51,19 @@ async function executeRuntimeApiCapabilityAsync(
   const values = asBindingValueRecord(args.input);
   if (args.input !== undefined && values === undefined)
     return invalidApiCapabilityInput(args.capability);
+
+  if (options.operationTransport !== undefined) {
+    try {
+      return await options.operationTransport({
+        apiId: target.api.id,
+        endpointId: target.endpointId,
+        input: values ?? {},
+        operationId: target.operationId,
+      });
+    } catch {
+      return remoteApiFailure();
+    }
+  }
 
   try {
     const result = await testEndpoint({

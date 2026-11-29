@@ -52,6 +52,59 @@ it('refuses a credentialed Zefix operation without resolving credentials or issu
   });
 });
 
+it('delegates only declared operation identity and binding input to a trusted host transport', async () => {
+  const fetch = mock(() => Promise.reject(new Error('must not fetch directly')));
+  const operationTransport = mock(() =>
+    Promise.resolve({ data: { companies: [] }, ok: true as const }),
+  );
+  const execute = createRuntimeApiCapabilityExecutor({
+    apis: ZEFIX_APIS,
+    fetch,
+    operationTransport,
+  });
+
+  const result = await execute({
+    capability: 'api.zefix.company.search',
+    input: { name: 'Acquisition' },
+  });
+
+  expect(result).toEqual({ data: { companies: [] }, ok: true });
+
+  expect(operationTransport).toHaveBeenCalledWith({
+    apiId: 'zefix',
+    endpointId: 'company',
+    input: { name: 'Acquisition' },
+    operationId: 'company.search',
+  });
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+it('redacts trusted transport failures without issuing a direct request', async () => {
+  const fetch = mock(() => Promise.reject(new Error('must not fetch directly')));
+  const operationTransport = mock(() =>
+    Promise.reject(new Error('host detail must remain private')),
+  );
+  const execute = createRuntimeApiCapabilityExecutor({
+    apis: ZEFIX_APIS,
+    fetch,
+    operationTransport,
+  });
+
+  const result = await execute({ capability: 'api.zefix.company.search' });
+
+  expect(result).toEqual({
+    diagnostics: [
+      {
+        code: 'adapter-error',
+        message: 'The API operation could not be completed. Please try again.',
+        severity: 'error',
+      },
+    ],
+    ok: false,
+  });
+  expect(fetch).not.toHaveBeenCalled();
+});
+
 it('executes a credentialed Zefix operation through a trusted host resolver without returning its secret', async () => {
   const secret = 'zefix-host-only-secret';
   const fetch = mock(() =>
