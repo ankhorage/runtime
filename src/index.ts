@@ -31,7 +31,11 @@ export {
   resolveRuntimeActionValue,
   wrapRuntimeEventProps,
 } from './runtimeActionRegistry.js';
-export type { RuntimeApiCapabilityExecutorOptions } from './runtimeApiCapabilities.js';
+export type {
+  RuntimeApiCapabilityExecutorOptions,
+  RuntimeApiOperationTransport,
+  RuntimeApiOperationTransportInput,
+} from './runtimeApiCapabilities.js';
 export { createRuntimeApiCapabilityExecutor } from './runtimeApiCapabilities.js';
 export type {
   RuntimeAuthoringBounds,

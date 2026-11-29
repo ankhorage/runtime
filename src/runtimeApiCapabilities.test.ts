@@ -52,6 +52,33 @@ it('refuses a credentialed Zefix operation without resolving credentials or issu
   });
 });
 
+it('delegates only declared operation identity and binding input to a trusted host transport', async () => {
+  const fetch = mock(() => Promise.reject(new Error('must not fetch directly')));
+  const operationTransport = mock(() =>
+    Promise.resolve({ data: { companies: [] }, ok: true as const }),
+  );
+  const execute = createRuntimeApiCapabilityExecutor({
+    apis: ZEFIX_APIS,
+    fetch,
+    operationTransport,
+  });
+
+  const result = await execute({
+    capability: 'api.zefix.company.search',
+    input: { name: 'Acquisition' },
+  });
+
+  expect(result).toEqual({ data: { companies: [] }, ok: true });
+
+  expect(operationTransport).toHaveBeenCalledWith({
+    apiId: 'zefix',
+    endpointId: 'company',
+    input: { name: 'Acquisition' },
+    operationId: 'company.search',
+  });
+  expect(fetch).not.toHaveBeenCalled();
+});
+
 it('executes a credentialed Zefix operation through a trusted host resolver without returning its secret', async () => {
   const secret = 'zefix-host-only-secret';
   const fetch = mock(() =>
