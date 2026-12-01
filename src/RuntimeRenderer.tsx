@@ -200,6 +200,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
         executeCapability: eventArgs.executeCapability ?? effectiveConfig.executeCapability,
         onDiagnostics: effectiveConfig.onDiagnostics,
         resultSlots: eventArgs.resultSlots ?? effectiveConfig.resultSlots,
+        stateAdapter: eventArgs.stateAdapter ?? effectiveConfig.stateAdapter,
         writeResultSlot: eventArgs.writeResultSlot ?? effectiveConfig.writeResultSlot,
         eventOperationLifecycle:
           eventArgs.eventOperationLifecycle ?? effectiveConfig.eventOperationLifecycle,
