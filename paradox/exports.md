@@ -97,7 +97,7 @@ Source: `src/RuntimeRendererConfig.tsx:76:1`
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:183:1`
+Source: `src/runtimeActionRegistry.ts:187:1`
 
 Maps a platform callback invocation to the portable component event representation.
 
@@ -137,14 +137,14 @@ Constructs a pending state for capability-backed screen loaders.
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:69:1`
+Source: `src/runtimeActionRegistry.ts:71:1`
 
 Creates a registry that dispatches every authored event through one capability executor.
 
 ### Signatures
 
-- `(options?: Pick<RuntimeComponentEventDispatchArgs, "dataBindings" | "eventOperationLifecycle" | "executeCapability" | "resultSlots" | "writeResultSlot">) => RuntimeActionRegistry`
-  - options: `Pick<RuntimeComponentEventDispatchArgs, "dataBindings" | "eventOperationLifecycle" | "executeCapability" | "resultSlots" | "writeResultSlot">` (optional)
+- `(options?: Pick<RuntimeComponentEventDispatchArgs, "stateAdapter" | "dataBindings" | "eventOperationLifecycle" | "executeCapability" | "resultSlots" | "writeResultSlot">) => RuntimeActionRegistry`
+  - options: `Pick<RuntimeComponentEventDispatchArgs, "stateAdapter" | "dataBindings" | "eventOperationLifecycle" | "executeCapability" | "resultSlots" | "writeResultSlot">` (optional)
   - returns: `RuntimeActionRegistry`
 
 ## createRuntimeApiCapabilityExecutor
@@ -243,7 +243,7 @@ Tracks one active screen-loader request per effective dependency key.
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:87:1`
+Source: `src/runtimeActionRegistry.ts:90:1`
 
 Executes every matching event invocation through the canonical capability path.
 
@@ -385,7 +385,7 @@ Resolves an invocation input map without executing a capability.
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:197:1`
+Source: `src/runtimeActionRegistry.ts:201:1`
 
 Resolves an authored expression-shaped payload for imperative consumers.
 
@@ -549,7 +549,7 @@ Source: `src/runtimeManifest.ts:17:1`
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:33:1`
+Source: `src/runtimeActionRegistry.ts:34:1`
 
 ### Members
 
@@ -561,7 +561,7 @@ Source: `src/runtimeActionRegistry.ts:33:1`
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:43:1`
+Source: `src/runtimeActionRegistry.ts:44:1`
 
 ### Members
 
@@ -576,7 +576,7 @@ Source: `src/runtimeActionRegistry.ts:43:1`
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:37:1`
+Source: `src/runtimeActionRegistry.ts:38:1`
 
 ### Members
 
@@ -842,7 +842,7 @@ Source: `src/runtimeCapabilityExecutor.ts:12:1`
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:47:1`
+Source: `src/runtimeActionRegistry.ts:48:1`
 
 ### Members
 
@@ -857,6 +857,7 @@ Source: `src/runtimeActionRegistry.ts:47:1`
 | node | property | `UiNode` | yes |  |
 | resultSlots | property | `Readonly<Record<string, import("@ankhorage/contracts").SerializableValue \| undefined>> \| undefined` | no |  |
 | state | property | `Record<string, unknown> \| undefined` | no |  |
+| stateAdapter | property | `import("@ankhorage/contracts").StateAdapter \| undefined` | no |  |
 | writeResultSlot | property | `RuntimeBindingResultWriter \| undefined` | no |  |
 
 ## RuntimeContextCapabilityId
@@ -889,7 +890,7 @@ Source: `src/runtimeManifest.ts:5:1`
 
 Kind: `unknown`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:28:1`
+Source: `src/runtimeActionRegistry.ts:29:1`
 
 ## RuntimeEventDiagnosticsReporter
 
@@ -956,7 +957,7 @@ Source: `src/runtimeEventOperationLifecycle.ts:5:1`
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:57:1`
+Source: `src/runtimeActionRegistry.ts:59:1`
 
 ### Members
 
@@ -1347,7 +1348,7 @@ Runs screen capability invocations when their serialized request input changes.
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:153:1`
+Source: `src/runtimeActionRegistry.ts:157:1`
 
 Wraps component callbacks so manifest event bindings retain the original callback behavior.
 

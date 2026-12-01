@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v5.7.6",
+      "value": "v5.7.7",
       "color": "cb3837"
     },
     {
@@ -492,7 +492,8 @@
       "path": "src/runtimeActionRegistry.test.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/runtimeActionRegistry.ts"
+        "src/runtimeActionRegistry.ts",
+        "src/runtimeStateAdapter.ts"
       ],
       "exports": []
     },
@@ -1355,7 +1356,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 183,
+        "line": 187,
         "column": 1
       },
       "exportPaths": [
@@ -1465,7 +1466,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 69,
+        "line": 71,
         "column": 1
       },
       "exportPaths": [
@@ -1477,11 +1478,11 @@
       ],
       "signatures": [
         {
-          "label": "(options?: Pick<RuntimeComponentEventDispatchArgs, \"dataBindings\" | \"eventOperationLifecycle\" | \"executeCapability\" | \"resultSlots\" | \"writeResultSlot\">) => RuntimeActionRegistry",
+          "label": "(options?: Pick<RuntimeComponentEventDispatchArgs, \"stateAdapter\" | \"dataBindings\" | \"eventOperationLifecycle\" | \"executeCapability\" | \"resultSlots\" | \"writeResultSlot\">) => RuntimeActionRegistry",
           "parameters": [
             {
               "name": "options",
-              "type": "Pick<RuntimeComponentEventDispatchArgs, \"dataBindings\" | \"eventOperationLifecycle\" | \"executeCapability\" | \"resultSlots\" | \"writeResultSlot\">",
+              "type": "Pick<RuntimeComponentEventDispatchArgs, \"stateAdapter\" | \"dataBindings\" | \"eventOperationLifecycle\" | \"executeCapability\" | \"resultSlots\" | \"writeResultSlot\">",
               "required": false,
               "description": null
             }
@@ -1770,7 +1771,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 87,
+        "line": 90,
         "column": 1
       },
       "exportPaths": [
@@ -2205,7 +2206,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 197,
+        "line": 201,
         "column": 1
       },
       "exportPaths": [
@@ -2688,7 +2689,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       },
       "exportPaths": [
@@ -2720,7 +2721,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 43,
+        "line": 44,
         "column": 1
       },
       "exportPaths": [
@@ -2771,7 +2772,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 37,
+        "line": 38,
         "column": 1
       },
       "exportPaths": [
@@ -3730,7 +3731,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 47,
+        "line": 48,
         "column": 1
       },
       "exportPaths": [
@@ -3803,6 +3804,13 @@
           "name": "state",
           "kind": "property",
           "type": "Record<string, unknown> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "stateAdapter",
+          "kind": "property",
+          "type": "import(\"@ankhorage/contracts\").StateAdapter | undefined",
           "required": false,
           "description": null
         },
@@ -3915,7 +3923,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 28,
+        "line": 29,
         "column": 1
       },
       "exportPaths": [
@@ -4132,7 +4140,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 57,
+        "line": 59,
         "column": 1
       },
       "exportPaths": [
@@ -5501,7 +5509,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 153,
+        "line": 157,
         "column": 1
       },
       "exportPaths": [
@@ -6428,13 +6436,24 @@
       }
     },
     {
+      "name": "dispatch",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeActionRegistry.test.ts",
+        "line": 61,
+        "column": 9
+      }
+    },
+    {
       "name": "createRuntimeActionRegistry",
       "description": "Creates a registry that dispatches every authored event through one capability executor.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 69,
+        "line": 71,
         "column": 1
       }
     },
@@ -6445,7 +6464,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 87,
+        "line": 90,
         "column": 1
       }
     },
@@ -6456,7 +6475,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 153,
+        "line": 157,
         "column": 1
       }
     },
@@ -6467,7 +6486,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 183,
+        "line": 187,
         "column": 1
       }
     },
@@ -6478,7 +6497,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 197,
+        "line": 201,
         "column": 1
       }
     },
@@ -6489,7 +6508,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 204,
+        "line": 208,
         "column": 1
       }
     },
@@ -6500,7 +6519,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 220,
+        "line": 224,
         "column": 1
       }
     },
@@ -6511,7 +6530,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 234,
+        "line": 238,
         "column": 1
       }
     },
@@ -6522,7 +6541,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 238,
+        "line": 242,
         "column": 1
       }
     },
@@ -6533,7 +6552,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 242,
+        "line": 246,
         "column": 1
       }
     },
@@ -6544,7 +6563,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 246,
+        "line": 250,
         "column": 1
       }
     },
@@ -8817,6 +8836,11 @@
         "sourcePath": "src/runtimeActionRegistry.test.ts"
       },
       {
+        "fromPath": "src/runtimeActionRegistry.test.ts",
+        "toPath": "src/runtimeStateAdapter.ts",
+        "sourcePath": "src/runtimeActionRegistry.test.ts"
+      },
+      {
         "fromPath": "src/runtimeActionRegistry.ts",
         "toPath": "src/runtimeBindings.ts",
         "sourcePath": "src/runtimeActionRegistry.ts"
@@ -9785,6 +9809,24 @@
         "fromSymbol": "src/runtimeActionRegistry.test.ts",
         "toSymbol": "createComponentEventFromHandlerArgs",
         "callExpression": "createComponentEventFromHandlerArgs",
+        "sourcePath": "src/runtimeActionRegistry.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeActionRegistry.test.ts",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "src/runtimeActionRegistry.test.ts"
+      },
+      {
+        "fromSymbol": "dispatch",
+        "toSymbol": "dispatchRuntimeComponentEvent",
+        "callExpression": "dispatchRuntimeComponentEvent",
+        "sourcePath": "src/runtimeActionRegistry.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeActionRegistry.test.ts",
+        "toSymbol": "dispatch",
+        "callExpression": "dispatch",
         "sourcePath": "src/runtimeActionRegistry.test.ts"
       },
       {
@@ -12524,6 +12566,11 @@
       {
         "fromSymbol": "RuntimeComponentEventDispatchArgs",
         "toType": "SerializableValue",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "RuntimeComponentEventDispatchArgs",
+        "toType": "StateAdapter",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
       {
