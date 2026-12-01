@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 5.7.5
+
+### Patch Changes
+
+- 9751fc7: Update dependencies: `@ankhorage/contracts`, `@ankhorage/flow`.
+
 ## 5.7.4
 
 ### Patch Changes
