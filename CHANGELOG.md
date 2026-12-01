@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 5.7.8
+
+### Patch Changes
+
+- cf2c43e: Update dependencies: `@ankhorage/flow`.
+
 ## 5.7.7
 
 ### Patch Changes
