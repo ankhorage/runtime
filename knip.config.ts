@@ -5,6 +5,7 @@ export default createKnipConfig({
     'examples/basic-usage/index.ts',
     'src/index.ts',
     'src/bindings.ts',
+    'src/RuntimeRendererPlatform.browser.ts',
     'tests/reactNativeWebCompatibility.fixture.tsx',
   ],
   ignoreFiles: [
