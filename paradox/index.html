@@ -659,10 +659,10 @@ inject it at the runtime boundary.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/runtimeBindings.ts</code>, <code>src/RuntimeRendererConfig.tsx</code></p>
     <p><strong>Exports:</strong> <code>resolveRuntimeNodeProps</code></p>
-  </article><article class="item" data-search="src/runtimeNumberBindings.test.ts src/runtimeActionRegistry.ts src/runtimeCapabilityExecutor.ts src/runtimeStateAdapter.ts">
+  </article><article class="item" data-search="src/runtimeNumberBindings.test.ts src/runtimeActionRegistry.ts src/runtimeCapabilityExecutor.ts src/runtimeNodeProps.ts src/runtimeStateAdapter.ts">
     <h3>src/runtimeNumberBindings.test.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/runtimeActionRegistry.ts</code>, <code>src/runtimeCapabilityExecutor.ts</code>, <code>src/runtimeStateAdapter.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/runtimeActionRegistry.ts</code>, <code>src/runtimeCapabilityExecutor.ts</code>, <code>src/runtimeNodeProps.ts</code>, <code>src/runtimeStateAdapter.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/runtimePackageIsolation.test.ts">
     <h3>src/runtimePackageIsolation.test.ts</h3>
@@ -4378,6 +4378,7 @@ must not provide credential resolution.</td>
   package__ankhorage_runtime -.-&gt; module_src_runtimeNumberBindings_test_ts
   module_src_runtimeNumberBindings_test_ts --&gt; module_src_runtimeActionRegistry_ts
   module_src_runtimeNumberBindings_test_ts --&gt; module_src_runtimeCapabilityExecutor_ts
+  module_src_runtimeNumberBindings_test_ts --&gt; module_src_runtimeNodeProps_ts
   module_src_runtimeNumberBindings_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimePackageIsolation_test_ts[&quot;src/runtimePackageIsolation.test.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimePackageIsolation_test_ts
@@ -4630,6 +4631,7 @@ must not provide credential resolution.</td>
   package__ankhorage_runtime -.-&gt; module_src_runtimeNumberBindings_test_ts
   module_src_runtimeNumberBindings_test_ts --&gt; module_src_runtimeActionRegistry_ts
   module_src_runtimeNumberBindings_test_ts --&gt; module_src_runtimeCapabilityExecutor_ts
+  module_src_runtimeNumberBindings_test_ts --&gt; module_src_runtimeNodeProps_ts
   module_src_runtimeNumberBindings_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimePackageIsolation_test_ts[&quot;src/runtimePackageIsolation.test.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimePackageIsolation_test_ts
@@ -4867,6 +4869,7 @@ must not provide credential resolution.</td>
   module_src_runtimeNodeProps_ts --&gt; module_src_RuntimeRendererConfig_tsx
   module_src_runtimeNumberBindings_test_ts --&gt; module_src_runtimeActionRegistry_ts
   module_src_runtimeNumberBindings_test_ts --&gt; module_src_runtimeCapabilityExecutor_ts
+  module_src_runtimeNumberBindings_test_ts --&gt; module_src_runtimeNodeProps_ts
   module_src_runtimeNumberBindings_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_RuntimeRenderer_test_ts --&gt; module_src_runtimeRepeatEmptyState_ts
   module_src_RuntimeRenderer_tsx --&gt; module_src_registry_tsx
@@ -5048,6 +5051,7 @@ must not provide credential resolution.</td>
   module_src_runtimeNodeProps_ts --&gt; module_src_RuntimeRendererConfig_tsx
   module_src_runtimeNumberBindings_test_ts --&gt; module_src_runtimeActionRegistry_ts
   module_src_runtimeNumberBindings_test_ts --&gt; module_src_runtimeCapabilityExecutor_ts
+  module_src_runtimeNumberBindings_test_ts --&gt; module_src_runtimeNodeProps_ts
   module_src_runtimeNumberBindings_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_RuntimeRenderer_test_ts --&gt; module_src_runtimeRepeatEmptyState_ts
   module_src_RuntimeRenderer_tsx --&gt; module_src_registry_tsx
@@ -6652,19 +6656,19 @@ must not provide credential resolution.</td>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="inferLocalEventName src/runtimeActionRegistry.ts ">
     <h3>inferLocalEventName</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:233:1</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:234:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="eventNameToCallbackProp src/runtimeActionRegistry.ts ">
     <h3>eventNameToCallbackProp</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:237:1</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:238:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isRuntimeEventHandler src/runtimeActionRegistry.ts ">
     <h3>isRuntimeEventHandler</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:241:1</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:242:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="asRecord src/runtimeActionRegistry.ts ">
     <h3>asRecord</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:245:1</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:246:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>

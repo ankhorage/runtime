@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 5.7.6
+
+### Patch Changes
+
+- 1fabfc4: Normalize searchable Select query events for authored component bindings.
+
 ## 5.7.5
 
 ### Patch Changes

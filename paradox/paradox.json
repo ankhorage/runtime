@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v5.7.5",
+      "value": "v5.7.6",
       "color": "cb3837"
     },
     {
@@ -768,6 +768,7 @@
       "dependencies": [
         "src/runtimeActionRegistry.ts",
         "src/runtimeCapabilityExecutor.ts",
+        "src/runtimeNodeProps.ts",
         "src/runtimeStateAdapter.ts"
       ],
       "exports": []
@@ -6510,7 +6511,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 233,
+        "line": 234,
         "column": 1
       }
     },
@@ -6521,7 +6522,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 237,
+        "line": 238,
         "column": 1
       }
     },
@@ -6532,7 +6533,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 241,
+        "line": 242,
         "column": 1
       }
     },
@@ -6543,7 +6544,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 245,
+        "line": 246,
         "column": 1
       }
     },
@@ -9007,6 +9008,11 @@
       },
       {
         "fromPath": "src/runtimeNumberBindings.test.ts",
+        "toPath": "src/runtimeNodeProps.ts",
+        "sourcePath": "src/runtimeNumberBindings.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeNumberBindings.test.ts",
         "toPath": "src/runtimeStateAdapter.ts",
         "sourcePath": "src/runtimeNumberBindings.test.ts"
       },
@@ -11057,6 +11063,30 @@
         "fromSymbol": "src/runtimeNumberBindings.test.ts",
         "toSymbol": "expect",
         "callExpression": "expect",
+        "sourcePath": "src/runtimeNumberBindings.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeNumberBindings.test.ts",
+        "toSymbol": "wrapRuntimeEventProps",
+        "callExpression": "wrapRuntimeEventProps",
+        "sourcePath": "src/runtimeNumberBindings.test.ts"
+      },
+      {
+        "fromSymbol": "dispatchComponentEvent",
+        "toSymbol": "dispatchRuntimeComponentEvent",
+        "callExpression": "dispatchRuntimeComponentEvent",
+        "sourcePath": "src/runtimeNumberBindings.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeNumberBindings.test.ts",
+        "toSymbol": "__type",
+        "callExpression": "(wrappedProps.onSearchChange as (value: string) => void)",
+        "sourcePath": "src/runtimeNumberBindings.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeNumberBindings.test.ts",
+        "toSymbol": "resolveRuntimeNodeProps",
+        "callExpression": "resolveRuntimeNodeProps",
         "sourcePath": "src/runtimeNumberBindings.test.ts"
       },
       {
