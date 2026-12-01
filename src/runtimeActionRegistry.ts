@@ -13,6 +13,7 @@ import { isRecord } from '@ankhorage/utility/object';
 import {
   executeRuntimeBindingInvocation,
   resolveRuntimeBindingExpressionSync,
+  type RuntimeBindingResolutionContext,
   type RuntimeBindingResultCache,
   type RuntimeBindingResultWriter,
   type RuntimeCapabilityExecutor,
@@ -50,6 +51,7 @@ export interface RuntimeComponentEventDispatchArgs extends RuntimeActionResoluti
   readonly eventName?: string;
   readonly dataBindings?: ComponentDataBindingRegistry;
   readonly executeCapability?: RuntimeCapabilityExecutor;
+  readonly stateAdapter?: RuntimeBindingResolutionContext['stateAdapter'];
   readonly writeResultSlot?: RuntimeBindingResultWriter;
   readonly eventOperationLifecycle?: RuntimeEventOperationLifecycle;
 }
@@ -73,6 +75,7 @@ export function createRuntimeActionRegistry(
     | 'eventOperationLifecycle'
     | 'executeCapability'
     | 'resultSlots'
+    | 'stateAdapter'
     | 'writeResultSlot'
   > = {},
 ): RuntimeActionRegistry {
@@ -101,6 +104,7 @@ export async function dispatchRuntimeComponentEvent(
       event: args.event,
       executeCapability: args.executeCapability,
       resultSlots,
+      stateAdapter: args.stateAdapter,
       writeResultSlot: (slot: string, value: BindingValue | undefined) => {
         resultSlots[slot] = value;
         args.writeResultSlot?.(slot, value);
