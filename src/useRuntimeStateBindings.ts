@@ -2,6 +2,7 @@ import type {
   BindingExpression,
   ComponentDataBindingRegistry,
   StateAdapter,
+  StatePath,
 } from '@ankhorage/contracts';
 import React from 'react';
 
@@ -16,16 +17,15 @@ export function useRuntimeStateBindings(args: {
   readonly stateAdapter?: StateAdapter;
 }): void {
   const { bindingContext, dataBindings, nodeId, repeatSource, stateAdapter } = args;
-  const paths = React.useMemo(
-    () =>
-      collectStateBindingPaths({
-        bindingContext,
-        props: findDataBindingProps(dataBindings, nodeId),
-        repeatSource,
-        stateAdapter,
-      }),
-    [bindingContext, dataBindings, nodeId, repeatSource, stateAdapter],
+  const pathIdentity = createStatePathIdentity(
+    collectStateBindingPaths({
+      bindingContext,
+      props: findDataBindingProps(dataBindings, nodeId),
+      repeatSource,
+      stateAdapter,
+    }),
   );
+  const paths = React.useMemo(() => parseStatePathIdentity(pathIdentity), [pathIdentity]);
   const [, setVersion] = React.useState(0);
 
   React.useEffect(() => {
@@ -56,7 +56,7 @@ function collectStateBindingPaths(args: {
   readonly props: ComponentDataBindingRegistry[string]['props'] | undefined;
   readonly repeatSource: BindingExpression | undefined;
   readonly stateAdapter?: StateAdapter;
-}): readonly string[] {
+}): readonly StatePath[] {
   const { bindingContext, props, repeatSource, stateAdapter } = args;
   const paths = [
     ...Object.values(props ?? {}).flatMap((binding) =>
@@ -66,7 +66,9 @@ function collectStateBindingPaths(args: {
       ? collectStateExpressionPaths(repeatSource, { bindingContext, stateAdapter })
       : []),
   ];
-  return [...new Set(paths)].sort();
+  return [...new Map(paths.map((path) => [serializeStatePath(path), path])).values()].sort(
+    (left, right) => serializeStatePath(left).localeCompare(serializeStatePath(right)),
+  );
 }
 
 function collectStateExpressionPaths(
@@ -75,7 +77,7 @@ function collectStateExpressionPaths(
     readonly bindingContext?: Record<string, unknown>;
     readonly stateAdapter?: StateAdapter;
   },
-): readonly string[] {
+): readonly StatePath[] {
   if ('capability' in expression)
     return expression.capability.startsWith('state.')
       ? [joinStatePath(expression.capability.slice('state.'.length), expression.path)]
@@ -88,7 +90,7 @@ function collectStateExpressionPaths(
     return [
       asStateSubscriptionPath(path),
       ...collectStateExpressionPaths(expression.path, context),
-    ].filter((value): value is string => value !== undefined);
+    ].filter((value): value is StatePath => value !== undefined);
   }
   if (expression.kind === 'literal') return [];
   if (expression.kind === 'array')
@@ -112,16 +114,33 @@ function collectStateExpressionPaths(
 }
 
 /*** Combines a static state capability path with its optional projected child path. */
-function joinStatePath(capabilityPath: string, valuePath: string | undefined): string {
-  return valuePath === undefined ? capabilityPath : `${capabilityPath}.${valuePath}`;
+function joinStatePath(capabilityPath: string, valuePath: string | undefined): StatePath {
+  return valuePath === undefined
+    ? capabilityPath.split('.')
+    : [...capabilityPath.split('.'), ...valuePath.split('.')];
 }
 
 /*** Converts a resolved serializable state path into the adapter subscription key. */
-function asStateSubscriptionPath(value: unknown): string | undefined {
-  if (typeof value === 'string' && value.trim().length > 0) return value;
+function asStateSubscriptionPath(value: unknown): StatePath | undefined {
+  if (typeof value === 'string' && value.trim().length > 0) return value.split('.');
   return Array.isArray(value) && value.length > 0 && value.every(isNonEmptyString)
-    ? value.join('.')
+    ? value
     : undefined;
+}
+
+/*** Serializes a path by segment so dotted state keys retain their distinct identity. */
+function serializeStatePath(path: StatePath): string {
+  return JSON.stringify(typeof path === 'string' ? path.split('.') : path);
+}
+
+/*** Creates a stable subscription identity from complete, segment-preserving state paths. */
+function createStatePathIdentity(paths: readonly StatePath[]): string {
+  return JSON.stringify(paths.map((path) => (typeof path === 'string' ? path.split('.') : path)));
+}
+
+/*** Restores the state-path arrays used by the current effect subscription. */
+function parseStatePathIdentity(pathIdentity: string): readonly StatePath[] {
+  return JSON.parse(pathIdentity) as readonly StatePath[];
 }
 
 /*** Narrows one unknown path segment to a non-empty string. */

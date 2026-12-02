@@ -211,7 +211,10 @@ export async function executeRuntimeBindingInvocation(
     return undefined;
   }
 
-  const input = await resolveBindingInputMap(invocation.input, context, diagnostics);
+  const input = await (invocation.capability === 'state.set' ||
+  invocation.capability === 'state.delete'
+    ? resolveStateMutationBindingInputMap(invocation.input, context, diagnostics)
+    : resolveBindingInputMap(invocation.input, context, diagnostics));
   const result = await context.executeCapability({
     capability: invocation.capability,
     input,
@@ -297,7 +300,7 @@ async function resolveStateExpressionAsync(
   diagnostics: DataSourceDiagnostic[],
 ): Promise<BindingValue | undefined> {
   const path = asStatePath(
-    await resolveRuntimeBindingExpression(pathExpression, context, diagnostics),
+    await resolveStatePathExpressionAsync(pathExpression, context, diagnostics),
   );
   const result = path === undefined ? undefined : context.stateAdapter?.get(path);
   return result?.ok ? asBindingValue(result.data) : undefined;
@@ -309,15 +312,15 @@ function resolveStateExpressionSync(
   context: RuntimeBindingResolutionContext,
   diagnostics: DataSourceDiagnostic[],
 ): BindingValue | undefined {
-  const path = asStatePath(
-    resolveRuntimeBindingExpressionSync(pathExpression, context, diagnostics),
-  );
+  const path = asStatePath(resolveStatePathExpressionSync(pathExpression, context, diagnostics));
   const result = path === undefined ? undefined : context.stateAdapter?.get(path);
   return result?.ok ? asBindingValue(result.data) : undefined;
 }
 
 /*** Narrows a resolved binding value to the portable StateAdapter path input. */
-function asStatePath(value: BindingValue | undefined): string | readonly string[] | undefined {
+function asStatePath(
+  value: BindingValue | readonly (BindingValue | undefined)[] | undefined,
+): string | readonly string[] | undefined {
   if (typeof value === 'string' && value.trim().length > 0) return value;
   return Array.isArray(value) && value.length > 0 && value.every(isNonEmptyString)
     ? value
@@ -325,8 +328,60 @@ function asStatePath(value: BindingValue | undefined): string | readonly string[
 }
 
 /*** Narrows one serializable binding value to a non-empty path segment. */
-function isNonEmptyString(value: BindingValue): value is string {
+function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
+}
+
+/*** Resolves a state path without allowing unresolved array segments to collapse it. */
+async function resolveStatePathExpressionAsync(
+  expression: BindingExpression,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): Promise<BindingValue | readonly (BindingValue | undefined)[] | undefined> {
+  if (isCapabilityReference(expression) || expression.kind !== 'array') {
+    return resolveRuntimeBindingExpression(expression, context, diagnostics);
+  }
+
+  return Promise.all(
+    expression.items.map((item) => resolveRuntimeBindingExpression(item, context, diagnostics)),
+  );
+}
+
+/*** Resolves a synchronous state path without allowing unresolved array segments to collapse it. */
+function resolveStatePathExpressionSync(
+  expression: BindingExpression,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): BindingValue | readonly (BindingValue | undefined)[] | undefined {
+  if (isCapabilityReference(expression) || expression.kind !== 'array') {
+    return resolveRuntimeBindingExpressionSync(expression, context, diagnostics);
+  }
+
+  return expression.items.map((item) =>
+    resolveRuntimeBindingExpressionSync(item, context, diagnostics),
+  );
+}
+
+/*** Resolves state-mutation inputs while preserving every dynamic path segment. */
+async function resolveStateMutationBindingInputMap(
+  input: BindingInputMap | undefined,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): Promise<BindingValue | undefined> {
+  if (input === undefined) return undefined;
+
+  const entries = await Promise.all(
+    Object.entries(input).map(async ([key, expression]) => {
+      const value =
+        key === 'path'
+          ? await resolveStatePathExpressionAsync(expression, context, diagnostics)
+          : await resolveRuntimeBindingExpression(expression, context, diagnostics);
+      return value === undefined ? undefined : ([key, value] as const);
+    }),
+  );
+  return Object.fromEntries(
+    entries.filter((entry): entry is readonly [string, BindingValue] => entry !== undefined),
+  );
 }
 
 async function resolveArrayAsync(

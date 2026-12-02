@@ -1,5 +1,11 @@
+import type { BindingExpression } from '@ankhorage/contracts';
 import { expect, it } from 'bun:test';
 
+import {
+  executeRuntimeBindingInvocation,
+  resolveRuntimeBindingExpression,
+  resolveRuntimeBindingExpressionSync,
+} from './runtimeBindings';
 import { composeRuntimeCapabilityExecutor } from './runtimeCapabilityExecutor';
 import { createRuntimeMemoryStateAdapter } from './runtimeStateAdapter';
 
@@ -23,4 +29,39 @@ it('keeps state reads, sets, and deletes independent for repeated repository row
   });
   expect(stateAdapter.get(path)).toEqual({ data: undefined, ok: true });
   expect(stateAdapter.get('repositoryBranches.runtime.branch')).toEqual({ data: 'next', ok: true });
+});
+
+it('rejects unresolved dynamic state paths without shortening state reads or mutations', async () => {
+  const stateAdapter = createRuntimeMemoryStateAdapter({
+    initialState: { repositoryBranches: { acme: { branch: 'main' } } },
+  });
+  const path = {
+    items: [
+      { kind: 'literal', value: 'repositoryBranches' },
+      { capability: 'context.repository', path: 'key' },
+      { kind: 'literal', value: 'branch' },
+    ],
+    kind: 'array',
+  } satisfies BindingExpression;
+  const context = { context: { repository: {} }, stateAdapter };
+  const executeCapability = composeRuntimeCapabilityExecutor({ stateAdapter });
+
+  expect(resolveRuntimeBindingExpressionSync({ kind: 'state', path }, context)).toBeUndefined();
+  expect(await resolveRuntimeBindingExpression({ kind: 'state', path }, context)).toBeUndefined();
+  expect(
+    await executeRuntimeBindingInvocation(
+      {
+        capability: 'state.set',
+        input: { path, value: { kind: 'literal', value: 'release' } },
+      },
+      { ...context, executeCapability },
+    ),
+  ).toMatchObject({ ok: false });
+  expect(
+    await executeRuntimeBindingInvocation(
+      { capability: 'state.delete', input: { path } },
+      { ...context, executeCapability },
+    ),
+  ).toMatchObject({ ok: false });
+  expect(stateAdapter.get('repositoryBranches.acme.branch')).toEqual({ data: 'main', ok: true });
 });

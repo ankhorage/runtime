@@ -62,10 +62,10 @@ it('keeps repeated repository-row reads subscribed to the current item key', () 
       repositoryBranches: { acme: { branch: 'main' }, runtime: { branch: 'next' } },
     },
   });
-  const renderer = mountRepositoryRows(stateAdapter, 'acme');
+  const renderer = mountRepositoryRows(stateAdapter, ['acme']);
 
   expect(readBranch(renderer)).toEqual(['main']);
-  act(() => renderer.update(renderRepositoryRows(stateAdapter, 'runtime')));
+  act(() => renderer.update(renderRepositoryRows(stateAdapter, ['runtime'])));
   expect(readBranch(renderer)).toEqual(['next']);
   act(() =>
     expect(stateAdapter.set('repositoryBranches.acme.branch', 'ignored')).toEqual({ ok: true }),
@@ -77,13 +77,62 @@ it('keeps repeated repository-row reads subscribed to the current item key', () 
   expect(readBranch(renderer)).toEqual(['release']);
 });
 
+it('keeps two repository rows with dotted keys subscribed independently', () => {
+  const stateAdapter = createRuntimeMemoryStateAdapter({
+    initialState: {
+      repositoryBranches: {
+        'acme.runtime': { branch: 'main' },
+        runtime: { branch: 'next' },
+      },
+    },
+  });
+  const renderer = mountRepositoryRows(stateAdapter, ['acme.runtime', 'runtime']);
+
+  expect(readBranches(renderer)).toEqual([['main'], ['next']]);
+  act(() =>
+    expect(stateAdapter.set(['repositoryBranches', 'acme.runtime', 'branch'], 'release')).toEqual({
+      ok: true,
+    }),
+  );
+  expect(readBranches(renderer)).toEqual([['release'], ['next']]);
+  act(() =>
+    expect(stateAdapter.set(['repositoryBranches', 'runtime', 'branch'], 'canary')).toEqual({
+      ok: true,
+    }),
+  );
+  expect(readBranches(renderer)).toEqual([['release'], ['canary']]);
+});
+
+it('recalculates a dynamic subscription when its context object retains identity', () => {
+  const stateAdapter = createRuntimeMemoryStateAdapter({
+    initialState: {
+      repositoryBranches: { acme: { branch: 'main' }, runtime: { branch: 'next' } },
+    },
+  });
+  const bindingContext = { repositories: [{ key: 'acme' }] };
+  const renderer = mountRepositoryRowsWithContext(stateAdapter, bindingContext);
+
+  expect(readBranch(renderer)).toEqual(['main']);
+  const [repository] = bindingContext.repositories;
+  if (repository === undefined) throw new Error('Expected repository context.');
+  repository.key = 'runtime';
+  act(() => renderer.update(renderRepositoryRowsWithContext(stateAdapter, bindingContext)));
+  expect(readBranch(renderer)).toEqual(['next']);
+  act(() =>
+    expect(stateAdapter.set(['repositoryBranches', 'runtime', 'branch'], 'release')).toEqual({
+      ok: true,
+    }),
+  );
+  expect(readBranch(renderer)).toEqual(['release']);
+});
+
 function mountRepositoryRows(
   stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>,
-  key: string,
+  keys: readonly string[],
 ): ReturnType<typeof create> {
   let renderer: ReturnType<typeof create> | undefined;
   act(() => {
-    renderer = create(renderRepositoryRows(stateAdapter, key));
+    renderer = create(renderRepositoryRows(stateAdapter, keys));
   });
   if (renderer === undefined) throw new Error('Expected mounted RuntimeRenderer.');
   return renderer;
@@ -91,11 +140,32 @@ function mountRepositoryRows(
 
 function renderRepositoryRows(
   stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>,
-  key: string,
+  keys: readonly string[],
+): React.ReactElement {
+  return renderRepositoryRowsWithContext(stateAdapter, {
+    repositories: keys.map((key) => ({ key })),
+  });
+}
+
+function mountRepositoryRowsWithContext(
+  stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>,
+  bindingContext: { readonly repositories: { key: string }[] },
+): ReturnType<typeof create> {
+  let renderer: ReturnType<typeof create> | undefined;
+  act(() => {
+    renderer = create(renderRepositoryRowsWithContext(stateAdapter, bindingContext));
+  });
+  if (renderer === undefined) throw new Error('Expected mounted RuntimeRenderer.');
+  return renderer;
+}
+
+function renderRepositoryRowsWithContext(
+  stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>,
+  bindingContext: { readonly repositories: { readonly key: string }[] },
 ): React.ReactElement {
   return (
     <RuntimeRenderer
-      bindingContext={{ repositories: [{ key }] }}
+      bindingContext={bindingContext}
       dataBindings={dataBindings}
       node={node}
       registry={registry}
@@ -106,4 +176,11 @@ function renderRepositoryRows(
 
 function readBranch(renderer: ReturnType<typeof create>): readonly unknown[] {
   return renderer.root.findAllByType('output')[1]?.children ?? [];
+}
+
+function readBranches(renderer: ReturnType<typeof create>): readonly unknown[][] {
+  return renderer.root
+    .findAllByType('output')
+    .slice(1)
+    .map((output) => output.children);
 }
