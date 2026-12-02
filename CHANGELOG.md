@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 5.8.2
+
+### Patch Changes
+
+- 5858efa: Resolve screen loader inputs from the canonical application binding context.
+
 ## 5.8.1
 
 ### Patch Changes

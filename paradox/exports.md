@@ -123,7 +123,7 @@ Source: `src/componentRegistry.ts:5:1`
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:85:1`
+Source: `src/runtimeScreenLoaders.ts:90:1`
 
 Constructs a pending state for capability-backed screen loaders.
 
@@ -216,21 +216,21 @@ Source: `src/runtimeStateAdapter.ts:29:1`
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:65:1`
+Source: `src/runtimeScreenLoaders.ts:66:1`
 
 Creates a deterministic loader request key from resolved inputs and declared result slots.
 
 ### Signatures
 
-- `(args: { readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record<string, unknown>; readonly resultSlots?: RuntimeBindingResultCache; }) => string`
-  - args: `{ readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record<string, unknown>; readonly resultSlots?: RuntimeBindingResultCache; }`
+- `(args: { readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext["stateAdapter"]; }) => string`
+  - args: `{ readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext["stateAdapter"]; }`
   - returns: `string`
 
 ## createRuntimeScreenOperationLoaderRequestLifecycle
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:37:1`
+Source: `src/runtimeScreenLoaders.ts:38:1`
 
 Tracks one active screen-loader request per effective dependency key.
 
@@ -286,14 +286,14 @@ Invokes one capability and records its structured result under its declared loca
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:98:1`
+Source: `src/runtimeScreenLoaders.ts:103:1`
 
 Executes screen loaders through the same invocation and result-slot machinery as events.
 
 ### Signatures
 
-- `(args: { readonly bindingContext?: Record<string, unknown>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; }) => Promise<RuntimeScreenOperationLoaderExecutionResult>`
-  - args: `{ readonly bindingContext?: Record<string, unknown>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; }`
+- `(args: { readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly stateAdapter?: RuntimeBindingResolutionContext["stateAdapter"]; }) => Promise<RuntimeScreenOperationLoaderExecutionResult>`
+  - args: `{ readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly stateAdapter?: RuntimeBindingResolutionContext["stateAdapter"]; }`
   - returns: `Promise<RuntimeScreenOperationLoaderExecutionResult>`
 
 ## IDLE_RUNTIME_EVENT_OPERATION_STATE
@@ -520,7 +520,7 @@ Returns the credential-safe error copy exposed through the public renderer conte
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:58:1`
+Source: `src/runtimeScreenLoaders.ts:59:1`
 
 Returns the portable capability invocations authored on a screen.
 
@@ -1215,7 +1215,7 @@ Source: `src/RuntimeScreen.tsx:19:1`
 
 Kind: `type`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:24:1`
+Source: `src/runtimeScreenLoaders.ts:25:1`
 
 ### Members
 
@@ -1229,7 +1229,7 @@ Source: `src/runtimeScreenLoaders.ts:24:1`
 
 Kind: `type`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:17:1`
+Source: `src/runtimeScreenLoaders.ts:18:1`
 
 ### Members
 
@@ -1334,14 +1334,14 @@ Source: `src/RuntimeRendererConfig.tsx:170:1`
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:146:1`
+Source: `src/runtimeScreenLoaders.ts:157:1`
 
 Runs screen capability invocations when their serialized request input changes.
 
 ### Signatures
 
-- `(args: { readonly bindingContext?: Record<string, unknown>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; readonly screen: ScreenSpec; }) => RuntimeScreenOperationLoaderState`
-  - args: `{ readonly bindingContext?: Record<string, unknown>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; readonly screen: ScreenSpec; }`
+- `(args: { readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; readonly screen: ScreenSpec; readonly stateAdapter?: RuntimeBindingResolutionContext["stateAdapter"]; }) => RuntimeScreenOperationLoaderState`
+  - args: `{ readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; readonly screen: ScreenSpec; readonly stateAdapter?: RuntimeBindingResolutionContext["stateAdapter"]; }`
   - returns: `RuntimeScreenOperationLoaderState`
 
 ## wrapRuntimeEventProps

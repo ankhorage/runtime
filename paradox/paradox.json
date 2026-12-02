@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v5.8.1",
+      "value": "v5.8.2",
       "color": "cb3837"
     },
     {
@@ -933,7 +933,8 @@
       "path": "src/runtimeScreenLoaders.test.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/runtimeScreenLoaders.ts"
+        "src/runtimeScreenLoaders.ts",
+        "src/runtimeStateAdapter.ts"
       ],
       "exports": []
     },
@@ -1472,7 +1473,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 85,
+        "line": 90,
         "column": 1
       },
       "exportPaths": [
@@ -1748,22 +1749,23 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 65,
+        "line": 66,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "RuntimeBindingResolutionContext",
         "RuntimeBindingResultCache"
       ],
       "signatures": [
         {
-          "label": "(args: { readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record<string, unknown>; readonly resultSlots?: RuntimeBindingResultCache; }) => string",
+          "label": "(args: { readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }) => string",
           "parameters": [
             {
               "name": "args",
-              "type": "{ readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record<string, unknown>; readonly resultSlots?: RuntimeBindingResultCache; }",
+              "type": "{ readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }",
               "required": true,
               "description": null
             }
@@ -1786,7 +1788,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 37,
+        "line": 38,
         "column": 1
       },
       "exportPaths": [
@@ -1950,24 +1952,25 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 98,
+        "line": 103,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "RuntimeBindingResolutionContext",
         "RuntimeBindingResultCache",
         "RuntimeCapabilityExecutor",
         "RuntimeScreenOperationLoaderExecutionResult"
       ],
       "signatures": [
         {
-          "label": "(args: { readonly bindingContext?: Record<string, unknown>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; }) => Promise<RuntimeScreenOperationLoaderExecutionResult>",
+          "label": "(args: { readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }) => Promise<RuntimeScreenOperationLoaderExecutionResult>",
           "parameters": [
             {
               "name": "args",
-              "type": "{ readonly bindingContext?: Record<string, unknown>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; }",
+              "type": "{ readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }",
               "required": true,
               "description": null
             }
@@ -2646,7 +2649,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 58,
+        "line": 59,
         "column": 1
       },
       "exportPaths": [
@@ -5182,7 +5185,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -5226,7 +5229,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 17,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -5513,24 +5516,25 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 146,
+        "line": 157,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "RuntimeBindingResolutionContext",
         "RuntimeBindingResultCache",
         "RuntimeCapabilityExecutor",
         "RuntimeScreenOperationLoaderState"
       ],
       "signatures": [
         {
-          "label": "(args: { readonly bindingContext?: Record<string, unknown>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; readonly screen: ScreenSpec; }) => RuntimeScreenOperationLoaderState",
+          "label": "(args: { readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; readonly screen: ScreenSpec; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }) => RuntimeScreenOperationLoaderState",
           "parameters": [
             {
               "name": "args",
-              "type": "{ readonly bindingContext?: Record<string, unknown>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; readonly screen: ScreenSpec; }",
+              "type": "{ readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; readonly screen: ScreenSpec; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }",
               "required": true,
               "description": null
             }
@@ -8037,7 +8041,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.test.tsx",
-        "line": 178,
+        "line": 193,
         "column": 9
       }
     },
@@ -8059,7 +8063,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 37,
+        "line": 38,
         "column": 1
       }
     },
@@ -8070,7 +8074,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 58,
+        "line": 59,
         "column": 1
       }
     },
@@ -8081,7 +8085,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 65,
+        "line": 66,
         "column": 1
       }
     },
@@ -8092,7 +8096,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 85,
+        "line": 90,
         "column": 1
       }
     },
@@ -8103,7 +8107,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 98,
+        "line": 103,
         "column": 1
       }
     },
@@ -8114,7 +8118,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 107,
+        "line": 114,
         "column": 9
       }
     },
@@ -8125,7 +8129,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 146,
+        "line": 157,
         "column": 1
       }
     },
@@ -8136,7 +8140,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 219,
+        "line": 245,
         "column": 1
       }
     },
@@ -9568,6 +9572,11 @@
       {
         "fromPath": "src/runtimeScreenLoaders.test.ts",
         "toPath": "src/runtimeScreenLoaders.ts",
+        "sourcePath": "src/runtimeScreenLoaders.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeScreenLoaders.test.ts",
+        "toPath": "src/runtimeStateAdapter.ts",
         "sourcePath": "src/runtimeScreenLoaders.test.ts"
       },
       {
@@ -12216,6 +12225,18 @@
         "sourcePath": "src/runtimeScreenLoaders.test.ts"
       },
       {
+        "fromSymbol": "src/runtimeScreenLoaders.test.ts",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "src/runtimeScreenLoaders.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeScreenLoaders.test.ts",
+        "toSymbol": "createRuntimeScreenLoaderRequestKey",
+        "callExpression": "createRuntimeScreenLoaderRequestKey",
+        "sourcePath": "src/runtimeScreenLoaders.test.ts"
+      },
+      {
         "fromSymbol": "createRuntimeScreenLoaderRequestKey",
         "toSymbol": "stableSerialize",
         "callExpression": "stableSerialize",
@@ -14341,6 +14362,21 @@
       },
       {
         "fromSymbol": "createRuntimeScreenLoaderRequestKey",
+        "toType": "BindingValue",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "createRuntimeScreenLoaderRequestKey",
+        "toType": "Readonly",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "createRuntimeScreenLoaderRequestKey",
+        "toType": "RuntimeBindingResolutionContext",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "createRuntimeScreenLoaderRequestKey",
         "toType": "RuntimeBindingResultCache",
         "sourcePath": "src/runtimeScreenLoaders.ts"
       },
@@ -14352,6 +14388,21 @@
       {
         "fromSymbol": "createRuntimeScreenOperationLoaderRequestLifecycle",
         "toType": "RuntimeScreenOperationLoaderRequestLifecycle",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "executeRuntimeScreenOperationLoaders",
+        "toType": "BindingValue",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "executeRuntimeScreenOperationLoaders",
+        "toType": "Readonly",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "executeRuntimeScreenOperationLoaders",
+        "toType": "RuntimeBindingResolutionContext",
         "sourcePath": "src/runtimeScreenLoaders.ts"
       },
       {
@@ -14391,7 +14442,22 @@
       },
       {
         "fromSymbol": "useRuntimeScreenOperationLoaders",
+        "toType": "BindingValue",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "useRuntimeScreenOperationLoaders",
         "toType": "DataSourceDiagnostic",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "useRuntimeScreenOperationLoaders",
+        "toType": "Readonly",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "useRuntimeScreenOperationLoaders",
+        "toType": "RuntimeBindingResolutionContext",
         "sourcePath": "src/runtimeScreenLoaders.ts"
       },
       {

@@ -734,10 +734,10 @@ inject it at the runtime boundary.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/ManifestContext.tsx</code>, <code>src/registry.tsx</code>, <code>src/runtimeCapabilityExecutor.ts</code>, <code>src/RuntimeRenderer.tsx</code>, <code>src/RuntimeRendererConfig.tsx</code>, <code>src/runtimeScreenLoaders.ts</code>, <code>src/runtimeStateAdapter.ts</code></p>
     <p><strong>Exports:</strong> <code>RuntimeScreen</code>, <code>RuntimeScreenProps</code></p>
-  </article><article class="item" data-search="src/runtimeScreenLoaders.test.ts src/runtimeScreenLoaders.ts">
+  </article><article class="item" data-search="src/runtimeScreenLoaders.test.ts src/runtimeScreenLoaders.ts src/runtimeStateAdapter.ts">
     <h3>src/runtimeScreenLoaders.test.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/runtimeScreenLoaders.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/runtimeScreenLoaders.ts</code>, <code>src/runtimeStateAdapter.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/runtimeScreenLoaders.ts src/runtimeBindings.ts createPendingRuntimeScreenOperationLoaderState createRuntimeScreenLoaderRequestKey createRuntimeScreenOperationLoaderRequestLifecycle executeRuntimeScreenOperationLoaders resolveScreenOperationLoaders RuntimeScreenOperationLoaderExecutionResult RuntimeScreenOperationLoaderState useRuntimeScreenOperationLoaders">
     <h3>src/runtimeScreenLoaders.ts</h3>
@@ -3621,7 +3621,7 @@ must not provide credential resolution.</td>
               <article class="item" id="symbol-creatependingruntimescreenoperationloaderstate" data-search="createPendingRuntimeScreenOperationLoaderState  function src/runtimeScreenLoaders.ts Constructs a pending state for capability-backed screen loaders. RuntimeScreenOperationLoaderState (args: { readonly dependencyKey: string; readonly previousState?: RuntimeScreenOperationLoaderState; }) =&gt; RuntimeScreenOperationLoaderState">
     <h4>createPendingRuntimeScreenOperationLoaderState</h4>
     
-    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:85:1</code></p>
+    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:90:1</code></p>
     <p>Constructs a pending state for capability-backed screen loaders.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3643,23 +3643,23 @@ must not provide credential resolution.</td>
         <p><strong>Returns:</strong> <code>RuntimeScreenOperationLoaderState</code></p>
       </div>
     
-  </article><article class="item" id="symbol-createruntimescreenloaderrequestkey" data-search="createRuntimeScreenLoaderRequestKey  function src/runtimeScreenLoaders.ts Creates a deterministic loader request key from resolved inputs and declared result slots. RuntimeBindingResultCache (args: { readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record&lt;string, unknown&gt;; readonly resultSlots?: RuntimeBindingResultCache; }) =&gt; string">
+  </article><article class="item" id="symbol-createruntimescreenloaderrequestkey" data-search="createRuntimeScreenLoaderRequestKey  function src/runtimeScreenLoaders.ts Creates a deterministic loader request key from resolved inputs and declared result slots. RuntimeBindingResolutionContext RuntimeBindingResultCache (args: { readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record&lt;string, unknown&gt;; readonly capabilityValues?: Readonly&lt;Record&lt;string, BindingValue | undefined&gt;&gt;; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[&quot;stateAdapter&quot;]; }) =&gt; string">
     <h4>createRuntimeScreenLoaderRequestKey</h4>
     
-    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:65:1</code></p>
+    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:66:1</code></p>
     <p>Creates a deterministic loader request key from resolved inputs and declared result slots.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">RuntimeBindingResultCache</li></ul></div>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">RuntimeBindingResolutionContext</li><li class="chip">RuntimeBindingResultCache</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(args: { readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record&lt;string, unknown&gt;; readonly resultSlots?: RuntimeBindingResultCache; }) =&gt; string</pre>
+        <pre>(args: { readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record&lt;string, unknown&gt;; readonly capabilityValues?: Readonly&lt;Record&lt;string, BindingValue | undefined&gt;&gt;; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[&quot;stateAdapter&quot;]; }) =&gt; string</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
                   <tr>
                         <td><code>args</code></td>
-                        <td><code>{ readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record&lt;string, unknown&gt;; readonly resultSlots?: RuntimeBindingResultCache; }</code></td>
+                        <td><code>{ readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record&lt;string, unknown&gt;; readonly capabilityValues?: Readonly&lt;Record&lt;string, BindingValue | undefined&gt;&gt;; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[&quot;stateAdapter&quot;]; }</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
@@ -3671,7 +3671,7 @@ must not provide credential resolution.</td>
   </article><article class="item" id="symbol-createruntimescreenoperationloaderrequestlifecycle" data-search="createRuntimeScreenOperationLoaderRequestLifecycle  function src/runtimeScreenLoaders.ts Tracks one active screen-loader request per effective dependency key. () =&gt; RuntimeScreenOperationLoaderRequestLifecycle">
     <h4>createRuntimeScreenOperationLoaderRequestLifecycle</h4>
     
-    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:37:1</code></p>
+    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:38:1</code></p>
     <p>Tracks one active screen-loader request per effective dependency key.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3683,23 +3683,23 @@ must not provide credential resolution.</td>
         <p><strong>Returns:</strong> <code>RuntimeScreenOperationLoaderRequestLifecycle</code></p>
       </div>
     
-  </article><article class="item" id="symbol-executeruntimescreenoperationloaders" data-search="executeRuntimeScreenOperationLoaders  function src/runtimeScreenLoaders.ts Executes screen loaders through the same invocation and result-slot machinery as events. RuntimeBindingResultCache RuntimeCapabilityExecutor RuntimeScreenOperationLoaderExecutionResult (args: { readonly bindingContext?: Record&lt;string, unknown&gt;; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; }) =&gt; Promise&lt;RuntimeScreenOperationLoaderExecutionResult&gt;">
+  </article><article class="item" id="symbol-executeruntimescreenoperationloaders" data-search="executeRuntimeScreenOperationLoaders  function src/runtimeScreenLoaders.ts Executes screen loaders through the same invocation and result-slot machinery as events. RuntimeBindingResolutionContext RuntimeBindingResultCache RuntimeCapabilityExecutor RuntimeScreenOperationLoaderExecutionResult (args: { readonly bindingContext?: Record&lt;string, unknown&gt;; readonly capabilityValues?: Readonly&lt;Record&lt;string, BindingValue | undefined&gt;&gt;; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly stateAdapter?: RuntimeBindingResolutionContext[&quot;stateAdapter&quot;]; }) =&gt; Promise&lt;RuntimeScreenOperationLoaderExecutionResult&gt;">
     <h4>executeRuntimeScreenOperationLoaders</h4>
     
-    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:98:1</code></p>
+    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:103:1</code></p>
     <p>Executes screen loaders through the same invocation and result-slot machinery as events.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">RuntimeBindingResultCache</li><li class="chip">RuntimeCapabilityExecutor</li><li class="chip">RuntimeScreenOperationLoaderExecutionResult</li></ul></div>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">RuntimeBindingResolutionContext</li><li class="chip">RuntimeBindingResultCache</li><li class="chip">RuntimeCapabilityExecutor</li><li class="chip">RuntimeScreenOperationLoaderExecutionResult</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(args: { readonly bindingContext?: Record&lt;string, unknown&gt;; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; }) =&gt; Promise&lt;RuntimeScreenOperationLoaderExecutionResult&gt;</pre>
+        <pre>(args: { readonly bindingContext?: Record&lt;string, unknown&gt;; readonly capabilityValues?: Readonly&lt;Record&lt;string, BindingValue | undefined&gt;&gt;; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly stateAdapter?: RuntimeBindingResolutionContext[&quot;stateAdapter&quot;]; }) =&gt; Promise&lt;RuntimeScreenOperationLoaderExecutionResult&gt;</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
                   <tr>
                         <td><code>args</code></td>
-                        <td><code>{ readonly bindingContext?: Record&lt;string, unknown&gt;; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; }</code></td>
+                        <td><code>{ readonly bindingContext?: Record&lt;string, unknown&gt;; readonly capabilityValues?: Readonly&lt;Record&lt;string, BindingValue | undefined&gt;&gt;; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly stateAdapter?: RuntimeBindingResolutionContext[&quot;stateAdapter&quot;]; }</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
@@ -3711,7 +3711,7 @@ must not provide credential resolution.</td>
   </article><article class="item" id="symbol-resolvescreenoperationloaders" data-search="resolveScreenOperationLoaders  function src/runtimeScreenLoaders.ts Returns the portable capability invocations authored on a screen. (screen: ScreenSpec) =&gt; readonly import(&quot;@ankhorage/contracts&quot;).BindingInvocation[]">
     <h4>resolveScreenOperationLoaders</h4>
     
-    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:58:1</code></p>
+    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:59:1</code></p>
     <p>Returns the portable capability invocations authored on a screen.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3736,7 +3736,7 @@ must not provide credential resolution.</td>
   </article><article class="item" id="symbol-runtimescreenoperationloaderexecutionresult" data-search="RuntimeScreenOperationLoaderExecutionResult  type src/runtimeScreenLoaders.ts ">
     <h4>RuntimeScreenOperationLoaderExecutionResult</h4>
     
-    <p class="muted">type • <code>src/runtimeScreenLoaders.ts:24:1</code></p>
+    <p class="muted">type • <code>src/runtimeScreenLoaders.ts:25:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3769,7 +3769,7 @@ must not provide credential resolution.</td>
   </article><article class="item" id="symbol-runtimescreenoperationloaderstate" data-search="RuntimeScreenOperationLoaderState  type src/runtimeScreenLoaders.ts ">
     <h4>RuntimeScreenOperationLoaderState</h4>
     
-    <p class="muted">type • <code>src/runtimeScreenLoaders.ts:17:1</code></p>
+    <p class="muted">type • <code>src/runtimeScreenLoaders.ts:18:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3805,23 +3805,23 @@ must not provide credential resolution.</td>
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-useruntimescreenoperationloaders" data-search="useRuntimeScreenOperationLoaders  function src/runtimeScreenLoaders.ts Runs screen capability invocations when their serialized request input changes. RuntimeBindingResultCache RuntimeCapabilityExecutor RuntimeScreenOperationLoaderState (args: { readonly bindingContext?: Record&lt;string, unknown&gt;; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) =&gt; void; readonly screen: ScreenSpec; }) =&gt; RuntimeScreenOperationLoaderState">
+  </article><article class="item" id="symbol-useruntimescreenoperationloaders" data-search="useRuntimeScreenOperationLoaders  function src/runtimeScreenLoaders.ts Runs screen capability invocations when their serialized request input changes. RuntimeBindingResolutionContext RuntimeBindingResultCache RuntimeCapabilityExecutor RuntimeScreenOperationLoaderState (args: { readonly bindingContext?: Record&lt;string, unknown&gt;; readonly capabilityValues?: Readonly&lt;Record&lt;string, BindingValue | undefined&gt;&gt;; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) =&gt; void; readonly screen: ScreenSpec; readonly stateAdapter?: RuntimeBindingResolutionContext[&quot;stateAdapter&quot;]; }) =&gt; RuntimeScreenOperationLoaderState">
     <h4>useRuntimeScreenOperationLoaders</h4>
     
-    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:146:1</code></p>
+    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:157:1</code></p>
     <p>Runs screen capability invocations when their serialized request input changes.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">RuntimeBindingResultCache</li><li class="chip">RuntimeCapabilityExecutor</li><li class="chip">RuntimeScreenOperationLoaderState</li></ul></div>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">RuntimeBindingResolutionContext</li><li class="chip">RuntimeBindingResultCache</li><li class="chip">RuntimeCapabilityExecutor</li><li class="chip">RuntimeScreenOperationLoaderState</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(args: { readonly bindingContext?: Record&lt;string, unknown&gt;; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) =&gt; void; readonly screen: ScreenSpec; }) =&gt; RuntimeScreenOperationLoaderState</pre>
+        <pre>(args: { readonly bindingContext?: Record&lt;string, unknown&gt;; readonly capabilityValues?: Readonly&lt;Record&lt;string, BindingValue | undefined&gt;&gt;; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) =&gt; void; readonly screen: ScreenSpec; readonly stateAdapter?: RuntimeBindingResolutionContext[&quot;stateAdapter&quot;]; }) =&gt; RuntimeScreenOperationLoaderState</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
                   <tr>
                         <td><code>args</code></td>
-                        <td><code>{ readonly bindingContext?: Record&lt;string, unknown&gt;; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) =&gt; void; readonly screen: ScreenSpec; }</code></td>
+                        <td><code>{ readonly bindingContext?: Record&lt;string, unknown&gt;; readonly capabilityValues?: Readonly&lt;Record&lt;string, BindingValue | undefined&gt;&gt;; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) =&gt; void; readonly screen: ScreenSpec; readonly stateAdapter?: RuntimeBindingResolutionContext[&quot;stateAdapter&quot;]; }</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
@@ -4483,6 +4483,7 @@ must not provide credential resolution.</td>
   module_src_runtimeScreenLoaders_test_ts[&quot;src/runtimeScreenLoaders.test.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimeScreenLoaders_test_ts
   module_src_runtimeScreenLoaders_test_ts --&gt; module_src_runtimeScreenLoaders_ts
+  module_src_runtimeScreenLoaders_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeScreenLoaders_ts[&quot;src/runtimeScreenLoaders.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimeScreenLoaders_ts
   module_src_runtimeScreenLoaders_ts --&gt; module_src_runtimeBindings_ts
@@ -4753,6 +4754,7 @@ must not provide credential resolution.</td>
   module_src_runtimeScreenLoaders_test_ts[&quot;src/runtimeScreenLoaders.test.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimeScreenLoaders_test_ts
   module_src_runtimeScreenLoaders_test_ts --&gt; module_src_runtimeScreenLoaders_ts
+  module_src_runtimeScreenLoaders_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeScreenLoaders_ts[&quot;src/runtimeScreenLoaders.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimeScreenLoaders_ts
   module_src_runtimeScreenLoaders_ts --&gt; module_src_runtimeBindings_ts
@@ -4986,6 +4988,7 @@ must not provide credential resolution.</td>
   module_src_RuntimeScreen_tsx --&gt; module_src_runtimeScreenLoaders_ts
   module_src_RuntimeScreen_tsx --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeScreenLoaders_test_ts --&gt; module_src_runtimeScreenLoaders_ts
+  module_src_runtimeScreenLoaders_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeScreenLoaders_ts --&gt; module_src_runtimeBindings_ts
   module_src_runtimeStateAdapter_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeStateDelete_test_ts --&gt; module_src_runtimeBindings_ts
@@ -5181,6 +5184,7 @@ must not provide credential resolution.</td>
   module_src_RuntimeScreen_tsx --&gt; module_src_runtimeScreenLoaders_ts
   module_src_RuntimeScreen_tsx --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeScreenLoaders_test_ts --&gt; module_src_runtimeScreenLoaders_ts
+  module_src_runtimeScreenLoaders_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeScreenLoaders_ts --&gt; module_src_runtimeBindings_ts
   module_src_runtimeStateAdapter_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeStateDelete_test_ts --&gt; module_src_runtimeBindings_ts
@@ -5332,6 +5336,7 @@ must not provide credential resolution.</td>
   export_createRuntimeMemoryStateAdapter -.-&gt; export_RuntimeMemoryStateAdapterOptions
   export_createRuntimeScreenLoaderRequestKey[&quot;createRuntimeScreenLoaderRequestKey&quot;]
   module_src_runtimeScreenLoaders_ts --&gt; export_createRuntimeScreenLoaderRequestKey
+  export_createRuntimeScreenLoaderRequestKey -.-&gt; export_RuntimeBindingResolutionContext
   export_createRuntimeScreenLoaderRequestKey -.-&gt; export_RuntimeBindingResultCache
   export_createRuntimeScreenOperationLoaderRequestLifecycle[&quot;createRuntimeScreenOperationLoaderRequestLifecycle&quot;]
   module_src_runtimeScreenLoaders_ts --&gt; export_createRuntimeScreenOperationLoaderRequestLifecycle
@@ -5349,6 +5354,7 @@ must not provide credential resolution.</td>
   export_executeRuntimeBindingInvocation -.-&gt; export_RuntimeCapabilityExecutionResult
   export_executeRuntimeScreenOperationLoaders[&quot;executeRuntimeScreenOperationLoaders&quot;]
   module_src_runtimeScreenLoaders_ts --&gt; export_executeRuntimeScreenOperationLoaders
+  export_executeRuntimeScreenOperationLoaders -.-&gt; export_RuntimeBindingResolutionContext
   export_executeRuntimeScreenOperationLoaders -.-&gt; export_RuntimeBindingResultCache
   export_executeRuntimeScreenOperationLoaders -.-&gt; export_RuntimeCapabilityExecutor
   export_executeRuntimeScreenOperationLoaders -.-&gt; export_RuntimeScreenOperationLoaderExecutionResult
@@ -5575,6 +5581,7 @@ must not provide credential resolution.</td>
   export_useRuntimeRendererConfig -.-&gt; export_RuntimeRendererConfig
   export_useRuntimeScreenOperationLoaders[&quot;useRuntimeScreenOperationLoaders&quot;]
   module_src_runtimeScreenLoaders_ts --&gt; export_useRuntimeScreenOperationLoaders
+  export_useRuntimeScreenOperationLoaders -.-&gt; export_RuntimeBindingResolutionContext
   export_useRuntimeScreenOperationLoaders -.-&gt; export_RuntimeBindingResultCache
   export_useRuntimeScreenOperationLoaders -.-&gt; export_RuntimeCapabilityExecutor
   export_useRuntimeScreenOperationLoaders -.-&gt; export_RuntimeScreenOperationLoaderState
@@ -5715,6 +5722,7 @@ must not provide credential resolution.</td>
   export_createRuntimeMemoryStateAdapter -.-&gt; export_RuntimeMemoryStateAdapterOptions
   export_createRuntimeScreenLoaderRequestKey[&quot;createRuntimeScreenLoaderRequestKey&quot;]
   module_src_runtimeScreenLoaders_ts --&gt; export_createRuntimeScreenLoaderRequestKey
+  export_createRuntimeScreenLoaderRequestKey -.-&gt; export_RuntimeBindingResolutionContext
   export_createRuntimeScreenLoaderRequestKey -.-&gt; export_RuntimeBindingResultCache
   export_createRuntimeScreenOperationLoaderRequestLifecycle[&quot;createRuntimeScreenOperationLoaderRequestLifecycle&quot;]
   module_src_runtimeScreenLoaders_ts --&gt; export_createRuntimeScreenOperationLoaderRequestLifecycle
@@ -5732,6 +5740,7 @@ must not provide credential resolution.</td>
   export_executeRuntimeBindingInvocation -.-&gt; export_RuntimeCapabilityExecutionResult
   export_executeRuntimeScreenOperationLoaders[&quot;executeRuntimeScreenOperationLoaders&quot;]
   module_src_runtimeScreenLoaders_ts --&gt; export_executeRuntimeScreenOperationLoaders
+  export_executeRuntimeScreenOperationLoaders -.-&gt; export_RuntimeBindingResolutionContext
   export_executeRuntimeScreenOperationLoaders -.-&gt; export_RuntimeBindingResultCache
   export_executeRuntimeScreenOperationLoaders -.-&gt; export_RuntimeCapabilityExecutor
   export_executeRuntimeScreenOperationLoaders -.-&gt; export_RuntimeScreenOperationLoaderExecutionResult
@@ -5958,6 +5967,7 @@ must not provide credential resolution.</td>
   export_useRuntimeRendererConfig -.-&gt; export_RuntimeRendererConfig
   export_useRuntimeScreenOperationLoaders[&quot;useRuntimeScreenOperationLoaders&quot;]
   module_src_runtimeScreenLoaders_ts --&gt; export_useRuntimeScreenOperationLoaders
+  export_useRuntimeScreenOperationLoaders -.-&gt; export_RuntimeBindingResolutionContext
   export_useRuntimeScreenOperationLoaders -.-&gt; export_RuntimeBindingResultCache
   export_useRuntimeScreenOperationLoaders -.-&gt; export_RuntimeCapabilityExecutor
   export_useRuntimeScreenOperationLoaders -.-&gt; export_RuntimeScreenOperationLoaderState
@@ -7373,7 +7383,7 @@ must not provide credential resolution.</td>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="executeCapability src/RuntimeScreen.test.tsx ">
     <h3>executeCapability</h3>
-    <p class="muted"><code>src/RuntimeScreen.test.tsx:178:9</code></p>
+    <p class="muted"><code>src/RuntimeScreen.test.tsx:193:9</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -7391,35 +7401,35 @@ must not provide credential resolution.</td>
       <h2>src/runtimeScreenLoaders.ts</h2>
       <article class="item" data-search="createRuntimeScreenOperationLoaderRequestLifecycle src/runtimeScreenLoaders.ts Tracks one active screen-loader request per effective dependency key.">
     <h3>createRuntimeScreenOperationLoaderRequestLifecycle</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:37:1</code></p>
+    <p class="muted"><code>src/runtimeScreenLoaders.ts:38:1</code></p>
     <p>Tracks one active screen-loader request per effective dependency key.</p>
 </article><article class="item" data-search="resolveScreenOperationLoaders src/runtimeScreenLoaders.ts Returns the portable capability invocations authored on a screen.">
     <h3>resolveScreenOperationLoaders</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:58:1</code></p>
+    <p class="muted"><code>src/runtimeScreenLoaders.ts:59:1</code></p>
     <p>Returns the portable capability invocations authored on a screen.</p>
 </article><article class="item" data-search="createRuntimeScreenLoaderRequestKey src/runtimeScreenLoaders.ts Creates a deterministic loader request key from resolved inputs and declared result slots.">
     <h3>createRuntimeScreenLoaderRequestKey</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:65:1</code></p>
+    <p class="muted"><code>src/runtimeScreenLoaders.ts:66:1</code></p>
     <p>Creates a deterministic loader request key from resolved inputs and declared result slots.</p>
 </article><article class="item" data-search="createPendingRuntimeScreenOperationLoaderState src/runtimeScreenLoaders.ts Constructs a pending state for capability-backed screen loaders.">
     <h3>createPendingRuntimeScreenOperationLoaderState</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:85:1</code></p>
+    <p class="muted"><code>src/runtimeScreenLoaders.ts:90:1</code></p>
     <p>Constructs a pending state for capability-backed screen loaders.</p>
 </article><article class="item" data-search="executeRuntimeScreenOperationLoaders src/runtimeScreenLoaders.ts Executes screen loaders through the same invocation and result-slot machinery as events.">
     <h3>executeRuntimeScreenOperationLoaders</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:98:1</code></p>
+    <p class="muted"><code>src/runtimeScreenLoaders.ts:103:1</code></p>
     <p>Executes screen loaders through the same invocation and result-slot machinery as events.</p>
 </article><article class="item" data-search="writeResultSlot src/runtimeScreenLoaders.ts ">
     <h3>writeResultSlot</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:107:9</code></p>
+    <p class="muted"><code>src/runtimeScreenLoaders.ts:114:9</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="useRuntimeScreenOperationLoaders src/runtimeScreenLoaders.ts Runs screen capability invocations when their serialized request input changes.">
     <h3>useRuntimeScreenOperationLoaders</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:146:1</code></p>
+    <p class="muted"><code>src/runtimeScreenLoaders.ts:157:1</code></p>
     <p>Runs screen capability invocations when their serialized request input changes.</p>
 </article><article class="item" data-search="stableSerialize src/runtimeScreenLoaders.ts ">
     <h3>stableSerialize</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:219:1</code></p>
+    <p class="muted"><code>src/runtimeScreenLoaders.ts:245:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
