@@ -172,7 +172,7 @@ function normalizeStatePath(path: StatePath): StatePathResult {
 }
 
 function pathPartsToKey(parts: readonly string[]): string {
-  return parts.join('.');
+  return JSON.stringify(parts);
 }
 
 /*** Determines whether a state mutation changes an ancestor, descendant, or exact subscription. */

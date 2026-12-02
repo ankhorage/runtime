@@ -15,6 +15,7 @@ import {
 } from './runtimeBindings';
 import { resolveRuntimeRepeatItemsAsync } from './runtimeRepeat';
 import { executeRuntimeScreenOperationLoaders } from './runtimeScreenLoaders';
+import { createRuntimeMemoryStateAdapter } from './runtimeStateAdapter';
 
 const node: UiNode = { id: 'root', type: 'View' };
 
@@ -56,6 +57,27 @@ it('resolves literals, nested values, transforms, fallbacks, and readable capabi
     fallback: 'fallback',
     values: ['Ada', 'HI'],
   });
+});
+
+it('resolves dynamic state paths synchronously and asynchronously from the binding context', async () => {
+  const stateAdapter = createRuntimeMemoryStateAdapter({
+    initialState: { repositoryBranches: { acme: { branch: 'main' } } },
+  });
+  const expression: BindingExpression = {
+    kind: 'state',
+    path: {
+      items: [
+        { kind: 'literal', value: 'repositoryBranches' },
+        { capability: 'context.repository', path: 'key' },
+        { kind: 'literal', value: 'branch' },
+      ],
+      kind: 'array',
+    },
+  };
+  const context = { context: { repository: { key: 'acme' } }, stateAdapter };
+
+  expect(resolveRuntimeBindingExpressionSync(expression, context)).toBe('main');
+  expect(await resolveRuntimeBindingExpression(expression, context)).toBe('main');
 });
 
 it('evaluates closed lookups by primitive identity with nested results and an unknown fallback', async () => {

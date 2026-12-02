@@ -260,6 +260,67 @@
         }
       },
       {
+        "id": "state.delete",
+        "owner": "@ankhorage/runtime",
+        "access": [
+          "invoke",
+          "write"
+        ],
+        "binding": {
+          "kind": "state",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Delete runtime state",
+        "input": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "output": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "runtime.eventOperation",
         "owner": "@ankhorage/runtime",
         "access": [
@@ -339,7 +400,7 @@
   },
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^27.0.1",
+    "@ankhorage/contracts": "^27.1.0",
     "@ankhorage/data-sources": "^2.4.0",
     "@ankhorage/flow": "^0.12.0",
     "@ankhorage/utility": "^1.11.0"

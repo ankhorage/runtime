@@ -29,7 +29,9 @@ export function composeRuntimeCapabilityExecutor(
           ? executeStateSetCapabilityAsync(args, composition.stateAdapter)
           : args.capability === 'state.update'
             ? executeStateUpdateCapabilityAsync(args, composition.stateAdapter)
-            : executeApplicationCapabilityAsync(args, composition.capabilityExecutor);
+            : args.capability === 'state.delete'
+              ? executeStateDeleteCapabilityAsync(args, composition.stateAdapter)
+              : executeApplicationCapabilityAsync(args, composition.capabilityExecutor);
 }
 
 /*** Requires the host execution boundary for API capabilities. */
@@ -116,6 +118,33 @@ function executeStateUpdateCapabilityAsync(
   }
 }
 
+/*** Deletes one state entry through the configured application state adapter. */
+function executeStateDeleteCapabilityAsync(
+  args: RuntimeCapabilityExecutionArgs,
+  stateAdapter: StateAdapter | undefined,
+): Promise<RuntimeCapabilityExecutionResult> {
+  if (stateAdapter?.delete === undefined) return Promise.resolve(missingStateDeleteAdapterResult());
+
+  const path = resolveStateDeleteInput(args.input);
+  if (path === undefined) return Promise.resolve(invalidStateDeleteInputResult());
+
+  try {
+    const result = stateAdapter.delete(path);
+    return Promise.resolve(
+      result.ok
+        ? { data: { path }, ok: true }
+        : {
+            diagnostics: [
+              { code: result.error.code, message: result.error.message, severity: 'error' },
+            ],
+            ok: false,
+          },
+    );
+  } catch (error) {
+    return Promise.resolve(stateAdapterDeleteErrorResult(error));
+  }
+}
+
 async function executeApplicationCapabilityAsync(
   args: RuntimeCapabilityExecutionArgs,
   capabilityExecutor: RuntimeCapabilityExecutor | undefined,
@@ -140,6 +169,14 @@ function resolveStateSetInput(
   const { path, value } = input;
   if (!isStatePath(path) || !isStateValue(value)) return undefined;
   return { path, value };
+}
+
+/*** Validates one portable state-delete path before it reaches the StateAdapter boundary. */
+function resolveStateDeleteInput(
+  input: RuntimeCapabilityExecutionArgs['input'],
+): StatePath | undefined {
+  if (!isRecord(input)) return undefined;
+  return isStatePath(input.path) ? input.path : undefined;
 }
 
 /*** Validates a portable append update before it reaches the StateAdapter boundary. */
@@ -201,6 +238,20 @@ function stateAdapterUpdateErrorResult(error: unknown): RuntimeCapabilityExecuti
   };
 }
 
+/*** Converts thrown state-delete failures into public Runtime diagnostics. */
+function stateAdapterDeleteErrorResult(error: unknown): RuntimeCapabilityExecutionResult {
+  return {
+    diagnostics: [
+      {
+        code: 'state-adapter-error',
+        message: error instanceof Error ? error.message : 'StateAdapter.delete failed.',
+        severity: 'error',
+      },
+    ],
+    ok: false,
+  };
+}
+
 function missingStateAdapterResult(): RuntimeCapabilityExecutionResult {
   return {
     diagnostics: [
@@ -220,6 +271,34 @@ function invalidStateSetInputResult(): RuntimeCapabilityExecutionResult {
       {
         code: 'invalid-input',
         message: "Capability 'state.set' requires a non-empty path and serializable value.",
+        severity: 'error',
+      },
+    ],
+    ok: false,
+  };
+}
+
+/*** Reports an unavailable state-delete adapter without delegating application execution. */
+function missingStateDeleteAdapterResult(): RuntimeCapabilityExecutionResult {
+  return {
+    diagnostics: [
+      {
+        code: 'missing-adapter',
+        message: "Capability 'state.delete' requires a configured StateAdapter.",
+        severity: 'error',
+      },
+    ],
+    ok: false,
+  };
+}
+
+/*** Reports malformed state-delete input at the Runtime capability boundary. */
+function invalidStateDeleteInputResult(): RuntimeCapabilityExecutionResult {
+  return {
+    diagnostics: [
+      {
+        code: 'invalid-input',
+        message: "Capability 'state.delete' requires a non-empty path.",
         severity: 'error',
       },
     ],
