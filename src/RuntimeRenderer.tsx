@@ -188,6 +188,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
     [explicitConfig, inheritedConfig],
   );
   useRuntimeStateBindings({
+    bindingContext: effectiveConfig.bindingContext,
     dataBindings: effectiveConfig.dataBindings,
     nodeId: node.id,
     repeatSource: node.repeat?.source,

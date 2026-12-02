@@ -95,6 +95,9 @@ export async function resolveRuntimeBindingExpression(
   if (isCapabilityReference(expression)) {
     return resolveCapabilityReferenceAsync(expression, context, diagnostics);
   }
+  if (expression.kind === 'state') {
+    return resolveStateExpressionAsync(expression.path, context, diagnostics);
+  }
   if (expression.kind === 'literal') return expression.value;
   if (expression.kind === 'array') return resolveArrayAsync(expression.items, context, diagnostics);
   if (expression.kind === 'object')
@@ -129,6 +132,9 @@ export function resolveRuntimeBindingExpressionSync(
 ): BindingValue | undefined {
   if (isCapabilityReference(expression))
     return resolveCapabilityReferenceSync(expression, context, diagnostics);
+  if (expression.kind === 'state') {
+    return resolveStateExpressionSync(expression.path, context, diagnostics);
+  }
   if (expression.kind === 'literal') return expression.value;
   if (expression.kind === 'array') return resolveArraySync(expression.items, context, diagnostics);
   if (expression.kind === 'object')
@@ -282,6 +288,45 @@ function resolveReadableCapability(
     return result?.ok ? asBindingValue(result.data) : undefined;
   }
   return asBindingValue(readPath(context.context, capability));
+}
+
+/*** Resolves a dynamic state path before reading it through the configured StateAdapter. */
+async function resolveStateExpressionAsync(
+  pathExpression: BindingExpression,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): Promise<BindingValue | undefined> {
+  const path = asStatePath(
+    await resolveRuntimeBindingExpression(pathExpression, context, diagnostics),
+  );
+  const result = path === undefined ? undefined : context.stateAdapter?.get(path);
+  return result?.ok ? asBindingValue(result.data) : undefined;
+}
+
+/*** Resolves an already materialized dynamic state path without side effects. */
+function resolveStateExpressionSync(
+  pathExpression: BindingExpression,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): BindingValue | undefined {
+  const path = asStatePath(
+    resolveRuntimeBindingExpressionSync(pathExpression, context, diagnostics),
+  );
+  const result = path === undefined ? undefined : context.stateAdapter?.get(path);
+  return result?.ok ? asBindingValue(result.data) : undefined;
+}
+
+/*** Narrows a resolved binding value to the portable StateAdapter path input. */
+function asStatePath(value: BindingValue | undefined): string | readonly string[] | undefined {
+  if (typeof value === 'string' && value.trim().length > 0) return value;
+  return Array.isArray(value) && value.length > 0 && value.every(isNonEmptyString)
+    ? value
+    : undefined;
+}
+
+/*** Narrows one serializable binding value to a non-empty path segment. */
+function isNonEmptyString(value: BindingValue): value is string {
+  return typeof value === 'string' && value.trim().length > 0;
 }
 
 async function resolveArrayAsync(

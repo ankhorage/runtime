@@ -107,6 +107,38 @@ export const CAPABILITIES = [
     },
   },
   {
+    id: 'state.delete',
+    owner: '@ankhorage/runtime',
+    access: ['invoke', 'write'],
+    binding: {
+      kind: 'state',
+      bindableAs: ['target'],
+    },
+    label: 'Delete runtime state',
+    input: {
+      schema: {
+        type: 'object',
+        required: ['path'],
+        properties: {
+          path: {
+            anyOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }],
+          },
+        },
+      },
+    },
+    output: {
+      schema: {
+        type: 'object',
+        required: ['path'],
+        properties: {
+          path: {
+            anyOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }],
+          },
+        },
+      },
+    },
+  },
+  {
     id: 'runtime.eventOperation',
     owner: '@ankhorage/runtime',
     access: ['read', 'subscribe'],
