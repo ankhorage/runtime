@@ -1,5 +1,15 @@
 # @ankhorage/runtime
 
+## 5.8.0
+
+### Minor Changes
+
+- 6242271: Resolve dynamic state binding paths, react to repeated-row key changes, and support `state.delete`.
+
+### Patch Changes
+
+- a5cae42: Resolve the renderer platform through React Native Web by default so direct ESM imports and SSR do not load React Native source syntax.
+
 ## 5.7.9
 
 ### Patch Changes

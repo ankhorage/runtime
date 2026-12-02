@@ -83,6 +83,7 @@ graph TD
   module_src_runtimeBindings_contracts26_test_ts --> module_src_runtimeBindings_ts
   module_src_runtimeBindings_contracts26_test_ts --> module_src_runtimeRepeat_ts
   module_src_runtimeBindings_contracts26_test_ts --> module_src_runtimeScreenLoaders_ts
+  module_src_runtimeBindings_contracts26_test_ts --> module_src_runtimeStateAdapter_ts
   module_src_runtimeBindings_ts["src/runtimeBindings.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeBindings_ts
   module_src_runtimeCapabilityExecutor_test_ts["src/runtimeCapabilityExecutor.test.ts"]
@@ -97,6 +98,10 @@ graph TD
   module_src_runtimeCapabilityExecutor_ts --> module_src_executeRuntimeFlowCapabilityAsync_ts
   module_src_runtimeCapabilityExecutor_ts --> module_src_runtimeBindings_ts
   module_src_runtimeCapabilityExecutor_ts --> module_src_types_runtimeFlow_ts
+  module_src_runtimeDynamicStateBindings_test_tsx["src/runtimeDynamicStateBindings.test.tsx"]
+  package__ankhorage_runtime -.-> module_src_runtimeDynamicStateBindings_test_tsx
+  module_src_runtimeDynamicStateBindings_test_tsx --> module_src_registry_tsx
+  module_src_runtimeDynamicStateBindings_test_tsx --> module_src_runtimeStateAdapter_ts
   module_src_runtimeEventExecution_ts["src/runtimeEventExecution.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeEventExecution_ts
   module_src_runtimeEventExecution_ts --> module_src_runtimeActionRegistry_ts
@@ -213,6 +218,11 @@ graph TD
   module_src_runtimeStateAdapter_test_ts --> module_src_runtimeStateAdapter_ts
   module_src_runtimeStateAdapter_ts["src/runtimeStateAdapter.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeStateAdapter_ts
+  module_src_runtimeStateDelete_test_ts["src/runtimeStateDelete.test.ts"]
+  package__ankhorage_runtime -.-> module_src_runtimeStateDelete_test_ts
+  module_src_runtimeStateDelete_test_ts --> module_src_runtimeBindings_ts
+  module_src_runtimeStateDelete_test_ts --> module_src_runtimeCapabilityExecutor_ts
+  module_src_runtimeStateDelete_test_ts --> module_src_runtimeStateAdapter_ts
   module_src_runtimeStateReactivity_test_tsx["src/runtimeStateReactivity.test.tsx"]
   package__ankhorage_runtime -.-> module_src_runtimeStateReactivity_test_tsx
   module_src_runtimeStateReactivity_test_tsx --> module_src_registry_tsx
@@ -235,6 +245,7 @@ graph TD
   module_src_useRuntimeMediaProps_ts --> module_src_runtimeMedia_ts
   module_src_useRuntimeStateBindings_ts["src/useRuntimeStateBindings.ts"]
   package__ankhorage_runtime -.-> module_src_useRuntimeStateBindings_ts
+  module_src_useRuntimeStateBindings_ts --> module_src_runtimeBindings_ts
   module_src_writeClipboardTextAsync_test_ts["src/writeClipboardTextAsync.test.ts"]
   package__ankhorage_runtime -.-> module_src_writeClipboardTextAsync_test_ts
   module_src_writeClipboardTextAsync_test_ts --> module_src_writeClipboardTextAsync_ts

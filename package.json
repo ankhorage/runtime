@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/runtime",
-  "version": "5.7.9",
+  "version": "5.8.0",
   "description": "Platform-neutral runtime renderer, contracts, and helpers for Ankhorage generated apps.",
   "license": "MIT",
   "engines": {

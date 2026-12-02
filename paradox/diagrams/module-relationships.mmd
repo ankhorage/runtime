@@ -28,6 +28,7 @@ graph LR
   module_src_runtimeBindings_ts["src/runtimeBindings.ts"]
   module_src_runtimeCapabilityExecutor_test_ts["src/runtimeCapabilityExecutor.test.ts"]
   module_src_runtimeCapabilityExecutor_ts["src/runtimeCapabilityExecutor.ts"]
+  module_src_runtimeDynamicStateBindings_test_tsx["src/runtimeDynamicStateBindings.test.tsx"]
   module_src_runtimeEventExecution_ts["src/runtimeEventExecution.ts"]
   module_src_runtimeEventOperationLifecycle_ts["src/runtimeEventOperationLifecycle.ts"]
   module_src_runtimeFlowCapabilities_test_ts["src/runtimeFlowCapabilities.test.ts"]
@@ -56,6 +57,7 @@ graph LR
   module_src_runtimeScreenLoaders_ts["src/runtimeScreenLoaders.ts"]
   module_src_runtimeStateAdapter_test_ts["src/runtimeStateAdapter.test.ts"]
   module_src_runtimeStateAdapter_ts["src/runtimeStateAdapter.ts"]
+  module_src_runtimeStateDelete_test_ts["src/runtimeStateDelete.test.ts"]
   module_src_runtimeStateReactivity_test_tsx["src/runtimeStateReactivity.test.tsx"]
   module_src_runtimeStructuredResultProjection_test_tsx["src/runtimeStructuredResultProjection.test.tsx"]
   module_src_types_clipboard_ts["src/types/clipboard.ts"]
@@ -100,6 +102,7 @@ graph LR
   module_src_runtimeBindings_contracts26_test_ts --> module_src_runtimeBindings_ts
   module_src_runtimeBindings_contracts26_test_ts --> module_src_runtimeRepeat_ts
   module_src_runtimeBindings_contracts26_test_ts --> module_src_runtimeScreenLoaders_ts
+  module_src_runtimeBindings_contracts26_test_ts --> module_src_runtimeStateAdapter_ts
   module_src_runtimeCapabilityExecutor_test_ts --> module_src_runtimeActionRegistry_ts
   module_src_runtimeCapabilityExecutor_test_ts --> module_src_runtimeCapabilityExecutor_ts
   module_src_runtimeCapabilityExecutor_test_ts --> module_src_runtimeNodeProps_ts
@@ -108,6 +111,8 @@ graph LR
   module_src_runtimeCapabilityExecutor_ts --> module_src_executeRuntimeFlowCapabilityAsync_ts
   module_src_runtimeCapabilityExecutor_ts --> module_src_runtimeBindings_ts
   module_src_runtimeCapabilityExecutor_ts --> module_src_types_runtimeFlow_ts
+  module_src_runtimeDynamicStateBindings_test_tsx --> module_src_registry_tsx
+  module_src_runtimeDynamicStateBindings_test_tsx --> module_src_runtimeStateAdapter_ts
   module_src_runtimeEventExecution_ts --> module_src_runtimeActionRegistry_ts
   module_src_runtimeFlowCapabilities_test_ts --> module_src_runtimeActionRegistry_ts
   module_src_runtimeFlowCapabilities_test_ts --> module_src_runtimeCapabilityExecutor_ts
@@ -168,6 +173,9 @@ graph LR
   module_src_runtimeScreenLoaders_test_ts --> module_src_runtimeScreenLoaders_ts
   module_src_runtimeScreenLoaders_ts --> module_src_runtimeBindings_ts
   module_src_runtimeStateAdapter_test_ts --> module_src_runtimeStateAdapter_ts
+  module_src_runtimeStateDelete_test_ts --> module_src_runtimeBindings_ts
+  module_src_runtimeStateDelete_test_ts --> module_src_runtimeCapabilityExecutor_ts
+  module_src_runtimeStateDelete_test_ts --> module_src_runtimeStateAdapter_ts
   module_src_runtimeStateReactivity_test_tsx --> module_src_registry_tsx
   module_src_runtimeStateReactivity_test_tsx --> module_src_runtimeBindings_ts
   module_src_runtimeStateReactivity_test_tsx --> module_src_runtimeStateAdapter_ts
@@ -176,6 +184,7 @@ graph LR
   module_src_useClipboardWriter_ts --> module_src_ClipboardWriterContext_tsx
   module_src_useClipboardWriter_ts --> module_src_types_clipboard_ts
   module_src_useRuntimeMediaProps_ts --> module_src_runtimeMedia_ts
+  module_src_useRuntimeStateBindings_ts --> module_src_runtimeBindings_ts
   module_src_writeClipboardTextAsync_test_ts --> module_src_writeClipboardTextAsync_ts
   module_src_writeClipboardTextAsync_ts --> module_src_types_clipboard_ts
   module_tests_reactNativeWebCompatibility_fixture_tsx --> module_src_RuntimeRenderer_tsx

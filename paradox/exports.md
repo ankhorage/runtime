@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:224:1`
+Source: `src/runtimeBindings.ts:233:1`
 
 Applies a dotted path to a serializable binding value.
 
@@ -269,7 +269,7 @@ Source: `src/runtimeEventExecution.ts:13:1`
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:197:1`
+Source: `src/runtimeBindings.ts:203:1`
 
 Invokes one capability and records its structured result under its declared local slot.
 
@@ -353,7 +353,7 @@ Source: `src/RuntimeRendererConfig.tsx:109:1`
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:177:1`
+Source: `src/runtimeBindings.ts:183:1`
 
 Resolves an invocation input map recursively.
 
@@ -369,7 +369,7 @@ Resolves an invocation input map recursively.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:188:1`
+Source: `src/runtimeBindings.ts:194:1`
 
 Resolves an invocation input map without executing a capability.
 
@@ -416,7 +416,7 @@ Resolves one recursive Contracts expression, executing a capability only when ne
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:125:1`
+Source: `src/runtimeBindings.ts:128:1`
 
 Resolves one expression without side effects for synchronous rendering.
 
@@ -460,7 +460,7 @@ Resolves every property binding through the canonical expression boundary.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:159:1`
+Source: `src/runtimeBindings.ts:165:1`
 
 Resolves a property binding expression.
 
@@ -476,7 +476,7 @@ Resolves a property binding expression.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:168:1`
+Source: `src/runtimeBindings.ts:174:1`
 
 Resolves a property binding expression without executing a capability.
 
