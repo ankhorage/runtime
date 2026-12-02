@@ -9,6 +9,7 @@ interface RuntimePackageManifest {
   readonly devDependencies?: Readonly<Record<string, string>>;
   readonly peerDependencies?: Readonly<Record<string, string>>;
   readonly peerDependenciesMeta?: Readonly<Record<string, { readonly optional?: boolean }>>;
+  readonly imports?: Readonly<Record<string, Readonly<Record<string, string>>>>;
   readonly ankh?: { readonly capabilities?: unknown };
 }
 
@@ -95,6 +96,17 @@ describe('@ankhorage/runtime package isolation', () => {
 });
 
 describe('@ankhorage/runtime platform baseline', () => {
+  it('uses React Native Web unless the React Native condition is explicit', () => {
+    const packageJson = readRuntimePackageManifest();
+    const rendererPlatform = packageJson.imports?.['#runtime-renderer-platform'];
+
+    expect(rendererPlatform).toEqual({
+      'react-native': './dist/RuntimeRendererPlatform.native.js',
+      browser: './dist/RuntimeRendererPlatform.browser.js',
+      default: './dist/RuntimeRendererPlatform.browser.js',
+    });
+  });
+
   it('supports the current and previous React and React Native minor lines', () => {
     const packageJson = readRuntimePackageManifest();
     const reactDevelopmentVersion = packageJson.devDependencies?.react;
