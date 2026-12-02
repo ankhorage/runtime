@@ -111,6 +111,21 @@ const screen = {
   root,
 } satisfies ScreenSpec;
 
+const routeBoundScreen = {
+  dataLoaders: [
+    {
+      capability: 'api.tasks.list',
+      input: {
+        taskId: { capability: 'navigator.route', path: 'params.taskId' },
+      },
+      result: 'listedTask',
+    },
+  ],
+  id: 'route-bound-difficulty',
+  name: 'Route-bound difficulty',
+  root,
+} satisfies ScreenSpec;
+
 const dataBindings = {
   'level-1': {
     componentId: 'level-1',
@@ -208,6 +223,32 @@ it('uses the injected API fetch, stores the task result, then allows conditional
     capability: 'navigator.navigate',
     event: { payload: {}, sourceNodeId: 'level-1', type: 'press' },
     input: { taskId: 'task-1' },
+    node: root,
+  });
+});
+
+it('resolves route-bound screen-loader input from canonical capability values', async () => {
+  const executeCapability = mock((_args: RuntimeCapabilityExecutionArgs) =>
+    Promise.resolve({ data: { tasks: [] }, ok: true as const }),
+  );
+
+  await act(async () => {
+    create(
+      <RuntimeRendererConfigProvider
+        value={{
+          capabilityValues: { 'navigator.route': { params: { taskId: 'task-42' } } },
+          executeCapability,
+        }}
+      >
+        <RuntimeScreen manifest={manifest} registry={registry} screen={routeBoundScreen} />
+      </RuntimeRendererConfigProvider>,
+    );
+    await Promise.resolve();
+  });
+
+  expect(executeCapability).toHaveBeenCalledWith({
+    capability: 'api.tasks.list',
+    input: { taskId: 'task-42' },
     node: root,
   });
 });

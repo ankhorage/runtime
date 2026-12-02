@@ -37,10 +37,12 @@ export function RuntimeScreen(props: RuntimeScreenProps) {
   );
   const screenOperationLoaders = useRuntimeScreenOperationLoaders({
     bindingContext: runtimeConfig.bindingContext,
+    capabilityValues: runtimeConfig.capabilityValues,
     executeCapability,
     resultSlots: runtimeConfig.resultSlots,
     onDiagnostics: runtimeConfig.onDiagnostics,
     screen,
+    stateAdapter,
   });
 
   return (
