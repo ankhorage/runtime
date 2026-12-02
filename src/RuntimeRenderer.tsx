@@ -9,7 +9,8 @@ import type {
   UiNode,
 } from '@ankhorage/contracts';
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+
+import { StyleSheet, Text, View } from '#runtime-renderer-platform';
 
 import type { ComponentRegistry } from './registry.js';
 import {

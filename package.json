@@ -50,6 +50,13 @@
       "import": "./dist/apiCapabilities.js"
     }
   },
+  "imports": {
+    "#runtime-renderer-platform": {
+      "react-native": "./dist/RuntimeRendererPlatform.native.js",
+      "browser": "./dist/RuntimeRendererPlatform.browser.js",
+      "default": "./dist/RuntimeRendererPlatform.native.js"
+    }
+  },
   "files": [
     "dist",
     "README.md",
