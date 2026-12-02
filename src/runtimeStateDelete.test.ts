@@ -31,17 +31,20 @@ it('keeps state reads, sets, and deletes independent for repeated repository row
   expect(stateAdapter.get('repositoryBranches.runtime.branch')).toEqual({ data: 'next', ok: true });
 });
 
-it('rejects unresolved dynamic state paths without shortening state reads or mutations', async () => {
+it('does not delete a parent state entry for an unresolved fallback path segment', async () => {
   const stateAdapter = createRuntimeMemoryStateAdapter({
     initialState: { repositoryBranches: { acme: { branch: 'main' } } },
   });
   const path = {
-    items: [
-      { kind: 'literal', value: 'repositoryBranches' },
-      { capability: 'context.repository', path: 'key' },
-      { kind: 'literal', value: 'branch' },
-    ],
-    kind: 'array',
+    fallback: {
+      items: [
+        { kind: 'literal', value: 'repositoryBranches' },
+        { capability: 'context.repository', path: 'key' },
+      ],
+      kind: 'array',
+    },
+    kind: 'fallback',
+    value: { capability: 'context.repository', path: 'path' },
   } satisfies BindingExpression;
   const context = { context: { repository: {} }, stateAdapter };
   const executeCapability = composeRuntimeCapabilityExecutor({ stateAdapter });
@@ -63,5 +66,8 @@ it('rejects unresolved dynamic state paths without shortening state reads or mut
       { ...context, executeCapability },
     ),
   ).toMatchObject({ ok: false });
-  expect(stateAdapter.get('repositoryBranches.acme.branch')).toEqual({ data: 'main', ok: true });
+  expect(stateAdapter.get('repositoryBranches')).toEqual({
+    data: { acme: { branch: 'main' } },
+    ok: true,
+  });
 });

@@ -6,7 +6,7 @@ import type {
 } from '@ankhorage/contracts';
 import React from 'react';
 
-import { resolveRuntimeBindingExpressionSync } from './runtimeBindings.js';
+import { resolveStatePathExpressionSync } from './runtimeBindings.js';
 
 /*** Re-renders a Runtime node when one of its state-backed presentation bindings changes. */
 export function useRuntimeStateBindings(args: {
@@ -83,10 +83,14 @@ function collectStateExpressionPaths(
       ? [joinStatePath(expression.capability.slice('state.'.length), expression.path)]
       : [];
   if (expression.kind === 'state') {
-    const path = resolveRuntimeBindingExpressionSync(expression.path, {
-      context: context.bindingContext,
-      stateAdapter: context.stateAdapter,
-    });
+    const path = resolveStatePathExpressionSync(
+      expression.path,
+      {
+        context: context.bindingContext,
+        stateAdapter: context.stateAdapter,
+      },
+      [],
+    );
     return [
       asStateSubscriptionPath(path),
       ...collectStateExpressionPaths(expression.path, context),
