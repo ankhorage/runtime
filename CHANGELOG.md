@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 5.7.9
+
+### Patch Changes
+
+- a20a2af: Publish a browser-safe root entrypoint that uses React Native Web without changing native Runtime behavior.
+
 ## 5.7.8
 
 ### Patch Changes

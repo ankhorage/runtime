@@ -161,6 +161,7 @@ graph TD
   module_src_RuntimeRenderer_tsx --> module_src_runtimeMediaCache_tsx
   module_src_RuntimeRenderer_tsx --> module_src_runtimeNodeProps_ts
   module_src_RuntimeRenderer_tsx --> module_src_RuntimeRendererConfig_tsx
+  module_src_RuntimeRenderer_tsx --> module_src_RuntimeRendererPlatform_native_ts
   module_src_RuntimeRenderer_tsx --> module_src_runtimeRepeat_ts
   module_src_RuntimeRenderer_tsx --> module_src_runtimeRepeatDiagnostics_ts
   module_src_RuntimeRenderer_tsx --> module_src_runtimeRepeatEmptyState_ts
@@ -174,6 +175,10 @@ graph TD
   module_src_RuntimeRendererConfig_tsx --> module_src_runtimeEventOperationLifecycle_ts
   module_src_RuntimeRendererConfig_tsx --> module_src_runtimeMedia_ts
   module_src_RuntimeRendererConfig_tsx --> module_src_types_runtimeFlow_ts
+  module_src_RuntimeRendererPlatform_browser_ts["src/RuntimeRendererPlatform.browser.ts"]
+  package__ankhorage_runtime -.-> module_src_RuntimeRendererPlatform_browser_ts
+  module_src_RuntimeRendererPlatform_native_ts["src/RuntimeRendererPlatform.native.ts"]
+  package__ankhorage_runtime -.-> module_src_RuntimeRendererPlatform_native_ts
   module_src_runtimeRepeat_ts["src/runtimeRepeat.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeRepeat_ts
   module_src_runtimeRepeat_ts --> module_src_runtimeBindings_ts

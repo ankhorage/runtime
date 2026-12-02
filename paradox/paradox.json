@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v5.7.8",
+      "value": "v5.7.9",
       "color": "cb3837"
     },
     {
@@ -116,7 +116,7 @@
       "severity": "warning",
       "message": "Exported function RuntimeRenderer has no documentation description.",
       "sourcePath": "src/RuntimeRenderer.tsx",
-      "line": 75
+      "line": 76
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -802,6 +802,7 @@
         "src/runtimeMediaCache.tsx",
         "src/runtimeNodeProps.ts",
         "src/RuntimeRendererConfig.tsx",
+        "src/RuntimeRendererPlatform.native.ts",
         "src/runtimeRepeat.ts",
         "src/runtimeRepeatDiagnostics.ts",
         "src/runtimeRepeatEmptyState.ts",
@@ -834,6 +835,26 @@
         "RuntimeRendererWrapArgs",
         "RuntimeResolveNodePropsArgs",
         "useRuntimeRendererConfig"
+      ]
+    },
+    {
+      "path": "src/RuntimeRendererPlatform.browser.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "StyleSheet",
+        "Text",
+        "View"
+      ]
+    },
+    {
+      "path": "src/RuntimeRendererPlatform.native.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "StyleSheet",
+        "Text",
+        "View"
       ]
     },
     {
@@ -4601,7 +4622,7 @@
       "modulePath": "src/RuntimeRenderer.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRenderer.tsx",
-        "line": 75,
+        "line": 76,
         "column": 1
       },
       "exportPaths": [
@@ -4850,7 +4871,7 @@
       "modulePath": "src/RuntimeRenderer.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRenderer.tsx",
-        "line": 55,
+        "line": 56,
         "column": 1
       },
       "exportPaths": [
@@ -5700,7 +5721,7 @@
       "modulePath": "src/RuntimeRenderer.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRenderer.tsx",
-        "line": 75,
+        "line": 76,
         "column": 1
       },
       "exportPaths": [
@@ -7597,7 +7618,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRenderer.tsx",
-        "line": 75,
+        "line": 76,
         "column": 1
       }
     },
@@ -9044,6 +9065,11 @@
         "fromPath": "src/RuntimeRenderer.test.ts",
         "toPath": "src/runtimeRepeatEmptyState.ts",
         "sourcePath": "src/RuntimeRenderer.test.ts"
+      },
+      {
+        "fromPath": "src/RuntimeRenderer.tsx",
+        "toPath": "src/RuntimeRendererPlatform.native.ts",
+        "sourcePath": "src/RuntimeRenderer.tsx"
       },
       {
         "fromPath": "src/RuntimeRenderer.tsx",
@@ -12296,6 +12322,18 @@
         "sourcePath": "tests/runtimeBrowserArtifact.test.ts"
       },
       {
+        "fromSymbol": "visit",
+        "toSymbol": "readFileSync",
+        "callExpression": "readFileSync",
+        "sourcePath": "tests/runtimeBrowserArtifact.test.ts"
+      },
+      {
+        "fromSymbol": "listEntrypointModulePaths",
+        "toSymbol": "visit",
+        "callExpression": "visit",
+        "sourcePath": "tests/runtimeBrowserArtifact.test.ts"
+      },
+      {
         "fromSymbol": "tests/runtimeBrowserArtifact.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -12323,6 +12361,18 @@
         "fromSymbol": "tests/runtimeBrowserArtifact.test.ts",
         "toSymbol": "expect",
         "callExpression": "expect",
+        "sourcePath": "tests/runtimeBrowserArtifact.test.ts"
+      },
+      {
+        "fromSymbol": "tests/runtimeBrowserArtifact.test.ts",
+        "toSymbol": "readFileSync",
+        "callExpression": "readFileSync",
+        "sourcePath": "tests/runtimeBrowserArtifact.test.ts"
+      },
+      {
+        "fromSymbol": "tests/runtimeBrowserArtifact.test.ts",
+        "toSymbol": "listEntrypointModulePaths",
+        "callExpression": "listEntrypointModulePaths",
         "sourcePath": "tests/runtimeBrowserArtifact.test.ts"
       },
       {
