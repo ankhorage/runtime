@@ -226,6 +226,7 @@ function createPayloadForEvent(eventName: string, args: readonly unknown[]): Run
   if (eventName === 'changeText' || eventName === 'valueChange' || eventName === 'searchChange')
     return { value: args[0] };
   if (eventName === 'checkedChange') return { checked: args[0] };
+  if (eventName === 'openChange') return { open: args[0] };
   if (eventName === 'itemPress') {
     const item = asRecord(args[0]) ?? {};
     return typeof item.id === 'string' || typeof item.id === 'number'
