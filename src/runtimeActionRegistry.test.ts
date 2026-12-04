@@ -5,6 +5,7 @@ import {
   createComponentEventFromHandlerArgs,
   dispatchRuntimeComponentEvent,
 } from './runtimeActionRegistry';
+import { composeRuntimeCapabilityExecutor } from './runtimeCapabilityExecutor';
 import { createRuntimeMemoryStateAdapter } from './runtimeStateAdapter';
 
 const node: UiNode = { id: 'sign-in', type: 'SignInForm' };
@@ -78,4 +79,50 @@ it('resolves state-backed event inputs and conditions from the provided state ad
   stateAdapter.set('selectedTemplate', 'blog');
   await dispatch();
   expect(inputs).toEqual([{ body: { name: 'Docs', template: 'blog' } }]);
+});
+
+it('preserves openChange values while dispatching them into the StateAdapter', async () => {
+  const stateAdapter = createRuntimeMemoryStateAdapter();
+  const executeCapability = composeRuntimeCapabilityExecutor({
+    apiCapabilityExecutor: () => Promise.resolve({ data: {}, ok: true as const }),
+    stateAdapter,
+  });
+  const dataBindings: ComponentDataBindingRegistry = {
+    popover: {
+      componentId: 'popover',
+      events: {
+        openChange: [
+          {
+            target: {
+              capability: 'state.set',
+              input: {
+                path: { kind: 'literal', value: 'popover.open' },
+                value: { capability: 'popover.openChange', path: 'payload.open' },
+              },
+            },
+          },
+        ],
+      },
+    },
+  };
+
+  for (const open of [true, false]) {
+    const event = createComponentEventFromHandlerArgs({
+      capability: 'popover.openChange',
+      eventName: 'openChange',
+      handlerArgs: [open],
+      node: { id: 'popover', type: 'Popover' },
+    });
+    const diagnostics = await dispatchRuntimeComponentEvent({
+      dataBindings,
+      event,
+      eventName: 'openChange',
+      executeCapability,
+      node: { id: 'popover', type: 'Popover' },
+    });
+
+    expect(event.payload).toEqual({ open });
+    expect(diagnostics).toEqual([]);
+    expect(stateAdapter.get('popover.open')).toEqual({ data: open, ok: true });
+  }
 });
