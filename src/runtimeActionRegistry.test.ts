@@ -40,6 +40,63 @@ it('preserves a scalar submit value for SearchInput bindings', () => {
   });
 });
 
+it('preserves structured submit payloads for SignInForm and OtpForm bindings', () => {
+  expect(
+    createComponentEventFromHandlerArgs({
+      capability: 'signInForm.submit',
+      eventName: 'submit',
+      handlerArgs: [{ identifier: 'ada@example.com', identifierKind: 'email', secret: 'secret' }],
+      node,
+    }),
+  ).toEqual({
+    payload: { identifier: 'ada@example.com', identifierKind: 'email', secret: 'secret' },
+    sourceNodeId: 'sign-in',
+    type: 'signInForm.submit',
+  });
+  expect(
+    createComponentEventFromHandlerArgs({
+      capability: 'otpForm.submit',
+      eventName: 'submit',
+      handlerArgs: [{ otp: '123456' }],
+      node: { id: 'verify', type: 'OtpForm' },
+    }),
+  ).toEqual({
+    payload: { otp: '123456' },
+    sourceNodeId: 'verify',
+    type: 'otpForm.submit',
+  });
+});
+
+it('wraps SignUpForm submit values under the canonical values payload field', () => {
+  expect(
+    createComponentEventFromHandlerArgs({
+      capability: 'signUpForm.submit',
+      eventName: 'submit',
+      handlerArgs: [{ email: 'ada@example.com', name: 'Ada', password: 'secret' }],
+      node: { id: 'sign-up', type: 'SignUpForm' },
+    }),
+  ).toEqual({
+    payload: { values: { email: 'ada@example.com', name: 'Ada', password: 'secret' } },
+    sourceNodeId: 'sign-up',
+    type: 'signUpForm.submit',
+  });
+});
+
+it('preserves empty payloads for argument-free submissions', () => {
+  expect(
+    createComponentEventFromHandlerArgs({
+      capability: 'form.submit',
+      eventName: 'submit',
+      handlerArgs: [],
+      node: { id: 'form', type: 'Form' },
+    }),
+  ).toEqual({
+    payload: {},
+    sourceNodeId: 'form',
+    type: 'form.submit',
+  });
+});
+
 const createProject = {
   capability: 'api.studio-workspace.projects.create',
   input: {

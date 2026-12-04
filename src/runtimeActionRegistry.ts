@@ -191,7 +191,7 @@ export function createComponentEventFromHandlerArgs(args: {
   readonly handlerArgs: readonly unknown[];
 }): ComponentEventDto<string, RuntimeEventPayload> {
   return {
-    payload: createPayloadForEvent(args.eventName, args.handlerArgs),
+    payload: createPayloadForEvent(args.eventName, args.handlerArgs, args.capability),
     sourceNodeId: args.node.id,
     type: args.capability ?? args.eventName,
   };
@@ -221,8 +221,12 @@ function matchesBindingCondition(
   return source !== value;
 }
 
-function createPayloadForEvent(eventName: string, args: readonly unknown[]): RuntimeEventPayload {
-  if (eventName === 'submit') return createSubmitPayload(args[0]);
+function createPayloadForEvent(
+  eventName: string,
+  args: readonly unknown[],
+  capability: Capability['id'] | undefined,
+): RuntimeEventPayload {
+  if (eventName === 'submit') return createSubmitPayload(capability, args[0]);
   if (eventName === 'changeText' || eventName === 'valueChange' || eventName === 'searchChange')
     return { value: args[0] };
   if (eventName === 'checkedChange') return { checked: args[0] };
@@ -236,9 +240,13 @@ function createPayloadForEvent(eventName: string, args: readonly unknown[]): Run
   return asRecord(args[0]) ?? {};
 }
 
-/*** Preserve the published submit payload shape for scalar, structured, and empty submissions. */
-function createSubmitPayload(value: unknown): RuntimeEventPayload {
+/*** Preserves published submit payload contracts at the Runtime event boundary. */
+function createSubmitPayload(
+  capability: Capability['id'] | undefined,
+  value: unknown,
+): RuntimeEventPayload {
   if (value === undefined) return {};
+  if (capability === 'signUpForm.submit') return { values: asRecord(value) ?? {} };
   return asRecord(value) ?? { value };
 }
 
