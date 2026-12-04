@@ -222,7 +222,7 @@ function matchesBindingCondition(
 }
 
 function createPayloadForEvent(eventName: string, args: readonly unknown[]): RuntimeEventPayload {
-  if (eventName === 'submit') return { values: asRecord(args[0]) ?? {} };
+  if (eventName === 'submit') return createSubmitPayload(args[0]);
   if (eventName === 'changeText' || eventName === 'valueChange' || eventName === 'searchChange')
     return { value: args[0] };
   if (eventName === 'checkedChange') return { checked: args[0] };
@@ -234,6 +234,12 @@ function createPayloadForEvent(eventName: string, args: readonly unknown[]): Run
       : { item };
   }
   return asRecord(args[0]) ?? {};
+}
+
+/*** Preserve the published submit payload shape for scalar, structured, and empty submissions. */
+function createSubmitPayload(value: unknown): RuntimeEventPayload {
+  if (value === undefined) return {};
+  return asRecord(value) ?? { value };
 }
 
 function inferLocalEventName(eventType: string): string {

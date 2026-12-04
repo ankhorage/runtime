@@ -19,9 +19,24 @@ it('retains the component-supplied canonical emitted capability identity', () =>
       node,
     }),
   ).toEqual({
-    payload: { values: { email: 'ada@example.com' } },
+    payload: { email: 'ada@example.com' },
     sourceNodeId: 'sign-in',
     type: 'signInForm.submit',
+  });
+});
+
+it('preserves a scalar submit value for SearchInput bindings', () => {
+  expect(
+    createComponentEventFromHandlerArgs({
+      capability: 'searchInput.submit',
+      eventName: 'submit',
+      handlerArgs: ['Alpine'],
+      node: { id: 'company-search', type: 'SearchInput' },
+    }),
+  ).toEqual({
+    payload: { value: 'Alpine' },
+    sourceNodeId: 'company-search',
+    type: 'searchInput.submit',
   });
 });
 
