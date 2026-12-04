@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 5.8.3
+
+### Patch Changes
+
+- c51dba5: Preserve `openChange` boolean event payloads for Runtime state bindings.
+
 ## 5.8.2
 
 ### Patch Changes

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v5.8.2",
+      "value": "v5.8.3",
       "color": "cb3837"
     },
     {
@@ -493,6 +493,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/runtimeActionRegistry.ts",
+        "src/runtimeCapabilityExecutor.ts",
         "src/runtimeStateAdapter.ts"
       ],
       "exports": []
@@ -6490,7 +6491,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.test.ts",
-        "line": 61,
+        "line": 62,
         "column": 9
       }
     },
@@ -6578,7 +6579,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 238,
+        "line": 239,
         "column": 1
       }
     },
@@ -6589,7 +6590,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 242,
+        "line": 243,
         "column": 1
       }
     },
@@ -6600,7 +6601,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 246,
+        "line": 247,
         "column": 1
       }
     },
@@ -6611,7 +6612,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 250,
+        "line": 251,
         "column": 1
       }
     },
@@ -9171,6 +9172,11 @@
       },
       {
         "fromPath": "src/runtimeActionRegistry.test.ts",
+        "toPath": "src/runtimeCapabilityExecutor.ts",
+        "sourcePath": "src/runtimeActionRegistry.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeActionRegistry.test.ts",
         "toPath": "src/runtimeStateAdapter.ts",
         "sourcePath": "src/runtimeActionRegistry.test.ts"
       },
@@ -10206,6 +10212,18 @@
         "fromSymbol": "src/runtimeActionRegistry.test.ts",
         "toSymbol": "dispatch",
         "callExpression": "dispatch",
+        "sourcePath": "src/runtimeActionRegistry.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeActionRegistry.test.ts",
+        "toSymbol": "composeRuntimeCapabilityExecutor",
+        "callExpression": "composeRuntimeCapabilityExecutor",
+        "sourcePath": "src/runtimeActionRegistry.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeActionRegistry.test.ts",
+        "toSymbol": "dispatchRuntimeComponentEvent",
+        "callExpression": "dispatchRuntimeComponentEvent",
         "sourcePath": "src/runtimeActionRegistry.test.ts"
       },
       {

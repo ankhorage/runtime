@@ -559,10 +559,10 @@ inject it at the runtime boundary.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/registry.tsx</code></p>
     <p><strong>Exports:</strong> <code>getUnknownComponentDiagnostic</code>, <code>resolveRenderedChildren</code>, <code>resolveRuntimeRegistry</code></p>
-  </article><article class="item" data-search="src/runtimeActionRegistry.test.ts src/runtimeActionRegistry.ts src/runtimeStateAdapter.ts">
+  </article><article class="item" data-search="src/runtimeActionRegistry.test.ts src/runtimeActionRegistry.ts src/runtimeCapabilityExecutor.ts src/runtimeStateAdapter.ts">
     <h3>src/runtimeActionRegistry.test.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/runtimeActionRegistry.ts</code>, <code>src/runtimeStateAdapter.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/runtimeActionRegistry.ts</code>, <code>src/runtimeCapabilityExecutor.ts</code>, <code>src/runtimeStateAdapter.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/runtimeActionRegistry.ts src/runtimeBindings.ts src/runtimeEventOperationLifecycle.ts createComponentEventFromHandlerArgs createRuntimeActionRegistry dispatchRuntimeComponentEvent resolveRuntimeActionValue RuntimeActionRegistry RuntimeActionResolutionArgs RuntimeActionResolutionScope RuntimeComponentEventDispatchArgs RuntimeEventCapabilityResolver RuntimeEventPropWrapArgs wrapRuntimeEventProps">
     <h3>src/runtimeActionRegistry.ts</h3>
@@ -4332,6 +4332,7 @@ must not provide credential resolution.</td>
   module_src_runtimeActionRegistry_test_ts[&quot;src/runtimeActionRegistry.test.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimeActionRegistry_test_ts
   module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeActionRegistry_ts
+  module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeCapabilityExecutor_ts
   module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeActionRegistry_ts[&quot;src/runtimeActionRegistry.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimeActionRegistry_ts
@@ -4603,6 +4604,7 @@ must not provide credential resolution.</td>
   module_src_runtimeActionRegistry_test_ts[&quot;src/runtimeActionRegistry.test.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimeActionRegistry_test_ts
   module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeActionRegistry_ts
+  module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeCapabilityExecutor_ts
   module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeActionRegistry_ts[&quot;src/runtimeActionRegistry.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimeActionRegistry_ts
@@ -4907,6 +4909,7 @@ must not provide credential resolution.</td>
   module_src_rendering_test_ts --&gt; module_src_rendering_ts
   module_src_rendering_ts --&gt; module_src_registry_tsx
   module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeActionRegistry_ts
+  module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeCapabilityExecutor_ts
   module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeActionRegistry_ts --&gt; module_src_runtimeBindings_ts
   module_src_runtimeActionRegistry_ts --&gt; module_src_runtimeEventOperationLifecycle_ts
@@ -5103,6 +5106,7 @@ must not provide credential resolution.</td>
   module_src_rendering_test_ts --&gt; module_src_rendering_ts
   module_src_rendering_ts --&gt; module_src_registry_tsx
   module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeActionRegistry_ts
+  module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeCapabilityExecutor_ts
   module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeActionRegistry_ts --&gt; module_src_runtimeBindings_ts
   module_src_runtimeActionRegistry_ts --&gt; module_src_runtimeEventOperationLifecycle_ts
@@ -6684,7 +6688,7 @@ must not provide credential resolution.</td>
       <h2>src/runtimeActionRegistry.test.ts</h2>
       <article class="item" data-search="dispatch src/runtimeActionRegistry.test.ts ">
     <h3>dispatch</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.test.ts:61:9</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.test.ts:62:9</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -6721,19 +6725,19 @@ must not provide credential resolution.</td>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="inferLocalEventName src/runtimeActionRegistry.ts ">
     <h3>inferLocalEventName</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:238:1</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:239:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="eventNameToCallbackProp src/runtimeActionRegistry.ts ">
     <h3>eventNameToCallbackProp</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:242:1</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:243:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isRuntimeEventHandler src/runtimeActionRegistry.ts ">
     <h3>isRuntimeEventHandler</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:246:1</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:247:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="asRecord src/runtimeActionRegistry.ts ">
     <h3>asRecord</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:250:1</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:251:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
