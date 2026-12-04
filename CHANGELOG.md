@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 5.8.4
+
+### Patch Changes
+
+- d5a45f4: Update dependencies: `@ankhorage/contracts`.
+
 ## 5.8.3
 
 ### Patch Changes
