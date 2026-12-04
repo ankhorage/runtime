@@ -190,7 +190,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/runtimeActionRegistry.ts">
       src/runtimeActionRegistry.ts
-      <small>11 functions</small>
+      <small>12 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/runtimeApiCapabilities.ts">
@@ -6027,11 +6027,16 @@ must not provide credential resolution.</td>
   participant participant_asRecord as asRecord
   participant participant_createComponentEventFromHandlerArgs as createComponentEventFromHandlerArgs
   participant participant_createPayloadForEvent as createPayloadForEvent
+  participant participant_createSubmitPayload as createSubmitPayload
   participant participant_isRecord as isRecord
   participant_createComponentEventFromHandlerArgs-&gt;&gt;participant_createPayloadForEvent: createPayloadForEvent()
-  participant_createPayloadForEvent-&gt;&gt;participant_asRecord: asRecord()
+  participant_createPayloadForEvent-&gt;&gt;participant_createSubmitPayload: createSubmitPayload()
+  participant_createSubmitPayload-&gt;&gt;participant_asRecord: asRecord()
   participant_asRecord-&gt;&gt;participant_isRecord: isRecord()
   participant_isRecord--&gt;&gt;participant_asRecord: return
+  participant_asRecord--&gt;&gt;participant_createSubmitPayload: return
+  participant_createSubmitPayload--&gt;&gt;participant_createPayloadForEvent: return
+  participant_createPayloadForEvent-&gt;&gt;participant_asRecord: asRecord()
   participant_asRecord--&gt;&gt;participant_createPayloadForEvent: return
   participant_createPayloadForEvent--&gt;&gt;participant_createComponentEventFromHandlerArgs: return
 </div>
@@ -6041,11 +6046,16 @@ must not provide credential resolution.</td>
   participant participant_asRecord as asRecord
   participant participant_createComponentEventFromHandlerArgs as createComponentEventFromHandlerArgs
   participant participant_createPayloadForEvent as createPayloadForEvent
+  participant participant_createSubmitPayload as createSubmitPayload
   participant participant_isRecord as isRecord
   participant_createComponentEventFromHandlerArgs-&gt;&gt;participant_createPayloadForEvent: createPayloadForEvent()
-  participant_createPayloadForEvent-&gt;&gt;participant_asRecord: asRecord()
+  participant_createPayloadForEvent-&gt;&gt;participant_createSubmitPayload: createSubmitPayload()
+  participant_createSubmitPayload-&gt;&gt;participant_asRecord: asRecord()
   participant_asRecord-&gt;&gt;participant_isRecord: isRecord()
   participant_isRecord--&gt;&gt;participant_asRecord: return
+  participant_asRecord--&gt;&gt;participant_createSubmitPayload: return
+  participant_createSubmitPayload--&gt;&gt;participant_createPayloadForEvent: return
+  participant_createPayloadForEvent-&gt;&gt;participant_asRecord: asRecord()
   participant_asRecord--&gt;&gt;participant_createPayloadForEvent: return
   participant_createPayloadForEvent--&gt;&gt;participant_createComponentEventFromHandlerArgs: return
 </pre>
@@ -6688,7 +6698,7 @@ must not provide credential resolution.</td>
       <h2>src/runtimeActionRegistry.test.ts</h2>
       <article class="item" data-search="dispatch src/runtimeActionRegistry.test.ts ">
     <h3>dispatch</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.test.ts:62:9</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.test.ts:134:9</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -6723,21 +6733,25 @@ must not provide credential resolution.</td>
     <h3>createPayloadForEvent</h3>
     <p class="muted"><code>src/runtimeActionRegistry.ts:224:1</code></p>
     <p class="empty">No description available.</p>
+</article><article class="item" data-search="createSubmitPayload src/runtimeActionRegistry.ts Preserves published submit payload contracts at the Runtime event boundary.">
+    <h3>createSubmitPayload</h3>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:244:1</code></p>
+    <p>Preserves published submit payload contracts at the Runtime event boundary.</p>
 </article><article class="item" data-search="inferLocalEventName src/runtimeActionRegistry.ts ">
     <h3>inferLocalEventName</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:239:1</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:253:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="eventNameToCallbackProp src/runtimeActionRegistry.ts ">
     <h3>eventNameToCallbackProp</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:243:1</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:257:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isRuntimeEventHandler src/runtimeActionRegistry.ts ">
     <h3>isRuntimeEventHandler</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:247:1</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:261:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="asRecord src/runtimeActionRegistry.ts ">
     <h3>asRecord</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:251:1</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:265:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>

@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 5.8.5
+
+### Patch Changes
+
+- 060e297: Preserve scalar and structured component submit payloads for manifest bindings.
+
 ## 5.8.4
 
 ### Patch Changes

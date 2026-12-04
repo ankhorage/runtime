@@ -2,10 +2,15 @@ sequenceDiagram
   participant participant_asRecord as asRecord
   participant participant_createComponentEventFromHandlerArgs as createComponentEventFromHandlerArgs
   participant participant_createPayloadForEvent as createPayloadForEvent
+  participant participant_createSubmitPayload as createSubmitPayload
   participant participant_isRecord as isRecord
   participant_createComponentEventFromHandlerArgs->>participant_createPayloadForEvent: createPayloadForEvent()
-  participant_createPayloadForEvent->>participant_asRecord: asRecord()
+  participant_createPayloadForEvent->>participant_createSubmitPayload: createSubmitPayload()
+  participant_createSubmitPayload->>participant_asRecord: asRecord()
   participant_asRecord->>participant_isRecord: isRecord()
   participant_isRecord-->>participant_asRecord: return
+  participant_asRecord-->>participant_createSubmitPayload: return
+  participant_createSubmitPayload-->>participant_createPayloadForEvent: return
+  participant_createPayloadForEvent->>participant_asRecord: asRecord()
   participant_asRecord-->>participant_createPayloadForEvent: return
   participant_createPayloadForEvent-->>participant_createComponentEventFromHandlerArgs: return

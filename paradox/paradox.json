@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v5.8.4",
+      "value": "v5.8.5",
       "color": "cb3837"
     },
     {
@@ -6491,7 +6491,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.test.ts",
-        "line": 62,
+        "line": 134,
         "column": 9
       }
     },
@@ -6573,13 +6573,24 @@
       }
     },
     {
+      "name": "createSubmitPayload",
+      "description": "Preserves published submit payload contracts at the Runtime event boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeActionRegistry.ts",
+        "line": 244,
+        "column": 1
+      }
+    },
+    {
       "name": "inferLocalEventName",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 239,
+        "line": 253,
         "column": 1
       }
     },
@@ -6590,7 +6601,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 243,
+        "line": 257,
         "column": 1
       }
     },
@@ -6601,7 +6612,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 247,
+        "line": 261,
         "column": 1
       }
     },
@@ -6612,7 +6623,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 251,
+        "line": 265,
         "column": 1
       }
     },
@@ -10342,6 +10353,18 @@
       },
       {
         "fromSymbol": "createPayloadForEvent",
+        "toSymbol": "createSubmitPayload",
+        "callExpression": "createSubmitPayload",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "createPayloadForEvent",
+        "toSymbol": "asRecord",
+        "callExpression": "asRecord",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "createSubmitPayload",
         "toSymbol": "asRecord",
         "callExpression": "asRecord",
         "sourcePath": "src/runtimeActionRegistry.ts"
