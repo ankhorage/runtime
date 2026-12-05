@@ -99,6 +99,21 @@ function collectStateExpressionPaths(
   if (expression.kind === 'literal') return [];
   if (expression.kind === 'array')
     return expression.items.flatMap((item) => collectStateExpressionPaths(item, context));
+  if (expression.kind === 'filter')
+    return [
+      ...collectStateExpressionPaths(expression.source, context),
+      ...expression.rules.flatMap((rule) => [
+        ...collectStateExpressionPaths(rule.value, context),
+        ...(rule.when === undefined
+          ? []
+          : [
+              ...collectStateExpressionPaths(rule.when.source, context),
+              ...(rule.when.value === undefined
+                ? []
+                : collectStateExpressionPaths(rule.when.value, context)),
+            ]),
+      ]),
+    ];
   if (expression.kind === 'object')
     return Object.values(expression.fields).flatMap((field) =>
       collectStateExpressionPaths(field, context),

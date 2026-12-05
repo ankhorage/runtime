@@ -1,5 +1,4 @@
 import type {
-  BindingCondition,
   BindingExpression,
   BindingValue,
   ComponentDataBindingRegistry,
@@ -12,6 +11,7 @@ import { isRecord } from '@ankhorage/utility/object';
 
 import {
   executeRuntimeBindingInvocation,
+  matchesRuntimeBindingCondition,
   resolveRuntimeBindingExpressionSync,
   type RuntimeBindingResolutionContext,
   type RuntimeBindingResultCache,
@@ -110,7 +110,7 @@ export async function dispatchRuntimeComponentEvent(
         args.writeResultSlot?.(slot, value);
       },
     };
-    if (!matchesBindingCondition(binding.when, context)) continue;
+    if (!matchesRuntimeBindingCondition(binding.when, context)) continue;
 
     if (binding.target.result !== undefined) {
       context.writeResultSlot(binding.target.result, undefined);
@@ -203,22 +203,6 @@ export function resolveRuntimeActionValue(
   args: RuntimeActionResolutionArgs,
 ): BindingValue | undefined {
   return resolveRuntimeBindingExpressionSync(value, args);
-}
-
-function matchesBindingCondition(
-  condition: BindingCondition | undefined,
-  context: Parameters<typeof resolveRuntimeBindingExpressionSync>[1],
-): boolean {
-  if (condition === undefined) return true;
-  const source = resolveRuntimeBindingExpressionSync(condition.source, context);
-  const value =
-    condition.value === undefined
-      ? undefined
-      : resolveRuntimeBindingExpressionSync(condition.value, context);
-  if (condition.operator === 'exists') return source !== undefined;
-  if (condition.operator === 'notExists') return source === undefined;
-  if (condition.operator === 'eq') return source === value;
-  return source !== value;
 }
 
 function createPayloadForEvent(
