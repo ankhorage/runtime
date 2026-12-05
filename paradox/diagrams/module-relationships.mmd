@@ -50,6 +50,7 @@ graph LR
   module_src_RuntimeRendererConfig_tsx["src/RuntimeRendererConfig.tsx"]
   module_src_RuntimeRendererPlatform_browser_ts["src/RuntimeRendererPlatform.browser.ts"]
   module_src_RuntimeRendererPlatform_native_ts["src/RuntimeRendererPlatform.native.ts"]
+  module_src_runtimeRendererPortalConfig_test_tsx["src/runtimeRendererPortalConfig.test.tsx"]
   module_src_runtimeRepeat_ts["src/runtimeRepeat.ts"]
   module_src_runtimeRepeatDiagnostics_ts["src/runtimeRepeatDiagnostics.ts"]
   module_src_runtimeRepeatEmptyState_ts["src/runtimeRepeatEmptyState.ts"]
@@ -163,6 +164,9 @@ graph LR
   module_src_RuntimeRendererConfig_tsx --> module_src_runtimeEventOperationLifecycle_ts
   module_src_RuntimeRendererConfig_tsx --> module_src_runtimeMedia_ts
   module_src_RuntimeRendererConfig_tsx --> module_src_types_runtimeFlow_ts
+  module_src_runtimeRendererPortalConfig_test_tsx --> module_src_registry_tsx
+  module_src_runtimeRendererPortalConfig_test_tsx --> module_src_RuntimeRendererConfig_tsx
+  module_src_runtimeRendererPortalConfig_test_tsx --> module_src_runtimeStateAdapter_ts
   module_src_runtimeRepeat_ts --> module_src_runtimeBindings_ts
   module_src_RuntimeScreen_test_tsx --> module_src_registry_tsx
   module_src_RuntimeScreen_test_tsx --> module_src_runtimeApiCapabilities_ts

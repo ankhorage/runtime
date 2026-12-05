@@ -3762,11 +3762,11 @@
     ],
     "signatures": [
       {
-        "label": "(props: { value: RuntimeRendererConfig; children: React.ReactNode; }) => React.JSX.Element",
+        "label": "(props: { value: RuntimeRendererConfig; children: React.ReactNode; replace?: boolean; }) => React.JSX.Element",
         "parameters": [
           {
             "name": "props",
-            "type": "{ value: RuntimeRendererConfig; children: React.ReactNode; }",
+            "type": "{ value: RuntimeRendererConfig; children: React.ReactNode; replace?: boolean; }",
             "required": true,
             "description": null
           }
@@ -4377,7 +4377,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 170,
+      "line": 171,
       "column": 1
     },
     "exportPaths": [

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v5.9.1",
+      "value": "v5.9.2",
       "color": "cb3837"
     },
     {
@@ -151,7 +151,7 @@
       "severity": "warning",
       "message": "Exported function useRuntimeRendererConfig has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 170
+      "line": 171
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -886,6 +886,16 @@
         "Text",
         "View"
       ]
+    },
+    {
+      "path": "src/runtimeRendererPortalConfig.test.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/registry.tsx",
+        "src/RuntimeRendererConfig.tsx",
+        "src/runtimeStateAdapter.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/runtimeRepeat.ts",
@@ -4889,11 +4899,11 @@
       ],
       "signatures": [
         {
-          "label": "(props: { value: RuntimeRendererConfig; children: React.ReactNode; }) => React.JSX.Element",
+          "label": "(props: { value: RuntimeRendererConfig; children: React.ReactNode; replace?: boolean; }) => React.JSX.Element",
           "parameters": [
             {
               "name": "props",
-              "type": "{ value: RuntimeRendererConfig; children: React.ReactNode; }",
+              "type": "{ value: RuntimeRendererConfig; children: React.ReactNode; replace?: boolean; }",
               "required": true,
               "description": null
             }
@@ -5504,7 +5514,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 170,
+        "line": 171,
         "column": 1
       },
       "exportPaths": [
@@ -5897,6 +5907,12 @@
         {
           "name": "children",
           "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "replace",
+          "type": "boolean | undefined",
           "required": false,
           "description": null
         },
@@ -8071,7 +8087,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 170,
+        "line": 171,
         "column": 1
       }
     },
@@ -8082,7 +8098,139 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 174,
+        "line": 175,
+        "column": 1
+      }
+    },
+    {
+      "name": "Portal",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 29,
+        "column": 7
+      }
+    },
+    {
+      "name": "Rows",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 34,
+        "column": 7
+      }
+    },
+    {
+      "name": "RowLabel",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 38,
+        "column": 7
+      }
+    },
+    {
+      "name": "ConfigProbe",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 42,
+        "column": 7
+      }
+    },
+    {
+      "name": "Action",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 57,
+        "column": 7
+      }
+    },
+    {
+      "name": "mountSourceRenderer",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 129,
+        "column": 1
+      }
+    },
+    {
+      "name": "updateSourceRenderer",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 142,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderSource",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 155,
+        "column": 1
+      }
+    },
+    {
+      "name": "mountCapturedPortalChildren",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 179,
+        "column": 1
+      }
+    },
+    {
+      "name": "getCapturedPortalChildren",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 188,
+        "column": 1
+      }
+    },
+    {
+      "name": "isVoidCallback",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 194,
+        "column": 1
+      }
+    },
+    {
+      "name": "expectPortalConfiguration",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 198,
         "column": 1
       }
     },
@@ -9685,6 +9833,21 @@
         "fromPath": "src/RuntimeRendererConfig.tsx",
         "toPath": "src/types/runtimeFlow.ts",
         "sourcePath": "src/RuntimeRendererConfig.tsx"
+      },
+      {
+        "fromPath": "src/runtimeRendererPortalConfig.test.tsx",
+        "toPath": "src/registry.tsx",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromPath": "src/runtimeRendererPortalConfig.test.tsx",
+        "toPath": "src/RuntimeRendererConfig.tsx",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromPath": "src/runtimeRendererPortalConfig.test.tsx",
+        "toPath": "src/runtimeStateAdapter.ts",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
       },
       {
         "fromPath": "src/runtimeRepeat.ts",
@@ -12431,6 +12594,120 @@
         "sourcePath": "src/RuntimeRendererConfig.tsx"
       },
       {
+        "fromSymbol": "ConfigProbe",
+        "toSymbol": "useRuntimeRendererConfig",
+        "callExpression": "useRuntimeRendererConfig",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "mock",
+        "callExpression": "mock",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "mountSourceRenderer",
+        "callExpression": "mountSourceRenderer",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "mountCapturedPortalChildren",
+        "callExpression": "mountCapturedPortalChildren",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "expectPortalConfiguration",
+        "callExpression": "expectPortalConfiguration",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "isVoidCallback",
+        "callExpression": "isVoidCallback",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "onClick",
+        "callExpression": "onClick",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "updateSourceRenderer",
+        "callExpression": "updateSourceRenderer",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "getCapturedPortalChildren",
+        "callExpression": "getCapturedPortalChildren",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "mountSourceRenderer",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "create",
+        "callExpression": "create",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "renderSource",
+        "callExpression": "renderSource",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "updateSourceRenderer",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "mountCapturedPortalChildren",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "expectPortalConfiguration",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
         "fromSymbol": "resolveRuntimeRepeatItemsSync",
         "toSymbol": "resolveRuntimeBindingExpressionSync",
         "callExpression": "resolveRuntimeBindingExpressionSync",
@@ -14954,14 +15231,26 @@
       },
       {
         "fromComponent": "RuntimeRenderer",
-        "toComponent": "RuntimeRenderer",
-        "jsxElement": "<RuntimeRenderer\n                key={`${child.id}:${String(repeatKey)}`}\n                node={child}\n                registry={effectiveRegistry}\n                bindingContext={createRuntimeRepeatBindingContext({\n                  baseContext: effectiveConfig.bindingContext,\n                  item,\n                  itemAlias,\n                })}\n              />",
+        "toComponent": "RuntimeRendererConfigProvider",
+        "jsxElement": "<RuntimeRendererConfigProvider\n                key={`${child.id}:${String(repeatKey)}`}\n                replace\n                value={effectiveConfig}\n              >",
         "sourcePath": "src/RuntimeRenderer.tsx"
       },
       {
         "fromComponent": "RuntimeRenderer",
         "toComponent": "RuntimeRenderer",
-        "jsxElement": "<RuntimeRenderer key={child.id} node={child} registry={effectiveRegistry} />",
+        "jsxElement": "<RuntimeRenderer\n                  node={child}\n                  registry={effectiveRegistry}\n                  bindingContext={createRuntimeRepeatBindingContext({\n                    baseContext: effectiveConfig.bindingContext,\n                    item,\n                    itemAlias,\n                  })}\n                />",
+        "sourcePath": "src/RuntimeRenderer.tsx"
+      },
+      {
+        "fromComponent": "RuntimeRenderer",
+        "toComponent": "RuntimeRendererConfigProvider",
+        "jsxElement": "<RuntimeRendererConfigProvider key={child.id} replace value={effectiveConfig}>",
+        "sourcePath": "src/RuntimeRenderer.tsx"
+      },
+      {
+        "fromComponent": "RuntimeRenderer",
+        "toComponent": "RuntimeRenderer",
+        "jsxElement": "<RuntimeRenderer node={child} registry={effectiveRegistry} />",
         "sourcePath": "src/RuntimeRenderer.tsx"
       },
       {

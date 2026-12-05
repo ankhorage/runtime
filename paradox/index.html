@@ -313,6 +313,11 @@
       <small>6 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/runtimeRendererPortalConfig.test.tsx">
+      src/runtimeRendererPortalConfig.test.tsx
+      <small>12 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/runtimeRepeat.ts">
       src/runtimeRepeat.ts
       <small>6 functions</small>
@@ -389,7 +394,7 @@
       <div class="summary">
         <div><strong>104</strong><span class="muted">public exports</span></div>
         <div><strong>6</strong><span class="muted">components</span></div>
-        <div><strong>75</strong><span class="muted">modules</span></div>
+        <div><strong>76</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -457,7 +462,7 @@ inject it at the runtime boundary.</p>
         </article><article class="item" data-search="documentation.public-function.description warning Exported function useRuntimeRendererConfig has no documentation description. src/RuntimeRendererConfig.tsx">
           <h3>documentation.public-function.description</h3>
           <p><strong>warning</strong> — Exported function useRuntimeRendererConfig has no documentation description.</p>
-          <p class="muted"><code>src/RuntimeRendererConfig.tsx:170</code></p>
+          <p class="muted"><code>src/RuntimeRendererConfig.tsx:171</code></p>
         </article><article class="item" data-search="documentation.public-function.description warning Exported function shouldRenderRuntimeRepeatEmptyState has no documentation description. src/runtimeRepeatEmptyState.ts">
           <h3>documentation.public-function.description</h3>
           <p><strong>warning</strong> — Exported function shouldRenderRuntimeRepeatEmptyState has no documentation description.</p>
@@ -729,6 +734,11 @@ inject it at the runtime boundary.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>StyleSheet</code>, <code>Text</code>, <code>View</code></p>
+  </article><article class="item" data-search="src/runtimeRendererPortalConfig.test.tsx src/registry.tsx src/RuntimeRendererConfig.tsx src/runtimeStateAdapter.ts">
+    <h3>src/runtimeRendererPortalConfig.test.tsx</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/registry.tsx</code>, <code>src/RuntimeRendererConfig.tsx</code>, <code>src/runtimeStateAdapter.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/runtimeRepeat.ts src/runtimeBindings.ts createRuntimeRepeatBindingContext resolveRuntimeRepeatItemKey resolveRuntimeRepeatItemsAsync resolveRuntimeRepeatItemsSync RuntimeRepeatItemsResult RuntimeRepeatItemsSyncResult RuntimeRepeatResolutionContext">
     <h3>src/runtimeRepeat.ts</h3>
     <p class="muted">Referenced module</p>
@@ -3464,7 +3474,7 @@ must not provide credential resolution.</td>
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-runtimerendererconfigprovider" data-search="RuntimeRendererConfigProvider  function src/RuntimeRendererConfig.tsx  RuntimeRendererConfig (props: { value: RuntimeRendererConfig; children: React.ReactNode; }) =&gt; React.JSX.Element">
+  </article><article class="item" id="symbol-runtimerendererconfigprovider" data-search="RuntimeRendererConfigProvider  function src/RuntimeRendererConfig.tsx  RuntimeRendererConfig (props: { value: RuntimeRendererConfig; children: React.ReactNode; replace?: boolean; }) =&gt; React.JSX.Element">
     <h4>RuntimeRendererConfigProvider</h4>
     
     <p class="muted">function • <code>src/RuntimeRendererConfig.tsx:157:1</code></p>
@@ -3474,13 +3484,13 @@ must not provide credential resolution.</td>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">RuntimeRendererConfig</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(props: { value: RuntimeRendererConfig; children: React.ReactNode; }) =&gt; React.JSX.Element</pre>
+        <pre>(props: { value: RuntimeRendererConfig; children: React.ReactNode; replace?: boolean; }) =&gt; React.JSX.Element</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
                   <tr>
                         <td><code>props</code></td>
-                        <td><code>{ value: RuntimeRendererConfig; children: React.ReactNode; }</code></td>
+                        <td><code>{ value: RuntimeRendererConfig; children: React.ReactNode; replace?: boolean; }</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
@@ -3525,7 +3535,7 @@ must not provide credential resolution.</td>
   </article><article class="item" id="symbol-useruntimerendererconfig" data-search="useRuntimeRendererConfig  function src/RuntimeRendererConfig.tsx  RuntimeRendererConfig () =&gt; RuntimeRendererConfig">
     <h4>useRuntimeRendererConfig</h4>
     
-    <p class="muted">function • <code>src/RuntimeRendererConfig.tsx:170:1</code></p>
+    <p class="muted">function • <code>src/RuntimeRendererConfig.tsx:171:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4230,7 +4240,7 @@ must not provide credential resolution.</td>
             </tr>
       </tbody>
     </table>
-  </article><article class="item" id="component-runtimerendererconfigprovider" data-search="RuntimeRendererConfigProvider src/RuntimeRendererConfig.tsx  children React.ReactNode | undefined value RuntimeRendererConfig">
+  </article><article class="item" id="component-runtimerendererconfigprovider" data-search="RuntimeRendererConfigProvider src/RuntimeRendererConfig.tsx  children React.ReactNode | undefined replace boolean | undefined value RuntimeRendererConfig">
     <h3>RuntimeRendererConfigProvider</h3>
     <p class="muted"><code>src/RuntimeRendererConfig.tsx:157:1</code></p>
     
@@ -4242,6 +4252,11 @@ must not provide credential resolution.</td>
         <tr>
               <td><code>children</code></td>
               <td><code>React.ReactNode | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>replace</code></td>
+              <td><code>boolean | undefined</code></td>
               <td>no</td>
               <td></td>
             </tr><tr>
@@ -4485,6 +4500,11 @@ must not provide credential resolution.</td>
   package__ankhorage_runtime -.-&gt; module_src_RuntimeRendererPlatform_browser_ts
   module_src_RuntimeRendererPlatform_native_ts[&quot;src/RuntimeRendererPlatform.native.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_RuntimeRendererPlatform_native_ts
+  module_src_runtimeRendererPortalConfig_test_tsx[&quot;src/runtimeRendererPortalConfig.test.tsx&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_runtimeRendererPortalConfig_test_tsx
+  module_src_runtimeRendererPortalConfig_test_tsx --&gt; module_src_registry_tsx
+  module_src_runtimeRendererPortalConfig_test_tsx --&gt; module_src_RuntimeRendererConfig_tsx
+  module_src_runtimeRendererPortalConfig_test_tsx --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeRepeat_ts[&quot;src/runtimeRepeat.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimeRepeat_ts
   module_src_runtimeRepeat_ts --&gt; module_src_runtimeBindings_ts
@@ -4764,6 +4784,11 @@ must not provide credential resolution.</td>
   package__ankhorage_runtime -.-&gt; module_src_RuntimeRendererPlatform_browser_ts
   module_src_RuntimeRendererPlatform_native_ts[&quot;src/RuntimeRendererPlatform.native.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_RuntimeRendererPlatform_native_ts
+  module_src_runtimeRendererPortalConfig_test_tsx[&quot;src/runtimeRendererPortalConfig.test.tsx&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_runtimeRendererPortalConfig_test_tsx
+  module_src_runtimeRendererPortalConfig_test_tsx --&gt; module_src_registry_tsx
+  module_src_runtimeRendererPortalConfig_test_tsx --&gt; module_src_RuntimeRendererConfig_tsx
+  module_src_runtimeRendererPortalConfig_test_tsx --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeRepeat_ts[&quot;src/runtimeRepeat.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimeRepeat_ts
   module_src_runtimeRepeat_ts --&gt; module_src_runtimeBindings_ts
@@ -4903,6 +4928,7 @@ must not provide credential resolution.</td>
   module_src_RuntimeRendererConfig_tsx[&quot;src/RuntimeRendererConfig.tsx&quot;]
   module_src_RuntimeRendererPlatform_browser_ts[&quot;src/RuntimeRendererPlatform.browser.ts&quot;]
   module_src_RuntimeRendererPlatform_native_ts[&quot;src/RuntimeRendererPlatform.native.ts&quot;]
+  module_src_runtimeRendererPortalConfig_test_tsx[&quot;src/runtimeRendererPortalConfig.test.tsx&quot;]
   module_src_runtimeRepeat_ts[&quot;src/runtimeRepeat.ts&quot;]
   module_src_runtimeRepeatDiagnostics_ts[&quot;src/runtimeRepeatDiagnostics.ts&quot;]
   module_src_runtimeRepeatEmptyState_ts[&quot;src/runtimeRepeatEmptyState.ts&quot;]
@@ -5016,6 +5042,9 @@ must not provide credential resolution.</td>
   module_src_RuntimeRendererConfig_tsx --&gt; module_src_runtimeEventOperationLifecycle_ts
   module_src_RuntimeRendererConfig_tsx --&gt; module_src_runtimeMedia_ts
   module_src_RuntimeRendererConfig_tsx --&gt; module_src_types_runtimeFlow_ts
+  module_src_runtimeRendererPortalConfig_test_tsx --&gt; module_src_registry_tsx
+  module_src_runtimeRendererPortalConfig_test_tsx --&gt; module_src_RuntimeRendererConfig_tsx
+  module_src_runtimeRendererPortalConfig_test_tsx --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeRepeat_ts --&gt; module_src_runtimeBindings_ts
   module_src_RuntimeScreen_test_tsx --&gt; module_src_registry_tsx
   module_src_RuntimeScreen_test_tsx --&gt; module_src_runtimeApiCapabilities_ts
@@ -5105,6 +5134,7 @@ must not provide credential resolution.</td>
   module_src_RuntimeRendererConfig_tsx[&quot;src/RuntimeRendererConfig.tsx&quot;]
   module_src_RuntimeRendererPlatform_browser_ts[&quot;src/RuntimeRendererPlatform.browser.ts&quot;]
   module_src_RuntimeRendererPlatform_native_ts[&quot;src/RuntimeRendererPlatform.native.ts&quot;]
+  module_src_runtimeRendererPortalConfig_test_tsx[&quot;src/runtimeRendererPortalConfig.test.tsx&quot;]
   module_src_runtimeRepeat_ts[&quot;src/runtimeRepeat.ts&quot;]
   module_src_runtimeRepeatDiagnostics_ts[&quot;src/runtimeRepeatDiagnostics.ts&quot;]
   module_src_runtimeRepeatEmptyState_ts[&quot;src/runtimeRepeatEmptyState.ts&quot;]
@@ -5218,6 +5248,9 @@ must not provide credential resolution.</td>
   module_src_RuntimeRendererConfig_tsx --&gt; module_src_runtimeEventOperationLifecycle_ts
   module_src_RuntimeRendererConfig_tsx --&gt; module_src_runtimeMedia_ts
   module_src_RuntimeRendererConfig_tsx --&gt; module_src_types_runtimeFlow_ts
+  module_src_runtimeRendererPortalConfig_test_tsx --&gt; module_src_registry_tsx
+  module_src_runtimeRendererPortalConfig_test_tsx --&gt; module_src_RuntimeRendererConfig_tsx
+  module_src_runtimeRendererPortalConfig_test_tsx --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeRepeat_ts --&gt; module_src_runtimeBindings_ts
   module_src_RuntimeScreen_test_tsx --&gt; module_src_registry_tsx
   module_src_RuntimeScreen_test_tsx --&gt; module_src_runtimeApiCapabilities_ts
@@ -5309,6 +5342,7 @@ must not provide credential resolution.</td>
   module_src_RuntimeRendererConfig_tsx[&quot;src/RuntimeRendererConfig.tsx&quot;]
   module_src_RuntimeRendererPlatform_browser_ts[&quot;src/RuntimeRendererPlatform.browser.ts&quot;]
   module_src_RuntimeRendererPlatform_native_ts[&quot;src/RuntimeRendererPlatform.native.ts&quot;]
+  module_src_runtimeRendererPortalConfig_test_tsx[&quot;src/runtimeRendererPortalConfig.test.tsx&quot;]
   module_src_runtimeRepeat_ts[&quot;src/runtimeRepeat.ts&quot;]
   module_src_runtimeRepeatDiagnostics_ts[&quot;src/runtimeRepeatDiagnostics.ts&quot;]
   module_src_runtimeRepeatEmptyState_ts[&quot;src/runtimeRepeatEmptyState.ts&quot;]
@@ -5697,6 +5731,7 @@ must not provide credential resolution.</td>
   module_src_RuntimeRendererConfig_tsx[&quot;src/RuntimeRendererConfig.tsx&quot;]
   module_src_RuntimeRendererPlatform_browser_ts[&quot;src/RuntimeRendererPlatform.browser.ts&quot;]
   module_src_RuntimeRendererPlatform_native_ts[&quot;src/RuntimeRendererPlatform.native.ts&quot;]
+  module_src_runtimeRendererPortalConfig_test_tsx[&quot;src/runtimeRendererPortalConfig.test.tsx&quot;]
   module_src_runtimeRepeat_ts[&quot;src/runtimeRepeat.ts&quot;]
   module_src_runtimeRepeatDiagnostics_ts[&quot;src/runtimeRepeatDiagnostics.ts&quot;]
   module_src_runtimeRepeatEmptyState_ts[&quot;src/runtimeRepeatEmptyState.ts&quot;]
@@ -7439,11 +7474,64 @@ must not provide credential resolution.</td>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="useRuntimeRendererConfig src/RuntimeRendererConfig.tsx ">
     <h3>useRuntimeRendererConfig</h3>
-    <p class="muted"><code>src/RuntimeRendererConfig.tsx:170:1</code></p>
+    <p class="muted"><code>src/RuntimeRendererConfig.tsx:171:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="mergeRecordConfig src/RuntimeRendererConfig.tsx ">
     <h3>mergeRecordConfig</h3>
-    <p class="muted"><code>src/RuntimeRendererConfig.tsx:174:1</code></p>
+    <p class="muted"><code>src/RuntimeRendererConfig.tsx:175:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-runtimerendererportalconfig-test-tsx" class="view" data-view="src/runtimeRendererPortalConfig.test.tsx" hidden>
+    <section class="panel">
+      <h2>src/runtimeRendererPortalConfig.test.tsx</h2>
+      <article class="item" data-search="Portal src/runtimeRendererPortalConfig.test.tsx ">
+    <h3>Portal</h3>
+    <p class="muted"><code>src/runtimeRendererPortalConfig.test.tsx:29:7</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="Rows src/runtimeRendererPortalConfig.test.tsx ">
+    <h3>Rows</h3>
+    <p class="muted"><code>src/runtimeRendererPortalConfig.test.tsx:34:7</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="RowLabel src/runtimeRendererPortalConfig.test.tsx ">
+    <h3>RowLabel</h3>
+    <p class="muted"><code>src/runtimeRendererPortalConfig.test.tsx:38:7</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="ConfigProbe src/runtimeRendererPortalConfig.test.tsx ">
+    <h3>ConfigProbe</h3>
+    <p class="muted"><code>src/runtimeRendererPortalConfig.test.tsx:42:7</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="Action src/runtimeRendererPortalConfig.test.tsx ">
+    <h3>Action</h3>
+    <p class="muted"><code>src/runtimeRendererPortalConfig.test.tsx:57:7</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="mountSourceRenderer src/runtimeRendererPortalConfig.test.tsx ">
+    <h3>mountSourceRenderer</h3>
+    <p class="muted"><code>src/runtimeRendererPortalConfig.test.tsx:129:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="updateSourceRenderer src/runtimeRendererPortalConfig.test.tsx ">
+    <h3>updateSourceRenderer</h3>
+    <p class="muted"><code>src/runtimeRendererPortalConfig.test.tsx:142:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="renderSource src/runtimeRendererPortalConfig.test.tsx ">
+    <h3>renderSource</h3>
+    <p class="muted"><code>src/runtimeRendererPortalConfig.test.tsx:155:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="mountCapturedPortalChildren src/runtimeRendererPortalConfig.test.tsx ">
+    <h3>mountCapturedPortalChildren</h3>
+    <p class="muted"><code>src/runtimeRendererPortalConfig.test.tsx:179:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="getCapturedPortalChildren src/runtimeRendererPortalConfig.test.tsx ">
+    <h3>getCapturedPortalChildren</h3>
+    <p class="muted"><code>src/runtimeRendererPortalConfig.test.tsx:188:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="isVoidCallback src/runtimeRendererPortalConfig.test.tsx ">
+    <h3>isVoidCallback</h3>
+    <p class="muted"><code>src/runtimeRendererPortalConfig.test.tsx:194:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="expectPortalConfiguration src/runtimeRendererPortalConfig.test.tsx ">
+    <h3>expectPortalConfiguration</h3>
+    <p class="muted"><code>src/runtimeRendererPortalConfig.test.tsx:198:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>

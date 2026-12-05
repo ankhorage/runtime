@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 5.9.2
+
+### Patch Changes
+
+- c394e2c: Preserve effective renderer configuration for manifest children rendered outside their original React provider ancestry.
+
 ## 5.9.1
 
 ### Patch Changes

@@ -1134,8 +1134,8 @@ Source: `src/RuntimeRendererConfig.tsx:157:1`
 
 ### Signatures
 
-- `(props: { value: RuntimeRendererConfig; children: React.ReactNode; }) => React.JSX.Element`
-  - props: `{ value: RuntimeRendererConfig; children: React.ReactNode; }`
+- `(props: { value: RuntimeRendererConfig; children: React.ReactNode; replace?: boolean; }) => React.JSX.Element`
+  - props: `{ value: RuntimeRendererConfig; children: React.ReactNode; replace?: boolean; }`
   - returns: `React.JSX.Element`
 
 ## RuntimeRendererProps
@@ -1323,7 +1323,7 @@ Reads an enclosing manifest scope without requiring hosts to provide one.
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:170:1`
+Source: `src/RuntimeRendererConfig.tsx:171:1`
 
 ### Signatures
 

@@ -75,6 +75,7 @@ Export paths: `src/index.ts`
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | children | `React.ReactNode \| undefined` | no | — |  |
+| replace | `boolean \| undefined` | no | — |  |
 | value | `RuntimeRendererConfig` | yes | — |  |
 
 ## RuntimeScreen

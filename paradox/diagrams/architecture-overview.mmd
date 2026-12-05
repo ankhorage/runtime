@@ -192,6 +192,11 @@ graph TD
   package__ankhorage_runtime -.-> module_src_RuntimeRendererPlatform_browser_ts
   module_src_RuntimeRendererPlatform_native_ts["src/RuntimeRendererPlatform.native.ts"]
   package__ankhorage_runtime -.-> module_src_RuntimeRendererPlatform_native_ts
+  module_src_runtimeRendererPortalConfig_test_tsx["src/runtimeRendererPortalConfig.test.tsx"]
+  package__ankhorage_runtime -.-> module_src_runtimeRendererPortalConfig_test_tsx
+  module_src_runtimeRendererPortalConfig_test_tsx --> module_src_registry_tsx
+  module_src_runtimeRendererPortalConfig_test_tsx --> module_src_RuntimeRendererConfig_tsx
+  module_src_runtimeRendererPortalConfig_test_tsx --> module_src_runtimeStateAdapter_ts
   module_src_runtimeRepeat_ts["src/runtimeRepeat.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeRepeat_ts
   module_src_runtimeRepeat_ts --> module_src_runtimeBindings_ts
