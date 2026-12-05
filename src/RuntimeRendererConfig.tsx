@@ -157,10 +157,11 @@ export function mergeRuntimeRendererConfig(
 export function RuntimeRendererConfigProvider(props: {
   value: RuntimeRendererConfig;
   children: React.ReactNode;
+  replace?: boolean;
 }) {
-  const { value, children } = props;
+  const { value, children, replace = false } = props;
   const inheritedConfig = use(RuntimeRendererConfigContext);
-  const mergedConfig = mergeRuntimeRendererConfig(value, inheritedConfig);
+  const mergedConfig = replace ? value : mergeRuntimeRendererConfig(value, inheritedConfig);
 
   return (
     <RuntimeRendererConfigContext value={mergedConfig}>{children}</RuntimeRendererConfigContext>
