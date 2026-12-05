@@ -201,7 +201,7 @@ export function matchesRuntimeBindingCondition(
 }
 
 /*** Evaluates one portable condition, resolving each operand at most once. */
-export async function matchesRuntimeBindingConditionAsync(
+async function matchesRuntimeBindingConditionAsync(
   condition: BindingCondition | undefined,
   context: RuntimeBindingResolutionContext,
   diagnostics: DataSourceDiagnostic[] = [],

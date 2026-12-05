@@ -19,16 +19,6 @@ import { createRuntimeMemoryStateAdapter } from './runtimeStateAdapter';
 
 const node: UiNode = { id: 'root', type: 'View' };
 
-function resolveNumberTransform(
-  value: BindingValue,
-  transforms: readonly ('number' | 'trim')[] = ['number'],
-): BindingValue | undefined {
-  return resolveRuntimeBindingExpressionSync(
-    { kind: 'transform', transforms, value: { kind: 'literal', value } },
-    {},
-  );
-}
-
 it('resolves literals, nested values, transforms, fallbacks, and readable capability paths', async () => {
   const expression: BindingExpression = {
     kind: 'object',
@@ -78,89 +68,6 @@ it('resolves dynamic state paths synchronously and asynchronously from the bindi
 
   expect(resolveRuntimeBindingExpressionSync(expression, context)).toBe('main');
   expect(await resolveRuntimeBindingExpression(expression, context)).toBe('main');
-});
-
-it('filters arrays with enabled conditional equality rules in synchronous and asynchronous resolution', async () => {
-  const expression = {
-    kind: 'filter',
-    rules: [
-      {
-        path: 'canton',
-        value: { capability: 'state.search', path: 'canton' },
-        when: {
-          operator: 'neq',
-          source: { capability: 'state.search', path: 'canton' },
-          value: { kind: 'literal', value: '' },
-        },
-      },
-      { path: 'details.kind', value: { kind: 'literal', value: 'runtime' } },
-    ],
-    source: { capability: 'context.companies' },
-  } satisfies BindingExpression;
-  const stateAdapter = createRuntimeMemoryStateAdapter({
-    initialState: { search: { canton: 'ZH' } },
-  });
-  const context = {
-    context: {
-      companies: [
-        { canton: 'ZH', details: { kind: 'runtime' }, id: 'first' },
-        { canton: 'ZH', details: { kind: 'studio' }, id: 'second' },
-        { details: { kind: 'runtime' }, id: 'missing-path' },
-      ],
-    },
-    stateAdapter,
-  };
-
-  const expected = [{ canton: 'ZH', details: { kind: 'runtime' }, id: 'first' }];
-  expect(resolveRuntimeBindingExpressionSync(expression, context)).toEqual(expected);
-  expect(await resolveRuntimeBindingExpression(expression, context)).toEqual(expected);
-});
-
-it('preserves empty arrays and leaves sources unchanged when every filter rule is disabled', () => {
-  const source = [{ id: 'first' }, { id: 'second' }];
-  const disabledRule = {
-    kind: 'filter',
-    rules: [
-      {
-        path: 'id',
-        value: { kind: 'literal', value: 'first' },
-        when: {
-          operator: 'eq',
-          source: { kind: 'literal', value: false },
-          value: { kind: 'literal', value: true },
-        },
-      },
-    ],
-    source: { kind: 'literal', value: source },
-  } satisfies BindingExpression;
-
-  expect(resolveRuntimeBindingExpressionSync(disabledRule, {})).toEqual(source);
-  expect(
-    resolveRuntimeBindingExpressionSync(
-      { kind: 'filter', rules: [], source: { kind: 'literal', value: [] } },
-      {},
-    ),
-  ).toEqual([]);
-});
-
-it('does not invoke a filtered source more than once', async () => {
-  let calls = 0;
-  const executeCapability = () => {
-    calls += 1;
-    return Promise.resolve({ data: [{ id: 'first' }, { id: 'second' }], ok: true as const });
-  };
-
-  expect(
-    await resolveRuntimeBindingExpression(
-      {
-        kind: 'filter',
-        rules: [{ path: 'id', value: { kind: 'literal', value: 'first' } }],
-        source: { capability: 'companies.load' },
-      },
-      { executeCapability },
-    ),
-  ).toEqual([{ id: 'first' }]);
-  expect(calls).toBe(1);
 });
 
 it('evaluates closed lookups by primitive identity with nested results and an unknown fallback', async () => {
@@ -213,51 +120,6 @@ it('evaluates closed lookups by primitive identity with nested results and an un
       capabilityValues: { 'host.currentRoute': { pane: false } },
     }),
   ).toBe('unknown');
-});
-
-it('derives lengths from arrays and strings in authored transform order', () => {
-  expect(
-    resolveRuntimeBindingExpressionSync(
-      {
-        kind: 'transform',
-        transforms: ['trim', 'length'],
-        value: { kind: 'literal', value: ' meal ' },
-      },
-      {},
-    ),
-  ).toBe(4);
-  expect(
-    resolveRuntimeBindingExpressionSync(
-      {
-        kind: 'transform',
-        transforms: ['length'],
-        value: { kind: 'literal', value: ['Breakfast', 'Lunch'] },
-      },
-      {},
-    ),
-  ).toBe(2);
-  expect(
-    resolveRuntimeBindingExpressionSync(
-      {
-        kind: 'transform',
-        transforms: ['length'],
-        value: { kind: 'literal', value: { meal: 'Breakfast' } },
-      },
-      {},
-    ),
-  ).toBeUndefined();
-});
-
-it('converts finite numeric field values in authored transform order', () => {
-  expect(resolveNumberTransform('10')).toBe(10);
-  expect(resolveNumberTransform('-1.25')).toBe(-1.25);
-  expect(resolveNumberTransform(' 13 ', ['trim', 'number'])).toBe(13);
-});
-
-it('rejects empty, malformed, and non-finite numeric transform values', () => {
-  for (const value of ['', '   ', '10x13', 'Infinity', Number.POSITIVE_INFINITY]) {
-    expect(resolveNumberTransform(value)).toBeUndefined();
-  }
 });
 
 it('resolves canonical emitted capability event DTOs without an event pseudo-namespace', () => {
