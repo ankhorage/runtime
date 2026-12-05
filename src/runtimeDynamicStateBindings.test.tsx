@@ -24,7 +24,10 @@ const ValueProbe = ({ value }: { readonly value?: unknown }): React.ReactElement
 const ListProbe = ({ children }: { readonly children?: React.ReactNode }): React.ReactElement => (
   <output>{children}</output>
 );
-const registry: ComponentRegistry = { ListProbe, ValueProbe };
+const FilterProbe = ({ value }: { readonly value?: unknown }): React.ReactElement => (
+  <output>{JSON.stringify(value)}</output>
+);
+const registry: ComponentRegistry = { FilterProbe, ListProbe, ValueProbe };
 const node = {
   children: [{ id: 'branch', type: 'ValueProbe' }],
   id: 'repositories',
@@ -126,6 +129,17 @@ it('recalculates a dynamic subscription when its context object retains identity
   expect(readBranch(renderer)).toEqual(['release']);
 });
 
+it('reactively recalculates filtered values when an enabled rule changes', () => {
+  const stateAdapter = createRuntimeMemoryStateAdapter({
+    initialState: { search: { canton: 'ZH' } },
+  });
+  const renderer = mountFilteredCompanies(stateAdapter);
+
+  expect(readFilteredCompanies(renderer)).toEqual(['[{"canton":"ZH","id":"first"}]']);
+  act(() => expect(stateAdapter.set('search.canton', 'BE')).toEqual({ ok: true }));
+  expect(readFilteredCompanies(renderer)).toEqual(['[{"canton":"BE","id":"second"}]']);
+});
+
 function mountRepositoryRows(
   stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>,
   keys: readonly string[],
@@ -183,4 +197,50 @@ function readBranches(renderer: ReturnType<typeof create>): readonly unknown[][]
     .findAllByType('output')
     .slice(1)
     .map((output) => output.children);
+}
+
+function mountFilteredCompanies(
+  stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>,
+): ReturnType<typeof create> {
+  let renderer: ReturnType<typeof create> | undefined;
+  act(() => {
+    renderer = create(
+      <RuntimeRenderer
+        bindingContext={{
+          companies: [
+            { canton: 'ZH', id: 'first' },
+            { canton: 'BE', id: 'second' },
+          ],
+        }}
+        dataBindings={{
+          filteredCompanies: {
+            componentId: 'filteredCompanies',
+            props: {
+              value: {
+                value: {
+                  kind: 'filter',
+                  rules: [
+                    {
+                      path: 'canton',
+                      value: { capability: 'state.search', path: 'canton' },
+                    },
+                  ],
+                  source: { capability: 'context.companies' },
+                },
+              },
+            },
+          },
+        }}
+        node={{ id: 'filteredCompanies', type: 'FilterProbe' }}
+        registry={registry}
+        stateAdapter={stateAdapter}
+      />,
+    );
+  });
+  if (renderer === undefined) throw new Error('Expected mounted RuntimeRenderer.');
+  return renderer;
+}
+
+function readFilteredCompanies(renderer: ReturnType<typeof create>): readonly unknown[] {
+  return renderer.root.findByType('output').children;
 }
