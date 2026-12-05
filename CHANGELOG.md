@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 5.9.0
+
+### Minor Changes
+
+- 779140b: Evaluate portable conditional array-filter binding expressions in runtime resolution.
+
 ## 5.8.7
 
 ### Patch Changes

@@ -85,6 +85,13 @@ graph TD
   module_src_runtimeBindings_contracts26_test_ts --> module_src_runtimeRepeat_ts
   module_src_runtimeBindings_contracts26_test_ts --> module_src_runtimeScreenLoaders_ts
   module_src_runtimeBindings_contracts26_test_ts --> module_src_runtimeStateAdapter_ts
+  module_src_runtimeBindings_filter_test_ts["src/runtimeBindings.filter.test.ts"]
+  package__ankhorage_runtime -.-> module_src_runtimeBindings_filter_test_ts
+  module_src_runtimeBindings_filter_test_ts --> module_src_runtimeBindings_ts
+  module_src_runtimeBindings_filter_test_ts --> module_src_runtimeStateAdapter_ts
+  module_src_runtimeBindings_transforms_test_ts["src/runtimeBindings.transforms.test.ts"]
+  package__ankhorage_runtime -.-> module_src_runtimeBindings_transforms_test_ts
+  module_src_runtimeBindings_transforms_test_ts --> module_src_runtimeBindings_ts
   module_src_runtimeBindings_ts["src/runtimeBindings.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeBindings_ts
   module_src_runtimeCapabilityExecutor_test_ts["src/runtimeCapabilityExecutor.test.ts"]
