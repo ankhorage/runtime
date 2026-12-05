@@ -6,7 +6,7 @@
       "name": "@ankhorage/runtime",
       "dependencies": {
         "@ankhorage/capability": "^0.2.3",
-        "@ankhorage/contracts": "^28.3.0",
+        "@ankhorage/contracts": "^28.4.0",
         "@ankhorage/data-sources": "^2.4.0",
         "@ankhorage/flow": "^0.12.0",
         "@ankhorage/utility": "^1.11.0",
