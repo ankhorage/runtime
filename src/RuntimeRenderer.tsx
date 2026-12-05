@@ -382,26 +382,35 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
             });
 
             return (
-              <RuntimeRenderer
+              <RuntimeRendererConfigProvider
                 key={`${child.id}:${String(repeatKey)}`}
-                node={child}
-                registry={effectiveRegistry}
-                bindingContext={createRuntimeRepeatBindingContext({
-                  baseContext: effectiveConfig.bindingContext,
-                  item,
-                  itemAlias,
-                })}
-              />
+                replace
+                value={effectiveConfig}
+              >
+                <RuntimeRenderer
+                  node={child}
+                  registry={effectiveRegistry}
+                  bindingContext={createRuntimeRepeatBindingContext({
+                    baseContext: effectiveConfig.bindingContext,
+                    item,
+                    itemAlias,
+                  })}
+                />
+              </RuntimeRendererConfigProvider>
             );
           }),
         )
       : shouldRenderRepeatEmptyState
         ? node.repeat.empty?.map((child) => (
-            <RuntimeRenderer key={child.id} node={child} registry={effectiveRegistry} />
+            <RuntimeRendererConfigProvider key={child.id} replace value={effectiveConfig}>
+              <RuntimeRenderer node={child} registry={effectiveRegistry} />
+            </RuntimeRendererConfigProvider>
           ))
         : undefined
     : node.children?.map((child) => (
-        <RuntimeRenderer key={child.id} node={child} registry={effectiveRegistry} />
+        <RuntimeRendererConfigProvider key={child.id} replace value={effectiveConfig}>
+          <RuntimeRenderer node={child} registry={effectiveRegistry} />
+        </RuntimeRendererConfigProvider>
       ));
 
   const propsWithEvents = wrapRuntimeEventProps({
