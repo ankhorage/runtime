@@ -252,6 +252,7 @@ export async function executeRuntimeBindingInvocation(
   invocation.capability === 'state.delete'
     ? resolveStateMutationBindingInputMap(invocation.input, context, diagnostics)
     : resolveBindingInputMap(invocation.input, context, diagnostics));
+  if (args.signal?.aborted) return undefined;
   const result = await context.executeCapability({
     capability: invocation.capability,
     input,
@@ -259,7 +260,7 @@ export async function executeRuntimeBindingInvocation(
   });
   diagnostics.push(...(result.diagnostics ?? []));
 
-  if (result.ok && invocation.result !== undefined) {
+  if (!args.signal?.aborted && result.ok && invocation.result !== undefined) {
     context.writeResultSlot?.(invocation.result, result.data);
   }
 

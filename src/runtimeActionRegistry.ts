@@ -103,28 +103,29 @@ export async function dispatchRuntimeComponentEvent(
 
   for (const [bindingIndex, binding] of bindings.entries()) {
     if (binding.target.schedule !== undefined && args.invocationSchedulingContext !== undefined) {
-      await args.invocationSchedulingContext.scheduleAsync({
-        delayMs: binding.target.schedule.delayMs,
-        identity: `${args.node.id}:${eventName}:${bindingIndex}`,
-        runAsync: async (signal) => {
-          await dispatchRuntimeComponentEvent({
-            ...args,
-            dataBindings: {
-              [args.node.id]: {
-                ...(args.dataBindings?.[args.node.id] ?? { componentId: args.node.id }),
-                events: {
-                  [eventName]: bindings.slice(bindingIndex).map(({ target, when }) => ({
-                    target: { ...target, schedule: undefined },
-                    when,
-                  })),
+      diagnostics.push(
+        ...(await args.invocationSchedulingContext.scheduleAsync({
+          delayMs: binding.target.schedule.delayMs,
+          identity: `${args.node.id}:${eventName}:${bindingIndex}`,
+          runAsync: async (signal) =>
+            dispatchRuntimeComponentEvent({
+              ...args,
+              dataBindings: {
+                [args.node.id]: {
+                  ...(args.dataBindings?.[args.node.id] ?? { componentId: args.node.id }),
+                  events: {
+                    [eventName]: bindings.slice(bindingIndex).map(({ target, when }) => ({
+                      target: { ...target, schedule: undefined },
+                      when,
+                    })),
+                  },
                 },
               },
-            },
-            invocationSchedulingContext: undefined,
-            signal,
-          });
-        },
-      });
+              invocationSchedulingContext: undefined,
+              signal,
+            }),
+        })),
+      );
       return diagnostics;
     }
     const context = {
@@ -157,6 +158,7 @@ export async function dispatchRuntimeComponentEvent(
         { event: args.event, node: args.node, signal: args.signal },
         diagnostics,
       );
+      if (args.signal?.aborted) break;
       if (lifecycle !== undefined && result?.ok) args.eventOperationLifecycle?.succeed(lifecycle);
       else if (lifecycle !== undefined)
         args.eventOperationLifecycle?.fail(

@@ -1,3 +1,4 @@
+import type { DataSourceDiagnostic } from '@ankhorage/contracts';
 import { createDebouncedTask, createLatestAsyncCoordinator } from '@ankhorage/utility/scheduling';
 
 export interface RuntimeInvocationSchedulingContext {
@@ -5,13 +6,13 @@ export interface RuntimeInvocationSchedulingContext {
   scheduleAsync(args: {
     readonly delayMs: number;
     readonly identity: string;
-    readonly runAsync: (signal: AbortSignal) => Promise<void>;
-  }): Promise<void>;
+    readonly runAsync: (signal: AbortSignal) => Promise<readonly DataSourceDiagnostic[]>;
+  }): Promise<readonly DataSourceDiagnostic[]>;
 }
 
 interface ScheduledInvocation {
-  readonly complete: () => void;
-  readonly runAsync: (signal: AbortSignal) => Promise<void>;
+  readonly complete: (diagnostics: readonly DataSourceDiagnostic[]) => void;
+  readonly runAsync: (signal: AbortSignal) => Promise<readonly DataSourceDiagnostic[]>;
 }
 
 interface ScheduledInvocationEntry {
@@ -30,7 +31,7 @@ export function createRuntimeInvocationSchedulingContext(): RuntimeInvocationSch
     entry.latestAsyncCoordinator.invalidate();
     entry.abortController?.abort();
     entry.abortController = undefined;
-    entry.current?.complete();
+    entry.current?.complete([]);
     entry.current = undefined;
   };
 
@@ -46,7 +47,7 @@ export function createRuntimeInvocationSchedulingContext(): RuntimeInvocationSch
         entry.abortController = abortController;
         void latestAsyncCoordinator
           .run({ load: () => invocation.runAsync(abortController.signal) })
-          .then(() => invocation.complete());
+          .then((result) => invocation.complete(result.applied ? result.value : []));
       },
       { cancel: clearTimeout, schedule: setTimeout },
       delayMs,
@@ -63,7 +64,7 @@ export function createRuntimeInvocationSchedulingContext(): RuntimeInvocationSch
       const entry = entries.get(identity) ?? createEntry(delayMs);
       entries.set(identity, entry);
       cancel(entry);
-      return new Promise<void>((complete) => {
+      return new Promise<readonly DataSourceDiagnostic[]>((complete) => {
         entry.current = { complete, runAsync };
         entry.debouncedTask.request();
       });
