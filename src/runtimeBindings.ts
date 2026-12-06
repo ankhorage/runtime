@@ -25,6 +25,7 @@ export interface RuntimeCapabilityExecutionArgs {
   readonly input?: BindingValue;
   readonly node?: UiNode;
   readonly event?: ComponentEventDto<string, object>;
+  readonly signal?: AbortSignal;
 }
 
 export type RuntimeCapabilityExecutionResult =
@@ -239,7 +240,7 @@ export function resolveBindingInputMapSync(
 export async function executeRuntimeBindingInvocation(
   invocation: BindingInvocation,
   context: RuntimeBindingResolutionContext,
-  args: Pick<RuntimeCapabilityExecutionArgs, 'event' | 'node'> = {},
+  args: Pick<RuntimeCapabilityExecutionArgs, 'event' | 'node' | 'signal'> = {},
   diagnostics: DataSourceDiagnostic[] = [],
 ): Promise<RuntimeCapabilityExecutionResult | undefined> {
   if (context.executeCapability === undefined) {
@@ -251,6 +252,7 @@ export async function executeRuntimeBindingInvocation(
   invocation.capability === 'state.delete'
     ? resolveStateMutationBindingInputMap(invocation.input, context, diagnostics)
     : resolveBindingInputMap(invocation.input, context, diagnostics));
+  if (args.signal?.aborted) return undefined;
   const result = await context.executeCapability({
     capability: invocation.capability,
     input,
@@ -258,7 +260,7 @@ export async function executeRuntimeBindingInvocation(
   });
   diagnostics.push(...(result.diagnostics ?? []));
 
-  if (result.ok && invocation.result !== undefined) {
+  if (!args.signal?.aborted && result.ok && invocation.result !== undefined) {
     context.writeResultSlot?.(invocation.result, result.data);
   }
 
