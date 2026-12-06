@@ -2,6 +2,7 @@ import type { DataSourceDiagnostic } from '@ankhorage/contracts';
 import { createDebouncedTask, createLatestAsyncCoordinator } from '@ankhorage/utility/scheduling';
 
 export interface RuntimeInvocationSchedulingContext {
+  cancel(identity: string): void;
   dispose(): void;
   scheduleAsync(args: {
     readonly delayMs: number;
@@ -56,6 +57,10 @@ export function createRuntimeInvocationSchedulingContext(): RuntimeInvocationSch
   };
 
   return {
+    cancel(identity) {
+      const entry = entries.get(identity);
+      if (entry !== undefined) cancel(entry);
+    },
     dispose() {
       for (const entry of entries.values()) cancel(entry);
       entries.clear();

@@ -101,6 +101,14 @@ export async function dispatchRuntimeComponentEvent(
   const diagnostics: DataSourceDiagnostic[] = [];
   const resultSlots: Record<string, BindingValue | undefined> = { ...(args.resultSlots ?? {}) };
 
+  if (args.invocationSchedulingContext !== undefined) {
+    for (const [bindingIndex, binding] of bindings.entries()) {
+      if (binding.target.schedule !== undefined) {
+        args.invocationSchedulingContext.cancel(`${args.node.id}:${eventName}:${bindingIndex}`);
+      }
+    }
+  }
+
   for (const [bindingIndex, binding] of bindings.entries()) {
     if (binding.target.schedule !== undefined && args.invocationSchedulingContext !== undefined) {
       diagnostics.push(
@@ -110,6 +118,7 @@ export async function dispatchRuntimeComponentEvent(
           runAsync: async (signal) =>
             dispatchRuntimeComponentEvent({
               ...args,
+              resultSlots,
               dataBindings: {
                 [args.node.id]: {
                   ...(args.dataBindings?.[args.node.id] ?? { componentId: args.node.id }),
@@ -151,6 +160,15 @@ export async function dispatchRuntimeComponentEvent(
     });
     if (args.eventOperationLifecycle !== undefined && lifecycle === undefined) break;
 
+    const cancelLifecycle = () => {
+      if (lifecycle !== undefined) args.eventOperationLifecycle?.cancel(lifecycle);
+    };
+    if (args.signal?.aborted) {
+      cancelLifecycle();
+      break;
+    }
+    args.signal?.addEventListener('abort', cancelLifecycle, { once: true });
+
     try {
       const result = await executeRuntimeBindingInvocation(
         binding.target,
@@ -158,7 +176,10 @@ export async function dispatchRuntimeComponentEvent(
         { event: args.event, node: args.node, signal: args.signal },
         diagnostics,
       );
-      if (args.signal?.aborted) break;
+      if (args.signal?.aborted) {
+        cancelLifecycle();
+        break;
+      }
       if (lifecycle !== undefined && result?.ok) args.eventOperationLifecycle?.succeed(lifecycle);
       else if (lifecycle !== undefined)
         args.eventOperationLifecycle?.fail(
@@ -166,6 +187,10 @@ export async function dispatchRuntimeComponentEvent(
           resolveRuntimeEventOperationErrorMessage(diagnostics),
         );
     } catch {
+      if (args.signal?.aborted) {
+        cancelLifecycle();
+        break;
+      }
       diagnostics.push({
         code: 'adapter-error',
         message: `Capability '${binding.target.capability}' could not be completed. Please try again.`,
@@ -177,6 +202,8 @@ export async function dispatchRuntimeComponentEvent(
           resolveRuntimeEventOperationErrorMessage(diagnostics),
         );
       break;
+    } finally {
+      args.signal?.removeEventListener('abort', cancelLifecycle);
     }
   }
 

@@ -21,6 +21,7 @@ export interface RuntimeEventOperationLifecycle {
     readonly nodeId: string;
     readonly capability: Capability['id'];
   }): RuntimeEventOperationInvocation | undefined;
+  cancel(invocation: RuntimeEventOperationInvocation): void;
   succeed(invocation: RuntimeEventOperationInvocation): void;
   fail(invocation: RuntimeEventOperationInvocation, message: string): void;
 }
@@ -73,6 +74,14 @@ export function createRuntimeEventOperationLifecycle(
       onStateChange({ status: 'loading', loading: true, errorMessage: '', nodeId, capability });
 
       return { id: activeInvocationId };
+    },
+    cancel(invocation) {
+      if (activeInvocationId !== invocation.id) return;
+
+      activeInvocationId = undefined;
+      activeCapability = undefined;
+      activeNodeId = undefined;
+      onStateChange(IDLE_RUNTIME_EVENT_OPERATION_STATE);
     },
     succeed(invocation) {
       finish(invocation, 'success', '');
