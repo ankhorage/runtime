@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 5.10.0
+
+### Minor Changes
+
+- e2252c0: Support declarative trailing-edge scheduling for binding invocations.
+
 ## 5.9.3
 
 ### Patch Changes

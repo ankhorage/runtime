@@ -42,7 +42,7 @@ Export paths: `src/index.ts`
 
 ## RuntimeRenderer
 
-Source: `src/RuntimeRenderer.tsx:76:1`
+Source: `src/RuntimeRenderer.tsx:77:1`
 
 Export paths: `src/index.ts`
 

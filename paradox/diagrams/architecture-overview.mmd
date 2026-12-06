@@ -60,11 +60,13 @@ graph TD
   package__ankhorage_runtime -.-> module_src_runtimeActionRegistry_test_ts
   module_src_runtimeActionRegistry_test_ts --> module_src_runtimeActionRegistry_ts
   module_src_runtimeActionRegistry_test_ts --> module_src_runtimeCapabilityExecutor_ts
+  module_src_runtimeActionRegistry_test_ts --> module_src_runtimeInvocationScheduling_ts
   module_src_runtimeActionRegistry_test_ts --> module_src_runtimeStateAdapter_ts
   module_src_runtimeActionRegistry_ts["src/runtimeActionRegistry.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeActionRegistry_ts
   module_src_runtimeActionRegistry_ts --> module_src_runtimeBindings_ts
   module_src_runtimeActionRegistry_ts --> module_src_runtimeEventOperationLifecycle_ts
+  module_src_runtimeActionRegistry_ts --> module_src_runtimeInvocationScheduling_ts
   module_src_runtimeApiCapabilities_test_ts["src/runtimeApiCapabilities.test.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeApiCapabilities_test_ts
   module_src_runtimeApiCapabilities_test_ts --> module_src_runtimeApiCapabilities_ts
@@ -134,6 +136,23 @@ graph TD
   package__ankhorage_runtime -.-> module_src_runtimeImageMedia_test_ts
   module_src_runtimeImageMedia_test_ts --> module_src_runtimeMedia_ts
   module_src_runtimeImageMedia_test_ts --> module_src_runtimeNodeProps_ts
+  module_src_runtimeInvocationScheduling_test_ts["src/runtimeInvocationScheduling.test.ts"]
+  package__ankhorage_runtime -.-> module_src_runtimeInvocationScheduling_test_ts
+  module_src_runtimeInvocationScheduling_test_ts --> module_src_runtimeActionRegistry_ts
+  module_src_runtimeInvocationScheduling_test_ts --> module_src_runtimeCapabilityExecutor_ts
+  module_src_runtimeInvocationScheduling_test_ts --> module_src_runtimeEventExecution_ts
+  module_src_runtimeInvocationScheduling_test_ts --> module_src_runtimeInvocationScheduling_ts
+  module_src_runtimeInvocationScheduling_test_ts --> module_src_runtimeStateAdapter_ts
+  module_src_runtimeInvocationScheduling_ts["src/runtimeInvocationScheduling.ts"]
+  package__ankhorage_runtime -.-> module_src_runtimeInvocationScheduling_ts
+  module_src_runtimeInvocationSchedulingOwner_test_ts["src/runtimeInvocationSchedulingOwner.test.ts"]
+  package__ankhorage_runtime -.-> module_src_runtimeInvocationSchedulingOwner_test_ts
+  module_src_runtimeInvocationSchedulingOwner_test_ts --> module_src_runtimeActionRegistry_ts
+  module_src_runtimeInvocationSchedulingOwner_test_ts --> module_src_runtimeCapabilityExecutor_ts
+  module_src_runtimeInvocationSchedulingOwner_test_ts --> module_src_runtimeEventExecution_ts
+  module_src_runtimeInvocationSchedulingOwner_test_ts --> module_src_runtimeEventOperationLifecycle_ts
+  module_src_runtimeInvocationSchedulingOwner_test_ts --> module_src_runtimeInvocationScheduling_ts
+  module_src_runtimeInvocationSchedulingOwner_test_ts --> module_src_runtimeStateAdapter_ts
   module_src_runtimeManifest_ts["src/runtimeManifest.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeManifest_ts
   module_src_runtimeMedia_test_ts["src/runtimeMedia.test.ts"]
@@ -170,6 +189,7 @@ graph TD
   module_src_RuntimeRenderer_tsx --> module_src_runtimeBindings_ts
   module_src_RuntimeRenderer_tsx --> module_src_runtimeEventExecution_ts
   module_src_RuntimeRenderer_tsx --> module_src_runtimeEventOperationLifecycle_ts
+  module_src_RuntimeRenderer_tsx --> module_src_runtimeInvocationScheduling_ts
   module_src_RuntimeRenderer_tsx --> module_src_runtimeMedia_ts
   module_src_RuntimeRenderer_tsx --> module_src_runtimeMediaCache_tsx
   module_src_RuntimeRenderer_tsx --> module_src_runtimeNodeProps_ts

@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:269:1`
+Source: `src/runtimeBindings.ts:271:1`
 
 Applies a dotted path to a serializable binding value.
 
@@ -97,7 +97,7 @@ Source: `src/RuntimeRendererConfig.tsx:76:1`
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:187:1`
+Source: `src/runtimeActionRegistry.ts:244:1`
 
 Maps a platform callback invocation to the portable component event representation.
 
@@ -137,7 +137,7 @@ Constructs a pending state for capability-backed screen loaders.
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:71:1`
+Source: `src/runtimeActionRegistry.ts:74:1`
 
 Creates a registry that dispatches every authored event through one capability executor.
 
@@ -179,7 +179,7 @@ Creates the renderer configuration that connects a host authoring overlay withou
 
 Kind: `function`
 Module: `src/runtimeEventOperationLifecycle.ts`
-Source: `src/runtimeEventOperationLifecycle.ts:93:1`
+Source: `src/runtimeEventOperationLifecycle.ts:102:1`
 
 ### Signatures
 
@@ -192,7 +192,7 @@ Source: `src/runtimeEventOperationLifecycle.ts:93:1`
 
 Kind: `function`
 Module: `src/runtimeEventOperationLifecycle.ts`
-Source: `src/runtimeEventOperationLifecycle.ts:40:1`
+Source: `src/runtimeEventOperationLifecycle.ts:41:1`
 
 ### Signatures
 
@@ -243,7 +243,7 @@ Tracks one active screen-loader request per effective dependency key.
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:90:1`
+Source: `src/runtimeActionRegistry.ts:93:1`
 
 Executes every matching event invocation through the canonical capability path.
 
@@ -269,14 +269,14 @@ Source: `src/runtimeEventExecution.ts:13:1`
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:239:1`
+Source: `src/runtimeBindings.ts:240:1`
 
 Invokes one capability and records its structured result under its declared local slot.
 
 ### Signatures
 
-- `(invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick<RuntimeCapabilityExecutionArgs, "event" | "node">, diagnostics?: DataSourceDiagnostic[]) => Promise<RuntimeCapabilityExecutionResult | undefined>`
-  - args: `Pick<RuntimeCapabilityExecutionArgs, "event" | "node">` (optional)
+- `(invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick<RuntimeCapabilityExecutionArgs, "event" | "node" | "signal">, diagnostics?: DataSourceDiagnostic[]) => Promise<RuntimeCapabilityExecutionResult | undefined>`
+  - args: `Pick<RuntimeCapabilityExecutionArgs, "event" | "node" | "signal">` (optional)
   - context: `RuntimeBindingResolutionContext`
   - diagnostics: `DataSourceDiagnostic[]` (optional)
   - invocation: `BindingInvocation`
@@ -300,7 +300,7 @@ Executes screen loaders through the same invocation and result-slot machinery as
 
 Kind: `value`
 Module: `src/runtimeEventOperationLifecycle.ts`
-Source: `src/runtimeEventOperationLifecycle.ts:28:14`
+Source: `src/runtimeEventOperationLifecycle.ts:29:14`
 
 ## isRuntimeContextCapabilityOutputPath
 
@@ -353,7 +353,7 @@ Source: `src/RuntimeRendererConfig.tsx:109:1`
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:219:1`
+Source: `src/runtimeBindings.ts:220:1`
 
 Resolves an invocation input map recursively.
 
@@ -369,7 +369,7 @@ Resolves an invocation input map recursively.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:230:1`
+Source: `src/runtimeBindings.ts:231:1`
 
 Resolves an invocation input map without executing a capability.
 
@@ -385,7 +385,7 @@ Resolves an invocation input map without executing a capability.
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:201:1`
+Source: `src/runtimeActionRegistry.ts:258:1`
 
 Resolves an authored expression-shaped payload for imperative consumers.
 
@@ -400,7 +400,7 @@ Resolves an authored expression-shaped payload for imperative consumers.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:92:1`
+Source: `src/runtimeBindings.ts:93:1`
 
 Resolves one recursive Contracts expression, executing a capability only when needed.
 
@@ -416,7 +416,7 @@ Resolves one recursive Contracts expression, executing a capability only when ne
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:132:1`
+Source: `src/runtimeBindings.ts:133:1`
 
 Resolves one expression without side effects for synchronous rendering.
 
@@ -432,7 +432,7 @@ Resolves one expression without side effects for synchronous rendering.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:78:1`
+Source: `src/runtimeBindings.ts:79:1`
 
 Resolves property bindings using only already materialized capability values.
 
@@ -446,7 +446,7 @@ Resolves property bindings using only already materialized capability values.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:64:1`
+Source: `src/runtimeBindings.ts:65:1`
 
 Resolves every property binding through the canonical expression boundary.
 
@@ -460,7 +460,7 @@ Resolves every property binding through the canonical expression boundary.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:171:1`
+Source: `src/runtimeBindings.ts:172:1`
 
 Resolves a property binding expression.
 
@@ -476,7 +476,7 @@ Resolves a property binding expression.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:180:1`
+Source: `src/runtimeBindings.ts:181:1`
 
 Resolves a property binding expression without executing a capability.
 
@@ -506,7 +506,7 @@ Materializes a Runtime-owned context capability for the active renderer scope.
 
 Kind: `function`
 Module: `src/runtimeEventOperationLifecycle.ts`
-Source: `src/runtimeEventOperationLifecycle.ts:109:1`
+Source: `src/runtimeEventOperationLifecycle.ts:118:1`
 
 Returns the credential-safe error copy exposed through the public renderer context.
 
@@ -549,7 +549,7 @@ Source: `src/runtimeManifest.ts:17:1`
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:34:1`
+Source: `src/runtimeActionRegistry.ts:35:1`
 
 ### Members
 
@@ -561,7 +561,7 @@ Source: `src/runtimeActionRegistry.ts:34:1`
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:44:1`
+Source: `src/runtimeActionRegistry.ts:45:1`
 
 ### Members
 
@@ -576,7 +576,7 @@ Source: `src/runtimeActionRegistry.ts:44:1`
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:38:1`
+Source: `src/runtimeActionRegistry.ts:39:1`
 
 ### Members
 
@@ -735,7 +735,7 @@ Source: `src/runtimeManifest.ts:24:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:53:1`
+Source: `src/runtimeBindings.ts:54:1`
 
 ### Members
 
@@ -756,7 +756,7 @@ Source: `src/runtimeBindings.ts:53:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:42:1`
+Source: `src/runtimeBindings.ts:43:1`
 
 ### Members
 
@@ -775,7 +775,7 @@ Source: `src/runtimeBindings.ts:42:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:58:1`
+Source: `src/runtimeBindings.ts:59:1`
 
 ### Members
 
@@ -810,18 +810,19 @@ Source: `src/runtimeBindings.ts:23:1`
 | event | property | `ComponentEventDto<string, object> \| undefined` | no |  |
 | input | property | `import("@ankhorage/contracts").SerializableValue \| undefined` | no |  |
 | node | property | `UiNode \| undefined` | no |  |
+| signal | property | `AbortSignal \| undefined` | no |  |
 
 ## RuntimeCapabilityExecutionResult
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:30:1`
+Source: `src/runtimeBindings.ts:31:1`
 
 ## RuntimeCapabilityExecutor
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:38:1`
+Source: `src/runtimeBindings.ts:39:1`
 
 ## RuntimeCapabilityExecutorComposition
 
@@ -842,7 +843,7 @@ Source: `src/runtimeCapabilityExecutor.ts:12:1`
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:48:1`
+Source: `src/runtimeActionRegistry.ts:49:1`
 
 ### Members
 
@@ -854,8 +855,10 @@ Source: `src/runtimeActionRegistry.ts:48:1`
 | eventName | property | `string \| undefined` | no |  |
 | eventOperationLifecycle | property | `RuntimeEventOperationLifecycle \| undefined` | no |  |
 | executeCapability | property | `RuntimeCapabilityExecutor \| undefined` | no |  |
+| invocationSchedulingContext | property | `RuntimeInvocationSchedulingContext \| undefined` | no |  |
 | node | property | `UiNode` | yes |  |
 | resultSlots | property | `Readonly<Record<string, import("@ankhorage/contracts").SerializableValue \| undefined>> \| undefined` | no |  |
+| signal | property | `AbortSignal \| undefined` | no |  |
 | state | property | `Record<string, unknown> \| undefined` | no |  |
 | stateAdapter | property | `import("@ankhorage/contracts").StateAdapter \| undefined` | no |  |
 | writeResultSlot | property | `RuntimeBindingResultWriter \| undefined` | no |  |
@@ -890,7 +893,7 @@ Source: `src/runtimeManifest.ts:5:1`
 
 Kind: `unknown`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:29:1`
+Source: `src/runtimeActionRegistry.ts:30:1`
 
 ## RuntimeEventDiagnosticsReporter
 
@@ -927,6 +930,7 @@ Source: `src/runtimeEventOperationLifecycle.ts:19:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| cancel | method | `(invocation: RuntimeEventOperationInvocation) => void` | yes |  |
 | fail | method | `(invocation: RuntimeEventOperationInvocation, message: string) => void` | yes |  |
 | start | method | `(args: { readonly nodeId: string; readonly capability: Capability["id"]; }) => RuntimeEventOperationInvocation \| undefined` | yes |  |
 | succeed | method | `(invocation: RuntimeEventOperationInvocation) => void` | yes |  |
@@ -957,7 +961,7 @@ Source: `src/runtimeEventOperationLifecycle.ts:5:1`
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:59:1`
+Source: `src/runtimeActionRegistry.ts:62:1`
 
 ### Members
 
@@ -1083,7 +1087,7 @@ Source: `node_modules/@ankhorage/contracts/dist/runtimeCallbacks.d.ts:6:1`
 
 Kind: `function`
 Module: `src/RuntimeRenderer.tsx`
-Source: `src/RuntimeRenderer.tsx:76:1`
+Source: `src/RuntimeRenderer.tsx:77:1`
 
 ### Signatures
 
@@ -1142,7 +1146,7 @@ Source: `src/RuntimeRendererConfig.tsx:157:1`
 
 Kind: `type`
 Module: `src/RuntimeRenderer.tsx`
-Source: `src/RuntimeRenderer.tsx:56:1`
+Source: `src/RuntimeRenderer.tsx:57:1`
 
 ### Members
 
@@ -1348,7 +1352,7 @@ Runs screen capability invocations when their serialized request input changes.
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:157:1`
+Source: `src/runtimeActionRegistry.ts:214:1`
 
 Wraps component callbacks so manifest event bindings retain the original callback behavior.
 

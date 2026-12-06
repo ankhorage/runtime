@@ -10,7 +10,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 269,
+      "line": 271,
       "column": 1
     },
     "exportPaths": [
@@ -293,7 +293,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 187,
+      "line": 244,
       "column": 1
     },
     "exportPaths": [
@@ -403,7 +403,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 71,
+      "line": 74,
       "column": 1
     },
     "exportPaths": [
@@ -520,7 +520,7 @@
     "modulePath": "src/runtimeEventOperationLifecycle.ts",
     "sourceLocation": {
       "filePath": "src/runtimeEventOperationLifecycle.ts",
-      "line": 93,
+      "line": 102,
       "column": 1
     },
     "exportPaths": [
@@ -564,7 +564,7 @@
     "modulePath": "src/runtimeEventOperationLifecycle.ts",
     "sourceLocation": {
       "filePath": "src/runtimeEventOperationLifecycle.ts",
-      "line": 40,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -709,7 +709,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 90,
+      "line": 93,
       "column": 1
     },
     "exportPaths": [
@@ -786,7 +786,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 239,
+      "line": 240,
       "column": 1
     },
     "exportPaths": [
@@ -799,11 +799,11 @@
     ],
     "signatures": [
       {
-        "label": "(invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick<RuntimeCapabilityExecutionArgs, \"event\" | \"node\">, diagnostics?: DataSourceDiagnostic[]) => Promise<RuntimeCapabilityExecutionResult | undefined>",
+        "label": "(invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick<RuntimeCapabilityExecutionArgs, \"event\" | \"node\" | \"signal\">, diagnostics?: DataSourceDiagnostic[]) => Promise<RuntimeCapabilityExecutionResult | undefined>",
         "parameters": [
           {
             "name": "args",
-            "type": "Pick<RuntimeCapabilityExecutionArgs, \"event\" | \"node\">",
+            "type": "Pick<RuntimeCapabilityExecutionArgs, \"event\" | \"node\" | \"signal\">",
             "required": false,
             "description": null
           },
@@ -885,7 +885,7 @@
     "modulePath": "src/runtimeEventOperationLifecycle.ts",
     "sourceLocation": {
       "filePath": "src/runtimeEventOperationLifecycle.ts",
-      "line": 28,
+      "line": 29,
       "column": 14
     },
     "exportPaths": [
@@ -1045,7 +1045,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 219,
+      "line": 220,
       "column": 1
     },
     "exportPaths": [
@@ -1095,7 +1095,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 230,
+      "line": 231,
       "column": 1
     },
     "exportPaths": [
@@ -1145,7 +1145,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 201,
+      "line": 258,
       "column": 1
     },
     "exportPaths": [
@@ -1189,7 +1189,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 92,
+      "line": 93,
       "column": 1
     },
     "exportPaths": [
@@ -1239,7 +1239,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 132,
+      "line": 133,
       "column": 1
     },
     "exportPaths": [
@@ -1289,7 +1289,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 78,
+      "line": 79,
       "column": 1
     },
     "exportPaths": [
@@ -1328,7 +1328,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 64,
+      "line": 65,
       "column": 1
     },
     "exportPaths": [
@@ -1367,7 +1367,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 171,
+      "line": 172,
       "column": 1
     },
     "exportPaths": [
@@ -1417,7 +1417,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 180,
+      "line": 181,
       "column": 1
     },
     "exportPaths": [
@@ -1505,7 +1505,7 @@
     "modulePath": "src/runtimeEventOperationLifecycle.ts",
     "sourceLocation": {
       "filePath": "src/runtimeEventOperationLifecycle.ts",
-      "line": 109,
+      "line": 118,
       "column": 1
     },
     "exportPaths": [
@@ -1628,7 +1628,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 34,
+      "line": 35,
       "column": 1
     },
     "exportPaths": [
@@ -1660,7 +1660,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 44,
+      "line": 45,
       "column": 1
     },
     "exportPaths": [
@@ -1711,7 +1711,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 38,
+      "line": 39,
       "column": 1
     },
     "exportPaths": [
@@ -2262,7 +2262,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 53,
+      "line": 54,
       "column": 1
     },
     "exportPaths": [
@@ -2358,7 +2358,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 42,
+      "line": 43,
       "column": 1
     },
     "exportPaths": [
@@ -2440,7 +2440,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 58,
+      "line": 59,
       "column": 1
     },
     "exportPaths": [
@@ -2557,6 +2557,13 @@
         "type": "UiNode | undefined",
         "required": false,
         "description": null
+      },
+      {
+        "name": "signal",
+        "kind": "property",
+        "type": "AbortSignal | undefined",
+        "required": false,
+        "description": null
       }
     ],
     "structuredRows": []
@@ -2572,7 +2579,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 30,
+      "line": 31,
       "column": 1
     },
     "exportPaths": [
@@ -2594,7 +2601,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 38,
+      "line": 39,
       "column": 1
     },
     "exportPaths": [
@@ -2670,7 +2677,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 48,
+      "line": 49,
       "column": 1
     },
     "exportPaths": [
@@ -2726,6 +2733,13 @@
         "description": null
       },
       {
+        "name": "invocationSchedulingContext",
+        "kind": "property",
+        "type": "RuntimeInvocationSchedulingContext | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "node",
         "kind": "property",
         "type": "UiNode",
@@ -2736,6 +2750,13 @@
         "name": "resultSlots",
         "kind": "property",
         "type": "Readonly<Record<string, import(\"@ankhorage/contracts\").SerializableValue | undefined>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "signal",
+        "kind": "property",
+        "type": "AbortSignal | undefined",
         "required": false,
         "description": null
       },
@@ -2862,7 +2883,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 29,
+      "line": 30,
       "column": 1
     },
     "exportPaths": [
@@ -2962,6 +2983,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "cancel",
+        "kind": "method",
+        "type": "(invocation: RuntimeEventOperationInvocation) => void",
+        "required": true,
+        "description": null
+      },
       {
         "name": "fail",
         "kind": "method",
@@ -3079,7 +3107,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 59,
+      "line": 62,
       "column": 1
     },
     "exportPaths": [
@@ -3540,7 +3568,7 @@
     "modulePath": "src/RuntimeRenderer.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRenderer.tsx",
-      "line": 76,
+      "line": 77,
       "column": 1
     },
     "exportPaths": [
@@ -3789,7 +3817,7 @@
     "modulePath": "src/RuntimeRenderer.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRenderer.tsx",
-      "line": 56,
+      "line": 57,
       "column": 1
     },
     "exportPaths": [
@@ -4449,7 +4477,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 157,
+      "line": 214,
       "column": 1
     },
     "exportPaths": [
