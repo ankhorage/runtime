@@ -23,6 +23,11 @@ interface ScheduledInvocationEntry {
   latestAsyncCoordinator: ReturnType<typeof createLatestAsyncCoordinator>;
 }
 
+const browserTimerScheduler = {
+  cancel: (handle: ReturnType<typeof setTimeout>) => globalThis.clearTimeout(handle),
+  schedule: (callback: () => void, timeoutMs: number) => globalThis.setTimeout(callback, timeoutMs),
+};
+
 /*** Creates one component-instance-owned scheduler for declarative binding invocations. */
 export function createRuntimeInvocationSchedulingContext(): RuntimeInvocationSchedulingContext {
   const entries = new Map<string, ScheduledInvocationEntry>();
@@ -40,7 +45,7 @@ export function createRuntimeInvocationSchedulingContext(): RuntimeInvocationSch
     const latestAsyncCoordinator = createLatestAsyncCoordinator();
     const entry = {} as ScheduledInvocationEntry;
     entry.latestAsyncCoordinator = latestAsyncCoordinator;
-    entry.debouncedTask = createDebouncedTask(
+    entry.debouncedTask = createDebouncedTask<ReturnType<typeof setTimeout>>(
       () => {
         const invocation = entry.current;
         if (invocation === undefined) return;
@@ -50,7 +55,7 @@ export function createRuntimeInvocationSchedulingContext(): RuntimeInvocationSch
           .run({ load: () => invocation.runAsync(abortController.signal) })
           .then((result) => invocation.complete(result.applied ? result.value : []));
       },
-      { cancel: clearTimeout, schedule: setTimeout },
+      browserTimerScheduler,
       delayMs,
     );
     return entry;
