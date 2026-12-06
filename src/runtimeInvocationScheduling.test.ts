@@ -112,6 +112,77 @@ it('disposes pending scheduled work without executing it', async () => {
   expect(calls).toBe(0);
 });
 
+it('invokes receiver-sensitive browser timers with the global receiver', async () => {
+  const timers = installReceiverSensitiveTimers();
+
+  try {
+    const scheduling = createRuntimeInvocationSchedulingContext();
+    const scheduled = scheduling.scheduleAsync({
+      delayMs: 100,
+      identity: 'receiver-sensitive-timer',
+      runAsync: () => Promise.resolve([]),
+    });
+
+    scheduling.cancel('receiver-sensitive-timer');
+
+    expect(await scheduled).toEqual([]);
+    expect(timers.receivers).toEqual([globalThis, globalThis]);
+  } finally {
+    timers.restore();
+  }
+});
+
+function installReceiverSensitiveTimers() {
+  const originalClearTimeout = globalThis.clearTimeout;
+  const originalSetTimeout = globalThis.setTimeout;
+  const originalClearTimeoutDescriptor = Object.getOwnPropertyDescriptor(
+    globalThis,
+    'clearTimeout',
+  );
+  const originalSetTimeoutDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'setTimeout');
+  const receivers: unknown[] = [];
+  const restore = () => {
+    Object.defineProperty(
+      globalThis,
+      'clearTimeout',
+      originalClearTimeoutDescriptor ?? {
+        configurable: true,
+        value: originalClearTimeout,
+        writable: true,
+      },
+    );
+    Object.defineProperty(
+      globalThis,
+      'setTimeout',
+      originalSetTimeoutDescriptor ?? {
+        configurable: true,
+        value: originalSetTimeout,
+        writable: true,
+      },
+    );
+  };
+
+  Object.defineProperty(globalThis, 'setTimeout', {
+    configurable: true,
+    value: function receiverSensitiveSetTimeout(this: unknown) {
+      receivers.push(this);
+      if (this !== globalThis) throw new TypeError('Illegal invocation');
+      return Symbol('timer');
+    },
+    writable: true,
+  });
+  Object.defineProperty(globalThis, 'clearTimeout', {
+    configurable: true,
+    value: function receiverSensitiveClearTimeout(this: unknown) {
+      receivers.push(this);
+      if (this !== globalThis) throw new TypeError('Illegal invocation');
+    },
+    writable: true,
+  });
+
+  return { receivers, restore };
+}
+
 /*** Dispatches the schedule-bearing search action through Runtime's canonical event boundary. */
 function dispatchScheduledSearch(args: {
   readonly executeCapability: Parameters<
