@@ -30,6 +30,7 @@ import {
   createRuntimeEventOperationLifecycle,
   IDLE_RUNTIME_EVENT_OPERATION_STATE,
 } from './runtimeEventOperationLifecycle.js';
+import { createRuntimeInvocationScheduler } from './runtimeInvocationScheduler.js';
 import type { RuntimeMediaAssetResolver } from './runtimeMedia.js';
 import {
   RuntimeMediaResolutionCacheProvider,
@@ -94,6 +95,9 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
     onDiagnostics,
   } = props;
   const inheritedConfig = useRuntimeRendererConfig();
+  const executionContextId = React.useId();
+  const rootInvocationScheduler = React.useMemo(() => createRuntimeInvocationScheduler(), []);
+  React.useEffect(() => () => rootInvocationScheduler.dispose(), [rootInvocationScheduler]);
   const [rootEventOperationState, setRootEventOperationState] = React.useState(
     IDLE_RUNTIME_EVENT_OPERATION_STATE,
   );
@@ -157,6 +161,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
       eventOperationLifecycle: isRoot
         ? rootEventOperationLifecycle
         : inheritedConfig.eventOperationLifecycle,
+      invocationScheduler: isRoot ? rootInvocationScheduler : inheritedConfig.invocationScheduler,
       eventOperationState,
     }),
     [
@@ -171,6 +176,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
       effectiveResultSlots,
       inheritedConfig.writeResultSlot,
       inheritedConfig.eventOperationLifecycle,
+      inheritedConfig.invocationScheduler,
       isRoot,
       mediaAssets,
       onDiagnostics,
@@ -181,6 +187,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
       writeLocalResultSlot,
       eventOperationState,
       rootEventOperationLifecycle,
+      rootInvocationScheduler,
     ],
   );
   const effectiveConfig = React.useMemo(
@@ -206,9 +213,11 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
         writeResultSlot: eventArgs.writeResultSlot ?? effectiveConfig.writeResultSlot,
         eventOperationLifecycle:
           eventArgs.eventOperationLifecycle ?? effectiveConfig.eventOperationLifecycle,
+        executionContextId,
+        invocationScheduler: effectiveConfig.invocationScheduler,
       });
     },
-    [effectiveConfig],
+    [effectiveConfig, executionContextId],
   );
   const effectiveRegistry = React.useMemo(
     () =>

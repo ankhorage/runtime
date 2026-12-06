@@ -22,6 +22,7 @@ import type {
   RuntimeEventOperationLifecycle,
   RuntimeEventOperationState,
 } from './runtimeEventOperationLifecycle.js';
+import type { RuntimeInvocationScheduler } from './runtimeInvocationScheduler.js';
 import type { RuntimeMediaAssetResolver } from './runtimeMedia.js';
 import type { RuntimeFlowPort } from './types/runtimeFlow.js';
 
@@ -65,6 +66,7 @@ export interface RuntimeRendererConfig {
   onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void;
   eventOperationLifecycle?: RuntimeEventOperationLifecycle;
   eventOperationState?: RuntimeEventOperationState;
+  invocationScheduler?: RuntimeInvocationScheduler;
 }
 
 const EMPTY_RUNTIME_RENDERER_CONFIG: RuntimeRendererConfig = {};
@@ -151,6 +153,7 @@ export function mergeRuntimeRendererConfig(
     eventOperationLifecycle:
       localConfig?.eventOperationLifecycle ?? inheritedConfig?.eventOperationLifecycle,
     eventOperationState: localConfig?.eventOperationState ?? inheritedConfig?.eventOperationState,
+    invocationScheduler: localConfig?.invocationScheduler ?? inheritedConfig?.invocationScheduler,
   };
 }
 

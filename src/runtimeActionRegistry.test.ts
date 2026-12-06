@@ -6,6 +6,7 @@ import {
   dispatchRuntimeComponentEvent,
 } from './runtimeActionRegistry';
 import { composeRuntimeCapabilityExecutor } from './runtimeCapabilityExecutor';
+import { createRuntimeInvocationScheduler } from './runtimeInvocationScheduler';
 import { createRuntimeMemoryStateAdapter } from './runtimeStateAdapter';
 
 const node: UiNode = { id: 'sign-in', type: 'SignInForm' };
@@ -198,3 +199,80 @@ it('preserves openChange values while dispatching them into the StateAdapter', a
     expect(stateAdapter.get('popover.open')).toEqual({ data: open, ok: true });
   }
 });
+
+it('runs preceding actions immediately and applies only the latest scheduled result before dependents', () =>
+  assertScheduledDiscovery());
+
+async function assertScheduledDiscovery(): Promise<void> {
+  const stateAdapter = createRuntimeMemoryStateAdapter();
+  const scheduler = createRuntimeInvocationScheduler();
+  const executeCapability = composeRuntimeCapabilityExecutor({
+    apiCapabilityExecutor: ({ input }) =>
+      Promise.resolve({
+        data: { value: (input as { readonly value: string }).value },
+        ok: true as const,
+      }),
+    stateAdapter,
+  });
+  const dataBindings = createScheduledDiscoveryBindings();
+  const dispatch = (value: string) =>
+    dispatchRuntimeComponentEvent({
+      dataBindings,
+      event: { payload: { value }, sourceNodeId: 'repository', type: 'textInput.valueChange' },
+      eventName: 'valueChange',
+      executeCapability,
+      executionContextId: 'repository-instance',
+      invocationScheduler: scheduler,
+      node: { id: 'repository', type: 'TextInput' },
+      stateAdapter,
+    });
+
+  await dispatch('express');
+  expect(stateAdapter.get('repository.owner')).toEqual({ data: 'express', ok: true });
+  await dispatch('expressjs');
+  expect(stateAdapter.get('repository.owner')).toEqual({ data: 'expressjs', ok: true });
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  expect(stateAdapter.get('repository.discovery')).toEqual({
+    data: { value: 'expressjs' },
+    ok: true,
+  });
+  scheduler.dispose();
+}
+
+function createScheduledDiscoveryBindings(): ComponentDataBindingRegistry {
+  return {
+    repository: {
+      componentId: 'repository',
+      events: {
+        valueChange: [
+          {
+            target: {
+              capability: 'state.set',
+              input: {
+                path: { kind: 'literal', value: 'repository.owner' },
+                value: { capability: 'textInput.valueChange', path: 'payload.value' },
+              },
+            },
+          },
+          {
+            target: {
+              capability: 'api.repositories.discover',
+              input: { value: { capability: 'textInput.valueChange', path: 'payload.value' } },
+              result: 'repositories',
+              schedule: { delayMs: 1, kind: 'debounce' },
+            },
+          },
+          {
+            target: {
+              capability: 'state.set',
+              input: {
+                path: { kind: 'literal', value: 'repository.discovery' },
+                value: { capability: 'api.repositories.discover', result: 'repositories' },
+              },
+            },
+          },
+        ],
+      },
+    },
+  };
+}

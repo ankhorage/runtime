@@ -22,6 +22,7 @@ import {
   resolveRuntimeEventOperationErrorMessage,
   type RuntimeEventOperationLifecycle,
 } from './runtimeEventOperationLifecycle.js';
+import type { RuntimeInvocationScheduler } from './runtimeInvocationScheduler.js';
 
 type RuntimeEventPayload = Record<string, unknown>;
 type RuntimeEventHandler = (...args: unknown[]) => unknown;
@@ -54,6 +55,8 @@ export interface RuntimeComponentEventDispatchArgs extends RuntimeActionResoluti
   readonly stateAdapter?: RuntimeBindingResolutionContext['stateAdapter'];
   readonly writeResultSlot?: RuntimeBindingResultWriter;
   readonly eventOperationLifecycle?: RuntimeEventOperationLifecycle;
+  readonly invocationScheduler?: RuntimeInvocationScheduler;
+  readonly executionContextId?: string;
 }
 
 export interface RuntimeEventPropWrapArgs extends RuntimeActionResolutionScope {
@@ -73,6 +76,7 @@ export function createRuntimeActionRegistry(
     RuntimeComponentEventDispatchArgs,
     | 'dataBindings'
     | 'eventOperationLifecycle'
+    | 'invocationScheduler'
     | 'executeCapability'
     | 'resultSlots'
     | 'stateAdapter'
@@ -98,57 +102,93 @@ export async function dispatchRuntimeComponentEvent(
   const diagnostics: DataSourceDiagnostic[] = [];
   const resultSlots: Record<string, BindingValue | undefined> = { ...(args.resultSlots ?? {}) };
 
-  for (const binding of bindings) {
-    const context = {
-      context: args.context,
-      event: args.event,
-      executeCapability: args.executeCapability,
-      resultSlots,
-      stateAdapter: args.stateAdapter,
-      writeResultSlot: (slot: string, value: BindingValue | undefined) => {
-        resultSlots[slot] = value;
-        args.writeResultSlot?.(slot, value);
-      },
-    };
-    if (!matchesRuntimeBindingCondition(binding.when, context)) continue;
+  const dispatchBindings = async (startIndex: number): Promise<void> => {
+    for (const binding of bindings.slice(startIndex)) {
+      const context = {
+        context: args.context,
+        event: args.event,
+        executeCapability: args.executeCapability,
+        resultSlots,
+        stateAdapter: args.stateAdapter,
+        writeResultSlot: (slot: string, value: BindingValue | undefined) => {
+          resultSlots[slot] = value;
+          args.writeResultSlot?.(slot, value);
+        },
+      };
+      if (!matchesRuntimeBindingCondition(binding.when, context)) continue;
 
-    if (binding.target.result !== undefined) {
-      context.writeResultSlot(binding.target.result, undefined);
-    }
+      if (binding.target.result !== undefined) {
+        context.writeResultSlot(binding.target.result, undefined);
+      }
 
-    const lifecycle = args.eventOperationLifecycle?.start({
-      capability: binding.target.capability,
-      nodeId: args.node.id,
-    });
-    if (args.eventOperationLifecycle !== undefined && lifecycle === undefined) break;
+      if (binding.target.schedule !== undefined && args.invocationScheduler !== undefined) {
+        const bindingIndex = startIndex + bindings.slice(startIndex).indexOf(binding);
+        args.invocationScheduler.schedule({
+          delayMs: binding.target.schedule.delayMs,
+          key: `${args.executionContextId ?? args.node.id}:${bindingIndex}:${binding.target.capability}:${binding.target.result ?? ''}`,
+          run: async (signal) => {
+            const scheduledResultSlots = { ...resultSlots };
+            const scheduledWrites: (readonly [string, BindingValue | undefined])[] = [];
+            const scheduledContext = {
+              ...context,
+              resultSlots: scheduledResultSlots,
+              writeResultSlot: (slot: string, value: BindingValue | undefined) => {
+                scheduledResultSlots[slot] = value;
+                scheduledWrites.push([slot, value]);
+              },
+            };
+            const result = await executeRuntimeBindingInvocation(
+              binding.target,
+              scheduledContext,
+              { event: args.event, node: args.node, signal },
+              diagnostics,
+            );
+            return async () => {
+              if (!result?.ok) return;
+              for (const [slot, value] of scheduledWrites) context.writeResultSlot(slot, value);
+              await dispatchBindings(bindingIndex + 1);
+            };
+          },
+        });
+        return;
+      }
 
-    try {
-      const result = await executeRuntimeBindingInvocation(
-        binding.target,
-        context,
-        { event: args.event, node: args.node },
-        diagnostics,
-      );
-      if (lifecycle !== undefined && result?.ok) args.eventOperationLifecycle?.succeed(lifecycle);
-      else if (lifecycle !== undefined)
-        args.eventOperationLifecycle?.fail(
-          lifecycle,
-          resolveRuntimeEventOperationErrorMessage(diagnostics),
-        );
-    } catch {
-      diagnostics.push({
-        code: 'adapter-error',
-        message: `Capability '${binding.target.capability}' could not be completed. Please try again.`,
-        severity: 'error',
+      const lifecycle = args.eventOperationLifecycle?.start({
+        capability: binding.target.capability,
+        nodeId: args.node.id,
       });
-      if (lifecycle !== undefined)
-        args.eventOperationLifecycle?.fail(
-          lifecycle,
-          resolveRuntimeEventOperationErrorMessage(diagnostics),
+      if (args.eventOperationLifecycle !== undefined && lifecycle === undefined) break;
+
+      try {
+        const result = await executeRuntimeBindingInvocation(
+          binding.target,
+          context,
+          { event: args.event, node: args.node },
+          diagnostics,
         );
-      break;
+        if (lifecycle !== undefined && result?.ok) args.eventOperationLifecycle?.succeed(lifecycle);
+        else if (lifecycle !== undefined)
+          args.eventOperationLifecycle?.fail(
+            lifecycle,
+            resolveRuntimeEventOperationErrorMessage(diagnostics),
+          );
+      } catch {
+        diagnostics.push({
+          code: 'adapter-error',
+          message: `Capability '${binding.target.capability}' could not be completed. Please try again.`,
+          severity: 'error',
+        });
+        if (lifecycle !== undefined)
+          args.eventOperationLifecycle?.fail(
+            lifecycle,
+            resolveRuntimeEventOperationErrorMessage(diagnostics),
+          );
+        break;
+      }
     }
-  }
+  };
+
+  await dispatchBindings(0);
 
   return diagnostics;
 }
