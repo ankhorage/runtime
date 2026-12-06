@@ -30,6 +30,7 @@ import {
   createRuntimeEventOperationLifecycle,
   IDLE_RUNTIME_EVENT_OPERATION_STATE,
 } from './runtimeEventOperationLifecycle.js';
+import { createRuntimeInvocationSchedulingContext } from './runtimeInvocationScheduling.js';
 import type { RuntimeMediaAssetResolver } from './runtimeMedia.js';
 import {
   RuntimeMediaResolutionCacheProvider,
@@ -94,6 +95,11 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
     onDiagnostics,
   } = props;
   const inheritedConfig = useRuntimeRendererConfig();
+  const invocationSchedulingContext = React.useMemo(
+    () => createRuntimeInvocationSchedulingContext(),
+    [],
+  );
+  React.useEffect(() => () => invocationSchedulingContext.dispose(), [invocationSchedulingContext]);
   const [rootEventOperationState, setRootEventOperationState] = React.useState(
     IDLE_RUNTIME_EVENT_OPERATION_STATE,
   );
@@ -206,9 +212,10 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
         writeResultSlot: eventArgs.writeResultSlot ?? effectiveConfig.writeResultSlot,
         eventOperationLifecycle:
           eventArgs.eventOperationLifecycle ?? effectiveConfig.eventOperationLifecycle,
+        invocationSchedulingContext,
       });
     },
-    [effectiveConfig],
+    [effectiveConfig, invocationSchedulingContext],
   );
   const effectiveRegistry = React.useMemo(
     () =>

@@ -6,9 +6,46 @@ import {
   dispatchRuntimeComponentEvent,
 } from './runtimeActionRegistry';
 import { composeRuntimeCapabilityExecutor } from './runtimeCapabilityExecutor';
+import { createRuntimeInvocationSchedulingContext } from './runtimeInvocationScheduling';
 import { createRuntimeMemoryStateAdapter } from './runtimeStateAdapter';
 
 const node: UiNode = { id: 'sign-in', type: 'SignInForm' };
+
+const debouncedOwnerBindings = {
+  owner: {
+    componentId: 'owner',
+    events: {
+      changeText: [
+        {
+          target: {
+            capability: 'state.set',
+            input: {
+              path: { kind: 'literal', value: 'owner' },
+              value: { capability: 'textInput.changeText', path: 'payload.value' },
+            },
+          },
+        },
+        {
+          target: {
+            capability: 'repository.discover',
+            input: { source: { capability: 'state.owner' } },
+            result: 'discovery',
+            schedule: { delayMs: 5, kind: 'debounce' },
+          },
+        },
+        {
+          target: {
+            capability: 'state.set',
+            input: {
+              path: { kind: 'literal', value: 'repositories' },
+              value: { capability: 'repository.discover', result: 'discovery' },
+            },
+          },
+        },
+      ],
+    },
+  },
+} as unknown as ComponentDataBindingRegistry;
 
 it('retains the component-supplied canonical emitted capability identity', () => {
   expect(
@@ -197,4 +234,45 @@ it('preserves openChange values while dispatching them into the StateAdapter', a
     expect(diagnostics).toEqual([]);
     expect(stateAdapter.get('popover.open')).toEqual({ data: open, ok: true });
   }
+});
+
+it('runs preceding actions immediately and debounces the invocation with its dependent result action', async () => {
+  const stateAdapter = createRuntimeMemoryStateAdapter();
+  const scheduling = createRuntimeInvocationSchedulingContext();
+  const calls: unknown[] = [];
+  const executeCapability = composeRuntimeCapabilityExecutor({
+    capabilityExecutor: ({ capability, input }) => {
+      if (capability === 'repository.discover') {
+        calls.push(input);
+        return Promise.resolve({ data: { repositories: ['expressjs'] }, ok: true });
+      }
+      return Promise.resolve({ data: null, ok: true });
+    },
+    stateAdapter,
+  });
+  const dispatch = (value: string) =>
+    dispatchRuntimeComponentEvent({
+      dataBindings: debouncedOwnerBindings,
+      event: { payload: { value }, sourceNodeId: 'owner', type: 'textInput.changeText' },
+      eventName: 'changeText',
+      executeCapability,
+      invocationSchedulingContext: scheduling,
+      node: { id: 'owner', type: 'TextInput' },
+      stateAdapter,
+    });
+
+  const first = dispatch('express');
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect(stateAdapter.get('owner')).toEqual({ data: 'express', ok: true });
+  const second = dispatch('expressjs');
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect(stateAdapter.get('owner')).toEqual({ data: 'expressjs', ok: true });
+  await Promise.all([first, second]);
+
+  expect(calls).toEqual([{ source: 'expressjs' }]);
+  expect(stateAdapter.get('repositories')).toEqual({
+    data: { repositories: ['expressjs'] },
+    ok: true,
+  });
+  scheduling.dispose();
 });

@@ -22,6 +22,7 @@ import {
   resolveRuntimeEventOperationErrorMessage,
   type RuntimeEventOperationLifecycle,
 } from './runtimeEventOperationLifecycle.js';
+import type { RuntimeInvocationSchedulingContext } from './runtimeInvocationScheduling.js';
 
 type RuntimeEventPayload = Record<string, unknown>;
 type RuntimeEventHandler = (...args: unknown[]) => unknown;
@@ -54,6 +55,8 @@ export interface RuntimeComponentEventDispatchArgs extends RuntimeActionResoluti
   readonly stateAdapter?: RuntimeBindingResolutionContext['stateAdapter'];
   readonly writeResultSlot?: RuntimeBindingResultWriter;
   readonly eventOperationLifecycle?: RuntimeEventOperationLifecycle;
+  readonly invocationSchedulingContext?: RuntimeInvocationSchedulingContext;
+  readonly signal?: AbortSignal;
 }
 
 export interface RuntimeEventPropWrapArgs extends RuntimeActionResolutionScope {
@@ -98,7 +101,32 @@ export async function dispatchRuntimeComponentEvent(
   const diagnostics: DataSourceDiagnostic[] = [];
   const resultSlots: Record<string, BindingValue | undefined> = { ...(args.resultSlots ?? {}) };
 
-  for (const binding of bindings) {
+  for (const [bindingIndex, binding] of bindings.entries()) {
+    if (binding.target.schedule !== undefined && args.invocationSchedulingContext !== undefined) {
+      await args.invocationSchedulingContext.scheduleAsync({
+        delayMs: binding.target.schedule.delayMs,
+        identity: `${args.node.id}:${eventName}:${bindingIndex}`,
+        runAsync: async (signal) => {
+          await dispatchRuntimeComponentEvent({
+            ...args,
+            dataBindings: {
+              [args.node.id]: {
+                ...(args.dataBindings?.[args.node.id] ?? { componentId: args.node.id }),
+                events: {
+                  [eventName]: bindings.slice(bindingIndex).map(({ target, when }) => ({
+                    target: { ...target, schedule: undefined },
+                    when,
+                  })),
+                },
+              },
+            },
+            invocationSchedulingContext: undefined,
+            signal,
+          });
+        },
+      });
+      return diagnostics;
+    }
     const context = {
       context: args.context,
       event: args.event,
@@ -126,7 +154,7 @@ export async function dispatchRuntimeComponentEvent(
       const result = await executeRuntimeBindingInvocation(
         binding.target,
         context,
-        { event: args.event, node: args.node },
+        { event: args.event, node: args.node, signal: args.signal },
         diagnostics,
       );
       if (lifecycle !== undefined && result?.ok) args.eventOperationLifecycle?.succeed(lifecycle);

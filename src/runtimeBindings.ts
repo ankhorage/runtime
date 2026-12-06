@@ -25,6 +25,7 @@ export interface RuntimeCapabilityExecutionArgs {
   readonly input?: BindingValue;
   readonly node?: UiNode;
   readonly event?: ComponentEventDto<string, object>;
+  readonly signal?: AbortSignal;
 }
 
 export type RuntimeCapabilityExecutionResult =
@@ -239,7 +240,7 @@ export function resolveBindingInputMapSync(
 export async function executeRuntimeBindingInvocation(
   invocation: BindingInvocation,
   context: RuntimeBindingResolutionContext,
-  args: Pick<RuntimeCapabilityExecutionArgs, 'event' | 'node'> = {},
+  args: Pick<RuntimeCapabilityExecutionArgs, 'event' | 'node' | 'signal'> = {},
   diagnostics: DataSourceDiagnostic[] = [],
 ): Promise<RuntimeCapabilityExecutionResult | undefined> {
   if (context.executeCapability === undefined) {
