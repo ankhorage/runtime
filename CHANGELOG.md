@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 5.10.1
+
+### Patch Changes
+
+- 87a06c8: Preserve browser timer invocation context for scheduled binding events.
+
 ## 5.10.0
 
 ### Minor Changes

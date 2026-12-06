@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v5.10.0",
+      "value": "v5.10.1",
       "color": "cb3837"
     },
     {
@@ -7860,13 +7860,35 @@
       }
     },
     {
+      "name": "installReceiverSensitiveTimers",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeInvocationScheduling.test.ts",
+        "line": 135,
+        "column": 1
+      }
+    },
+    {
+      "name": "restore",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeInvocationScheduling.test.ts",
+        "line": 144,
+        "column": 9
+      }
+    },
+    {
       "name": "dispatchScheduledSearch",
       "description": "Dispatches the schedule-bearing search action through Runtime's canonical event boundary.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeInvocationScheduling.test.ts",
-        "line": 116,
+        "line": 187,
         "column": 1
       }
     },
@@ -7877,7 +7899,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeInvocationScheduling.test.ts",
-        "line": 140,
+        "line": 211,
         "column": 1
       }
     },
@@ -7888,7 +7910,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeInvocationScheduling.test.ts",
-        "line": 154,
+        "line": 225,
         "column": 1
       }
     },
@@ -7899,7 +7921,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeInvocationScheduling.ts",
-        "line": 27,
+        "line": 32,
         "column": 1
       }
     },
@@ -7910,7 +7932,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeInvocationScheduling.ts",
-        "line": 30,
+        "line": 35,
         "column": 9
       }
     },
@@ -7921,7 +7943,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeInvocationScheduling.ts",
-        "line": 39,
+        "line": 44,
         "column": 9
       }
     },
@@ -12449,6 +12471,30 @@
         "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
         "toSymbol": "dispatchScheduledSearch",
         "callExpression": "dispatchScheduledSearch",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "installReceiverSensitiveTimers",
+        "callExpression": "installReceiverSensitiveTimers",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "scheduleAsync",
+        "callExpression": "scheduling.scheduleAsync",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "cancel",
+        "callExpression": "scheduling.cancel",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "restore",
+        "callExpression": "timers.restore",
         "sourcePath": "src/runtimeInvocationScheduling.test.ts"
       },
       {
