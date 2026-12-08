@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/runtime",
-  "version": "5.7.3",
+  "version": "5.10.1",
   "description": "Platform-neutral runtime renderer, contracts, and helpers for Ankhorage generated apps.",
   "license": "MIT",
   "engines": {
@@ -48,6 +48,13 @@
     "./api-capabilities": {
       "types": "./dist/apiCapabilities.d.ts",
       "import": "./dist/apiCapabilities.js"
+    }
+  },
+  "imports": {
+    "#runtime-renderer-platform": {
+      "react-native": "./dist/RuntimeRendererPlatform.native.js",
+      "browser": "./dist/RuntimeRendererPlatform.browser.js",
+      "default": "./dist/RuntimeRendererPlatform.browser.js"
     }
   },
   "files": [
@@ -253,6 +260,67 @@
         }
       },
       {
+        "id": "state.delete",
+        "owner": "@ankhorage/runtime",
+        "access": [
+          "invoke",
+          "write"
+        ],
+        "binding": {
+          "kind": "state",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Delete runtime state",
+        "input": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "output": {
+          "schema": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "runtime.eventOperation",
         "owner": "@ankhorage/runtime",
         "access": [
@@ -332,9 +400,9 @@
   },
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^26.20.0",
+    "@ankhorage/contracts": "^28.5.0",
     "@ankhorage/data-sources": "^2.4.0",
-    "@ankhorage/flow": "^0.10.1",
+    "@ankhorage/flow": "^0.12.0",
     "@ankhorage/utility": "^1.11.0"
   },
   "peerDependencies": {
@@ -348,8 +416,8 @@
     }
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.12.9",
-    "@ankhorage/paradox": "^0.6.1",
+    "@ankhorage/devtools": "^2.16.6",
+    "@ankhorage/paradox": "^0.7.2",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.4",
     "@types/react": "^19.3.0",

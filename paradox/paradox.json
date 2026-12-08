@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v5.7.3",
+      "value": "v5.10.1",
       "color": "cb3837"
     },
     {
@@ -102,21 +102,21 @@
       "severity": "warning",
       "message": "Exported function createRuntimeEventOperationBindingContext has no documentation description.",
       "sourcePath": "src/runtimeEventOperationLifecycle.ts",
-      "line": 93
+      "line": 102
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function createRuntimeEventOperationLifecycle has no documentation description.",
       "sourcePath": "src/runtimeEventOperationLifecycle.ts",
-      "line": 40
+      "line": 41
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function RuntimeRenderer has no documentation description.",
       "sourcePath": "src/RuntimeRenderer.tsx",
-      "line": 75
+      "line": 77
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -151,7 +151,7 @@
       "severity": "warning",
       "message": "Exported function useRuntimeRendererConfig has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 170
+      "line": 171
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -492,7 +492,10 @@
       "path": "src/runtimeActionRegistry.test.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/runtimeActionRegistry.ts"
+        "src/runtimeActionRegistry.ts",
+        "src/runtimeCapabilityExecutor.ts",
+        "src/runtimeInvocationScheduling.ts",
+        "src/runtimeStateAdapter.ts"
       ],
       "exports": []
     },
@@ -501,7 +504,8 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/runtimeBindings.ts",
-        "src/runtimeEventOperationLifecycle.ts"
+        "src/runtimeEventOperationLifecycle.ts",
+        "src/runtimeInvocationScheduling.ts"
       ],
       "exports": [
         "createComponentEventFromHandlerArgs",
@@ -570,7 +574,25 @@
         "src/runtimeActionRegistry.ts",
         "src/runtimeBindings.ts",
         "src/runtimeRepeat.ts",
-        "src/runtimeScreenLoaders.ts"
+        "src/runtimeScreenLoaders.ts",
+        "src/runtimeStateAdapter.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/runtimeBindings.filter.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeBindings.ts",
+        "src/runtimeStateAdapter.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/runtimeBindings.transforms.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeBindings.ts"
       ],
       "exports": []
     },
@@ -581,6 +603,7 @@
       "exports": [
         "applyRuntimeBindingDataPath",
         "executeRuntimeBindingInvocation",
+        "matchesRuntimeBindingCondition",
         "resolveBindingInputMap",
         "resolveBindingInputMapSync",
         "resolveRuntimeBindingExpression",
@@ -589,6 +612,7 @@
         "resolveRuntimeBindingsAsync",
         "resolveRuntimeBindingValue",
         "resolveRuntimeBindingValueSync",
+        "resolveStatePathExpressionSync",
         "RuntimeBindingResolutionArgs",
         "RuntimeBindingResolutionContext",
         "RuntimeBindingResolutionResult",
@@ -623,6 +647,15 @@
         "composeRuntimeCapabilityExecutor",
         "RuntimeCapabilityExecutorComposition"
       ]
+    },
+    {
+      "path": "src/runtimeDynamicStateBindings.test.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/registry.tsx",
+        "src/runtimeStateAdapter.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/runtimeEventExecution.ts",
@@ -686,6 +719,40 @@
       "dependencies": [
         "src/runtimeMedia.ts",
         "src/runtimeNodeProps.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/runtimeInvocationScheduling.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeActionRegistry.ts",
+        "src/runtimeCapabilityExecutor.ts",
+        "src/runtimeEventExecution.ts",
+        "src/runtimeInvocationScheduling.ts",
+        "src/runtimeStateAdapter.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/runtimeInvocationScheduling.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createRuntimeInvocationSchedulingContext",
+        "RuntimeInvocationSchedulingContext"
+      ]
+    },
+    {
+      "path": "src/runtimeInvocationSchedulingOwner.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeActionRegistry.ts",
+        "src/runtimeCapabilityExecutor.ts",
+        "src/runtimeEventExecution.ts",
+        "src/runtimeEventOperationLifecycle.ts",
+        "src/runtimeInvocationScheduling.ts",
+        "src/runtimeStateAdapter.ts"
       ],
       "exports": []
     },
@@ -768,6 +835,7 @@
       "dependencies": [
         "src/runtimeActionRegistry.ts",
         "src/runtimeCapabilityExecutor.ts",
+        "src/runtimeNodeProps.ts",
         "src/runtimeStateAdapter.ts"
       ],
       "exports": []
@@ -796,10 +864,12 @@
         "src/runtimeBindings.ts",
         "src/runtimeEventExecution.ts",
         "src/runtimeEventOperationLifecycle.ts",
+        "src/runtimeInvocationScheduling.ts",
         "src/runtimeMedia.ts",
         "src/runtimeMediaCache.tsx",
         "src/runtimeNodeProps.ts",
         "src/RuntimeRendererConfig.tsx",
+        "src/RuntimeRendererPlatform.native.ts",
         "src/runtimeRepeat.ts",
         "src/runtimeRepeatDiagnostics.ts",
         "src/runtimeRepeatEmptyState.ts",
@@ -833,6 +903,36 @@
         "RuntimeResolveNodePropsArgs",
         "useRuntimeRendererConfig"
       ]
+    },
+    {
+      "path": "src/RuntimeRendererPlatform.browser.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "StyleSheet",
+        "Text",
+        "View"
+      ]
+    },
+    {
+      "path": "src/RuntimeRendererPlatform.native.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "StyleSheet",
+        "Text",
+        "View"
+      ]
+    },
+    {
+      "path": "src/runtimeRendererPortalConfig.test.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/registry.tsx",
+        "src/RuntimeRendererConfig.tsx",
+        "src/runtimeStateAdapter.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/runtimeRepeat.ts",
@@ -899,7 +999,8 @@
       "path": "src/runtimeScreenLoaders.test.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/runtimeScreenLoaders.ts"
+        "src/runtimeScreenLoaders.ts",
+        "src/runtimeStateAdapter.ts"
       ],
       "exports": []
     },
@@ -936,6 +1037,16 @@
         "createRuntimeMemoryStateAdapter",
         "RuntimeMemoryStateAdapterOptions"
       ]
+    },
+    {
+      "path": "src/runtimeStateDelete.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeBindings.ts",
+        "src/runtimeCapabilityExecutor.ts",
+        "src/runtimeStateAdapter.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/runtimeStateReactivity.test.tsx",
@@ -998,7 +1109,9 @@
     {
       "path": "src/useRuntimeStateBindings.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/runtimeBindings.ts"
+      ],
       "exports": [
         "useRuntimeStateBindings"
       ]
@@ -1071,7 +1184,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 224,
+        "line": 271,
         "column": 1
       },
       "exportPaths": [
@@ -1354,7 +1467,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 183,
+        "line": 244,
         "column": 1
       },
       "exportPaths": [
@@ -1426,7 +1539,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 85,
+        "line": 90,
         "column": 1
       },
       "exportPaths": [
@@ -1464,7 +1577,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 69,
+        "line": 74,
         "column": 1
       },
       "exportPaths": [
@@ -1476,11 +1589,11 @@
       ],
       "signatures": [
         {
-          "label": "(options?: Pick<RuntimeComponentEventDispatchArgs, \"dataBindings\" | \"eventOperationLifecycle\" | \"executeCapability\" | \"resultSlots\" | \"writeResultSlot\">) => RuntimeActionRegistry",
+          "label": "(options?: Pick<RuntimeComponentEventDispatchArgs, \"stateAdapter\" | \"dataBindings\" | \"eventOperationLifecycle\" | \"executeCapability\" | \"resultSlots\" | \"writeResultSlot\">) => RuntimeActionRegistry",
           "parameters": [
             {
               "name": "options",
-              "type": "Pick<RuntimeComponentEventDispatchArgs, \"dataBindings\" | \"eventOperationLifecycle\" | \"executeCapability\" | \"resultSlots\" | \"writeResultSlot\">",
+              "type": "Pick<RuntimeComponentEventDispatchArgs, \"stateAdapter\" | \"dataBindings\" | \"eventOperationLifecycle\" | \"executeCapability\" | \"resultSlots\" | \"writeResultSlot\">",
               "required": false,
               "description": null
             }
@@ -1581,7 +1694,7 @@
       "modulePath": "src/runtimeEventOperationLifecycle.ts",
       "sourceLocation": {
         "filePath": "src/runtimeEventOperationLifecycle.ts",
-        "line": 93,
+        "line": 102,
         "column": 1
       },
       "exportPaths": [
@@ -1625,7 +1738,7 @@
       "modulePath": "src/runtimeEventOperationLifecycle.ts",
       "sourceLocation": {
         "filePath": "src/runtimeEventOperationLifecycle.ts",
-        "line": 40,
+        "line": 41,
         "column": 1
       },
       "exportPaths": [
@@ -1702,22 +1815,23 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 65,
+        "line": 66,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "RuntimeBindingResolutionContext",
         "RuntimeBindingResultCache"
       ],
       "signatures": [
         {
-          "label": "(args: { readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record<string, unknown>; readonly resultSlots?: RuntimeBindingResultCache; }) => string",
+          "label": "(args: { readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }) => string",
           "parameters": [
             {
               "name": "args",
-              "type": "{ readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record<string, unknown>; readonly resultSlots?: RuntimeBindingResultCache; }",
+              "type": "{ readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }",
               "required": true,
               "description": null
             }
@@ -1740,7 +1854,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 37,
+        "line": 38,
         "column": 1
       },
       "exportPaths": [
@@ -1769,7 +1883,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 87,
+        "line": 93,
         "column": 1
       },
       "exportPaths": [
@@ -1846,7 +1960,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 197,
+        "line": 240,
         "column": 1
       },
       "exportPaths": [
@@ -1859,11 +1973,11 @@
       ],
       "signatures": [
         {
-          "label": "(invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick<RuntimeCapabilityExecutionArgs, \"event\" | \"node\">, diagnostics?: DataSourceDiagnostic[]) => Promise<RuntimeCapabilityExecutionResult | undefined>",
+          "label": "(invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick<RuntimeCapabilityExecutionArgs, \"event\" | \"node\" | \"signal\">, diagnostics?: DataSourceDiagnostic[]) => Promise<RuntimeCapabilityExecutionResult | undefined>",
           "parameters": [
             {
               "name": "args",
-              "type": "Pick<RuntimeCapabilityExecutionArgs, \"event\" | \"node\">",
+              "type": "Pick<RuntimeCapabilityExecutionArgs, \"event\" | \"node\" | \"signal\">",
               "required": false,
               "description": null
             },
@@ -1904,24 +2018,25 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 98,
+        "line": 103,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "RuntimeBindingResolutionContext",
         "RuntimeBindingResultCache",
         "RuntimeCapabilityExecutor",
         "RuntimeScreenOperationLoaderExecutionResult"
       ],
       "signatures": [
         {
-          "label": "(args: { readonly bindingContext?: Record<string, unknown>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; }) => Promise<RuntimeScreenOperationLoaderExecutionResult>",
+          "label": "(args: { readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }) => Promise<RuntimeScreenOperationLoaderExecutionResult>",
           "parameters": [
             {
               "name": "args",
-              "type": "{ readonly bindingContext?: Record<string, unknown>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; }",
+              "type": "{ readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }",
               "required": true,
               "description": null
             }
@@ -1944,7 +2059,7 @@
       "modulePath": "src/runtimeEventOperationLifecycle.ts",
       "sourceLocation": {
         "filePath": "src/runtimeEventOperationLifecycle.ts",
-        "line": 28,
+        "line": 29,
         "column": 14
       },
       "exportPaths": [
@@ -2104,7 +2219,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 177,
+        "line": 220,
         "column": 1
       },
       "exportPaths": [
@@ -2154,7 +2269,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 188,
+        "line": 231,
         "column": 1
       },
       "exportPaths": [
@@ -2204,7 +2319,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 197,
+        "line": 258,
         "column": 1
       },
       "exportPaths": [
@@ -2248,7 +2363,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 90,
+        "line": 93,
         "column": 1
       },
       "exportPaths": [
@@ -2298,7 +2413,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 125,
+        "line": 133,
         "column": 1
       },
       "exportPaths": [
@@ -2348,7 +2463,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 76,
+        "line": 79,
         "column": 1
       },
       "exportPaths": [
@@ -2387,7 +2502,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 62,
+        "line": 65,
         "column": 1
       },
       "exportPaths": [
@@ -2426,7 +2541,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 159,
+        "line": 172,
         "column": 1
       },
       "exportPaths": [
@@ -2476,7 +2591,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 168,
+        "line": 181,
         "column": 1
       },
       "exportPaths": [
@@ -2564,7 +2679,7 @@
       "modulePath": "src/runtimeEventOperationLifecycle.ts",
       "sourceLocation": {
         "filePath": "src/runtimeEventOperationLifecycle.ts",
-        "line": 109,
+        "line": 118,
         "column": 1
       },
       "exportPaths": [
@@ -2600,7 +2715,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 58,
+        "line": 59,
         "column": 1
       },
       "exportPaths": [
@@ -2687,7 +2802,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 33,
+        "line": 35,
         "column": 1
       },
       "exportPaths": [
@@ -2719,7 +2834,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 43,
+        "line": 45,
         "column": 1
       },
       "exportPaths": [
@@ -2770,7 +2885,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 37,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -3321,7 +3436,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 51,
+        "line": 54,
         "column": 1
       },
       "exportPaths": [
@@ -3417,7 +3532,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 40,
+        "line": 43,
         "column": 1
       },
       "exportPaths": [
@@ -3499,7 +3614,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 56,
+        "line": 59,
         "column": 1
       },
       "exportPaths": [
@@ -3536,7 +3651,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 18,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -3558,7 +3673,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 19,
+        "line": 21,
         "column": 1
       },
       "exportPaths": [
@@ -3580,7 +3695,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 21,
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -3616,6 +3731,13 @@
           "type": "UiNode | undefined",
           "required": false,
           "description": null
+        },
+        {
+          "name": "signal",
+          "kind": "property",
+          "type": "AbortSignal | undefined",
+          "required": false,
+          "description": null
         }
       ],
       "structuredRows": []
@@ -3631,7 +3753,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 28,
+        "line": 31,
         "column": 1
       },
       "exportPaths": [
@@ -3653,7 +3775,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 36,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -3729,7 +3851,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 47,
+        "line": 49,
         "column": 1
       },
       "exportPaths": [
@@ -3785,6 +3907,13 @@
           "description": null
         },
         {
+          "name": "invocationSchedulingContext",
+          "kind": "property",
+          "type": "RuntimeInvocationSchedulingContext | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "node",
           "kind": "property",
           "type": "UiNode",
@@ -3799,9 +3928,23 @@
           "description": null
         },
         {
+          "name": "signal",
+          "kind": "property",
+          "type": "AbortSignal | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "state",
           "kind": "property",
           "type": "Record<string, unknown> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "stateAdapter",
+          "kind": "property",
+          "type": "import(\"@ankhorage/contracts\").StateAdapter | undefined",
           "required": false,
           "description": null
         },
@@ -3914,7 +4057,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 28,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -4014,6 +4157,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "cancel",
+          "kind": "method",
+          "type": "(invocation: RuntimeEventOperationInvocation) => void",
+          "required": true,
+          "description": null
+        },
         {
           "name": "fail",
           "kind": "method",
@@ -4131,7 +4281,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 57,
+        "line": 62,
         "column": 1
       },
       "exportPaths": [
@@ -4592,7 +4742,7 @@
       "modulePath": "src/RuntimeRenderer.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRenderer.tsx",
-        "line": 75,
+        "line": 77,
         "column": 1
       },
       "exportPaths": [
@@ -4814,11 +4964,11 @@
       ],
       "signatures": [
         {
-          "label": "(props: { value: RuntimeRendererConfig; children: React.ReactNode; }) => React.JSX.Element",
+          "label": "(props: { value: RuntimeRendererConfig; children: React.ReactNode; replace?: boolean; }) => React.JSX.Element",
           "parameters": [
             {
               "name": "props",
-              "type": "{ value: RuntimeRendererConfig; children: React.ReactNode; }",
+              "type": "{ value: RuntimeRendererConfig; children: React.ReactNode; replace?: boolean; }",
               "required": true,
               "description": null
             }
@@ -4841,7 +4991,7 @@
       "modulePath": "src/RuntimeRenderer.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRenderer.tsx",
-        "line": 55,
+        "line": 57,
         "column": 1
       },
       "exportPaths": [
@@ -5129,7 +5279,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -5173,7 +5323,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 17,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -5429,7 +5579,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 170,
+        "line": 171,
         "column": 1
       },
       "exportPaths": [
@@ -5460,24 +5610,25 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 146,
+        "line": 157,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "RuntimeBindingResolutionContext",
         "RuntimeBindingResultCache",
         "RuntimeCapabilityExecutor",
         "RuntimeScreenOperationLoaderState"
       ],
       "signatures": [
         {
-          "label": "(args: { readonly bindingContext?: Record<string, unknown>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; readonly screen: ScreenSpec; }) => RuntimeScreenOperationLoaderState",
+          "label": "(args: { readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; readonly screen: ScreenSpec; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }) => RuntimeScreenOperationLoaderState",
           "parameters": [
             {
               "name": "args",
-              "type": "{ readonly bindingContext?: Record<string, unknown>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; readonly screen: ScreenSpec; }",
+              "type": "{ readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; readonly screen: ScreenSpec; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }",
               "required": true,
               "description": null
             }
@@ -5500,7 +5651,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 153,
+        "line": 214,
         "column": 1
       },
       "exportPaths": [
@@ -5691,7 +5842,7 @@
       "modulePath": "src/RuntimeRenderer.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRenderer.tsx",
-        "line": 75,
+        "line": 77,
         "column": 1
       },
       "exportPaths": [
@@ -5821,6 +5972,12 @@
         {
           "name": "children",
           "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "replace",
+          "type": "boolean | undefined",
           "required": false,
           "description": null
         },
@@ -6427,13 +6584,35 @@
       }
     },
     {
+      "name": "dispatch",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeActionRegistry.test.ts",
+        "line": 171,
+        "column": 9
+      }
+    },
+    {
+      "name": "dispatch",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeActionRegistry.test.ts",
+        "line": 253,
+        "column": 9
+      }
+    },
+    {
       "name": "createRuntimeActionRegistry",
       "description": "Creates a registry that dispatches every authored event through one capability executor.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 69,
+        "line": 74,
         "column": 1
       }
     },
@@ -6444,8 +6623,19 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 87,
+        "line": 93,
         "column": 1
+      }
+    },
+    {
+      "name": "cancelLifecycle",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeActionRegistry.ts",
+        "line": 163,
+        "column": 11
       }
     },
     {
@@ -6455,7 +6645,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 153,
+        "line": 214,
         "column": 1
       }
     },
@@ -6466,7 +6656,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 183,
+        "line": 244,
         "column": 1
       }
     },
@@ -6477,18 +6667,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 197,
-        "column": 1
-      }
-    },
-    {
-      "name": "matchesBindingCondition",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/runtimeActionRegistry.ts",
-        "line": 204,
+        "line": 258,
         "column": 1
       }
     },
@@ -6499,7 +6678,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 220,
+        "line": 265,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSubmitPayload",
+      "description": "Preserves published submit payload contracts at the Runtime event boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeActionRegistry.ts",
+        "line": 285,
         "column": 1
       }
     },
@@ -6510,7 +6700,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 233,
+        "line": 294,
         "column": 1
       }
     },
@@ -6521,7 +6711,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 237,
+        "line": 298,
         "column": 1
       }
     },
@@ -6532,7 +6722,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 241,
+        "line": 302,
         "column": 1
       }
     },
@@ -6543,7 +6733,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 245,
+        "line": 306,
         "column": 1
       }
     },
@@ -6691,24 +6881,13 @@
       }
     },
     {
-      "name": "resolveNumberTransform",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/runtimeBindings.contracts26.test.ts",
-        "line": 21,
-        "column": 1
-      }
-    },
-    {
       "name": "resolveEventValue",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.contracts26.test.ts",
-        "line": 159,
+        "line": 126,
         "column": 9
       }
     },
@@ -6719,7 +6898,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.contracts26.test.ts",
-        "line": 207,
+        "line": 174,
         "column": 9
       }
     },
@@ -6730,7 +6909,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.contracts26.test.ts",
-        "line": 234,
+        "line": 201,
         "column": 9
       }
     },
@@ -6741,8 +6920,30 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.contracts26.test.ts",
-        "line": 254,
+        "line": 221,
         "column": 9
+      }
+    },
+    {
+      "name": "executeCapability",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.filter.test.ts",
+        "line": 75,
+        "column": 9
+      }
+    },
+    {
+      "name": "resolveNumberTransform",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.transforms.test.ts",
+        "line": 6,
+        "column": 1
       }
     },
     {
@@ -6752,7 +6953,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 62,
+        "line": 65,
         "column": 1
       }
     },
@@ -6763,7 +6964,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 76,
+        "line": 79,
         "column": 1
       }
     },
@@ -6774,7 +6975,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 90,
+        "line": 93,
         "column": 1
       }
     },
@@ -6785,7 +6986,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 125,
+        "line": 133,
         "column": 1
       }
     },
@@ -6796,7 +6997,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 159,
+        "line": 172,
         "column": 1
       }
     },
@@ -6807,7 +7008,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 168,
+        "line": 181,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesRuntimeBindingCondition",
+      "description": "Evaluates one portable condition without executing a capability.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 190,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesRuntimeBindingConditionAsync",
+      "description": "Evaluates one portable condition, resolving each operand at most once.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 205,
         "column": 1
       }
     },
@@ -6818,7 +7041,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 177,
+        "line": 220,
         "column": 1
       }
     },
@@ -6829,7 +7052,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 188,
+        "line": 231,
         "column": 1
       }
     },
@@ -6840,7 +7063,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 197,
+        "line": 240,
         "column": 1
       }
     },
@@ -6851,7 +7074,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 224,
+        "line": 271,
         "column": 1
       }
     },
@@ -6862,7 +7085,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 231,
+        "line": 278,
         "column": 1
       }
     },
@@ -6873,7 +7096,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 237,
+        "line": 284,
         "column": 1
       }
     },
@@ -6884,7 +7107,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 251,
+        "line": 298,
         "column": 1
       }
     },
@@ -6895,7 +7118,84 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 271,
+        "line": 318,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveStateExpressionAsync",
+      "description": "Resolves a dynamic state path before reading it through the configured StateAdapter.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 335,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveStateExpressionSync",
+      "description": "Resolves an already materialized dynamic state path without side effects.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 348,
+        "column": 1
+      }
+    },
+    {
+      "name": "asStatePath",
+      "description": "Narrows a resolved binding value to the portable StateAdapter path input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 359,
+        "column": 1
+      }
+    },
+    {
+      "name": "isNonEmptyString",
+      "description": "Narrows one serializable binding value to a non-empty path segment.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 367,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveStatePathExpressionAsync",
+      "description": "Resolves a state path without allowing unresolved array segments to collapse it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 372,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveStatePathExpressionSync",
+      "description": "Resolves a synchronous state path without allowing unresolved array segments to collapse it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 415,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveStateMutationBindingInputMap",
+      "description": "Resolves state-mutation inputs while preserving every dynamic path segment.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 458,
         "column": 1
       }
     },
@@ -6906,7 +7206,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 287,
+        "line": 479,
         "column": 1
       }
     },
@@ -6917,7 +7217,73 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 298,
+        "line": 490,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveBindingArrayFilterAsync",
+      "description": "Resolves an array source and each enabled equality rule before preserving matching records.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 501,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveBindingArrayFilterSync",
+      "description": "Resolves an already materialized array source and each enabled equality rule.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 513,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveBindingArrayFilterRulesAsync",
+      "description": "Resolves every enabled filter value once in authored order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 525,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveBindingArrayFilterRulesSync",
+      "description": "Resolves every enabled filter value once in authored order without side effects.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 542,
+        "column": 1
+      }
+    },
+    {
+      "name": "filterBindingArray",
+      "description": "Retains records that satisfy every enabled equality rule without changing their order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 560,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesResolvedBindingCondition",
+      "description": "Compares already resolved portable condition operands with canonical condition semantics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 573,
         "column": 1
       }
     },
@@ -6928,7 +7294,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 308,
+        "line": 589,
         "column": 1
       }
     },
@@ -6939,7 +7305,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 324,
+        "line": 605,
         "column": 1
       }
     },
@@ -6950,7 +7316,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 338,
+        "line": 619,
         "column": 1
       }
     },
@@ -6961,7 +7327,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 358,
+        "line": 639,
         "column": 1
       }
     },
@@ -6972,7 +7338,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 366,
+        "line": 647,
         "column": 1
       }
     },
@@ -6983,7 +7349,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 375,
+        "line": 656,
         "column": 1
       }
     },
@@ -6994,7 +7360,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 379,
+        "line": 660,
         "column": 1
       }
     },
@@ -7027,7 +7393,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.ts",
-        "line": 36,
+        "line": 38,
         "column": 1
       }
     },
@@ -7038,7 +7404,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.ts",
-        "line": 48,
+        "line": 50,
         "column": 1
       }
     },
@@ -7049,7 +7415,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.ts",
-        "line": 62,
+        "line": 64,
         "column": 1
       }
     },
@@ -7060,7 +7426,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.ts",
-        "line": 93,
+        "line": 95,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeStateDeleteCapabilityAsync",
+      "description": "Deletes one state entry through the configured application state adapter.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeCapabilityExecutor.ts",
+        "line": 122,
         "column": 1
       }
     },
@@ -7071,7 +7448,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.ts",
-        "line": 119,
+        "line": 148,
         "column": 1
       }
     },
@@ -7082,7 +7459,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.ts",
-        "line": 136,
+        "line": 165,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveStateDeleteInput",
+      "description": "Validates one portable state-delete path before it reaches the StateAdapter boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeCapabilityExecutor.ts",
+        "line": 175,
         "column": 1
       }
     },
@@ -7093,7 +7481,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.ts",
-        "line": 146,
+        "line": 183,
         "column": 1
       }
     },
@@ -7104,7 +7492,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.ts",
-        "line": 156,
+        "line": 193,
         "column": 1
       }
     },
@@ -7115,7 +7503,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.ts",
-        "line": 160,
+        "line": 197,
         "column": 1
       }
     },
@@ -7126,7 +7514,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.ts",
-        "line": 169,
+        "line": 206,
         "column": 1
       }
     },
@@ -7137,7 +7525,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.ts",
-        "line": 177,
+        "line": 214,
         "column": 1
       }
     },
@@ -7148,7 +7536,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.ts",
-        "line": 191,
+        "line": 228,
+        "column": 1
+      }
+    },
+    {
+      "name": "stateAdapterDeleteErrorResult",
+      "description": "Converts thrown state-delete failures into public Runtime diagnostics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeCapabilityExecutor.ts",
+        "line": 242,
         "column": 1
       }
     },
@@ -7159,7 +7558,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.ts",
-        "line": 204,
+        "line": 255,
         "column": 1
       }
     },
@@ -7170,7 +7569,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.ts",
-        "line": 217,
+        "line": 268,
+        "column": 1
+      }
+    },
+    {
+      "name": "missingStateDeleteAdapterResult",
+      "description": "Reports an unavailable state-delete adapter without delegating application execution.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeCapabilityExecutor.ts",
+        "line": 282,
+        "column": 1
+      }
+    },
+    {
+      "name": "invalidStateDeleteInputResult",
+      "description": "Reports malformed state-delete input at the Runtime capability boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeCapabilityExecutor.ts",
+        "line": 296,
         "column": 1
       }
     },
@@ -7181,7 +7602,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.ts",
-        "line": 231,
+        "line": 310,
         "column": 1
       }
     },
@@ -7192,7 +7613,128 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.ts",
-        "line": 246,
+        "line": 325,
+        "column": 1
+      }
+    },
+    {
+      "name": "ValueProbe",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeDynamicStateBindings.test.tsx",
+        "line": 21,
+        "column": 7
+      }
+    },
+    {
+      "name": "ListProbe",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeDynamicStateBindings.test.tsx",
+        "line": 24,
+        "column": 7
+      }
+    },
+    {
+      "name": "FilterProbe",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeDynamicStateBindings.test.tsx",
+        "line": 27,
+        "column": 7
+      }
+    },
+    {
+      "name": "mountRepositoryRows",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeDynamicStateBindings.test.tsx",
+        "line": 143,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderRepositoryRows",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeDynamicStateBindings.test.tsx",
+        "line": 155,
+        "column": 1
+      }
+    },
+    {
+      "name": "mountRepositoryRowsWithContext",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeDynamicStateBindings.test.tsx",
+        "line": 164,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderRepositoryRowsWithContext",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeDynamicStateBindings.test.tsx",
+        "line": 176,
+        "column": 1
+      }
+    },
+    {
+      "name": "readBranch",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeDynamicStateBindings.test.tsx",
+        "line": 191,
+        "column": 1
+      }
+    },
+    {
+      "name": "readBranches",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeDynamicStateBindings.test.tsx",
+        "line": 195,
+        "column": 1
+      }
+    },
+    {
+      "name": "mountFilteredCompanies",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeDynamicStateBindings.test.tsx",
+        "line": 202,
+        "column": 1
+      }
+    },
+    {
+      "name": "readFilteredCompanies",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeDynamicStateBindings.test.tsx",
+        "line": 244,
         "column": 1
       }
     },
@@ -7236,7 +7778,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeEventOperationLifecycle.ts",
-        "line": 40,
+        "line": 41,
         "column": 1
       }
     },
@@ -7247,7 +7789,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeEventOperationLifecycle.ts",
-        "line": 48,
+        "line": 49,
         "column": 9
       }
     },
@@ -7258,7 +7800,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeEventOperationLifecycle.ts",
-        "line": 93,
+        "line": 102,
         "column": 1
       }
     },
@@ -7269,7 +7811,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeEventOperationLifecycle.ts",
-        "line": 109,
+        "line": 118,
         "column": 1
       }
     },
@@ -7304,6 +7846,149 @@
         "filePath": "src/runtimeHostApiExecution.test.tsx",
         "line": 28,
         "column": 7
+      }
+    },
+    {
+      "name": "dispatch",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeInvocationScheduling.test.ts",
+        "line": 49,
+        "column": 9
+      }
+    },
+    {
+      "name": "installReceiverSensitiveTimers",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeInvocationScheduling.test.ts",
+        "line": 135,
+        "column": 1
+      }
+    },
+    {
+      "name": "restore",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeInvocationScheduling.test.ts",
+        "line": 144,
+        "column": 9
+      }
+    },
+    {
+      "name": "dispatchScheduledSearch",
+      "description": "Dispatches the schedule-bearing search action through Runtime's canonical event boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeInvocationScheduling.test.ts",
+        "line": 187,
+        "column": 1
+      }
+    },
+    {
+      "name": "createPendingCapabilityCompletions",
+      "description": "Creates a capability executor whose promises intentionally ignore cancellation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeInvocationScheduling.test.ts",
+        "line": 211,
+        "column": 1
+      }
+    },
+    {
+      "name": "waitFor",
+      "description": "Waits for a scheduled asynchronous invocation to reach a deterministic test boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeInvocationScheduling.test.ts",
+        "line": 225,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRuntimeInvocationSchedulingContext",
+      "description": "Creates one component-instance-owned scheduler for declarative binding invocations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeInvocationScheduling.ts",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "name": "cancel",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeInvocationScheduling.ts",
+        "line": 35,
+        "column": 9
+      }
+    },
+    {
+      "name": "createEntry",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeInvocationScheduling.ts",
+        "line": 44,
+        "column": 9
+      }
+    },
+    {
+      "name": "dispatchOwnerChange",
+      "description": "Dispatches the Atlas owner-to-discovery binding sequence through Runtime's event boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "line": 159,
+        "column": 1
+      }
+    },
+    {
+      "name": "createPendingOwnerDiscoveries",
+      "description": "Creates owner normalization and discovery calls whose discovery completion is test-controlled.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "line": 181,
+        "column": 1
+      }
+    },
+    {
+      "name": "asOwnerSource",
+      "description": "Reads the serializable owner field supplied by the declarative owner-input binding.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "line": 207,
+        "column": 1
+      }
+    },
+    {
+      "name": "waitFor",
+      "description": "Waits for a scheduled asynchronous invocation to reach a deterministic test boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "line": 213,
+        "column": 1
       }
     },
     {
@@ -7555,7 +8240,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimePackageIsolation.test.ts",
-        "line": 15,
+        "line": 16,
         "column": 1
       }
     },
@@ -7566,7 +8251,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimePackageIsolation.test.ts",
-        "line": 30,
+        "line": 31,
         "column": 1
       }
     },
@@ -7577,7 +8262,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRenderer.tsx",
-        "line": 75,
+        "line": 77,
         "column": 1
       }
     },
@@ -7632,7 +8317,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 170,
+        "line": 171,
         "column": 1
       }
     },
@@ -7643,7 +8328,139 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 174,
+        "line": 175,
+        "column": 1
+      }
+    },
+    {
+      "name": "Portal",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 29,
+        "column": 7
+      }
+    },
+    {
+      "name": "Rows",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 34,
+        "column": 7
+      }
+    },
+    {
+      "name": "RowLabel",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 38,
+        "column": 7
+      }
+    },
+    {
+      "name": "ConfigProbe",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 42,
+        "column": 7
+      }
+    },
+    {
+      "name": "Action",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 57,
+        "column": 7
+      }
+    },
+    {
+      "name": "mountSourceRenderer",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 129,
+        "column": 1
+      }
+    },
+    {
+      "name": "updateSourceRenderer",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 142,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderSource",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 155,
+        "column": 1
+      }
+    },
+    {
+      "name": "mountCapturedPortalChildren",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 179,
+        "column": 1
+      }
+    },
+    {
+      "name": "getCapturedPortalChildren",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 188,
+        "column": 1
+      }
+    },
+    {
+      "name": "isVoidCallback",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 194,
+        "column": 1
+      }
+    },
+    {
+      "name": "expectPortalConfiguration",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeRendererPortalConfig.test.tsx",
+        "line": 198,
         "column": 1
       }
     },
@@ -7753,7 +8570,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.test.tsx",
-        "line": 178,
+        "line": 193,
         "column": 9
       }
     },
@@ -7775,7 +8592,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 37,
+        "line": 38,
         "column": 1
       }
     },
@@ -7786,7 +8603,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 58,
+        "line": 59,
         "column": 1
       }
     },
@@ -7797,7 +8614,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 65,
+        "line": 66,
         "column": 1
       }
     },
@@ -7808,7 +8625,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 85,
+        "line": 90,
         "column": 1
       }
     },
@@ -7819,7 +8636,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 98,
+        "line": 103,
         "column": 1
       }
     },
@@ -7830,7 +8647,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 107,
+        "line": 114,
         "column": 9
       }
     },
@@ -7841,7 +8658,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 146,
+        "line": 157,
         "column": 1
       }
     },
@@ -7852,7 +8669,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 219,
+        "line": 245,
         "column": 1
       }
     },
@@ -8171,7 +8988,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeStateBindings.ts",
-        "line": 9,
+        "line": 12,
         "column": 1
       }
     },
@@ -8182,7 +8999,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeStateBindings.ts",
-        "line": 38,
+        "line": 47,
         "column": 1
       }
     },
@@ -8193,7 +9010,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeStateBindings.ts",
-        "line": 45,
+        "line": 54,
         "column": 1
       }
     },
@@ -8204,7 +9021,84 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeStateBindings.ts",
-        "line": 56,
+        "line": 74,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectFilterStateExpressionPaths",
+      "description": "Collects state paths used by a filter source, rule values, and rule conditions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/useRuntimeStateBindings.ts",
+        "line": 122,
+        "column": 1
+      }
+    },
+    {
+      "name": "joinStatePath",
+      "description": "Combines a static state capability path with its optional projected child path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/useRuntimeStateBindings.ts",
+        "line": 146,
+        "column": 1
+      }
+    },
+    {
+      "name": "asStateSubscriptionPath",
+      "description": "Converts a resolved serializable state path into the adapter subscription key.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/useRuntimeStateBindings.ts",
+        "line": 153,
+        "column": 1
+      }
+    },
+    {
+      "name": "serializeStatePath",
+      "description": "Serializes a path by segment so dotted state keys retain their distinct identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/useRuntimeStateBindings.ts",
+        "line": 161,
+        "column": 1
+      }
+    },
+    {
+      "name": "createStatePathIdentity",
+      "description": "Creates a stable subscription identity from complete, segment-preserving state paths.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/useRuntimeStateBindings.ts",
+        "line": 166,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseStatePathIdentity",
+      "description": "Restores the state-path arrays used by the current effect subscription.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/useRuntimeStateBindings.ts",
+        "line": 171,
+        "column": 1
+      }
+    },
+    {
+      "name": "isNonEmptyString",
+      "description": "Narrows one unknown path segment to a non-empty string.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/useRuntimeStateBindings.ts",
+        "line": 176,
         "column": 1
       }
     },
@@ -8816,6 +9710,21 @@
         "sourcePath": "src/runtimeActionRegistry.test.ts"
       },
       {
+        "fromPath": "src/runtimeActionRegistry.test.ts",
+        "toPath": "src/runtimeCapabilityExecutor.ts",
+        "sourcePath": "src/runtimeActionRegistry.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeActionRegistry.test.ts",
+        "toPath": "src/runtimeInvocationScheduling.ts",
+        "sourcePath": "src/runtimeActionRegistry.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeActionRegistry.test.ts",
+        "toPath": "src/runtimeStateAdapter.ts",
+        "sourcePath": "src/runtimeActionRegistry.test.ts"
+      },
+      {
         "fromPath": "src/runtimeActionRegistry.ts",
         "toPath": "src/runtimeBindings.ts",
         "sourcePath": "src/runtimeActionRegistry.ts"
@@ -8823,6 +9732,11 @@
       {
         "fromPath": "src/runtimeActionRegistry.ts",
         "toPath": "src/runtimeEventOperationLifecycle.ts",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromPath": "src/runtimeActionRegistry.ts",
+        "toPath": "src/runtimeInvocationScheduling.ts",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
       {
@@ -8871,6 +9785,26 @@
         "sourcePath": "src/runtimeBindings.contracts26.test.ts"
       },
       {
+        "fromPath": "src/runtimeBindings.contracts26.test.ts",
+        "toPath": "src/runtimeStateAdapter.ts",
+        "sourcePath": "src/runtimeBindings.contracts26.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeBindings.filter.test.ts",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/runtimeBindings.filter.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeBindings.filter.test.ts",
+        "toPath": "src/runtimeStateAdapter.ts",
+        "sourcePath": "src/runtimeBindings.filter.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeBindings.transforms.test.ts",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/runtimeBindings.transforms.test.ts"
+      },
+      {
         "fromPath": "src/runtimeCapabilityExecutor.test.ts",
         "toPath": "src/runtimeActionRegistry.ts",
         "sourcePath": "src/runtimeCapabilityExecutor.test.ts"
@@ -8909,6 +9843,16 @@
         "fromPath": "src/runtimeCapabilityExecutor.ts",
         "toPath": "src/types/runtimeFlow.ts",
         "sourcePath": "src/runtimeCapabilityExecutor.ts"
+      },
+      {
+        "fromPath": "src/runtimeDynamicStateBindings.test.tsx",
+        "toPath": "src/registry.tsx",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
+        "fromPath": "src/runtimeDynamicStateBindings.test.tsx",
+        "toPath": "src/runtimeStateAdapter.ts",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
       },
       {
         "fromPath": "src/runtimeEventExecution.ts",
@@ -8971,6 +9915,61 @@
         "sourcePath": "src/runtimeImageMedia.test.ts"
       },
       {
+        "fromPath": "src/runtimeInvocationScheduling.test.ts",
+        "toPath": "src/runtimeActionRegistry.ts",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeInvocationScheduling.test.ts",
+        "toPath": "src/runtimeCapabilityExecutor.ts",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeInvocationScheduling.test.ts",
+        "toPath": "src/runtimeEventExecution.ts",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeInvocationScheduling.test.ts",
+        "toPath": "src/runtimeInvocationScheduling.ts",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeInvocationScheduling.test.ts",
+        "toPath": "src/runtimeStateAdapter.ts",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "toPath": "src/runtimeActionRegistry.ts",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "toPath": "src/runtimeCapabilityExecutor.ts",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "toPath": "src/runtimeEventExecution.ts",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "toPath": "src/runtimeEventOperationLifecycle.ts",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "toPath": "src/runtimeInvocationScheduling.ts",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "toPath": "src/runtimeStateAdapter.ts",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
         "fromPath": "src/runtimeMedia.test.ts",
         "toPath": "src/runtimeMedia.ts",
         "sourcePath": "src/runtimeMedia.test.ts"
@@ -9007,6 +10006,11 @@
       },
       {
         "fromPath": "src/runtimeNumberBindings.test.ts",
+        "toPath": "src/runtimeNodeProps.ts",
+        "sourcePath": "src/runtimeNumberBindings.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeNumberBindings.test.ts",
         "toPath": "src/runtimeStateAdapter.ts",
         "sourcePath": "src/runtimeNumberBindings.test.ts"
       },
@@ -9014,6 +10018,11 @@
         "fromPath": "src/RuntimeRenderer.test.ts",
         "toPath": "src/runtimeRepeatEmptyState.ts",
         "sourcePath": "src/RuntimeRenderer.test.ts"
+      },
+      {
+        "fromPath": "src/RuntimeRenderer.tsx",
+        "toPath": "src/RuntimeRendererPlatform.native.ts",
+        "sourcePath": "src/RuntimeRenderer.tsx"
       },
       {
         "fromPath": "src/RuntimeRenderer.tsx",
@@ -9043,6 +10052,11 @@
       {
         "fromPath": "src/RuntimeRenderer.tsx",
         "toPath": "src/runtimeEventOperationLifecycle.ts",
+        "sourcePath": "src/RuntimeRenderer.tsx"
+      },
+      {
+        "fromPath": "src/RuntimeRenderer.tsx",
+        "toPath": "src/runtimeInvocationScheduling.ts",
         "sourcePath": "src/RuntimeRenderer.tsx"
       },
       {
@@ -9121,6 +10135,21 @@
         "sourcePath": "src/RuntimeRendererConfig.tsx"
       },
       {
+        "fromPath": "src/runtimeRendererPortalConfig.test.tsx",
+        "toPath": "src/registry.tsx",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromPath": "src/runtimeRendererPortalConfig.test.tsx",
+        "toPath": "src/RuntimeRendererConfig.tsx",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromPath": "src/runtimeRendererPortalConfig.test.tsx",
+        "toPath": "src/runtimeStateAdapter.ts",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
         "fromPath": "src/runtimeRepeat.ts",
         "toPath": "src/runtimeBindings.ts",
         "sourcePath": "src/runtimeRepeat.ts"
@@ -9191,6 +10220,11 @@
         "sourcePath": "src/runtimeScreenLoaders.test.ts"
       },
       {
+        "fromPath": "src/runtimeScreenLoaders.test.ts",
+        "toPath": "src/runtimeStateAdapter.ts",
+        "sourcePath": "src/runtimeScreenLoaders.test.ts"
+      },
+      {
         "fromPath": "src/runtimeScreenLoaders.ts",
         "toPath": "src/runtimeBindings.ts",
         "sourcePath": "src/runtimeScreenLoaders.ts"
@@ -9199,6 +10233,21 @@
         "fromPath": "src/runtimeStateAdapter.test.ts",
         "toPath": "src/runtimeStateAdapter.ts",
         "sourcePath": "src/runtimeStateAdapter.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeStateDelete.test.ts",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/runtimeStateDelete.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeStateDelete.test.ts",
+        "toPath": "src/runtimeCapabilityExecutor.ts",
+        "sourcePath": "src/runtimeStateDelete.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeStateDelete.test.ts",
+        "toPath": "src/runtimeStateAdapter.ts",
+        "sourcePath": "src/runtimeStateDelete.test.ts"
       },
       {
         "fromPath": "src/runtimeStateReactivity.test.tsx",
@@ -9239,6 +10288,11 @@
         "fromPath": "src/useRuntimeMediaProps.ts",
         "toPath": "src/runtimeMedia.ts",
         "sourcePath": "src/useRuntimeMediaProps.ts"
+      },
+      {
+        "fromPath": "src/useRuntimeStateBindings.ts",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/useRuntimeStateBindings.ts"
       },
       {
         "fromPath": "src/writeClipboardTextAsync.test.ts",
@@ -9782,6 +10836,48 @@
         "sourcePath": "src/runtimeActionRegistry.test.ts"
       },
       {
+        "fromSymbol": "src/runtimeActionRegistry.test.ts",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "src/runtimeActionRegistry.test.ts"
+      },
+      {
+        "fromSymbol": "dispatch",
+        "toSymbol": "dispatchRuntimeComponentEvent",
+        "callExpression": "dispatchRuntimeComponentEvent",
+        "sourcePath": "src/runtimeActionRegistry.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeActionRegistry.test.ts",
+        "toSymbol": "dispatch",
+        "callExpression": "dispatch",
+        "sourcePath": "src/runtimeActionRegistry.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeActionRegistry.test.ts",
+        "toSymbol": "composeRuntimeCapabilityExecutor",
+        "callExpression": "composeRuntimeCapabilityExecutor",
+        "sourcePath": "src/runtimeActionRegistry.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeActionRegistry.test.ts",
+        "toSymbol": "dispatchRuntimeComponentEvent",
+        "callExpression": "dispatchRuntimeComponentEvent",
+        "sourcePath": "src/runtimeActionRegistry.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeActionRegistry.test.ts",
+        "toSymbol": "createRuntimeInvocationSchedulingContext",
+        "callExpression": "createRuntimeInvocationSchedulingContext",
+        "sourcePath": "src/runtimeActionRegistry.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeActionRegistry.test.ts",
+        "toSymbol": "dispose",
+        "callExpression": "scheduling.dispose",
+        "sourcePath": "src/runtimeActionRegistry.test.ts"
+      },
+      {
         "fromSymbol": "dispatchComponentEvent",
         "toSymbol": "dispatchRuntimeComponentEvent",
         "callExpression": "dispatchRuntimeComponentEvent",
@@ -9794,6 +10890,24 @@
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
       {
+        "fromSymbol": "dispatchRuntimeComponentEvent",
+        "toSymbol": "cancel",
+        "callExpression": "args.invocationSchedulingContext.cancel",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "dispatchRuntimeComponentEvent",
+        "toSymbol": "scheduleAsync",
+        "callExpression": "args.invocationSchedulingContext.scheduleAsync",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "runAsync",
+        "toSymbol": "dispatchRuntimeComponentEvent",
+        "callExpression": "dispatchRuntimeComponentEvent",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
         "fromSymbol": "writeResultSlot",
         "toSymbol": "writeResultSlot",
         "callExpression": "args.writeResultSlot",
@@ -9801,8 +10915,8 @@
       },
       {
         "fromSymbol": "dispatchRuntimeComponentEvent",
-        "toSymbol": "matchesBindingCondition",
-        "callExpression": "matchesBindingCondition",
+        "toSymbol": "matchesRuntimeBindingCondition",
+        "callExpression": "matchesRuntimeBindingCondition",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
       {
@@ -9815,6 +10929,18 @@
         "fromSymbol": "dispatchRuntimeComponentEvent",
         "toSymbol": "start",
         "callExpression": "args.eventOperationLifecycle?.start",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "cancelLifecycle",
+        "toSymbol": "cancel",
+        "callExpression": "args.eventOperationLifecycle?.cancel",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "dispatchRuntimeComponentEvent",
+        "toSymbol": "cancelLifecycle",
+        "callExpression": "cancelLifecycle",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
       {
@@ -9890,13 +11016,19 @@
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
       {
-        "fromSymbol": "matchesBindingCondition",
-        "toSymbol": "resolveRuntimeBindingExpressionSync",
-        "callExpression": "resolveRuntimeBindingExpressionSync",
+        "fromSymbol": "createPayloadForEvent",
+        "toSymbol": "createSubmitPayload",
+        "callExpression": "createSubmitPayload",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
       {
         "fromSymbol": "createPayloadForEvent",
+        "toSymbol": "asRecord",
+        "callExpression": "asRecord",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "createSubmitPayload",
         "toSymbol": "asRecord",
         "callExpression": "asRecord",
         "sourcePath": "src/runtimeActionRegistry.ts"
@@ -10124,12 +11256,6 @@
         "sourcePath": "src/runtimeAuthoringOverlay.ts"
       },
       {
-        "fromSymbol": "resolveNumberTransform",
-        "toSymbol": "resolveRuntimeBindingExpressionSync",
-        "callExpression": "resolveRuntimeBindingExpressionSync",
-        "sourcePath": "src/runtimeBindings.contracts26.test.ts"
-      },
-      {
         "fromSymbol": "src/runtimeBindings.contracts26.test.ts",
         "toSymbol": "it",
         "callExpression": "it",
@@ -10149,14 +11275,14 @@
       },
       {
         "fromSymbol": "src/runtimeBindings.contracts26.test.ts",
-        "toSymbol": "resolveRuntimeBindingExpressionSync",
-        "callExpression": "resolveRuntimeBindingExpressionSync",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
         "sourcePath": "src/runtimeBindings.contracts26.test.ts"
       },
       {
         "fromSymbol": "src/runtimeBindings.contracts26.test.ts",
-        "toSymbol": "resolveNumberTransform",
-        "callExpression": "resolveNumberTransform",
+        "toSymbol": "resolveRuntimeBindingExpressionSync",
+        "callExpression": "resolveRuntimeBindingExpressionSync",
         "sourcePath": "src/runtimeBindings.contracts26.test.ts"
       },
       {
@@ -10196,6 +11322,66 @@
         "sourcePath": "src/runtimeBindings.contracts26.test.ts"
       },
       {
+        "fromSymbol": "src/runtimeBindings.filter.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/runtimeBindings.filter.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeBindings.filter.test.ts",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "src/runtimeBindings.filter.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeBindings.filter.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/runtimeBindings.filter.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeBindings.filter.test.ts",
+        "toSymbol": "resolveRuntimeBindingExpressionSync",
+        "callExpression": "resolveRuntimeBindingExpressionSync",
+        "sourcePath": "src/runtimeBindings.filter.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeBindings.filter.test.ts",
+        "toSymbol": "resolveRuntimeBindingExpression",
+        "callExpression": "resolveRuntimeBindingExpression",
+        "sourcePath": "src/runtimeBindings.filter.test.ts"
+      },
+      {
+        "fromSymbol": "resolveNumberTransform",
+        "toSymbol": "resolveRuntimeBindingExpressionSync",
+        "callExpression": "resolveRuntimeBindingExpressionSync",
+        "sourcePath": "src/runtimeBindings.transforms.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeBindings.transforms.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/runtimeBindings.transforms.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeBindings.transforms.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/runtimeBindings.transforms.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeBindings.transforms.test.ts",
+        "toSymbol": "resolveRuntimeBindingExpressionSync",
+        "callExpression": "resolveRuntimeBindingExpressionSync",
+        "sourcePath": "src/runtimeBindings.transforms.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeBindings.transforms.test.ts",
+        "toSymbol": "resolveNumberTransform",
+        "callExpression": "resolveNumberTransform",
+        "sourcePath": "src/runtimeBindings.transforms.test.ts"
+      },
+      {
         "fromSymbol": "resolveRuntimeBindingsAsync",
         "toSymbol": "resolveRuntimeBindingValue",
         "callExpression": "resolveRuntimeBindingValue",
@@ -10221,8 +11407,20 @@
       },
       {
         "fromSymbol": "resolveRuntimeBindingExpression",
+        "toSymbol": "resolveStateExpressionAsync",
+        "callExpression": "resolveStateExpressionAsync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveRuntimeBindingExpression",
         "toSymbol": "resolveArrayAsync",
         "callExpression": "resolveArrayAsync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveRuntimeBindingExpression",
+        "toSymbol": "resolveBindingArrayFilterAsync",
+        "callExpression": "resolveBindingArrayFilterAsync",
         "sourcePath": "src/runtimeBindings.ts"
       },
       {
@@ -10257,8 +11455,20 @@
       },
       {
         "fromSymbol": "resolveRuntimeBindingExpressionSync",
+        "toSymbol": "resolveStateExpressionSync",
+        "callExpression": "resolveStateExpressionSync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveRuntimeBindingExpressionSync",
         "toSymbol": "resolveArraySync",
         "callExpression": "resolveArraySync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveRuntimeBindingExpressionSync",
+        "toSymbol": "resolveBindingArrayFilterSync",
+        "callExpression": "resolveBindingArrayFilterSync",
         "sourcePath": "src/runtimeBindings.ts"
       },
       {
@@ -10292,6 +11502,30 @@
         "sourcePath": "src/runtimeBindings.ts"
       },
       {
+        "fromSymbol": "matchesRuntimeBindingCondition",
+        "toSymbol": "resolveRuntimeBindingExpressionSync",
+        "callExpression": "resolveRuntimeBindingExpressionSync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "matchesRuntimeBindingCondition",
+        "toSymbol": "matchesResolvedBindingCondition",
+        "callExpression": "matchesResolvedBindingCondition",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "matchesRuntimeBindingConditionAsync",
+        "toSymbol": "resolveRuntimeBindingExpression",
+        "callExpression": "resolveRuntimeBindingExpression",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "matchesRuntimeBindingConditionAsync",
+        "toSymbol": "matchesResolvedBindingCondition",
+        "callExpression": "matchesResolvedBindingCondition",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
         "fromSymbol": "resolveBindingInputMap",
         "toSymbol": "resolveObjectAsync",
         "callExpression": "resolveObjectAsync",
@@ -10307,6 +11541,12 @@
         "fromSymbol": "executeRuntimeBindingInvocation",
         "toSymbol": "createMissingCapabilityExecutorDiagnostic",
         "callExpression": "createMissingCapabilityExecutorDiagnostic",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "executeRuntimeBindingInvocation",
+        "toSymbol": "resolveStateMutationBindingInputMap",
+        "callExpression": "resolveStateMutationBindingInputMap",
         "sourcePath": "src/runtimeBindings.ts"
       },
       {
@@ -10382,6 +11622,114 @@
         "sourcePath": "src/runtimeBindings.ts"
       },
       {
+        "fromSymbol": "resolveStateExpressionAsync",
+        "toSymbol": "asStatePath",
+        "callExpression": "asStatePath",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveStateExpressionAsync",
+        "toSymbol": "resolveStatePathExpressionAsync",
+        "callExpression": "resolveStatePathExpressionAsync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveStateExpressionAsync",
+        "toSymbol": "asBindingValue",
+        "callExpression": "asBindingValue",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveStateExpressionSync",
+        "toSymbol": "asStatePath",
+        "callExpression": "asStatePath",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveStateExpressionSync",
+        "toSymbol": "resolveStatePathExpressionSync",
+        "callExpression": "resolveStatePathExpressionSync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveStateExpressionSync",
+        "toSymbol": "asBindingValue",
+        "callExpression": "asBindingValue",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveStatePathExpressionAsync",
+        "toSymbol": "isCapabilityReference",
+        "callExpression": "isCapabilityReference",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveStatePathExpressionAsync",
+        "toSymbol": "resolveRuntimeBindingExpression",
+        "callExpression": "resolveRuntimeBindingExpression",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveStatePathExpressionAsync",
+        "toSymbol": "resolveStateExpressionAsync",
+        "callExpression": "resolveStateExpressionAsync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeBindings.ts",
+        "toSymbol": "resolveStatePathExpressionAsync",
+        "callExpression": "resolveStatePathExpressionAsync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveStatePathExpressionAsync",
+        "toSymbol": "resolveStatePathExpressionAsync",
+        "callExpression": "resolveStatePathExpressionAsync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveStatePathExpressionAsync",
+        "toSymbol": "applyBindingValueTransforms",
+        "callExpression": "applyBindingValueTransforms",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveStatePathExpressionSync",
+        "toSymbol": "isCapabilityReference",
+        "callExpression": "isCapabilityReference",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveStatePathExpressionSync",
+        "toSymbol": "resolveRuntimeBindingExpressionSync",
+        "callExpression": "resolveRuntimeBindingExpressionSync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveStatePathExpressionSync",
+        "toSymbol": "resolveStateExpressionSync",
+        "callExpression": "resolveStateExpressionSync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeBindings.ts",
+        "toSymbol": "resolveStatePathExpressionSync",
+        "callExpression": "resolveStatePathExpressionSync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveStatePathExpressionSync",
+        "toSymbol": "resolveStatePathExpressionSync",
+        "callExpression": "resolveStatePathExpressionSync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveStatePathExpressionSync",
+        "toSymbol": "applyBindingValueTransforms",
+        "callExpression": "applyBindingValueTransforms",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
         "fromSymbol": "src/runtimeBindings.ts",
         "toSymbol": "resolveRuntimeBindingExpression",
         "callExpression": "resolveRuntimeBindingExpression",
@@ -10391,6 +11739,66 @@
         "fromSymbol": "src/runtimeBindings.ts",
         "toSymbol": "resolveRuntimeBindingExpressionSync",
         "callExpression": "resolveRuntimeBindingExpressionSync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveBindingArrayFilterAsync",
+        "toSymbol": "resolveRuntimeBindingExpression",
+        "callExpression": "resolveRuntimeBindingExpression",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveBindingArrayFilterAsync",
+        "toSymbol": "resolveBindingArrayFilterRulesAsync",
+        "callExpression": "resolveBindingArrayFilterRulesAsync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveBindingArrayFilterAsync",
+        "toSymbol": "filterBindingArray",
+        "callExpression": "filterBindingArray",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveBindingArrayFilterSync",
+        "toSymbol": "resolveRuntimeBindingExpressionSync",
+        "callExpression": "resolveRuntimeBindingExpressionSync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveBindingArrayFilterSync",
+        "toSymbol": "resolveBindingArrayFilterRulesSync",
+        "callExpression": "resolveBindingArrayFilterRulesSync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveBindingArrayFilterSync",
+        "toSymbol": "filterBindingArray",
+        "callExpression": "filterBindingArray",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveBindingArrayFilterRulesAsync",
+        "toSymbol": "matchesRuntimeBindingConditionAsync",
+        "callExpression": "matchesRuntimeBindingConditionAsync",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "resolveBindingArrayFilterRulesAsync",
+        "toSymbol": "resolveRuntimeBindingExpression",
+        "callExpression": "resolveRuntimeBindingExpression",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeBindings.ts",
+        "toSymbol": "matchesRuntimeBindingCondition",
+        "callExpression": "matchesRuntimeBindingCondition",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeBindings.ts",
+        "toSymbol": "readPath",
+        "callExpression": "readPath",
         "sourcePath": "src/runtimeBindings.ts"
       },
       {
@@ -10491,6 +11899,12 @@
       },
       {
         "fromSymbol": "src/runtimeCapabilityExecutor.ts",
+        "toSymbol": "executeStateDeleteCapabilityAsync",
+        "callExpression": "executeStateDeleteCapabilityAsync",
+        "sourcePath": "src/runtimeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeCapabilityExecutor.ts",
         "toSymbol": "executeApplicationCapabilityAsync",
         "callExpression": "executeApplicationCapabilityAsync",
         "sourcePath": "src/runtimeCapabilityExecutor.ts"
@@ -10562,6 +11976,30 @@
         "sourcePath": "src/runtimeCapabilityExecutor.ts"
       },
       {
+        "fromSymbol": "executeStateDeleteCapabilityAsync",
+        "toSymbol": "missingStateDeleteAdapterResult",
+        "callExpression": "missingStateDeleteAdapterResult",
+        "sourcePath": "src/runtimeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "executeStateDeleteCapabilityAsync",
+        "toSymbol": "resolveStateDeleteInput",
+        "callExpression": "resolveStateDeleteInput",
+        "sourcePath": "src/runtimeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "executeStateDeleteCapabilityAsync",
+        "toSymbol": "invalidStateDeleteInputResult",
+        "callExpression": "invalidStateDeleteInputResult",
+        "sourcePath": "src/runtimeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "executeStateDeleteCapabilityAsync",
+        "toSymbol": "stateAdapterDeleteErrorResult",
+        "callExpression": "stateAdapterDeleteErrorResult",
+        "sourcePath": "src/runtimeCapabilityExecutor.ts"
+      },
+      {
         "fromSymbol": "executeApplicationCapabilityAsync",
         "toSymbol": "capabilityExecutor",
         "callExpression": "capabilityExecutor",
@@ -10583,6 +12021,18 @@
         "fromSymbol": "resolveStateSetInput",
         "toSymbol": "isStateValue",
         "callExpression": "isStateValue",
+        "sourcePath": "src/runtimeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "resolveStateDeleteInput",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/runtimeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "resolveStateDeleteInput",
+        "toSymbol": "isStatePath",
+        "callExpression": "isStatePath",
         "sourcePath": "src/runtimeCapabilityExecutor.ts"
       },
       {
@@ -10622,6 +12072,108 @@
         "sourcePath": "src/runtimeCapabilityExecutor.ts"
       },
       {
+        "fromSymbol": "src/runtimeDynamicStateBindings.test.tsx",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeDynamicStateBindings.test.tsx",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeDynamicStateBindings.test.tsx",
+        "toSymbol": "mountRepositoryRows",
+        "callExpression": "mountRepositoryRows",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeDynamicStateBindings.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeDynamicStateBindings.test.tsx",
+        "toSymbol": "readBranch",
+        "callExpression": "readBranch",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeDynamicStateBindings.test.tsx",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeDynamicStateBindings.test.tsx",
+        "toSymbol": "renderRepositoryRows",
+        "callExpression": "renderRepositoryRows",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeDynamicStateBindings.test.tsx",
+        "toSymbol": "readBranches",
+        "callExpression": "readBranches",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeDynamicStateBindings.test.tsx",
+        "toSymbol": "mountRepositoryRowsWithContext",
+        "callExpression": "mountRepositoryRowsWithContext",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeDynamicStateBindings.test.tsx",
+        "toSymbol": "renderRepositoryRowsWithContext",
+        "callExpression": "renderRepositoryRowsWithContext",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeDynamicStateBindings.test.tsx",
+        "toSymbol": "mountFilteredCompanies",
+        "callExpression": "mountFilteredCompanies",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeDynamicStateBindings.test.tsx",
+        "toSymbol": "readFilteredCompanies",
+        "callExpression": "readFilteredCompanies",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
+        "fromSymbol": "mountRepositoryRows",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeDynamicStateBindings.test.tsx",
+        "toSymbol": "create",
+        "callExpression": "create",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
+        "fromSymbol": "renderRepositoryRows",
+        "toSymbol": "renderRepositoryRowsWithContext",
+        "callExpression": "renderRepositoryRowsWithContext",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
+        "fromSymbol": "mountRepositoryRowsWithContext",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
+        "fromSymbol": "mountFilteredCompanies",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
+      },
+      {
         "fromSymbol": "dispatchRuntimeComponentEventWithReporting",
         "toSymbol": "dispatchRuntimeComponentEvent",
         "callExpression": "dispatchRuntimeComponentEvent",
@@ -10659,6 +12211,12 @@
       },
       {
         "fromSymbol": "start",
+        "toSymbol": "onStateChange",
+        "callExpression": "onStateChange",
+        "sourcePath": "src/runtimeEventOperationLifecycle.ts"
+      },
+      {
+        "fromSymbol": "cancel",
         "toSymbol": "onStateChange",
         "callExpression": "onStateChange",
         "sourcePath": "src/runtimeEventOperationLifecycle.ts"
@@ -10848,6 +12406,240 @@
         "toSymbol": "replaceRuntimeMediaReferences",
         "callExpression": "replaceRuntimeMediaReferences",
         "sourcePath": "src/runtimeImageMedia.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "createRuntimeInvocationSchedulingContext",
+        "callExpression": "createRuntimeInvocationSchedulingContext",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "createPendingCapabilityCompletions",
+        "callExpression": "createPendingCapabilityCompletions",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "composeRuntimeCapabilityExecutor",
+        "callExpression": "composeRuntimeCapabilityExecutor",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "dispatch",
+        "toSymbol": "dispatchScheduledSearch",
+        "callExpression": "dispatchScheduledSearch",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "dispatch",
+        "callExpression": "dispatch",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "waitFor",
+        "callExpression": "waitFor",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "dispose",
+        "callExpression": "scheduling.dispose",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "dispatchScheduledSearch",
+        "callExpression": "dispatchScheduledSearch",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "installReceiverSensitiveTimers",
+        "callExpression": "installReceiverSensitiveTimers",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "scheduleAsync",
+        "callExpression": "scheduling.scheduleAsync",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "cancel",
+        "callExpression": "scheduling.cancel",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.test.ts",
+        "toSymbol": "restore",
+        "callExpression": "timers.restore",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "dispatchScheduledSearch",
+        "toSymbol": "dispatchRuntimeComponentEventWithReporting",
+        "callExpression": "dispatchRuntimeComponentEventWithReporting",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "waitFor",
+        "toSymbol": "predicate",
+        "callExpression": "predicate",
+        "sourcePath": "src/runtimeInvocationScheduling.test.ts"
+      },
+      {
+        "fromSymbol": "cancel",
+        "toSymbol": "complete",
+        "callExpression": "entry.current?.complete",
+        "sourcePath": "src/runtimeInvocationScheduling.ts"
+      },
+      {
+        "fromSymbol": "createEntry",
+        "toSymbol": "createLatestAsyncCoordinator",
+        "callExpression": "createLatestAsyncCoordinator",
+        "sourcePath": "src/runtimeInvocationScheduling.ts"
+      },
+      {
+        "fromSymbol": "createEntry",
+        "toSymbol": "createDebouncedTask",
+        "callExpression": "createDebouncedTask",
+        "sourcePath": "src/runtimeInvocationScheduling.ts"
+      },
+      {
+        "fromSymbol": "load",
+        "toSymbol": "runAsync",
+        "callExpression": "invocation.runAsync",
+        "sourcePath": "src/runtimeInvocationScheduling.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationScheduling.ts",
+        "toSymbol": "complete",
+        "callExpression": "invocation.complete",
+        "sourcePath": "src/runtimeInvocationScheduling.ts"
+      },
+      {
+        "fromSymbol": "cancel",
+        "toSymbol": "cancel",
+        "callExpression": "cancel",
+        "sourcePath": "src/runtimeInvocationScheduling.ts"
+      },
+      {
+        "fromSymbol": "dispose",
+        "toSymbol": "cancel",
+        "callExpression": "cancel",
+        "sourcePath": "src/runtimeInvocationScheduling.ts"
+      },
+      {
+        "fromSymbol": "scheduleAsync",
+        "toSymbol": "createEntry",
+        "callExpression": "createEntry",
+        "sourcePath": "src/runtimeInvocationScheduling.ts"
+      },
+      {
+        "fromSymbol": "scheduleAsync",
+        "toSymbol": "cancel",
+        "callExpression": "cancel",
+        "sourcePath": "src/runtimeInvocationScheduling.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "toSymbol": "createRuntimeInvocationSchedulingContext",
+        "callExpression": "createRuntimeInvocationSchedulingContext",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "toSymbol": "composeRuntimeCapabilityExecutor",
+        "callExpression": "composeRuntimeCapabilityExecutor",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "toSymbol": "dispatchOwnerChange",
+        "callExpression": "dispatchOwnerChange",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "toSymbol": "dispose",
+        "callExpression": "scheduling.dispose",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "toSymbol": "createRuntimeEventOperationLifecycle",
+        "callExpression": "createRuntimeEventOperationLifecycle",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "toSymbol": "createPendingOwnerDiscoveries",
+        "callExpression": "createPendingOwnerDiscoveries",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeInvocationSchedulingOwner.test.ts",
+        "toSymbol": "waitFor",
+        "callExpression": "waitFor",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
+        "fromSymbol": "dispatchOwnerChange",
+        "toSymbol": "dispatchRuntimeComponentEventWithReporting",
+        "callExpression": "dispatchRuntimeComponentEventWithReporting",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
+        "fromSymbol": "executeCapability",
+        "toSymbol": "asOwnerSource",
+        "callExpression": "asOwnerSource",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
+      },
+      {
+        "fromSymbol": "waitFor",
+        "toSymbol": "predicate",
+        "callExpression": "predicate",
+        "sourcePath": "src/runtimeInvocationSchedulingOwner.test.ts"
       },
       {
         "fromSymbol": "src/runtimeMedia.test.ts",
@@ -11060,6 +12852,30 @@
         "sourcePath": "src/runtimeNumberBindings.test.ts"
       },
       {
+        "fromSymbol": "src/runtimeNumberBindings.test.ts",
+        "toSymbol": "wrapRuntimeEventProps",
+        "callExpression": "wrapRuntimeEventProps",
+        "sourcePath": "src/runtimeNumberBindings.test.ts"
+      },
+      {
+        "fromSymbol": "dispatchComponentEvent",
+        "toSymbol": "dispatchRuntimeComponentEvent",
+        "callExpression": "dispatchRuntimeComponentEvent",
+        "sourcePath": "src/runtimeNumberBindings.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeNumberBindings.test.ts",
+        "toSymbol": "__type",
+        "callExpression": "(wrappedProps.onSearchChange as (value: string) => void)",
+        "sourcePath": "src/runtimeNumberBindings.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeNumberBindings.test.ts",
+        "toSymbol": "resolveRuntimeNodeProps",
+        "callExpression": "resolveRuntimeNodeProps",
+        "sourcePath": "src/runtimeNumberBindings.test.ts"
+      },
+      {
         "fromSymbol": "listSourceFiles",
         "toSymbol": "readdirSync",
         "callExpression": "readdirSync",
@@ -11141,6 +12957,18 @@
         "fromSymbol": "RuntimeRenderer",
         "toSymbol": "useRuntimeRendererConfig",
         "callExpression": "useRuntimeRendererConfig",
+        "sourcePath": "src/RuntimeRenderer.tsx"
+      },
+      {
+        "fromSymbol": "src/RuntimeRenderer.tsx",
+        "toSymbol": "createRuntimeInvocationSchedulingContext",
+        "callExpression": "createRuntimeInvocationSchedulingContext",
+        "sourcePath": "src/RuntimeRenderer.tsx"
+      },
+      {
+        "fromSymbol": "src/RuntimeRenderer.tsx",
+        "toSymbol": "dispose",
+        "callExpression": "invocationSchedulingContext.dispose",
         "sourcePath": "src/RuntimeRenderer.tsx"
       },
       {
@@ -11360,6 +13188,120 @@
         "sourcePath": "src/RuntimeRendererConfig.tsx"
       },
       {
+        "fromSymbol": "ConfigProbe",
+        "toSymbol": "useRuntimeRendererConfig",
+        "callExpression": "useRuntimeRendererConfig",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "mock",
+        "callExpression": "mock",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "mountSourceRenderer",
+        "callExpression": "mountSourceRenderer",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "mountCapturedPortalChildren",
+        "callExpression": "mountCapturedPortalChildren",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "expectPortalConfiguration",
+        "callExpression": "expectPortalConfiguration",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "isVoidCallback",
+        "callExpression": "isVoidCallback",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "onClick",
+        "callExpression": "onClick",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "updateSourceRenderer",
+        "callExpression": "updateSourceRenderer",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "getCapturedPortalChildren",
+        "callExpression": "getCapturedPortalChildren",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "mountSourceRenderer",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "create",
+        "callExpression": "create",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeRendererPortalConfig.test.tsx",
+        "toSymbol": "renderSource",
+        "callExpression": "renderSource",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "updateSourceRenderer",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "mountCapturedPortalChildren",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
+        "fromSymbol": "expectPortalConfiguration",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
+      },
+      {
         "fromSymbol": "resolveRuntimeRepeatItemsSync",
         "toSymbol": "resolveRuntimeBindingExpressionSync",
         "callExpression": "resolveRuntimeBindingExpressionSync",
@@ -11513,6 +13455,18 @@
         "fromSymbol": "src/runtimeScreenLoaders.test.ts",
         "toSymbol": "invalidate",
         "callExpression": "lifecycle.invalidate",
+        "sourcePath": "src/runtimeScreenLoaders.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeScreenLoaders.test.ts",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "src/runtimeScreenLoaders.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeScreenLoaders.test.ts",
+        "toSymbol": "createRuntimeScreenLoaderRequestKey",
+        "callExpression": "createRuntimeScreenLoaderRequestKey",
         "sourcePath": "src/runtimeScreenLoaders.test.ts"
       },
       {
@@ -11840,6 +13794,54 @@
         "sourcePath": "src/runtimeStateAdapter.ts"
       },
       {
+        "fromSymbol": "src/runtimeStateDelete.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/runtimeStateDelete.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeStateDelete.test.ts",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "src/runtimeStateDelete.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeStateDelete.test.ts",
+        "toSymbol": "composeRuntimeCapabilityExecutor",
+        "callExpression": "composeRuntimeCapabilityExecutor",
+        "sourcePath": "src/runtimeStateDelete.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeStateDelete.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/runtimeStateDelete.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeStateDelete.test.ts",
+        "toSymbol": "executeCapability",
+        "callExpression": "executeCapability",
+        "sourcePath": "src/runtimeStateDelete.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeStateDelete.test.ts",
+        "toSymbol": "resolveRuntimeBindingExpressionSync",
+        "callExpression": "resolveRuntimeBindingExpressionSync",
+        "sourcePath": "src/runtimeStateDelete.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeStateDelete.test.ts",
+        "toSymbol": "resolveRuntimeBindingExpression",
+        "callExpression": "resolveRuntimeBindingExpression",
+        "sourcePath": "src/runtimeStateDelete.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeStateDelete.test.ts",
+        "toSymbol": "executeRuntimeBindingInvocation",
+        "callExpression": "executeRuntimeBindingInvocation",
+        "sourcePath": "src/runtimeStateDelete.test.ts"
+      },
+      {
         "fromSymbol": "mountAsyncRepeat",
         "toSymbol": "act",
         "callExpression": "act",
@@ -12014,15 +14016,27 @@
         "sourcePath": "src/useRuntimeMediaProps.ts"
       },
       {
-        "fromSymbol": "src/useRuntimeStateBindings.ts",
+        "fromSymbol": "useRuntimeStateBindings",
+        "toSymbol": "createStatePathIdentity",
+        "callExpression": "createStatePathIdentity",
+        "sourcePath": "src/useRuntimeStateBindings.ts"
+      },
+      {
+        "fromSymbol": "useRuntimeStateBindings",
         "toSymbol": "collectStateBindingPaths",
         "callExpression": "collectStateBindingPaths",
         "sourcePath": "src/useRuntimeStateBindings.ts"
       },
       {
-        "fromSymbol": "src/useRuntimeStateBindings.ts",
+        "fromSymbol": "useRuntimeStateBindings",
         "toSymbol": "findDataBindingProps",
         "callExpression": "findDataBindingProps",
+        "sourcePath": "src/useRuntimeStateBindings.ts"
+      },
+      {
+        "fromSymbol": "src/useRuntimeStateBindings.ts",
+        "toSymbol": "parseStatePathIdentity",
+        "callExpression": "parseStatePathIdentity",
         "sourcePath": "src/useRuntimeStateBindings.ts"
       },
       {
@@ -12044,7 +14058,43 @@
         "sourcePath": "src/useRuntimeStateBindings.ts"
       },
       {
+        "fromSymbol": "src/useRuntimeStateBindings.ts",
+        "toSymbol": "serializeStatePath",
+        "callExpression": "serializeStatePath",
+        "sourcePath": "src/useRuntimeStateBindings.ts"
+      },
+      {
         "fromSymbol": "collectStateExpressionPaths",
+        "toSymbol": "joinStatePath",
+        "callExpression": "joinStatePath",
+        "sourcePath": "src/useRuntimeStateBindings.ts"
+      },
+      {
+        "fromSymbol": "collectStateExpressionPaths",
+        "toSymbol": "resolveStatePathExpressionSync",
+        "callExpression": "resolveStatePathExpressionSync",
+        "sourcePath": "src/useRuntimeStateBindings.ts"
+      },
+      {
+        "fromSymbol": "collectStateExpressionPaths",
+        "toSymbol": "asStateSubscriptionPath",
+        "callExpression": "asStateSubscriptionPath",
+        "sourcePath": "src/useRuntimeStateBindings.ts"
+      },
+      {
+        "fromSymbol": "collectStateExpressionPaths",
+        "toSymbol": "collectStateExpressionPaths",
+        "callExpression": "collectStateExpressionPaths",
+        "sourcePath": "src/useRuntimeStateBindings.ts"
+      },
+      {
+        "fromSymbol": "collectStateExpressionPaths",
+        "toSymbol": "collectFilterStateExpressionPaths",
+        "callExpression": "collectFilterStateExpressionPaths",
+        "sourcePath": "src/useRuntimeStateBindings.ts"
+      },
+      {
+        "fromSymbol": "collectFilterStateExpressionPaths",
         "toSymbol": "collectStateExpressionPaths",
         "callExpression": "collectStateExpressionPaths",
         "sourcePath": "src/useRuntimeStateBindings.ts"
@@ -12224,6 +14274,18 @@
         "sourcePath": "tests/runtimeBrowserArtifact.test.ts"
       },
       {
+        "fromSymbol": "visit",
+        "toSymbol": "readFileSync",
+        "callExpression": "readFileSync",
+        "sourcePath": "tests/runtimeBrowserArtifact.test.ts"
+      },
+      {
+        "fromSymbol": "listEntrypointModulePaths",
+        "toSymbol": "visit",
+        "callExpression": "visit",
+        "sourcePath": "tests/runtimeBrowserArtifact.test.ts"
+      },
+      {
         "fromSymbol": "tests/runtimeBrowserArtifact.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -12251,6 +14313,18 @@
         "fromSymbol": "tests/runtimeBrowserArtifact.test.ts",
         "toSymbol": "expect",
         "callExpression": "expect",
+        "sourcePath": "tests/runtimeBrowserArtifact.test.ts"
+      },
+      {
+        "fromSymbol": "tests/runtimeBrowserArtifact.test.ts",
+        "toSymbol": "readFileSync",
+        "callExpression": "readFileSync",
+        "sourcePath": "tests/runtimeBrowserArtifact.test.ts"
+      },
+      {
+        "fromSymbol": "tests/runtimeBrowserArtifact.test.ts",
+        "toSymbol": "listEntrypointModulePaths",
+        "callExpression": "listEntrypointModulePaths",
         "sourcePath": "tests/runtimeBrowserArtifact.test.ts"
       },
       {
@@ -12463,6 +14537,11 @@
       },
       {
         "fromSymbol": "RuntimeComponentEventDispatchArgs",
+        "toType": "AbortSignal",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "RuntimeComponentEventDispatchArgs",
         "toType": "ComponentDataBindingRegistry",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
@@ -12493,7 +14572,17 @@
       },
       {
         "fromSymbol": "RuntimeComponentEventDispatchArgs",
+        "toType": "RuntimeInvocationSchedulingContext",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "RuntimeComponentEventDispatchArgs",
         "toType": "SerializableValue",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "RuntimeComponentEventDispatchArgs",
+        "toType": "StateAdapter",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
       {
@@ -12804,6 +14893,11 @@
       {
         "fromSymbol": "RuntimeBindingResolutionResult",
         "toType": "DataSourceDiagnostic",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "RuntimeCapabilityExecutionArgs",
+        "toType": "AbortSignal",
         "sourcePath": "src/runtimeBindings.ts"
       },
       {
@@ -13528,6 +15622,21 @@
       },
       {
         "fromSymbol": "createRuntimeScreenLoaderRequestKey",
+        "toType": "BindingValue",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "createRuntimeScreenLoaderRequestKey",
+        "toType": "Readonly",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "createRuntimeScreenLoaderRequestKey",
+        "toType": "RuntimeBindingResolutionContext",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "createRuntimeScreenLoaderRequestKey",
         "toType": "RuntimeBindingResultCache",
         "sourcePath": "src/runtimeScreenLoaders.ts"
       },
@@ -13539,6 +15648,21 @@
       {
         "fromSymbol": "createRuntimeScreenOperationLoaderRequestLifecycle",
         "toType": "RuntimeScreenOperationLoaderRequestLifecycle",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "executeRuntimeScreenOperationLoaders",
+        "toType": "BindingValue",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "executeRuntimeScreenOperationLoaders",
+        "toType": "Readonly",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "executeRuntimeScreenOperationLoaders",
+        "toType": "RuntimeBindingResolutionContext",
         "sourcePath": "src/runtimeScreenLoaders.ts"
       },
       {
@@ -13578,7 +15702,22 @@
       },
       {
         "fromSymbol": "useRuntimeScreenOperationLoaders",
+        "toType": "BindingValue",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "useRuntimeScreenOperationLoaders",
         "toType": "DataSourceDiagnostic",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "useRuntimeScreenOperationLoaders",
+        "toType": "Readonly",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "useRuntimeScreenOperationLoaders",
+        "toType": "RuntimeBindingResolutionContext",
         "sourcePath": "src/runtimeScreenLoaders.ts"
       },
       {
@@ -13701,14 +15840,26 @@
       },
       {
         "fromComponent": "RuntimeRenderer",
-        "toComponent": "RuntimeRenderer",
-        "jsxElement": "<RuntimeRenderer\n                key={`${child.id}:${String(repeatKey)}`}\n                node={child}\n                registry={effectiveRegistry}\n                bindingContext={createRuntimeRepeatBindingContext({\n                  baseContext: effectiveConfig.bindingContext,\n                  item,\n                  itemAlias,\n                })}\n              />",
+        "toComponent": "RuntimeRendererConfigProvider",
+        "jsxElement": "<RuntimeRendererConfigProvider\n                key={`${child.id}:${String(repeatKey)}`}\n                replace\n                value={effectiveConfig}\n              >",
         "sourcePath": "src/RuntimeRenderer.tsx"
       },
       {
         "fromComponent": "RuntimeRenderer",
         "toComponent": "RuntimeRenderer",
-        "jsxElement": "<RuntimeRenderer key={child.id} node={child} registry={effectiveRegistry} />",
+        "jsxElement": "<RuntimeRenderer\n                  node={child}\n                  registry={effectiveRegistry}\n                  bindingContext={createRuntimeRepeatBindingContext({\n                    baseContext: effectiveConfig.bindingContext,\n                    item,\n                    itemAlias,\n                  })}\n                />",
+        "sourcePath": "src/RuntimeRenderer.tsx"
+      },
+      {
+        "fromComponent": "RuntimeRenderer",
+        "toComponent": "RuntimeRendererConfigProvider",
+        "jsxElement": "<RuntimeRendererConfigProvider key={child.id} replace value={effectiveConfig}>",
+        "sourcePath": "src/RuntimeRenderer.tsx"
+      },
+      {
+        "fromComponent": "RuntimeRenderer",
+        "toComponent": "RuntimeRenderer",
+        "jsxElement": "<RuntimeRenderer node={child} registry={effectiveRegistry} />",
         "sourcePath": "src/RuntimeRenderer.tsx"
       },
       {

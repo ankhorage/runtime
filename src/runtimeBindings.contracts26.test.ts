@@ -15,18 +15,9 @@ import {
 } from './runtimeBindings';
 import { resolveRuntimeRepeatItemsAsync } from './runtimeRepeat';
 import { executeRuntimeScreenOperationLoaders } from './runtimeScreenLoaders';
+import { createRuntimeMemoryStateAdapter } from './runtimeStateAdapter';
 
 const node: UiNode = { id: 'root', type: 'View' };
-
-function resolveNumberTransform(
-  value: BindingValue,
-  transforms: readonly ('number' | 'trim')[] = ['number'],
-): BindingValue | undefined {
-  return resolveRuntimeBindingExpressionSync(
-    { kind: 'transform', transforms, value: { kind: 'literal', value } },
-    {},
-  );
-}
 
 it('resolves literals, nested values, transforms, fallbacks, and readable capability paths', async () => {
   const expression: BindingExpression = {
@@ -56,6 +47,27 @@ it('resolves literals, nested values, transforms, fallbacks, and readable capabi
     fallback: 'fallback',
     values: ['Ada', 'HI'],
   });
+});
+
+it('resolves dynamic state paths synchronously and asynchronously from the binding context', async () => {
+  const stateAdapter = createRuntimeMemoryStateAdapter({
+    initialState: { repositoryBranches: { acme: { branch: 'main' } } },
+  });
+  const expression: BindingExpression = {
+    kind: 'state',
+    path: {
+      items: [
+        { kind: 'literal', value: 'repositoryBranches' },
+        { capability: 'context.repository', path: 'key' },
+        { kind: 'literal', value: 'branch' },
+      ],
+      kind: 'array',
+    },
+  };
+  const context = { context: { repository: { key: 'acme' } }, stateAdapter };
+
+  expect(resolveRuntimeBindingExpressionSync(expression, context)).toBe('main');
+  expect(await resolveRuntimeBindingExpression(expression, context)).toBe('main');
 });
 
 it('evaluates closed lookups by primitive identity with nested results and an unknown fallback', async () => {
@@ -108,51 +120,6 @@ it('evaluates closed lookups by primitive identity with nested results and an un
       capabilityValues: { 'host.currentRoute': { pane: false } },
     }),
   ).toBe('unknown');
-});
-
-it('derives lengths from arrays and strings in authored transform order', () => {
-  expect(
-    resolveRuntimeBindingExpressionSync(
-      {
-        kind: 'transform',
-        transforms: ['trim', 'length'],
-        value: { kind: 'literal', value: ' meal ' },
-      },
-      {},
-    ),
-  ).toBe(4);
-  expect(
-    resolveRuntimeBindingExpressionSync(
-      {
-        kind: 'transform',
-        transforms: ['length'],
-        value: { kind: 'literal', value: ['Breakfast', 'Lunch'] },
-      },
-      {},
-    ),
-  ).toBe(2);
-  expect(
-    resolveRuntimeBindingExpressionSync(
-      {
-        kind: 'transform',
-        transforms: ['length'],
-        value: { kind: 'literal', value: { meal: 'Breakfast' } },
-      },
-      {},
-    ),
-  ).toBeUndefined();
-});
-
-it('converts finite numeric field values in authored transform order', () => {
-  expect(resolveNumberTransform('10')).toBe(10);
-  expect(resolveNumberTransform('-1.25')).toBe(-1.25);
-  expect(resolveNumberTransform(' 13 ', ['trim', 'number'])).toBe(13);
-});
-
-it('rejects empty, malformed, and non-finite numeric transform values', () => {
-  for (const value of ['', '   ', '10x13', 'Infinity', Number.POSITIVE_INFINITY]) {
-    expect(resolveNumberTransform(value)).toBeUndefined();
-  }
 });
 
 it('resolves canonical emitted capability event DTOs without an event pseudo-namespace', () => {

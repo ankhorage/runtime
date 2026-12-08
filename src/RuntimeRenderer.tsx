@@ -9,7 +9,8 @@ import type {
   UiNode,
 } from '@ankhorage/contracts';
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+
+import { StyleSheet, Text, View } from '#runtime-renderer-platform';
 
 import type { ComponentRegistry } from './registry.js';
 import {
@@ -29,6 +30,7 @@ import {
   createRuntimeEventOperationLifecycle,
   IDLE_RUNTIME_EVENT_OPERATION_STATE,
 } from './runtimeEventOperationLifecycle.js';
+import { createRuntimeInvocationSchedulingContext } from './runtimeInvocationScheduling.js';
 import type { RuntimeMediaAssetResolver } from './runtimeMedia.js';
 import {
   RuntimeMediaResolutionCacheProvider,
@@ -93,6 +95,11 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
     onDiagnostics,
   } = props;
   const inheritedConfig = useRuntimeRendererConfig();
+  const invocationSchedulingContext = React.useMemo(
+    () => createRuntimeInvocationSchedulingContext(),
+    [],
+  );
+  React.useEffect(() => () => invocationSchedulingContext.dispose(), [invocationSchedulingContext]);
   const [rootEventOperationState, setRootEventOperationState] = React.useState(
     IDLE_RUNTIME_EVENT_OPERATION_STATE,
   );
@@ -187,6 +194,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
     [explicitConfig, inheritedConfig],
   );
   useRuntimeStateBindings({
+    bindingContext: effectiveConfig.bindingContext,
     dataBindings: effectiveConfig.dataBindings,
     nodeId: node.id,
     repeatSource: node.repeat?.source,
@@ -200,12 +208,14 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
         executeCapability: eventArgs.executeCapability ?? effectiveConfig.executeCapability,
         onDiagnostics: effectiveConfig.onDiagnostics,
         resultSlots: eventArgs.resultSlots ?? effectiveConfig.resultSlots,
+        stateAdapter: eventArgs.stateAdapter ?? effectiveConfig.stateAdapter,
         writeResultSlot: eventArgs.writeResultSlot ?? effectiveConfig.writeResultSlot,
         eventOperationLifecycle:
           eventArgs.eventOperationLifecycle ?? effectiveConfig.eventOperationLifecycle,
+        invocationSchedulingContext,
       });
     },
-    [effectiveConfig],
+    [effectiveConfig, invocationSchedulingContext],
   );
   const effectiveRegistry = React.useMemo(
     () =>
@@ -379,26 +389,35 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
             });
 
             return (
-              <RuntimeRenderer
+              <RuntimeRendererConfigProvider
                 key={`${child.id}:${String(repeatKey)}`}
-                node={child}
-                registry={effectiveRegistry}
-                bindingContext={createRuntimeRepeatBindingContext({
-                  baseContext: effectiveConfig.bindingContext,
-                  item,
-                  itemAlias,
-                })}
-              />
+                replace
+                value={effectiveConfig}
+              >
+                <RuntimeRenderer
+                  node={child}
+                  registry={effectiveRegistry}
+                  bindingContext={createRuntimeRepeatBindingContext({
+                    baseContext: effectiveConfig.bindingContext,
+                    item,
+                    itemAlias,
+                  })}
+                />
+              </RuntimeRendererConfigProvider>
             );
           }),
         )
       : shouldRenderRepeatEmptyState
         ? node.repeat.empty?.map((child) => (
-            <RuntimeRenderer key={child.id} node={child} registry={effectiveRegistry} />
+            <RuntimeRendererConfigProvider key={child.id} replace value={effectiveConfig}>
+              <RuntimeRenderer node={child} registry={effectiveRegistry} />
+            </RuntimeRendererConfigProvider>
           ))
         : undefined
     : node.children?.map((child) => (
-        <RuntimeRenderer key={child.id} node={child} registry={effectiveRegistry} />
+        <RuntimeRendererConfigProvider key={child.id} replace value={effectiveConfig}>
+          <RuntimeRenderer node={child} registry={effectiveRegistry} />
+        </RuntimeRendererConfigProvider>
       ));
 
   const propsWithEvents = wrapRuntimeEventProps({

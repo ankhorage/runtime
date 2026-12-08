@@ -14,6 +14,9 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
     "types": ["bun", "node"],
+    "paths": {
+      "#runtime-renderer-platform": ["./src/RuntimeRendererPlatform.native.ts"]
+    },
     "verbatimModuleSyntax": true,
     "resolveJsonModule": true,
     "noEmit": true

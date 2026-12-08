@@ -42,7 +42,7 @@ Export paths: `src/index.ts`
 
 ## RuntimeRenderer
 
-Source: `src/RuntimeRenderer.tsx:75:1`
+Source: `src/RuntimeRenderer.tsx:77:1`
 
 Export paths: `src/index.ts`
 
@@ -75,6 +75,7 @@ Export paths: `src/index.ts`
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | children | `React.ReactNode \| undefined` | no | — |  |
+| replace | `boolean \| undefined` | no | — |  |
 | value | `RuntimeRendererConfig` | yes | — |  |
 
 ## RuntimeScreen

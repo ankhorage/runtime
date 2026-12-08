@@ -1,5 +1,4 @@
 import type {
-  BindingCondition,
   BindingExpression,
   BindingValue,
   ComponentDataBindingRegistry,
@@ -12,7 +11,9 @@ import { isRecord } from '@ankhorage/utility/object';
 
 import {
   executeRuntimeBindingInvocation,
+  matchesRuntimeBindingCondition,
   resolveRuntimeBindingExpressionSync,
+  type RuntimeBindingResolutionContext,
   type RuntimeBindingResultCache,
   type RuntimeBindingResultWriter,
   type RuntimeCapabilityExecutor,
@@ -21,6 +22,7 @@ import {
   resolveRuntimeEventOperationErrorMessage,
   type RuntimeEventOperationLifecycle,
 } from './runtimeEventOperationLifecycle.js';
+import type { RuntimeInvocationSchedulingContext } from './runtimeInvocationScheduling.js';
 
 type RuntimeEventPayload = Record<string, unknown>;
 type RuntimeEventHandler = (...args: unknown[]) => unknown;
@@ -50,8 +52,11 @@ export interface RuntimeComponentEventDispatchArgs extends RuntimeActionResoluti
   readonly eventName?: string;
   readonly dataBindings?: ComponentDataBindingRegistry;
   readonly executeCapability?: RuntimeCapabilityExecutor;
+  readonly stateAdapter?: RuntimeBindingResolutionContext['stateAdapter'];
   readonly writeResultSlot?: RuntimeBindingResultWriter;
   readonly eventOperationLifecycle?: RuntimeEventOperationLifecycle;
+  readonly invocationSchedulingContext?: RuntimeInvocationSchedulingContext;
+  readonly signal?: AbortSignal;
 }
 
 export interface RuntimeEventPropWrapArgs extends RuntimeActionResolutionScope {
@@ -73,6 +78,7 @@ export function createRuntimeActionRegistry(
     | 'eventOperationLifecycle'
     | 'executeCapability'
     | 'resultSlots'
+    | 'stateAdapter'
     | 'writeResultSlot'
   > = {},
 ): RuntimeActionRegistry {
@@ -95,18 +101,54 @@ export async function dispatchRuntimeComponentEvent(
   const diagnostics: DataSourceDiagnostic[] = [];
   const resultSlots: Record<string, BindingValue | undefined> = { ...(args.resultSlots ?? {}) };
 
-  for (const binding of bindings) {
+  if (args.invocationSchedulingContext !== undefined) {
+    for (const [bindingIndex, binding] of bindings.entries()) {
+      if (binding.target.schedule !== undefined) {
+        args.invocationSchedulingContext.cancel(`${args.node.id}:${eventName}:${bindingIndex}`);
+      }
+    }
+  }
+
+  for (const [bindingIndex, binding] of bindings.entries()) {
+    if (binding.target.schedule !== undefined && args.invocationSchedulingContext !== undefined) {
+      diagnostics.push(
+        ...(await args.invocationSchedulingContext.scheduleAsync({
+          delayMs: binding.target.schedule.delayMs,
+          identity: `${args.node.id}:${eventName}:${bindingIndex}`,
+          runAsync: async (signal) =>
+            dispatchRuntimeComponentEvent({
+              ...args,
+              resultSlots,
+              dataBindings: {
+                [args.node.id]: {
+                  ...(args.dataBindings?.[args.node.id] ?? { componentId: args.node.id }),
+                  events: {
+                    [eventName]: bindings.slice(bindingIndex).map(({ target, when }) => ({
+                      target: { ...target, schedule: undefined },
+                      when,
+                    })),
+                  },
+                },
+              },
+              invocationSchedulingContext: undefined,
+              signal,
+            }),
+        })),
+      );
+      return diagnostics;
+    }
     const context = {
       context: args.context,
       event: args.event,
       executeCapability: args.executeCapability,
       resultSlots,
+      stateAdapter: args.stateAdapter,
       writeResultSlot: (slot: string, value: BindingValue | undefined) => {
         resultSlots[slot] = value;
         args.writeResultSlot?.(slot, value);
       },
     };
-    if (!matchesBindingCondition(binding.when, context)) continue;
+    if (!matchesRuntimeBindingCondition(binding.when, context)) continue;
 
     if (binding.target.result !== undefined) {
       context.writeResultSlot(binding.target.result, undefined);
@@ -118,13 +160,26 @@ export async function dispatchRuntimeComponentEvent(
     });
     if (args.eventOperationLifecycle !== undefined && lifecycle === undefined) break;
 
+    const cancelLifecycle = () => {
+      if (lifecycle !== undefined) args.eventOperationLifecycle?.cancel(lifecycle);
+    };
+    if (args.signal?.aborted) {
+      cancelLifecycle();
+      break;
+    }
+    args.signal?.addEventListener('abort', cancelLifecycle, { once: true });
+
     try {
       const result = await executeRuntimeBindingInvocation(
         binding.target,
         context,
-        { event: args.event, node: args.node },
+        { event: args.event, node: args.node, signal: args.signal },
         diagnostics,
       );
+      if (args.signal?.aborted) {
+        cancelLifecycle();
+        break;
+      }
       if (lifecycle !== undefined && result?.ok) args.eventOperationLifecycle?.succeed(lifecycle);
       else if (lifecycle !== undefined)
         args.eventOperationLifecycle?.fail(
@@ -132,6 +187,10 @@ export async function dispatchRuntimeComponentEvent(
           resolveRuntimeEventOperationErrorMessage(diagnostics),
         );
     } catch {
+      if (args.signal?.aborted) {
+        cancelLifecycle();
+        break;
+      }
       diagnostics.push({
         code: 'adapter-error',
         message: `Capability '${binding.target.capability}' could not be completed. Please try again.`,
@@ -143,6 +202,8 @@ export async function dispatchRuntimeComponentEvent(
           resolveRuntimeEventOperationErrorMessage(diagnostics),
         );
       break;
+    } finally {
+      args.signal?.removeEventListener('abort', cancelLifecycle);
     }
   }
 
@@ -187,7 +248,7 @@ export function createComponentEventFromHandlerArgs(args: {
   readonly handlerArgs: readonly unknown[];
 }): ComponentEventDto<string, RuntimeEventPayload> {
   return {
-    payload: createPayloadForEvent(args.eventName, args.handlerArgs),
+    payload: createPayloadForEvent(args.eventName, args.handlerArgs, args.capability),
     sourceNodeId: args.node.id,
     type: args.capability ?? args.eventName,
   };
@@ -201,26 +262,16 @@ export function resolveRuntimeActionValue(
   return resolveRuntimeBindingExpressionSync(value, args);
 }
 
-function matchesBindingCondition(
-  condition: BindingCondition | undefined,
-  context: Parameters<typeof resolveRuntimeBindingExpressionSync>[1],
-): boolean {
-  if (condition === undefined) return true;
-  const source = resolveRuntimeBindingExpressionSync(condition.source, context);
-  const value =
-    condition.value === undefined
-      ? undefined
-      : resolveRuntimeBindingExpressionSync(condition.value, context);
-  if (condition.operator === 'exists') return source !== undefined;
-  if (condition.operator === 'notExists') return source === undefined;
-  if (condition.operator === 'eq') return source === value;
-  return source !== value;
-}
-
-function createPayloadForEvent(eventName: string, args: readonly unknown[]): RuntimeEventPayload {
-  if (eventName === 'submit') return { values: asRecord(args[0]) ?? {} };
-  if (eventName === 'changeText' || eventName === 'valueChange') return { value: args[0] };
+function createPayloadForEvent(
+  eventName: string,
+  args: readonly unknown[],
+  capability: Capability['id'] | undefined,
+): RuntimeEventPayload {
+  if (eventName === 'submit') return createSubmitPayload(capability, args[0]);
+  if (eventName === 'changeText' || eventName === 'valueChange' || eventName === 'searchChange')
+    return { value: args[0] };
   if (eventName === 'checkedChange') return { checked: args[0] };
+  if (eventName === 'openChange') return { open: args[0] };
   if (eventName === 'itemPress') {
     const item = asRecord(args[0]) ?? {};
     return typeof item.id === 'string' || typeof item.id === 'number'
@@ -228,6 +279,16 @@ function createPayloadForEvent(eventName: string, args: readonly unknown[]): Run
       : { item };
   }
   return asRecord(args[0]) ?? {};
+}
+
+/*** Preserves published submit payload contracts at the Runtime event boundary. */
+function createSubmitPayload(
+  capability: Capability['id'] | undefined,
+  value: unknown,
+): RuntimeEventPayload {
+  if (value === undefined) return {};
+  if (capability === 'signUpForm.submit') return { values: asRecord(value) ?? {} };
+  return asRecord(value) ?? { value };
 }
 
 function inferLocalEventName(eventType: string): string {

@@ -1,5 +1,7 @@
 import type {
+  BindingArrayFilterRule,
   BindingCapabilityReference,
+  BindingCondition,
   BindingExpression,
   BindingInputMap,
   BindingInvocation,
@@ -23,6 +25,7 @@ export interface RuntimeCapabilityExecutionArgs {
   readonly input?: BindingValue;
   readonly node?: UiNode;
   readonly event?: ComponentEventDto<string, object>;
+  readonly signal?: AbortSignal;
 }
 
 export type RuntimeCapabilityExecutionResult =
@@ -95,8 +98,13 @@ export async function resolveRuntimeBindingExpression(
   if (isCapabilityReference(expression)) {
     return resolveCapabilityReferenceAsync(expression, context, diagnostics);
   }
+  if (expression.kind === 'state') {
+    return resolveStateExpressionAsync(expression.path, context, diagnostics);
+  }
   if (expression.kind === 'literal') return expression.value;
   if (expression.kind === 'array') return resolveArrayAsync(expression.items, context, diagnostics);
+  if (expression.kind === 'filter')
+    return resolveBindingArrayFilterAsync(expression, context, diagnostics);
   if (expression.kind === 'object')
     return resolveObjectAsync(expression.fields, context, diagnostics);
   if (expression.kind === 'lookup') {
@@ -129,8 +137,13 @@ export function resolveRuntimeBindingExpressionSync(
 ): BindingValue | undefined {
   if (isCapabilityReference(expression))
     return resolveCapabilityReferenceSync(expression, context, diagnostics);
+  if (expression.kind === 'state') {
+    return resolveStateExpressionSync(expression.path, context, diagnostics);
+  }
   if (expression.kind === 'literal') return expression.value;
   if (expression.kind === 'array') return resolveArraySync(expression.items, context, diagnostics);
+  if (expression.kind === 'filter')
+    return resolveBindingArrayFilterSync(expression, context, diagnostics);
   if (expression.kind === 'object')
     return resolveObjectSync(expression.fields, context, diagnostics);
   if (expression.kind === 'lookup') {
@@ -173,6 +186,36 @@ export function resolveRuntimeBindingValueSync(
   return resolveRuntimeBindingExpressionSync(binding.value, context, diagnostics);
 }
 
+/*** Evaluates one portable condition without executing a capability. */
+export function matchesRuntimeBindingCondition(
+  condition: BindingCondition | undefined,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[] = [],
+): boolean {
+  if (condition === undefined) return true;
+  const source = resolveRuntimeBindingExpressionSync(condition.source, context, diagnostics);
+  const value =
+    condition.value === undefined
+      ? undefined
+      : resolveRuntimeBindingExpressionSync(condition.value, context, diagnostics);
+  return matchesResolvedBindingCondition(condition, source, value);
+}
+
+/*** Evaluates one portable condition, resolving each operand at most once. */
+async function matchesRuntimeBindingConditionAsync(
+  condition: BindingCondition | undefined,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[] = [],
+): Promise<boolean> {
+  if (condition === undefined) return true;
+  const source = await resolveRuntimeBindingExpression(condition.source, context, diagnostics);
+  const value =
+    condition.value === undefined
+      ? undefined
+      : await resolveRuntimeBindingExpression(condition.value, context, diagnostics);
+  return matchesResolvedBindingCondition(condition, source, value);
+}
+
 /*** Resolves an invocation input map recursively. */
 export function resolveBindingInputMap(
   input: BindingInputMap | undefined,
@@ -197,7 +240,7 @@ export function resolveBindingInputMapSync(
 export async function executeRuntimeBindingInvocation(
   invocation: BindingInvocation,
   context: RuntimeBindingResolutionContext,
-  args: Pick<RuntimeCapabilityExecutionArgs, 'event' | 'node'> = {},
+  args: Pick<RuntimeCapabilityExecutionArgs, 'event' | 'node' | 'signal'> = {},
   diagnostics: DataSourceDiagnostic[] = [],
 ): Promise<RuntimeCapabilityExecutionResult | undefined> {
   if (context.executeCapability === undefined) {
@@ -205,7 +248,11 @@ export async function executeRuntimeBindingInvocation(
     return undefined;
   }
 
-  const input = await resolveBindingInputMap(invocation.input, context, diagnostics);
+  const input = await (invocation.capability === 'state.set' ||
+  invocation.capability === 'state.delete'
+    ? resolveStateMutationBindingInputMap(invocation.input, context, diagnostics)
+    : resolveBindingInputMap(invocation.input, context, diagnostics));
+  if (args.signal?.aborted) return undefined;
   const result = await context.executeCapability({
     capability: invocation.capability,
     input,
@@ -213,7 +260,7 @@ export async function executeRuntimeBindingInvocation(
   });
   diagnostics.push(...(result.diagnostics ?? []));
 
-  if (result.ok && invocation.result !== undefined) {
+  if (!args.signal?.aborted && result.ok && invocation.result !== undefined) {
     context.writeResultSlot?.(invocation.result, result.data);
   }
 
@@ -284,6 +331,151 @@ function resolveReadableCapability(
   return asBindingValue(readPath(context.context, capability));
 }
 
+/*** Resolves a dynamic state path before reading it through the configured StateAdapter. */
+async function resolveStateExpressionAsync(
+  pathExpression: BindingExpression,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): Promise<BindingValue | undefined> {
+  const path = asStatePath(
+    await resolveStatePathExpressionAsync(pathExpression, context, diagnostics),
+  );
+  const result = path === undefined ? undefined : context.stateAdapter?.get(path);
+  return result?.ok ? asBindingValue(result.data) : undefined;
+}
+
+/*** Resolves an already materialized dynamic state path without side effects. */
+function resolveStateExpressionSync(
+  pathExpression: BindingExpression,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): BindingValue | undefined {
+  const path = asStatePath(resolveStatePathExpressionSync(pathExpression, context, diagnostics));
+  const result = path === undefined ? undefined : context.stateAdapter?.get(path);
+  return result?.ok ? asBindingValue(result.data) : undefined;
+}
+
+/*** Narrows a resolved binding value to the portable StateAdapter path input. */
+function asStatePath(value: BindingValue | undefined): string | readonly string[] | undefined {
+  if (typeof value === 'string' && value.trim().length > 0) return value;
+  return Array.isArray(value) && value.length > 0 && value.every(isNonEmptyString)
+    ? value
+    : undefined;
+}
+
+/*** Narrows one serializable binding value to a non-empty path segment. */
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+/*** Resolves a state path without allowing unresolved array segments to collapse it. */
+async function resolveStatePathExpressionAsync(
+  expression: BindingExpression,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): Promise<BindingValue | undefined> {
+  if (isCapabilityReference(expression))
+    return resolveRuntimeBindingExpression(expression, context, diagnostics);
+  if (expression.kind === 'state')
+    return resolveStateExpressionAsync(expression.path, context, diagnostics);
+  if (expression.kind === 'literal') return expression.value;
+  if (expression.kind === 'array') {
+    const values = await Promise.all(
+      expression.items.map((item) => resolveStatePathExpressionAsync(item, context, diagnostics)),
+    );
+    return values.every(isBindingValue) ? values : undefined;
+  }
+  if (expression.kind === 'filter')
+    return resolveRuntimeBindingExpression(expression, context, diagnostics);
+  if (expression.kind === 'object')
+    return resolveRuntimeBindingExpression(expression, context, diagnostics);
+  if (expression.kind === 'lookup') {
+    const source = await resolveRuntimeBindingExpression(expression.source, context, diagnostics);
+    const match = expression.cases.find((entry) => entry.key === source);
+    return resolveStatePathExpressionAsync(
+      match?.value ?? expression.fallback,
+      context,
+      diagnostics,
+    );
+  }
+  if (expression.kind === 'transform') {
+    return applyBindingValueTransforms(
+      await resolveStatePathExpressionAsync(expression.value, context, diagnostics),
+      expression.transforms,
+    );
+  }
+
+  const value = await resolveStatePathExpressionAsync(expression.value, context, diagnostics);
+  return value === undefined
+    ? resolveStatePathExpressionAsync(expression.fallback, context, diagnostics)
+    : value;
+}
+
+/*** Resolves a synchronous state path without allowing unresolved array segments to collapse it. */
+export function resolveStatePathExpressionSync(
+  expression: BindingExpression,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): BindingValue | undefined {
+  if (isCapabilityReference(expression))
+    return resolveRuntimeBindingExpressionSync(expression, context, diagnostics);
+  if (expression.kind === 'state')
+    return resolveStateExpressionSync(expression.path, context, diagnostics);
+  if (expression.kind === 'literal') return expression.value;
+  if (expression.kind === 'array') {
+    const values = expression.items.map((item) =>
+      resolveStatePathExpressionSync(item, context, diagnostics),
+    );
+    return values.every(isBindingValue) ? values : undefined;
+  }
+  if (expression.kind === 'filter')
+    return resolveRuntimeBindingExpressionSync(expression, context, diagnostics);
+  if (expression.kind === 'object')
+    return resolveRuntimeBindingExpressionSync(expression, context, diagnostics);
+  if (expression.kind === 'lookup') {
+    const source = resolveRuntimeBindingExpressionSync(expression.source, context, diagnostics);
+    const match = expression.cases.find((entry) => entry.key === source);
+    return resolveStatePathExpressionSync(
+      match?.value ?? expression.fallback,
+      context,
+      diagnostics,
+    );
+  }
+  if (expression.kind === 'transform') {
+    return applyBindingValueTransforms(
+      resolveStatePathExpressionSync(expression.value, context, diagnostics),
+      expression.transforms,
+    );
+  }
+
+  const value = resolveStatePathExpressionSync(expression.value, context, diagnostics);
+  return value === undefined
+    ? resolveStatePathExpressionSync(expression.fallback, context, diagnostics)
+    : value;
+}
+
+/*** Resolves state-mutation inputs while preserving every dynamic path segment. */
+async function resolveStateMutationBindingInputMap(
+  input: BindingInputMap | undefined,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): Promise<BindingValue | undefined> {
+  if (input === undefined) return undefined;
+
+  const entries = await Promise.all(
+    Object.entries(input).map(async ([key, expression]) => {
+      const value =
+        key === 'path'
+          ? await resolveStatePathExpressionAsync(expression, context, diagnostics)
+          : await resolveRuntimeBindingExpression(expression, context, diagnostics);
+      return value === undefined ? undefined : ([key, value] as const);
+    }),
+  );
+  return Object.fromEntries(
+    entries.filter((entry): entry is readonly [string, BindingValue] => entry !== undefined),
+  );
+}
+
 async function resolveArrayAsync(
   items: readonly BindingExpression[],
   context: RuntimeBindingResolutionContext,
@@ -303,6 +495,95 @@ function resolveArraySync(
   return items
     .map((item) => resolveRuntimeBindingExpressionSync(item, context, diagnostics))
     .filter((value): value is BindingValue => value !== undefined);
+}
+
+/*** Resolves an array source and each enabled equality rule before preserving matching records. */
+async function resolveBindingArrayFilterAsync(
+  expression: Extract<BindingExpression, { readonly kind: 'filter' }>,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): Promise<BindingValue | undefined> {
+  const source = await resolveRuntimeBindingExpression(expression.source, context, diagnostics);
+  if (!Array.isArray(source)) return undefined;
+  const rules = await resolveBindingArrayFilterRulesAsync(expression.rules, context, diagnostics);
+  return filterBindingArray(source, rules);
+}
+
+/*** Resolves an already materialized array source and each enabled equality rule. */
+function resolveBindingArrayFilterSync(
+  expression: Extract<BindingExpression, { readonly kind: 'filter' }>,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): BindingValue | undefined {
+  const source = resolveRuntimeBindingExpressionSync(expression.source, context, diagnostics);
+  if (!Array.isArray(source)) return undefined;
+  const rules = resolveBindingArrayFilterRulesSync(expression.rules, context, diagnostics);
+  return filterBindingArray(source, rules);
+}
+
+/*** Resolves every enabled filter value once in authored order. */
+async function resolveBindingArrayFilterRulesAsync(
+  rules: readonly BindingArrayFilterRule[],
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): Promise<readonly ResolvedBindingArrayFilterRule[]> {
+  const resolvedRules: ResolvedBindingArrayFilterRule[] = [];
+  for (const rule of rules) {
+    if (!(await matchesRuntimeBindingConditionAsync(rule.when, context, diagnostics))) continue;
+    resolvedRules.push({
+      path: rule.path,
+      value: await resolveRuntimeBindingExpression(rule.value, context, diagnostics),
+    });
+  }
+  return resolvedRules;
+}
+
+/*** Resolves every enabled filter value once in authored order without side effects. */
+function resolveBindingArrayFilterRulesSync(
+  rules: readonly BindingArrayFilterRule[],
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): readonly ResolvedBindingArrayFilterRule[] {
+  return rules.flatMap((rule) =>
+    matchesRuntimeBindingCondition(rule.when, context, diagnostics)
+      ? [
+          {
+            path: rule.path,
+            value: resolveRuntimeBindingExpressionSync(rule.value, context, diagnostics),
+          },
+        ]
+      : [],
+  );
+}
+
+/*** Retains records that satisfy every enabled equality rule without changing their order. */
+function filterBindingArray(
+  source: readonly BindingValue[],
+  rules: readonly ResolvedBindingArrayFilterRule[],
+): BindingValue {
+  return source.filter((record) =>
+    rules.every((rule) => {
+      const value = readPath(record, rule.path);
+      return value !== undefined && value === rule.value;
+    }),
+  );
+}
+
+/*** Compares already resolved portable condition operands with canonical condition semantics. */
+function matchesResolvedBindingCondition(
+  condition: BindingCondition,
+  source: BindingValue | undefined,
+  value: BindingValue | undefined,
+): boolean {
+  if (condition.operator === 'exists') return source !== undefined;
+  if (condition.operator === 'notExists') return source === undefined;
+  if (condition.operator === 'eq') return source === value;
+  return source !== value;
+}
+
+interface ResolvedBindingArrayFilterRule {
+  readonly path: string;
+  readonly value: BindingValue | undefined;
 }
 
 async function resolveObjectAsync(
