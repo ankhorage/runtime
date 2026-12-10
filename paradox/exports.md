@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:271:1`
+Source: `src/runtimeBindings.ts:275:1`
 
 Applies a dotted path to a serializable binding value.
 
@@ -269,7 +269,7 @@ Source: `src/runtimeEventExecution.ts:13:1`
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:240:1`
+Source: `src/runtimeBindings.ts:244:1`
 
 Invokes one capability and records its structured result under its declared local slot.
 
@@ -353,7 +353,7 @@ Source: `src/RuntimeRendererConfig.tsx:109:1`
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:220:1`
+Source: `src/runtimeBindings.ts:224:1`
 
 Resolves an invocation input map recursively.
 
@@ -369,7 +369,7 @@ Resolves an invocation input map recursively.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:231:1`
+Source: `src/runtimeBindings.ts:235:1`
 
 Resolves an invocation input map without executing a capability.
 
@@ -400,7 +400,7 @@ Resolves an authored expression-shaped payload for imperative consumers.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:93:1`
+Source: `src/runtimeBindings.ts:99:1`
 
 Resolves one recursive Contracts expression, executing a capability only when needed.
 
@@ -416,7 +416,7 @@ Resolves one recursive Contracts expression, executing a capability only when ne
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:133:1`
+Source: `src/runtimeBindings.ts:134:1`
 
 Resolves one expression without side effects for synchronous rendering.
 
@@ -432,7 +432,7 @@ Resolves one expression without side effects for synchronous rendering.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:79:1`
+Source: `src/runtimeBindings.ts:77:1`
 
 Resolves property bindings using only already materialized capability values.
 
@@ -460,7 +460,7 @@ Resolves every property binding through the canonical expression boundary.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:172:1`
+Source: `src/runtimeBindings.ts:176:1`
 
 Resolves a property binding expression.
 
@@ -476,7 +476,7 @@ Resolves a property binding expression.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:181:1`
+Source: `src/runtimeBindings.ts:185:1`
 
 Resolves a property binding expression without executing a capability.
 
