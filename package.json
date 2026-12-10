@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/runtime",
-  "version": "5.10.1",
+  "version": "5.10.2",
   "description": "Platform-neutral runtime renderer, contracts, and helpers for Ankhorage generated apps.",
   "license": "MIT",
   "engines": {
@@ -407,8 +407,8 @@
   },
   "peerDependencies": {
     "react": ">=19.2.0 <20",
-    "react-native": ">=0.86.0 <0.88",
-    "react-native-web": "~0.21.3"
+    "react-native": ">=0.86.0 <0.89",
+    "react-native-web": "~0.21.4"
   },
   "peerDependenciesMeta": {
     "react-native-web": {
@@ -426,7 +426,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-test-renderer": "19.3.1",
-    "react-native": "0.87.1",
+    "react-native": "0.88.2",
     "react-native-web": "~0.21.4",
     "typescript": "~6.0.3"
   },

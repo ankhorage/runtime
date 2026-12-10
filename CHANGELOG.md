@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 5.10.2
+
+### Patch Changes
+
+- bfd249e: Support React Native 0.88 while preserving support for React Native 0.86 and 0.87.
+
 ## 5.10.1
 
 ### Patch Changes
