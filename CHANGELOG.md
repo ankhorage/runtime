@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 5.10.3
+
+### Patch Changes
+
+- 3e8a1ae: Update dependencies: `@types/node`, `@types/react-test-renderer`, `@types/react`, `react-dom`, `react-native-web`, `react-test-renderer`, `react`.
+
 ## 5.10.2
 
 ### Patch Changes
