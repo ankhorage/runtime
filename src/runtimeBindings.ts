@@ -65,10 +65,8 @@ export interface RuntimeBindingResolutionResult {
 export async function resolveRuntimeBindingsAsync(
   args: RuntimeBindingResolutionArgs,
 ): Promise<RuntimeBindingResolutionResult> {
-  const diagnostics: DataSourceDiagnostic[] = [];
-  const props = { ...args.props };
-
-  for (const [name, binding] of Object.entries(args.dataBindings?.[args.node.id]?.props ?? {})) {
+  const { props, diagnostics, bindings } = prepareRuntimeBindingResolution(args);
+  for (const [name, binding] of bindings) {
     props[name] = await resolveRuntimeBindingValue(binding, args, diagnostics);
   }
 
@@ -79,14 +77,22 @@ export async function resolveRuntimeBindingsAsync(
 export function resolveRuntimeBindings(
   args: RuntimeBindingResolutionArgs,
 ): RuntimeBindingResolutionResult {
-  const diagnostics: DataSourceDiagnostic[] = [];
-  const props = { ...args.props };
-
-  for (const [name, binding] of Object.entries(args.dataBindings?.[args.node.id]?.props ?? {})) {
+  const { props, diagnostics, bindings } = prepareRuntimeBindingResolution(args);
+  for (const [name, binding] of bindings) {
     props[name] = resolveRuntimeBindingValueSync(binding, args, diagnostics);
   }
 
   return { props, diagnostics };
+}
+
+/*** Prepare the caller-owned property copy, diagnostics and authored binding entries. */
+function prepareRuntimeBindingResolution(args: RuntimeBindingResolutionArgs) {
+  const diagnostics: DataSourceDiagnostic[] = [];
+  return {
+    props: { ...args.props },
+    diagnostics,
+    bindings: Object.entries(args.dataBindings?.[args.node.id]?.props ?? {}),
+  };
 }
 
 /*** Resolves one recursive Contracts expression, executing a capability only when needed. */
@@ -109,12 +115,7 @@ export async function resolveRuntimeBindingExpression(
     return resolveObjectAsync(expression.fields, context, diagnostics);
   if (expression.kind === 'lookup') {
     const source = await resolveRuntimeBindingExpression(expression.source, context, diagnostics);
-    const match = expression.cases.find((entry) => entry.key === source);
-    return resolveRuntimeBindingExpression(
-      match?.value ?? expression.fallback,
-      context,
-      diagnostics,
-    );
+    return resolveRuntimeBindingExpression(selectLookupExpression(expression, source), context, diagnostics);
   }
   if (expression.kind === 'transform') {
     return applyBindingValueTransforms(
@@ -148,12 +149,7 @@ export function resolveRuntimeBindingExpressionSync(
     return resolveObjectSync(expression.fields, context, diagnostics);
   if (expression.kind === 'lookup') {
     const source = resolveRuntimeBindingExpressionSync(expression.source, context, diagnostics);
-    const match = expression.cases.find((entry) => entry.key === source);
-    return resolveRuntimeBindingExpressionSync(
-      match?.value ?? expression.fallback,
-      context,
-      diagnostics,
-    );
+    return resolveRuntimeBindingExpressionSync(selectLookupExpression(expression, source), context, diagnostics);
   }
   if (expression.kind === 'transform') {
     return applyBindingValueTransforms(
@@ -166,6 +162,14 @@ export function resolveRuntimeBindingExpressionSync(
   return value === undefined
     ? resolveRuntimeBindingExpressionSync(expression.fallback, context, diagnostics)
     : value;
+}
+
+/*** Select the authored lookup case by primitive identity, retaining the declared fallback. */
+function selectLookupExpression(
+  expression: Extract<BindingExpression, { readonly kind: 'lookup' }>,
+  source: BindingValue | undefined,
+): BindingExpression {
+  return expression.cases.find((entry) => entry.key === source)?.value ?? expression.fallback;
 }
 
 /*** Resolves a property binding expression. */
@@ -391,12 +395,7 @@ async function resolveStatePathExpressionAsync(
     return resolveRuntimeBindingExpression(expression, context, diagnostics);
   if (expression.kind === 'lookup') {
     const source = await resolveRuntimeBindingExpression(expression.source, context, diagnostics);
-    const match = expression.cases.find((entry) => entry.key === source);
-    return resolveStatePathExpressionAsync(
-      match?.value ?? expression.fallback,
-      context,
-      diagnostics,
-    );
+    return resolveStatePathExpressionAsync(selectLookupExpression(expression, source), context, diagnostics);
   }
   if (expression.kind === 'transform') {
     return applyBindingValueTransforms(
@@ -434,12 +433,7 @@ export function resolveStatePathExpressionSync(
     return resolveRuntimeBindingExpressionSync(expression, context, diagnostics);
   if (expression.kind === 'lookup') {
     const source = resolveRuntimeBindingExpressionSync(expression.source, context, diagnostics);
-    const match = expression.cases.find((entry) => entry.key === source);
-    return resolveStatePathExpressionSync(
-      match?.value ?? expression.fallback,
-      context,
-      diagnostics,
-    );
+    return resolveStatePathExpressionSync(selectLookupExpression(expression, source), context, diagnostics);
   }
   if (expression.kind === 'transform') {
     return applyBindingValueTransforms(
@@ -460,20 +454,7 @@ async function resolveStateMutationBindingInputMap(
   context: RuntimeBindingResolutionContext,
   diagnostics: DataSourceDiagnostic[],
 ): Promise<BindingValue | undefined> {
-  if (input === undefined) return undefined;
-
-  const entries = await Promise.all(
-    Object.entries(input).map(async ([key, expression]) => {
-      const value =
-        key === 'path'
-          ? await resolveStatePathExpressionAsync(expression, context, diagnostics)
-          : await resolveRuntimeBindingExpression(expression, context, diagnostics);
-      return value === undefined ? undefined : ([key, value] as const);
-    }),
-  );
-  return Object.fromEntries(
-    entries.filter((entry): entry is readonly [string, BindingValue] => entry !== undefined),
-  );
+  return input === undefined ? undefined : resolveObjectAsync(input, context, diagnostics, true);
 }
 
 async function resolveArrayAsync(
@@ -586,14 +567,18 @@ interface ResolvedBindingArrayFilterRule {
   readonly value: BindingValue | undefined;
 }
 
+/*** Resolve object fields, preserving strict path segments for state mutation inputs. */
 async function resolveObjectAsync(
   fields: Readonly<Record<string, BindingExpression>>,
   context: RuntimeBindingResolutionContext,
   diagnostics: DataSourceDiagnostic[],
+  preserveStatePath = false,
 ): Promise<BindingValue> {
   const entries = await Promise.all(
     Object.entries(fields).map(async ([key, expression]) => {
-      const value = await resolveRuntimeBindingExpression(expression, context, diagnostics);
+      const value = await (preserveStatePath && key === 'path'
+        ? resolveStatePathExpressionAsync(expression, context, diagnostics)
+        : resolveRuntimeBindingExpression(expression, context, diagnostics));
       return value === undefined ? undefined : ([key, value] as const);
     }),
   );
