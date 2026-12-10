@@ -115,7 +115,11 @@ export async function resolveRuntimeBindingExpression(
     return resolveObjectAsync(expression.fields, context, diagnostics);
   if (expression.kind === 'lookup') {
     const source = await resolveRuntimeBindingExpression(expression.source, context, diagnostics);
-    return resolveRuntimeBindingExpression(selectLookupExpression(expression, source), context, diagnostics);
+    return resolveRuntimeBindingExpression(
+      selectLookupExpression(expression, source),
+      context,
+      diagnostics,
+    );
   }
   if (expression.kind === 'transform') {
     return applyBindingValueTransforms(
@@ -149,7 +153,11 @@ export function resolveRuntimeBindingExpressionSync(
     return resolveObjectSync(expression.fields, context, diagnostics);
   if (expression.kind === 'lookup') {
     const source = resolveRuntimeBindingExpressionSync(expression.source, context, diagnostics);
-    return resolveRuntimeBindingExpressionSync(selectLookupExpression(expression, source), context, diagnostics);
+    return resolveRuntimeBindingExpressionSync(
+      selectLookupExpression(expression, source),
+      context,
+      diagnostics,
+    );
   }
   if (expression.kind === 'transform') {
     return applyBindingValueTransforms(
@@ -395,7 +403,11 @@ async function resolveStatePathExpressionAsync(
     return resolveRuntimeBindingExpression(expression, context, diagnostics);
   if (expression.kind === 'lookup') {
     const source = await resolveRuntimeBindingExpression(expression.source, context, diagnostics);
-    return resolveStatePathExpressionAsync(selectLookupExpression(expression, source), context, diagnostics);
+    return resolveStatePathExpressionAsync(
+      selectLookupExpression(expression, source),
+      context,
+      diagnostics,
+    );
   }
   if (expression.kind === 'transform') {
     return applyBindingValueTransforms(
@@ -433,7 +445,11 @@ export function resolveStatePathExpressionSync(
     return resolveRuntimeBindingExpressionSync(expression, context, diagnostics);
   if (expression.kind === 'lookup') {
     const source = resolveRuntimeBindingExpressionSync(expression.source, context, diagnostics);
-    return resolveStatePathExpressionSync(selectLookupExpression(expression, source), context, diagnostics);
+    return resolveStatePathExpressionSync(
+      selectLookupExpression(expression, source),
+      context,
+      diagnostics,
+    );
   }
   if (expression.kind === 'transform') {
     return applyBindingValueTransforms(
