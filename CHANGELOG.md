@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 5.10.7
+
+### Patch Changes
+
+- a896f30: Update dependencies: `@ankhorage/contracts`, `@ankhorage/paradox`.
+
 ## 5.10.6
 
 ### Patch Changes
