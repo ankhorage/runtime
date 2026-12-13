@@ -4,13 +4,6 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'bun:test';
 
 import { CAPABILITIES } from '../src/capabilities/index';
-import {
-  createRuntimeManifest,
-  defineRuntimeAction,
-  defineRuntimeAdapter,
-  defineRuntimeBinding,
-  RUNTIME_MANIFEST_KIND,
-} from '../src/runtimeManifest';
 
 const PACKAGE_METADATA = JSON.parse(
   readFileSync(join(import.meta.dir, '..', 'package.json'), 'utf8'),
@@ -49,49 +42,5 @@ describe('runtime contracts', () => {
       { kind: 'context', bindableAs: ['source'] },
     ]);
     expect(PACKAGE_METADATA.ankh.capabilities).toEqual(CAPABILITIES);
-  });
-
-  it('creates a serializable runtime manifest', () => {
-    const action = defineRuntimeAction({
-      capability: 'runtime.actions',
-      data: {
-        method: 'open',
-      },
-      id: 'open-profile',
-    });
-    const binding = defineRuntimeBinding({
-      actionId: action.id,
-      id: 'bind-profile-button',
-      source: 'profile-button',
-      target: 'open-profile',
-    });
-    const adapter = defineRuntimeAdapter({
-      id: 'web-adapter',
-      kind: 'web',
-    });
-
-    const manifest = createRuntimeManifest({
-      actions: [action],
-      adapters: [adapter],
-      bindings: [binding],
-      config: {
-        appId: 'demo',
-        environment: 'test',
-      },
-    });
-
-    expect(manifest).toEqual({
-      actions: [action],
-      adapters: [adapter],
-      bindings: [binding],
-      config: {
-        appId: 'demo',
-        environment: 'test',
-      },
-      diagnostics: [],
-      kind: RUNTIME_MANIFEST_KIND,
-      version: 1,
-    });
-    expect(JSON.parse(JSON.stringify(manifest))).toEqual(manifest);
   });
 });

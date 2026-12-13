@@ -87,15 +87,6 @@ export {
   resolveRuntimeEventOperationErrorMessage,
 } from './runtimeEventOperationLifecycle.js';
 export type {
-  RuntimeActionDescriptor,
-  RuntimeAdapterDescriptor,
-  RuntimeBindingDescriptor,
-  RuntimeDiagnostic,
-  RuntimeManifest,
-  RuntimeManifestConfig,
-  RuntimeManifestInput,
-} from './runtimeManifest.js';
-export type {
   RuntimeMediaAssetResolver,
   RuntimeMediaAssetResolverArgs,
   RuntimeResolvedMediaValue,

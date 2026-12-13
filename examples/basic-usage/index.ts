@@ -1,4 +1,4 @@
-import { createRuntimeManifest } from '../../src/runtimeManifest.js';
+import { createRuntimeActionRegistry } from '../../src/runtimeActionRegistry.js';
 
 /***
  * @title Basic Usage
@@ -11,8 +11,4 @@ import { createRuntimeManifest } from '../../src/runtimeManifest.js';
  * @usage
  * @readme
  */
-createRuntimeManifest({
-  config: {
-    appId: 'demo',
-  },
-});
+createRuntimeActionRegistry();
