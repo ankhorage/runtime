@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.0.0
+
+### Major Changes
+
+- 740a0a0: Remove the obsolete parallel runtime manifest descriptor types (`RuntimeManifest`, `RuntimeManifestInput`, `RuntimeManifestConfig`, `RuntimeActionDescriptor`, `RuntimeBindingDescriptor`, `RuntimeAdapterDescriptor`, and `RuntimeDiagnostic`). Use `AppManifest`, binding invocations, and the runtime capability executor instead.
+
 ## 5.10.7
 
 ### Patch Changes

@@ -40,7 +40,6 @@ graph LR
   module_src_runtimeInvocationScheduling_test_ts["src/runtimeInvocationScheduling.test.ts"]
   module_src_runtimeInvocationScheduling_ts["src/runtimeInvocationScheduling.ts"]
   module_src_runtimeInvocationSchedulingOwner_test_ts["src/runtimeInvocationSchedulingOwner.test.ts"]
-  module_src_runtimeManifest_ts["src/runtimeManifest.ts"]
   module_src_runtimeMedia_test_ts["src/runtimeMedia.test.ts"]
   module_src_runtimeMedia_ts["src/runtimeMedia.ts"]
   module_src_runtimeMediaCache_tsx["src/runtimeMediaCache.tsx"]
@@ -200,8 +199,6 @@ graph LR
   module_src_runtimeEventOperationLifecycle_ts --> export_resolveRuntimeEventOperationErrorMessage
   export_resolveScreenOperationLoaders["resolveScreenOperationLoaders"]
   module_src_runtimeScreenLoaders_ts --> export_resolveScreenOperationLoaders
-  export_RuntimeActionDescriptor["RuntimeActionDescriptor"]
-  module_src_runtimeManifest_ts --> export_RuntimeActionDescriptor
   export_RuntimeActionRegistry["RuntimeActionRegistry"]
   module_src_runtimeActionRegistry_ts --> export_RuntimeActionRegistry
   export_RuntimeActionRegistry -.-> export_RuntimeComponentEventDispatchArgs
@@ -209,8 +206,6 @@ graph LR
   module_src_runtimeActionRegistry_ts --> export_RuntimeActionResolutionArgs
   export_RuntimeActionResolutionScope["RuntimeActionResolutionScope"]
   module_src_runtimeActionRegistry_ts --> export_RuntimeActionResolutionScope
-  export_RuntimeAdapterDescriptor["RuntimeAdapterDescriptor"]
-  module_src_runtimeManifest_ts --> export_RuntimeAdapterDescriptor
   export_RuntimeApiCapabilityExecutorOptions["RuntimeApiCapabilityExecutorOptions"]
   module_src_runtimeApiCapabilities_ts --> export_RuntimeApiCapabilityExecutorOptions
   export_RuntimeApiCapabilityExecutorOptions -.-> export_RuntimeApiOperationTransport
@@ -238,8 +233,6 @@ graph LR
   export_RuntimeAuthoringOverlayNodeArgs -.-> export_RuntimeAuthoringBounds
   export_RuntimeAuthoringOverlayNodeArgs -.-> export_RuntimeAuthoringComponentIdentity
   export_RuntimeAuthoringOverlayNodeArgs -.-> export_RuntimeAuthoringGestureDisposition
-  export_RuntimeBindingDescriptor["RuntimeBindingDescriptor"]
-  module_src_runtimeManifest_ts --> export_RuntimeBindingDescriptor
   export_RuntimeBindingResolutionArgs["RuntimeBindingResolutionArgs"]
   module_src_runtimeBindings_ts --> export_RuntimeBindingResolutionArgs
   export_RuntimeBindingResolutionArgs -.-> export_RuntimeBindingResultWriter
@@ -273,8 +266,6 @@ graph LR
   module_src_capabilities_resolveRuntimeContextCapability_ts --> export_RuntimeContextCapabilityId
   export_RuntimeContextCapabilityResolution["RuntimeContextCapabilityResolution"]
   module_src_capabilities_resolveRuntimeContextCapability_ts --> export_RuntimeContextCapabilityResolution
-  export_RuntimeDiagnostic["RuntimeDiagnostic"]
-  module_src_runtimeManifest_ts --> export_RuntimeDiagnostic
   export_RuntimeEventCapabilityResolver["RuntimeEventCapabilityResolver"]
   module_src_runtimeActionRegistry_ts --> export_RuntimeEventCapabilityResolver
   export_RuntimeEventDiagnosticsReporter["RuntimeEventDiagnosticsReporter"]
@@ -298,22 +289,6 @@ graph LR
   export_RuntimeFlowPort -.-> export_RuntimeFlowStartRequest
   export_RuntimeFlowStartRequest["RuntimeFlowStartRequest"]
   module_src_types_runtimeFlow_ts --> export_RuntimeFlowStartRequest
-  export_RuntimeManifest["RuntimeManifest"]
-  module_src_runtimeManifest_ts --> export_RuntimeManifest
-  export_RuntimeManifest -.-> export_RuntimeActionDescriptor
-  export_RuntimeManifest -.-> export_RuntimeAdapterDescriptor
-  export_RuntimeManifest -.-> export_RuntimeBindingDescriptor
-  export_RuntimeManifest -.-> export_RuntimeDiagnostic
-  export_RuntimeManifest -.-> export_RuntimeManifestConfig
-  export_RuntimeManifestConfig["RuntimeManifestConfig"]
-  module_src_runtimeManifest_ts --> export_RuntimeManifestConfig
-  export_RuntimeManifestInput["RuntimeManifestInput"]
-  module_src_runtimeManifest_ts --> export_RuntimeManifestInput
-  export_RuntimeManifestInput -.-> export_RuntimeActionDescriptor
-  export_RuntimeManifestInput -.-> export_RuntimeAdapterDescriptor
-  export_RuntimeManifestInput -.-> export_RuntimeBindingDescriptor
-  export_RuntimeManifestInput -.-> export_RuntimeDiagnostic
-  export_RuntimeManifestInput -.-> export_RuntimeManifestConfig
   export_RuntimeMediaAssetResolver["RuntimeMediaAssetResolver"]
   module_src_runtimeMedia_ts --> export_RuntimeMediaAssetResolver
   export_RuntimeMediaAssetResolverArgs["RuntimeMediaAssetResolverArgs"]

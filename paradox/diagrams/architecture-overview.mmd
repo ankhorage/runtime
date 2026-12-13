@@ -153,8 +153,6 @@ graph TD
   module_src_runtimeInvocationSchedulingOwner_test_ts --> module_src_runtimeEventOperationLifecycle_ts
   module_src_runtimeInvocationSchedulingOwner_test_ts --> module_src_runtimeInvocationScheduling_ts
   module_src_runtimeInvocationSchedulingOwner_test_ts --> module_src_runtimeStateAdapter_ts
-  module_src_runtimeManifest_ts["src/runtimeManifest.ts"]
-  package__ankhorage_runtime -.-> module_src_runtimeManifest_ts
   module_src_runtimeMedia_test_ts["src/runtimeMedia.test.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeMedia_test_ts
   module_src_runtimeMedia_test_ts --> module_src_runtimeMedia_ts
@@ -294,7 +292,6 @@ graph TD
   module_tests_runtime_test_ts["tests/runtime.test.ts"]
   package__ankhorage_runtime -.-> module_tests_runtime_test_ts
   module_tests_runtime_test_ts --> module_src_capabilities_index_ts
-  module_tests_runtime_test_ts --> module_src_runtimeManifest_ts
   module_tests_runtimeBrowserArtifact_test_ts["tests/runtimeBrowserArtifact.test.ts"]
   package__ankhorage_runtime -.-> module_tests_runtimeBrowserArtifact_test_ts
   module_tests_runtimeServerApiArtifact_test_ts["tests/runtimeServerApiArtifact.test.ts"]

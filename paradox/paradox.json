@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v5.10.7",
+      "value": "v6.0.0",
       "color": "cb3837"
     },
     {
@@ -74,7 +74,7 @@
       "title": "Basic Usage",
       "description": "`@ankhorage/runtime` owns platform-neutral runtime renderer contracts for generated apps.\n\nHost apps keep router, theme, and other framework-specific behavior outside this package and\ninject it at the runtime boundary.",
       "language": "ts",
-      "code": "createRuntimeManifest({\n  config: {\n    appId: 'demo',\n  },\n});",
+      "code": "createRuntimeActionRegistry();",
       "sourcePath": "examples/basic-usage/index.ts",
       "isReadme": true,
       "see": [],
@@ -360,11 +360,9 @@
         "resolveRuntimeContextCapability",
         "resolveRuntimeEventOperationErrorMessage",
         "resolveScreenOperationLoaders",
-        "RuntimeActionDescriptor",
         "RuntimeActionRegistry",
         "RuntimeActionResolutionArgs",
         "RuntimeActionResolutionScope",
-        "RuntimeAdapterDescriptor",
         "RuntimeApiCapabilityExecutorOptions",
         "RuntimeApiOperationTransport",
         "RuntimeApiOperationTransportInput",
@@ -374,7 +372,6 @@
         "RuntimeAuthoringMode",
         "RuntimeAuthoringOverlayAdapter",
         "RuntimeAuthoringOverlayNodeArgs",
-        "RuntimeBindingDescriptor",
         "RuntimeBindingResolutionArgs",
         "RuntimeBindingResolutionContext",
         "RuntimeBindingResolutionResult",
@@ -387,7 +384,6 @@
         "RuntimeComponentEventDispatchArgs",
         "RuntimeContextCapabilityId",
         "RuntimeContextCapabilityResolution",
-        "RuntimeDiagnostic",
         "RuntimeEventCapabilityResolver",
         "RuntimeEventDiagnosticsReporter",
         "RuntimeEventOperationInvocation",
@@ -397,9 +393,6 @@
         "RuntimeEventPropWrapArgs",
         "RuntimeFlowPort",
         "RuntimeFlowStartRequest",
-        "RuntimeManifest",
-        "RuntimeManifestConfig",
-        "RuntimeManifestInput",
         "RuntimeMediaAssetResolver",
         "RuntimeMediaAssetResolverArgs",
         "RuntimeMemoryStateAdapterOptions",
@@ -755,25 +748,6 @@
         "src/runtimeStateAdapter.ts"
       ],
       "exports": []
-    },
-    {
-      "path": "src/runtimeManifest.ts",
-      "isEntrypoint": false,
-      "dependencies": [],
-      "exports": [
-        "createRuntimeManifest",
-        "defineRuntimeAction",
-        "defineRuntimeAdapter",
-        "defineRuntimeBinding",
-        "RUNTIME_MANIFEST_KIND",
-        "RuntimeActionDescriptor",
-        "RuntimeAdapterDescriptor",
-        "RuntimeBindingDescriptor",
-        "RuntimeDiagnostic",
-        "RuntimeManifest",
-        "RuntimeManifestConfig",
-        "RuntimeManifestInput"
-      ]
     },
     {
       "path": "src/runtimeMedia.test.ts",
@@ -1154,8 +1128,7 @@
       "path": "tests/runtime.test.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/capabilities/index.ts",
-        "src/runtimeManifest.ts"
+        "src/capabilities/index.ts"
       ],
       "exports": []
     },
@@ -2741,57 +2714,6 @@
       "structuredRows": []
     },
     {
-      "name": "RuntimeActionDescriptor",
-      "title": null,
-      "description": null,
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "type",
-      "modulePath": "src/runtimeManifest.ts",
-      "sourceLocation": {
-        "filePath": "src/runtimeManifest.ts",
-        "line": 17,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [],
-      "signatures": [],
-      "members": [
-        {
-          "name": "capability",
-          "kind": "property",
-          "type": "`${string}.${string}` | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "data",
-          "kind": "property",
-          "type": "Data | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "description",
-          "kind": "property",
-          "type": "string | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "id",
-          "kind": "property",
-          "type": "string",
-          "required": true,
-          "description": null
-        }
-      ],
-      "structuredRows": []
-    },
-    {
       "name": "RuntimeActionRegistry",
       "title": null,
       "description": null,
@@ -2912,50 +2834,6 @@
           "name": "state",
           "kind": "property",
           "type": "Record<string, unknown> | undefined",
-          "required": false,
-          "description": null
-        }
-      ],
-      "structuredRows": []
-    },
-    {
-      "name": "RuntimeAdapterDescriptor",
-      "title": null,
-      "description": null,
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "type",
-      "modulePath": "src/runtimeManifest.ts",
-      "sourceLocation": {
-        "filePath": "src/runtimeManifest.ts",
-        "line": 32,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [],
-      "signatures": [],
-      "members": [
-        {
-          "name": "id",
-          "kind": "property",
-          "type": "string",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "kind",
-          "kind": "property",
-          "type": "string",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "options",
-          "kind": "property",
-          "type": "Options | undefined",
           "required": false,
           "description": null
         }
@@ -3362,64 +3240,6 @@
           "kind": "property",
           "type": "(input: unknown) => boolean",
           "required": true,
-          "description": null
-        }
-      ],
-      "structuredRows": []
-    },
-    {
-      "name": "RuntimeBindingDescriptor",
-      "title": null,
-      "description": null,
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "type",
-      "modulePath": "src/runtimeManifest.ts",
-      "sourceLocation": {
-        "filePath": "src/runtimeManifest.ts",
-        "line": 24,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [],
-      "signatures": [],
-      "members": [
-        {
-          "name": "actionId",
-          "kind": "property",
-          "type": "string | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "id",
-          "kind": "property",
-          "type": "string",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "source",
-          "kind": "property",
-          "type": "string",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "target",
-          "kind": "property",
-          "type": "string",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "value",
-          "kind": "property",
-          "type": "Value | undefined",
-          "required": false,
           "description": null
         }
       ],
@@ -4003,50 +3823,6 @@
       "structuredRows": []
     },
     {
-      "name": "RuntimeDiagnostic",
-      "title": null,
-      "description": null,
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "type",
-      "modulePath": "src/runtimeManifest.ts",
-      "sourceLocation": {
-        "filePath": "src/runtimeManifest.ts",
-        "line": 5,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [],
-      "signatures": [],
-      "members": [
-        {
-          "name": "code",
-          "kind": "property",
-          "type": "string",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "message",
-          "kind": "property",
-          "type": "string",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "severity",
-          "kind": "property",
-          "type": "\"error\" | \"info\" | \"warning\"",
-          "required": true,
-          "description": null
-        }
-      ],
-      "structuredRows": []
-    },
-    {
       "name": "RuntimeEventCapabilityResolver",
       "title": null,
       "description": null,
@@ -4439,192 +4215,6 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
-      "structuredRows": []
-    },
-    {
-      "name": "RuntimeManifest",
-      "title": null,
-      "description": null,
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "type",
-      "modulePath": "src/runtimeManifest.ts",
-      "sourceLocation": {
-        "filePath": "src/runtimeManifest.ts",
-        "line": 38,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [
-        "RuntimeActionDescriptor",
-        "RuntimeAdapterDescriptor",
-        "RuntimeBindingDescriptor",
-        "RuntimeDiagnostic",
-        "RuntimeManifestConfig"
-      ],
-      "signatures": [],
-      "members": [
-        {
-          "name": "actions",
-          "kind": "property",
-          "type": "readonly RuntimeActionDescriptor<unknown>[]",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "adapters",
-          "kind": "property",
-          "type": "readonly RuntimeAdapterDescriptor<unknown>[]",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "bindings",
-          "kind": "property",
-          "type": "readonly RuntimeBindingDescriptor<unknown>[]",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "config",
-          "kind": "property",
-          "type": "RuntimeManifestConfig",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "diagnostics",
-          "kind": "property",
-          "type": "readonly RuntimeDiagnostic[]",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "kind",
-          "kind": "property",
-          "type": "\"ankhorage-runtime-manifest\"",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "version",
-          "kind": "property",
-          "type": "1",
-          "required": true,
-          "description": null
-        }
-      ],
-      "structuredRows": []
-    },
-    {
-      "name": "RuntimeManifestConfig",
-      "title": null,
-      "description": null,
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "type",
-      "modulePath": "src/runtimeManifest.ts",
-      "sourceLocation": {
-        "filePath": "src/runtimeManifest.ts",
-        "line": 11,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [],
-      "signatures": [],
-      "members": [
-        {
-          "name": "appId",
-          "kind": "property",
-          "type": "string",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "environment",
-          "kind": "property",
-          "type": "string | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "values",
-          "kind": "property",
-          "type": "Readonly<Record<string, unknown>> | undefined",
-          "required": false,
-          "description": null
-        }
-      ],
-      "structuredRows": []
-    },
-    {
-      "name": "RuntimeManifestInput",
-      "title": null,
-      "description": null,
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "type",
-      "modulePath": "src/runtimeManifest.ts",
-      "sourceLocation": {
-        "filePath": "src/runtimeManifest.ts",
-        "line": 48,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [
-        "RuntimeActionDescriptor",
-        "RuntimeAdapterDescriptor",
-        "RuntimeBindingDescriptor",
-        "RuntimeDiagnostic",
-        "RuntimeManifestConfig"
-      ],
-      "signatures": [],
-      "members": [
-        {
-          "name": "actions",
-          "kind": "property",
-          "type": "readonly RuntimeActionDescriptor<unknown>[] | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "adapters",
-          "kind": "property",
-          "type": "readonly RuntimeAdapterDescriptor<unknown>[] | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "bindings",
-          "kind": "property",
-          "type": "readonly RuntimeBindingDescriptor<unknown>[] | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "config",
-          "kind": "property",
-          "type": "RuntimeManifestConfig",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "diagnostics",
-          "kind": "property",
-          "type": "readonly RuntimeDiagnostic[] | undefined",
-          "required": false,
-          "description": null
-        }
-      ],
       "structuredRows": []
     },
     {
@@ -8014,50 +7604,6 @@
       }
     },
     {
-      "name": "defineRuntimeAction",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/runtimeManifest.ts",
-        "line": 56,
-        "column": 1
-      }
-    },
-    {
-      "name": "defineRuntimeAdapter",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/runtimeManifest.ts",
-        "line": 62,
-        "column": 1
-      }
-    },
-    {
-      "name": "defineRuntimeBinding",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/runtimeManifest.ts",
-        "line": 68,
-        "column": 1
-      }
-    },
-    {
-      "name": "createRuntimeManifest",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/runtimeManifest.ts",
-        "line": 74,
-        "column": 1
-      }
-    },
-    {
       "name": "resolver",
       "description": null,
       "see": [],
@@ -9628,11 +9174,6 @@
       },
       {
         "fromPath": "src/index.ts",
-        "toPath": "src/runtimeManifest.ts",
-        "sourcePath": "src/index.ts"
-      },
-      {
-        "fromPath": "src/index.ts",
         "toPath": "src/runtimeMedia.ts",
         "sourcePath": "src/index.ts"
       },
@@ -10334,11 +9875,6 @@
       {
         "fromPath": "tests/runtime.test.ts",
         "toPath": "src/capabilities/index.ts",
-        "sourcePath": "tests/runtime.test.ts"
-      },
-      {
-        "fromPath": "tests/runtime.test.ts",
-        "toPath": "src/runtimeManifest.ts",
         "sourcePath": "tests/runtime.test.ts"
       },
       {
@@ -14302,30 +13838,6 @@
         "sourcePath": "tests/runtime.test.ts"
       },
       {
-        "fromSymbol": "tests/runtime.test.ts",
-        "toSymbol": "defineRuntimeAction",
-        "callExpression": "defineRuntimeAction",
-        "sourcePath": "tests/runtime.test.ts"
-      },
-      {
-        "fromSymbol": "tests/runtime.test.ts",
-        "toSymbol": "defineRuntimeBinding",
-        "callExpression": "defineRuntimeBinding",
-        "sourcePath": "tests/runtime.test.ts"
-      },
-      {
-        "fromSymbol": "tests/runtime.test.ts",
-        "toSymbol": "defineRuntimeAdapter",
-        "callExpression": "defineRuntimeAdapter",
-        "sourcePath": "tests/runtime.test.ts"
-      },
-      {
-        "fromSymbol": "tests/runtime.test.ts",
-        "toSymbol": "createRuntimeManifest",
-        "callExpression": "createRuntimeManifest",
-        "sourcePath": "tests/runtime.test.ts"
-      },
-      {
         "fromSymbol": "listJavaScriptArtifactPaths",
         "toSymbol": "readdirSync",
         "callExpression": "readdirSync",
@@ -15253,76 +14765,6 @@
         "fromSymbol": "resolveRuntimeEventOperationErrorMessage",
         "toType": "DataSourceDiagnostic",
         "sourcePath": "src/runtimeEventOperationLifecycle.ts"
-      },
-      {
-        "fromSymbol": "RuntimeActionDescriptor",
-        "toType": "Data",
-        "sourcePath": "src/runtimeManifest.ts"
-      },
-      {
-        "fromSymbol": "RuntimeAdapterDescriptor",
-        "toType": "Options",
-        "sourcePath": "src/runtimeManifest.ts"
-      },
-      {
-        "fromSymbol": "RuntimeBindingDescriptor",
-        "toType": "Value",
-        "sourcePath": "src/runtimeManifest.ts"
-      },
-      {
-        "fromSymbol": "RuntimeManifest",
-        "toType": "RuntimeActionDescriptor",
-        "sourcePath": "src/runtimeManifest.ts"
-      },
-      {
-        "fromSymbol": "RuntimeManifest",
-        "toType": "RuntimeAdapterDescriptor",
-        "sourcePath": "src/runtimeManifest.ts"
-      },
-      {
-        "fromSymbol": "RuntimeManifest",
-        "toType": "RuntimeBindingDescriptor",
-        "sourcePath": "src/runtimeManifest.ts"
-      },
-      {
-        "fromSymbol": "RuntimeManifest",
-        "toType": "RuntimeDiagnostic",
-        "sourcePath": "src/runtimeManifest.ts"
-      },
-      {
-        "fromSymbol": "RuntimeManifest",
-        "toType": "RuntimeManifestConfig",
-        "sourcePath": "src/runtimeManifest.ts"
-      },
-      {
-        "fromSymbol": "RuntimeManifestConfig",
-        "toType": "Readonly",
-        "sourcePath": "src/runtimeManifest.ts"
-      },
-      {
-        "fromSymbol": "RuntimeManifestInput",
-        "toType": "RuntimeActionDescriptor",
-        "sourcePath": "src/runtimeManifest.ts"
-      },
-      {
-        "fromSymbol": "RuntimeManifestInput",
-        "toType": "RuntimeAdapterDescriptor",
-        "sourcePath": "src/runtimeManifest.ts"
-      },
-      {
-        "fromSymbol": "RuntimeManifestInput",
-        "toType": "RuntimeBindingDescriptor",
-        "sourcePath": "src/runtimeManifest.ts"
-      },
-      {
-        "fromSymbol": "RuntimeManifestInput",
-        "toType": "RuntimeDiagnostic",
-        "sourcePath": "src/runtimeManifest.ts"
-      },
-      {
-        "fromSymbol": "RuntimeManifestInput",
-        "toType": "RuntimeManifestConfig",
-        "sourcePath": "src/runtimeManifest.ts"
       },
       {
         "fromSymbol": "RuntimeMediaAssetResolverArgs",

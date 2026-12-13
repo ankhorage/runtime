@@ -3,7 +3,7 @@
 
 # Ankhorage Runtime
 
-![license: MIT](./paradox/badges/license.svg) ![npm: v5.10.7](./paradox/badges/npm.svg) ![runtime: bun](./paradox/badges/runtime.svg) ![typescript: strict](./paradox/badges/typescript.svg) ![eslint: checked](./paradox/badges/eslint.svg) ![prettier: checked](./paradox/badges/prettier.svg) ![build: checked](./paradox/badges/build.svg) ![tests: configured](./paradox/badges/tests.svg) ![paradox: warnings](./paradox/badges/docs.svg)
+![license: MIT](./paradox/badges/license.svg) ![npm: v6.0.0](./paradox/badges/npm.svg) ![runtime: bun](./paradox/badges/runtime.svg) ![typescript: strict](./paradox/badges/typescript.svg) ![eslint: checked](./paradox/badges/eslint.svg) ![prettier: checked](./paradox/badges/prettier.svg) ![build: checked](./paradox/badges/build.svg) ![tests: configured](./paradox/badges/tests.svg) ![paradox: warnings](./paradox/badges/docs.svg)
 
 Renders Ankhorage application manifests and resolves their runtime bindings, capabilities, events, media, screens, and state.
 
@@ -19,11 +19,7 @@ Host apps keep router, theme, and other framework-specific behavior outside this
 inject it at the runtime boundary.
 
 ```ts
-createRuntimeManifest({
-  config: {
-    appId: 'demo',
-  },
-});
+createRuntimeActionRegistry();
 ```
 
 ## Documentation
