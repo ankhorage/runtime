@@ -63,9 +63,9 @@ export function createRuntimeMemoryStateAdapter(
 
   return {
     capabilities: {
-      subscriptions: true,
       computed: false,
       persistence: false,
+      subscriptions: true,
     },
     get<TValue extends StateValue = StateValue>(path: StatePath): StateResult<TValue | undefined> {
       const pathResult = normalizeStatePath(path);
@@ -151,8 +151,8 @@ interface ResolvedStatePath {
 }
 
 interface StatePathError {
-  readonly ok: false;
   readonly error: StateAdapterError;
+  readonly ok: false;
 }
 
 type StatePathResult = ResolvedStatePath | StatePathError;

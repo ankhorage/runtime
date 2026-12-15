@@ -1,9 +1,10 @@
+import { expect, it } from 'bun:test';
+
 import type {
   BindingValue,
   ComponentDataBindingRegistry,
   DataSourceDiagnostic,
 } from '@ankhorage/contracts';
-import { expect, it } from 'bun:test';
 
 import type { dispatchRuntimeComponentEvent } from './runtimeActionRegistry';
 import { composeRuntimeCapabilityExecutor } from './runtimeCapabilityExecutor';
@@ -188,10 +189,10 @@ function dispatchScheduledSearch(args: {
   readonly executeCapability: Parameters<
     typeof dispatchRuntimeComponentEvent
   >[0]['executeCapability'];
-  readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void;
-  readonly resultSlots?: Record<string, BindingValue | undefined>;
   readonly scheduling: ReturnType<typeof createRuntimeInvocationSchedulingContext>;
+  readonly resultSlots?: Record<string, BindingValue | undefined>;
   readonly stateAdapter?: ReturnType<typeof createRuntimeMemoryStateAdapter>;
+  readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void;
 }): Promise<readonly DataSourceDiagnostic[]> {
   return dispatchRuntimeComponentEventWithReporting({
     dataBindings: scheduledSearchBindings,

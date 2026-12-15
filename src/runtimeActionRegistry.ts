@@ -47,27 +47,27 @@ export interface RuntimeActionResolutionArgs extends RuntimeActionResolutionScop
 }
 
 export interface RuntimeComponentEventDispatchArgs extends RuntimeActionResolutionScope {
-  readonly node: UiNode;
   readonly event: ComponentEventDto<string, object>;
-  readonly eventName?: string;
+  readonly node: UiNode;
   readonly dataBindings?: ComponentDataBindingRegistry;
-  readonly executeCapability?: RuntimeCapabilityExecutor;
-  readonly stateAdapter?: RuntimeBindingResolutionContext['stateAdapter'];
-  readonly writeResultSlot?: RuntimeBindingResultWriter;
+  readonly eventName?: string;
   readonly eventOperationLifecycle?: RuntimeEventOperationLifecycle;
+  readonly executeCapability?: RuntimeCapabilityExecutor;
   readonly invocationSchedulingContext?: RuntimeInvocationSchedulingContext;
   readonly signal?: AbortSignal;
+  readonly stateAdapter?: RuntimeBindingResolutionContext['stateAdapter'];
+  readonly writeResultSlot?: RuntimeBindingResultWriter;
 }
 
 export interface RuntimeEventPropWrapArgs extends RuntimeActionResolutionScope {
+  readonly disableActions: boolean;
   readonly node: UiNode;
   readonly props: Record<string, unknown>;
-  readonly disableActions: boolean;
   readonly dataBindings?: ComponentDataBindingRegistry;
+  readonly resolveEventCapability?: RuntimeEventCapabilityResolver;
   readonly dispatchComponentEvent: (
     args: RuntimeComponentEventDispatchArgs,
   ) => Promise<void> | void;
-  readonly resolveEventCapability?: RuntimeEventCapabilityResolver;
 }
 
 /*** Creates a registry that dispatches every authored event through one capability executor. */
@@ -242,10 +242,10 @@ export function wrapRuntimeEventProps(args: RuntimeEventPropWrapArgs): Record<st
 
 /*** Maps a platform callback invocation to the portable component event representation. */
 export function createComponentEventFromHandlerArgs(args: {
-  readonly capability?: Capability['id'];
-  readonly node: UiNode;
   readonly eventName: string;
   readonly handlerArgs: readonly unknown[];
+  readonly node: UiNode;
+  readonly capability?: Capability['id'];
 }): ComponentEventDto<string, RuntimeEventPayload> {
   return {
     payload: createPayloadForEvent(args.eventName, args.handlerArgs, args.capability),

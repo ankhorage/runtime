@@ -6,7 +6,7 @@ import { CAPABILITIES } from './index.js';
 export type RuntimeContextCapabilityId = 'runtime.eventOperation' | 'runtime.repeat.item';
 
 export type RuntimeContextCapabilityResolution =
-  | { readonly ok: true; readonly capability: Capability }
+  | { readonly capability: Capability; readonly ok: true }
   | {
       readonly ok: false;
       readonly reason: 'invalid-repeat-item-schema' | 'unavailable-capability';

@@ -1,3 +1,5 @@
+import React, { createContext, use } from 'react';
+
 import type {
   BindingValue,
   ComponentDataBindingRegistry,
@@ -9,7 +11,6 @@ import type {
   UiNode,
 } from '@ankhorage/contracts';
 import type { RuntimeNodePropsResolver } from '@ankhorage/contracts/runtime';
-import React, { createContext, use } from 'react';
 
 import type { ComponentRegistry } from './registry.js';
 import type { RuntimeEventCapabilityResolver } from './runtimeActionRegistry.js';
@@ -31,26 +32,20 @@ export type {
 } from '@ankhorage/contracts/runtime';
 
 export interface RuntimeRendererWrapArgs {
+  isRoot: boolean;
   node: UiNode;
   rendered: React.ReactNode;
-  isRoot: boolean;
 }
 
 export interface RuntimeRendererConfig {
-  disableActions?: boolean;
-  registry?: ComponentRegistry;
-  wrapNode?: (args: RuntimeRendererWrapArgs) => React.ReactNode;
-  resolveNodeProps?: RuntimeNodePropsResolver;
-  resolveMediaAsset?: RuntimeMediaAssetResolver;
-  mediaAssets?: MediaAssetRegistry;
-  dbAdapter?: DbAdapter;
-  dbRealtimeAdapter?: DbRealtimeAdapter;
-  stateAdapter?: StateAdapter;
   bindingContext?: Record<string, unknown>;
   capabilityValues?: Readonly<Record<string, BindingValue | undefined>>;
   dataBindings?: ComponentDataBindingRegistry;
-  resultSlots?: RuntimeBindingResultCache;
-  writeResultSlot?: RuntimeBindingResultWriter;
+  dbAdapter?: DbAdapter;
+  dbRealtimeAdapter?: DbRealtimeAdapter;
+  disableActions?: boolean;
+  eventOperationLifecycle?: RuntimeEventOperationLifecycle;
+  eventOperationState?: RuntimeEventOperationState;
   /*** Executes side-effecting capabilities in the trusted application host.
    *
    * API capabilities are never created from manifest configuration by RuntimeScreen. A host that
@@ -61,10 +56,16 @@ export interface RuntimeRendererConfig {
    */
   executeCapability?: RuntimeCapabilityExecutor;
   flowPort?: RuntimeFlowPort;
+  mediaAssets?: MediaAssetRegistry;
+  registry?: ComponentRegistry;
   resolveEventCapability?: RuntimeEventCapabilityResolver;
+  resolveMediaAsset?: RuntimeMediaAssetResolver;
+  resolveNodeProps?: RuntimeNodePropsResolver;
+  resultSlots?: RuntimeBindingResultCache;
+  stateAdapter?: StateAdapter;
+  writeResultSlot?: RuntimeBindingResultWriter;
   onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void;
-  eventOperationLifecycle?: RuntimeEventOperationLifecycle;
-  eventOperationState?: RuntimeEventOperationState;
+  wrapNode?: (args: RuntimeRendererWrapArgs) => React.ReactNode;
 }
 
 const EMPTY_RUNTIME_RENDERER_CONFIG: RuntimeRendererConfig = {};
@@ -155,8 +156,8 @@ export function mergeRuntimeRendererConfig(
 }
 
 export function RuntimeRendererConfigProvider(props: {
-  value: RuntimeRendererConfig;
   children: React.ReactNode;
+  value: RuntimeRendererConfig;
   replace?: boolean;
 }) {
   const { value, children, replace = false } = props;

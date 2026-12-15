@@ -14,14 +14,14 @@ import type { RuntimeRendererConfig } from './RuntimeRendererConfig.js';
 /*** Resolves a node's authored props and synchronous binding expressions for one render pass. */
 export function resolveRuntimeNodeProps(args: {
   readonly node: UiNode;
-  readonly resolveNodeProps?: RuntimeRendererConfig['resolveNodeProps'];
-  readonly stateAdapter?: StateAdapter;
-  readonly dbAdapter?: DbAdapter;
-  readonly dbRealtimeAdapter?: DbRealtimeAdapter;
   readonly bindingContext?: Record<string, unknown>;
   readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>;
   readonly dataBindings?: ComponentDataBindingRegistry;
+  readonly dbAdapter?: DbAdapter;
+  readonly dbRealtimeAdapter?: DbRealtimeAdapter;
+  readonly resolveNodeProps?: RuntimeRendererConfig['resolveNodeProps'];
   readonly resultSlots?: RuntimeBindingResultCache;
+  readonly stateAdapter?: StateAdapter;
 }): Record<string, unknown> {
   const props: Record<string, unknown> = { testID: args.node.id, ...(args.node.props ?? {}) };
   if (args.node.type === 'Image' && !isMediaAssetReference(props.source)) {

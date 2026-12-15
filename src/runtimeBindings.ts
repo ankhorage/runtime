@@ -22,32 +22,32 @@ export type RuntimeBindingResultWriter = (slot: string, value: BindingValue | un
 
 export interface RuntimeCapabilityExecutionArgs {
   readonly capability: Capability['id'];
+  readonly event?: ComponentEventDto<string, object>;
   readonly input?: BindingValue;
   readonly node?: UiNode;
-  readonly event?: ComponentEventDto<string, object>;
   readonly signal?: AbortSignal;
 }
 
 export type RuntimeCapabilityExecutionResult =
   | {
-      readonly ok: true;
       readonly data: BindingValue;
+      readonly ok: true;
       readonly diagnostics?: readonly DataSourceDiagnostic[];
     }
-  | { readonly ok: false; readonly diagnostics: readonly DataSourceDiagnostic[] };
+  | { readonly diagnostics: readonly DataSourceDiagnostic[]; readonly ok: false };
 
 export type RuntimeCapabilityExecutor = (
   args: RuntimeCapabilityExecutionArgs,
 ) => Promise<RuntimeCapabilityExecutionResult>;
 
 export interface RuntimeBindingResolutionContext {
-  readonly context?: Record<string, unknown>;
-  readonly event?: ComponentEventDto<string, object>;
-  readonly stateAdapter?: StateAdapter;
   readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>;
+  readonly context?: Record<string, unknown>;
   readonly dataBindings?: ComponentDataBindingRegistry;
-  readonly resultSlots?: RuntimeBindingResultCache;
+  readonly event?: ComponentEventDto<string, object>;
   readonly executeCapability?: RuntimeCapabilityExecutor;
+  readonly resultSlots?: RuntimeBindingResultCache;
+  readonly stateAdapter?: StateAdapter;
   readonly writeResultSlot?: RuntimeBindingResultWriter;
 }
 
@@ -57,8 +57,8 @@ export interface RuntimeBindingResolutionArgs extends RuntimeBindingResolutionCo
 }
 
 export interface RuntimeBindingResolutionResult {
-  readonly props: Record<string, unknown>;
   readonly diagnostics: readonly DataSourceDiagnostic[];
+  readonly props: Record<string, unknown>;
 }
 
 /*** Resolves every property binding through the canonical expression boundary. */
@@ -368,7 +368,7 @@ function resolveStateExpressionSync(
 }
 
 /*** Narrows a resolved binding value to the portable StateAdapter path input. */
-function asStatePath(value: BindingValue | undefined): string | readonly string[] | undefined {
+function asStatePath(value: BindingValue | undefined): readonly string[] | string | undefined {
   if (typeof value === 'string' && value.trim().length > 0) return value;
   return Array.isArray(value) && value.length > 0 && value.every(isNonEmptyString)
     ? value

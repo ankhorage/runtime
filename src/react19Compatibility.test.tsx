@@ -1,7 +1,8 @@
-import type { AppManifest } from '@ankhorage/contracts';
 import { describe, expect, it } from 'bun:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+
+import type { AppManifest } from '@ankhorage/contracts';
 
 import {
   ManifestProvider,
@@ -12,18 +13,18 @@ import { RuntimeRendererConfigProvider, useRuntimeRendererConfig } from './Runti
 
 const manifest = {
   metadata: {
+    category: 'developer_tools',
     name: 'React 19 fixture',
     slug: 'react-19-fixture',
-    version: '1.0.0',
-    category: 'developer_tools',
     themeId: 'default',
+    version: '1.0.0',
   },
   themes: {
     default: {
       id: 'default',
       name: 'Default',
-      light: { primaryColor: '#3366ff', harmony: 'analogous' },
-      dark: { primaryColor: '#6699ff', harmony: 'analogous' },
+      light: { harmony: 'analogous', primaryColor: '#3366ff' },
+      dark: { harmony: 'analogous', primaryColor: '#6699ff' },
     },
   },
   activeThemeId: 'default',
@@ -57,7 +58,7 @@ function OptionalManifestProbe() {
 describe('React 19.2 context behavior', () => {
   it('renders the manifest through React 19 context syntax and use()', () => {
     const markup = renderToStaticMarkup(
-      <ManifestProvider manifest={manifest} activeScreenId="home">
+      <ManifestProvider activeScreenId="home" manifest={manifest}>
         <ManifestProbe />
       </ManifestProvider>,
     );

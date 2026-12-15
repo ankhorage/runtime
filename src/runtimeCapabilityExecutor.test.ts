@@ -1,3 +1,5 @@
+import { expect, it } from 'bun:test';
+
 import type {
   BindingValue,
   ComponentDataBindingRegistry,
@@ -5,7 +7,6 @@ import type {
   StateAdapter,
   UiNode,
 } from '@ankhorage/contracts';
-import { expect, it } from 'bun:test';
 
 import { dispatchRuntimeComponentEvent } from './runtimeActionRegistry';
 import { composeRuntimeCapabilityExecutor } from './runtimeCapabilityExecutor';

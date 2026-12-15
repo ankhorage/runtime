@@ -5,8 +5,8 @@ import type { ComponentRegistry } from './registry.js';
 const EMPTY_COMPONENT_REGISTRY: ComponentRegistry = {};
 
 export function resolveRuntimeRegistry(args: {
-  propRegistry?: ComponentRegistry;
   configRegistry?: ComponentRegistry;
+  propRegistry?: ComponentRegistry;
 }): ComponentRegistry {
   const { propRegistry, configRegistry } = args;
   return propRegistry ?? configRegistry ?? EMPTY_COMPONENT_REGISTRY;
@@ -29,9 +29,9 @@ export function getUnknownComponentDiagnostic(
   componentType: string,
   registry: ComponentRegistry,
 ): {
-  title: string;
   detail: string;
   suggestion: string;
+  title: string;
 } {
   const registeredTypes = Object.keys(registry).sort();
   const preview = registeredTypes.slice(0, 8).join(', ');

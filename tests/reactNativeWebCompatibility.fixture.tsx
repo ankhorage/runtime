@@ -1,7 +1,8 @@
-import type { UiNode } from '@ankhorage/contracts';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Text, View } from 'react-native';
+
+import type { UiNode } from '@ankhorage/contracts';
 
 import { RuntimeRenderer } from '../src/RuntimeRenderer';
 
@@ -23,8 +24,8 @@ const webNode: UiNode = {
 export function renderReactNativeWebRuntimeFixture(): string {
   return renderToStaticMarkup(
     <RuntimeRenderer
-      node={webNode}
       isRoot
+      node={webNode}
       registry={{
         Box: View,
         Label: Text,

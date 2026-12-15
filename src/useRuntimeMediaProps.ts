@@ -1,5 +1,6 @@
-import type { MediaAssetRegistry } from '@ankhorage/contracts';
 import React from 'react';
+
+import type { MediaAssetRegistry } from '@ankhorage/contracts';
 
 import {
   collectRuntimeMediaReferenceIds,
@@ -12,10 +13,10 @@ import {
 } from './runtimeMedia.js';
 
 export function useRuntimeMediaProps(args: {
+  readonly cache: RuntimeMediaResolutionCache;
   readonly props: Record<string, unknown>;
   readonly mediaAssets?: MediaAssetRegistry;
   readonly resolveMediaAsset?: RuntimeMediaAssetResolver;
-  readonly cache: RuntimeMediaResolutionCache;
 }): Record<string, unknown> {
   const ids = collectRuntimeMediaReferenceIds(args.props);
   const idsKey = ids.join('\u0000');

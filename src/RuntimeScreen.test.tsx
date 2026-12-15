@@ -1,3 +1,7 @@
+import { expect, it, mock } from 'bun:test';
+import React from 'react';
+import { act, create } from 'react-test-renderer';
+
 import type {
   ApiDefinitionRegistry,
   AppManifest,
@@ -6,9 +10,6 @@ import type {
   UiNode,
 } from '@ankhorage/contracts';
 import type { FlowRunSnapshot } from '@ankhorage/contracts/flow';
-import { expect, it, mock } from 'bun:test';
-import React from 'react';
-import { act, create } from 'react-test-renderer';
 
 import type { ComponentRegistry } from './registry';
 import { createRuntimeApiCapabilityExecutor } from './runtimeApiCapabilities';
@@ -34,8 +35,8 @@ const ButtonProbe = ({
   onPress,
   taskId,
 }: {
-  readonly onPress?: () => void;
   readonly taskId?: unknown;
+  readonly onPress?: () => void;
 }): React.ReactElement => {
   levelPress = onPress;
   return (

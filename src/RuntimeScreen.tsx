@@ -1,5 +1,6 @@
-import type { AppManifest, ScreenSpec, StateAdapter } from '@ankhorage/contracts';
 import React from 'react';
+
+import type { AppManifest, ScreenSpec, StateAdapter } from '@ankhorage/contracts';
 
 import { useOptionalManifestContext } from './ManifestContext.js';
 import type { ComponentRegistry } from './registry.js';
@@ -47,15 +48,15 @@ export function RuntimeScreen(props: RuntimeScreenProps) {
 
   return (
     <RuntimeRenderer
-      key={`${screen.id}:${screenOperationLoaders.renderVersion}`}
-      node={screen.root}
       isRoot
-      registry={registry}
-      stateAdapter={stateAdapter}
       dataBindings={manifest.dataBindings}
-      mediaAssets={manifest.media?.assets}
-      resultSlots={screenOperationLoaders.resultSlots}
       executeCapability={executeCapability}
+      key={`${screen.id}:${screenOperationLoaders.renderVersion}`}
+      mediaAssets={manifest.media?.assets}
+      node={screen.root}
+      registry={registry}
+      resultSlots={screenOperationLoaders.resultSlots}
+      stateAdapter={stateAdapter}
     />
   );
 }

@@ -1,5 +1,6 @@
-import type { MediaAsset } from '@ankhorage/contracts';
 import { describe, expect, it } from 'bun:test';
+
+import type { MediaAsset } from '@ankhorage/contracts';
 
 import {
   collectRuntimeMediaReferenceIds,
@@ -20,7 +21,7 @@ const storedImage: MediaAsset = {
   id: 'stored',
   name: 'Stored',
   kind: 'image',
-  source: { kind: 'storage', storageId: 'primary', bucket: 'media', path: 'hero.png' },
+  source: { bucket: 'media', kind: 'storage', path: 'hero.png', storageId: 'primary' },
 };
 
 const bundledImage: MediaAsset = {

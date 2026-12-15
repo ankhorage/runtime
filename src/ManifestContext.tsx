@@ -1,13 +1,14 @@
-import type { AppManifest, StateAdapter } from '@ankhorage/contracts';
 import React, { createContext, use } from 'react';
+
+import type { AppManifest, StateAdapter } from '@ankhorage/contracts';
 
 import { createRuntimeMemoryStateAdapter } from './runtimeStateAdapter.js';
 
 export interface ManifestContextValue {
   manifest: AppManifest;
   activeScreenId?: string;
-  onScreenChange?: (screenId: string) => void;
   stateAdapter?: StateAdapter;
+  onScreenChange?: (screenId: string) => void;
 }
 
 export const ManifestContext = createContext<ManifestContextValue | null>(null);

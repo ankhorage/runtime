@@ -2,31 +2,34 @@
   "name": "@ankhorage/runtime",
   "version": "6.0.0",
   "description": "Platform-neutral runtime renderer, contracts, and helpers for Ankhorage generated apps.",
+  "keywords": [
+    "adapters",
+    "ankhorage",
+    "bindings",
+    "manifest",
+    "media",
+    "runtime",
+    "typescript"
+  ],
   "license": "MIT",
-  "engines": {
-    "node": "24.x"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
+  "author": "",
   "homepage": "https://github.com/ankhorage/runtime#readme",
-  "bugs": {
-    "url": "https://github.com/ankhorage/runtime/issues"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ankhorage/runtime.git"
   },
-  "keywords": [
-    "ankhorage",
-    "runtime",
-    "manifest",
-    "bindings",
-    "media",
-    "adapters",
-    "typescript"
-  ],
+  "bugs": {
+    "url": "https://github.com/ankhorage/runtime/issues"
+  },
   "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -386,21 +389,21 @@
   },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo tsconfig.build.tsbuildinfo && bun x tsc -p tsconfig.build.json",
-    "typecheck": "bun x tsc --noEmit -p tsconfig.json",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
-    "test": "bun test",
-    "docs": "bunx @ankhorage/paradox && ankhorage-prettier --write README.md paradox",
     "changeset": "ankhorage-changeset",
     "changeset:status": "ankhorage-changeset status --since=origin/main",
-    "version-packages": "ankhorage-changeset version",
-    "knip:check": "ankhorage-knip"
+    "docs": "bunx @ankhorage/paradox && ankhorage-prettier --write README.md paradox",
+    "format": "ankhorage-prettier --write .",
+    "format:check": "ankhorage-prettier --check .",
+    "knip:check": "ankhorage-knip",
+    "lint": "ankhorage-eslint . --max-warnings=0",
+    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
+    "test": "bun test",
+    "typecheck": "bun x tsc --noEmit -p tsconfig.json",
+    "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^28.7.1",
+    "@ankhorage/contracts": "^29.0.0",
     "@ankhorage/data-sources": "^2.4.0",
     "@ankhorage/flow": "^0.12.0",
     "@ankhorage/utility": "^1.12.0"
@@ -425,17 +428,14 @@
     "@types/react-test-renderer": "^19.3.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-test-renderer": "19.3.1",
     "react-native": "0.88.2",
     "react-native-web": "~0.21.4",
+    "react-test-renderer": "19.3.1",
     "typescript": "~6.0.3"
   },
-  "sideEffects": false,
-  "packageManager": "bun@1.4.5",
   "directories": {
     "doc": "docs",
     "example": "examples",
     "test": "tests"
-  },
-  "author": ""
+  }
 }

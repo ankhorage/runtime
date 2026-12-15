@@ -17,10 +17,10 @@ interface ScheduledInvocation {
 }
 
 interface ScheduledInvocationEntry {
-  abortController?: AbortController;
-  current?: ScheduledInvocation;
   debouncedTask: ReturnType<typeof createDebouncedTask<ReturnType<typeof setTimeout>>>;
   latestAsyncCoordinator: ReturnType<typeof createLatestAsyncCoordinator>;
+  abortController?: AbortController;
+  current?: ScheduledInvocation;
 }
 
 const browserTimerScheduler = {

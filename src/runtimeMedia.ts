@@ -4,7 +4,7 @@ import {
   type MediaAssetRegistry,
 } from '@ankhorage/contracts';
 
-export type RuntimeResolvedMediaValue = string | number | Readonly<Record<string, unknown>>;
+export type RuntimeResolvedMediaValue = number | Readonly<Record<string, unknown>> | string;
 
 export interface RuntimeMediaAssetResolverArgs {
   readonly asset: MediaAsset;
@@ -12,11 +12,11 @@ export interface RuntimeMediaAssetResolverArgs {
 
 export type RuntimeMediaAssetResolver = (
   args: RuntimeMediaAssetResolverArgs,
-) => Promise<RuntimeResolvedMediaValue | null> | RuntimeResolvedMediaValue | null;
+) => null | Promise<null | RuntimeResolvedMediaValue> | RuntimeResolvedMediaValue;
 
 export type RuntimeMediaResolutionCache = WeakMap<
   MediaAsset,
-  WeakMap<RuntimeMediaAssetResolver, Promise<RuntimeResolvedMediaValue | null>>
+  WeakMap<RuntimeMediaAssetResolver, Promise<null | RuntimeResolvedMediaValue>>
 >;
 
 const OMIT_MEDIA_VALUE = Symbol('omit-runtime-media-value');
@@ -43,7 +43,7 @@ export function resolveRuntimeMediaAsset(
   asset: MediaAsset,
   resolver: RuntimeMediaAssetResolver | undefined,
   cache: RuntimeMediaResolutionCache,
-): Promise<RuntimeResolvedMediaValue | null> {
+): Promise<null | RuntimeResolvedMediaValue> {
   if (asset.source.kind === 'url') return Promise.resolve(asset.source.url);
   if (!resolver) return Promise.resolve(null);
 

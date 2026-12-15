@@ -1,5 +1,6 @@
-import type { BindingValue } from '@ankhorage/contracts';
 import { expect, it } from 'bun:test';
+
+import type { BindingValue } from '@ankhorage/contracts';
 
 import { resolveRuntimeBindingExpressionSync } from './runtimeBindings';
 

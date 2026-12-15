@@ -1,7 +1,8 @@
-import type { ComponentDataBindingRegistry, StateAdapter, UiNode } from '@ankhorage/contracts';
 import { expect, it, mock } from 'bun:test';
 import React from 'react';
 import { act, create } from 'react-test-renderer';
+
+import type { ComponentDataBindingRegistry, StateAdapter, UiNode } from '@ankhorage/contracts';
 
 import type { ComponentRegistry } from './registry.js';
 import {
@@ -48,7 +49,7 @@ const ConfigProbe = (): React.ReactElement => {
       data-executor={String(config.executeCapability === expectedExecutor)}
       data-inherited={String(context?.inherited)}
       data-local={String(context?.local)}
-      data-row-alias={String((context?.row as { label?: unknown } | undefined)?.label)}
+      data-row-alias={String((context?.row as undefined | { label?: unknown })?.label)}
       data-state-adapter={String(config.stateAdapter === expectedStateAdapter)}
     />
   );
@@ -167,8 +168,8 @@ function renderSource(args: {
       }}
     >
       <RuntimeRenderer
-        bindingContext={{ local: 'root', rows: args.rows }}
         isRoot
+        bindingContext={{ local: 'root', rows: args.rows }}
         node={node}
         registry={registry}
       />

@@ -1,3 +1,5 @@
+import { expect, it } from 'bun:test';
+
 import type {
   BindingExpression,
   BindingValue,
@@ -5,7 +7,6 @@ import type {
   ScreenSpec,
   UiNode,
 } from '@ankhorage/contracts';
-import { expect, it } from 'bun:test';
 
 import { dispatchRuntimeComponentEvent } from './runtimeActionRegistry';
 import {

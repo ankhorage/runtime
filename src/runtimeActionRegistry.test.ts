@@ -1,5 +1,6 @@
-import type { ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts';
 import { expect, it } from 'bun:test';
+
+import type { ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts';
 
 import {
   createComponentEventFromHandlerArgs,

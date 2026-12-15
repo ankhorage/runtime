@@ -119,7 +119,7 @@ function resolveRunId(input: RuntimeCapabilityExecutionArgs['input']): string | 
 /*** Narrows a portable approval decision without accepting server-owned actor identity. */
 function resolveApprovalRequest(
   input: RuntimeCapabilityExecutionArgs['input'],
-): { readonly approvalId: string; readonly approved: boolean } | undefined {
+): undefined | { readonly approvalId: string; readonly approved: boolean } {
   if (
     !isRecord(input) ||
     !isNonEmptyString(input.approvalId) ||
@@ -132,7 +132,7 @@ function resolveApprovalRequest(
 /*** Narrows a resumable event cursor and optional run filter. */
 function resolveEventsRequest(
   input: RuntimeCapabilityExecutionArgs['input'],
-): { readonly afterId: number; readonly runId?: string } | undefined {
+): undefined | { readonly afterId: number; readonly runId?: string } {
   if (!isRecord(input) || !isEventCursor(input.afterId)) return undefined;
   if (input.runId !== undefined && !isNonEmptyString(input.runId)) return undefined;
   return input.runId === undefined
@@ -177,7 +177,7 @@ function isNonEmptyString(value: unknown): value is string {
 
 /*** Preserves Flow DTOs as runtime binding data after a successful remote operation. */
 function successfulFlowResult(
-  data: FlowRunSnapshot | FlowApprovalRequest | readonly FlowRunEvent[],
+  data: FlowApprovalRequest | FlowRunSnapshot | readonly FlowRunEvent[],
 ): RuntimeCapabilityExecutionResult {
   return isTransportSerializableValue(data)
     ? { data, ok: true }
@@ -213,7 +213,7 @@ function hasFiniteSerializableNumbers(value: unknown, ancestors: Set<object>): b
 
 /*** Converts an absent Flow resource into a bindable not-found diagnostic. */
 function foundFlowResult(
-  data: FlowRunSnapshot | FlowApprovalRequest | undefined,
+  data: FlowApprovalRequest | FlowRunSnapshot | undefined,
   resource: string,
 ): RuntimeCapabilityExecutionResult {
   return data === undefined
