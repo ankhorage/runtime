@@ -1,3 +1,6 @@
+import { StyleSheet, Text, View } from '#runtime-renderer-platform';
+import React from 'react';
+
 import type {
   BindingValue,
   ComponentDataBindingRegistry,
@@ -8,9 +11,6 @@ import type {
   StateAdapter,
   UiNode,
 } from '@ankhorage/contracts';
-import React from 'react';
-
-import { StyleSheet, Text, View } from '#runtime-renderer-platform';
 
 import type { ComponentRegistry } from './registry.js';
 import {
@@ -56,22 +56,22 @@ import { useRuntimeStateBindings } from './useRuntimeStateBindings.js';
 
 export interface RuntimeRendererProps {
   node: UiNode;
-  isRoot?: boolean;
-  registry?: ComponentRegistry;
-  disableActions?: boolean;
-  wrapNode?: (args: RuntimeRendererWrapArgs) => React.ReactNode;
-  dbAdapter?: DbAdapter;
-  dbRealtimeAdapter?: DbRealtimeAdapter;
-  stateAdapter?: StateAdapter;
   bindingContext?: Record<string, unknown>;
   capabilityValues?: Readonly<Record<string, BindingValue | undefined>>;
   dataBindings?: ComponentDataBindingRegistry;
+  dbAdapter?: DbAdapter;
+  dbRealtimeAdapter?: DbRealtimeAdapter;
+  disableActions?: boolean;
+  executeCapability?: RuntimeCapabilityExecutor;
+  isRoot?: boolean;
   mediaAssets?: MediaAssetRegistry;
+  registry?: ComponentRegistry;
+  resolveEventCapability?: RuntimeEventCapabilityResolver;
   resolveMediaAsset?: RuntimeMediaAssetResolver;
   resultSlots?: RuntimeBindingResultCache;
-  executeCapability?: RuntimeCapabilityExecutor;
-  resolveEventCapability?: RuntimeEventCapabilityResolver;
+  stateAdapter?: StateAdapter;
   onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void;
+  wrapNode?: (args: RuntimeRendererWrapArgs) => React.ReactNode;
 }
 
 export function RuntimeRenderer(props: RuntimeRendererProps) {
@@ -272,13 +272,13 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
     ],
   );
   const repeatRequestToken = React.useMemo(() => (repeatRequest ? {} : null), [repeatRequest]);
-  const [asyncRepeatResult, setAsyncRepeatResult] = React.useState<{
-    readonly requestToken: object;
-    readonly items: readonly BindingValue[];
+  const [asyncRepeatResult, setAsyncRepeatResult] = React.useState<null | {
     readonly diagnostics: readonly DataSourceDiagnostic[];
-  } | null>(null);
+    readonly items: readonly BindingValue[];
+    readonly requestToken: object;
+  }>(null);
   const repeatRequestIdRef = React.useRef(0);
-  const lastRepeatDiagnosticsKeyRef = React.useRef<string | null>(null);
+  const lastRepeatDiagnosticsKeyRef = React.useRef<null | string>(null);
 
   React.useEffect(() => {
     repeatRequestIdRef.current += 1;
@@ -390,18 +390,18 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
 
             return (
               <RuntimeRendererConfigProvider
-                key={`${child.id}:${String(repeatKey)}`}
                 replace
+                key={`${child.id}:${String(repeatKey)}`}
                 value={effectiveConfig}
               >
                 <RuntimeRenderer
-                  node={child}
-                  registry={effectiveRegistry}
                   bindingContext={createRuntimeRepeatBindingContext({
                     baseContext: effectiveConfig.bindingContext,
                     item,
                     itemAlias,
                   })}
+                  node={child}
+                  registry={effectiveRegistry}
                 />
               </RuntimeRendererConfigProvider>
             );
@@ -409,13 +409,13 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
         )
       : shouldRenderRepeatEmptyState
         ? node.repeat.empty?.map((child) => (
-            <RuntimeRendererConfigProvider key={child.id} replace value={effectiveConfig}>
+            <RuntimeRendererConfigProvider replace key={child.id} value={effectiveConfig}>
               <RuntimeRenderer node={child} registry={effectiveRegistry} />
             </RuntimeRendererConfigProvider>
           ))
         : undefined
     : node.children?.map((child) => (
-        <RuntimeRendererConfigProvider key={child.id} replace value={effectiveConfig}>
+        <RuntimeRendererConfigProvider replace key={child.id} value={effectiveConfig}>
           <RuntimeRenderer node={child} registry={effectiveRegistry} />
         </RuntimeRendererConfigProvider>
       ));

@@ -1,5 +1,6 @@
-import type { UiNode } from '@ankhorage/contracts';
 import { describe, expect, it } from 'bun:test';
+
+import type { UiNode } from '@ankhorage/contracts';
 
 import {
   createRuntimeAuthoringOverlayConfig,

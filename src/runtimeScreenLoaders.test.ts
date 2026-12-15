@@ -1,5 +1,6 @@
-import type { ScreenDataLoaderDefinition, ScreenSpec, UiNode } from '@ankhorage/contracts';
 import { expect, it } from 'bun:test';
+
+import type { ScreenDataLoaderDefinition, ScreenSpec, UiNode } from '@ankhorage/contracts';
 
 import {
   createRuntimeScreenLoaderRequestKey,

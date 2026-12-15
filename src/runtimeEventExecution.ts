@@ -6,8 +6,8 @@ import {
 } from './runtimeActionRegistry.js';
 
 export interface RuntimeEventDiagnosticsReporter {
-  readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void;
   readonly consoleImpl?: Pick<Console, 'error' | 'warn'>;
+  readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void;
 }
 
 export async function dispatchRuntimeComponentEventWithReporting(

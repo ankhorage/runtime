@@ -18,12 +18,12 @@ export interface RuntimeRepeatResolutionContext extends RuntimeBindingResolution
 }
 
 export interface RuntimeRepeatItemsResult {
-  readonly items: readonly BindingValue[];
   readonly diagnostics: readonly DataSourceDiagnostic[];
+  readonly items: readonly BindingValue[];
 }
 
 export interface RuntimeRepeatItemsSyncResult extends RuntimeRepeatItemsResult {
-  readonly status: 'ready' | 'pending';
+  readonly status: 'pending' | 'ready';
 }
 
 /*** Resolves an already materialized repeat expression for the current render pass. */
@@ -51,8 +51,8 @@ export async function resolveRuntimeRepeatItemsAsync(
 
 /*** Adds one repeat item under its configured alias without discarding outer context values. */
 export function createRuntimeRepeatBindingContext(args: {
-  readonly baseContext?: Record<string, unknown>;
   readonly item: BindingValue;
+  readonly baseContext?: Record<string, unknown>;
   readonly itemAlias?: string;
 }): Record<string, unknown> {
   return { ...(args.baseContext ?? {}), [args.itemAlias ?? 'item']: args.item };
@@ -60,11 +60,11 @@ export function createRuntimeRepeatBindingContext(args: {
 
 /*** Selects a stable primitive key from the repeat item, falling back to its index. */
 export function resolveRuntimeRepeatItemKey(args: {
+  readonly index: number;
   readonly item: BindingValue;
   readonly itemAlias?: string;
-  readonly index: number;
   readonly keyPath?: string;
-}): string | number {
+}): number | string {
   return (
     readRepeatPrimitive(args.item, args.keyPath ?? 'id') ??
     readRepeatPrimitive(args.item, 'id') ??
@@ -92,7 +92,7 @@ function finalizeRuntimeRepeatItems(
   };
 }
 
-function readRepeatPrimitive(value: BindingValue, path: string): string | number | undefined {
+function readRepeatPrimitive(value: BindingValue, path: string): number | string | undefined {
   const resolved = path.split('.').reduce<unknown>((current, part) => {
     if (typeof current !== 'object' || current === null || Array.isArray(current)) return undefined;
     return (current as Record<string, unknown>)[part];

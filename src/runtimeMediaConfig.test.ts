@@ -1,5 +1,6 @@
-import type { MediaAssetRegistry } from '@ankhorage/contracts';
 import { describe, expect, it } from 'bun:test';
+
+import type { MediaAssetRegistry } from '@ankhorage/contracts';
 
 import { mergeRuntimeRendererConfig } from './RuntimeRendererConfig';
 

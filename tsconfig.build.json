@@ -1,16 +1,14 @@
 {
-  "extends": "./tsconfig.json",
   "compilerOptions": {
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "noEmit": false,
     "declaration": true,
     "declarationMap": true,
     "jsx": "react-jsx",
-    "rootDir": "src",
-    "outDir": "dist"
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "src"
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx"],
   "exclude": [
     "dist",
     "node_modules",
@@ -18,5 +16,7 @@
     "src/**/*.test.tsx",
     "tests/**/*.ts",
     "tests/**/*.tsx"
-  ]
+  ],
+  "extends": "./tsconfig.json",
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
 }

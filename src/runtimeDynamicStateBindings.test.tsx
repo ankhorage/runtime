@@ -1,7 +1,8 @@
-import type { ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts';
 import { expect, it, mock } from 'bun:test';
 import React from 'react';
 import { act, create } from 'react-test-renderer';
+
+import type { ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts';
 
 import type { ComponentRegistry } from './registry';
 import { createRuntimeMemoryStateAdapter } from './runtimeStateAdapter';

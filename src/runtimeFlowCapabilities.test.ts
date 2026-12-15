@@ -1,7 +1,8 @@
+import { expect, it, mock } from 'bun:test';
+
 import type { ComponentDataBindingRegistry } from '@ankhorage/contracts';
 import type { FlowApprovalRequest, FlowRunSnapshot } from '@ankhorage/contracts/flow';
 import type { FlowRunEvent } from '@ankhorage/flow';
-import { expect, it, mock } from 'bun:test';
 
 import { dispatchRuntimeComponentEvent } from './runtimeActionRegistry.js';
 import { composeRuntimeCapabilityExecutor } from './runtimeCapabilityExecutor.js';

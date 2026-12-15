@@ -1,3 +1,7 @@
+import { expect, it, mock } from 'bun:test';
+import React from 'react';
+import { act, create } from 'react-test-renderer';
+
 import type {
   ApiDefinitionRegistry,
   AppManifest,
@@ -5,9 +9,6 @@ import type {
   ScreenSpec,
   UiNode,
 } from '@ankhorage/contracts';
-import { expect, it, mock } from 'bun:test';
-import React from 'react';
-import { act, create } from 'react-test-renderer';
 
 import type { ComponentRegistry } from './registry';
 import { createRuntimeApiCapabilityExecutor } from './runtimeApiCapabilities';

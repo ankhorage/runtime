@@ -15,9 +15,9 @@ import type {
 
 export interface RuntimeApiCapabilityExecutorOptions {
   readonly apis: ApiDefinitionRegistry;
-  readonly fetch?: EndpointTestFetch;
   /*** Resolves credential references only within a trusted host execution boundary. */
   readonly credentialResolver?: EndpointTestCredentialResolver;
+  readonly fetch?: EndpointTestFetch;
   /*** Delegates one declared operation to a trusted host without disclosing its upstream target or credentials. */
   readonly operationTransport?: RuntimeApiOperationTransport;
 }
@@ -26,8 +26,8 @@ export interface RuntimeApiCapabilityExecutorOptions {
 export interface RuntimeApiOperationTransportInput {
   readonly apiId: string;
   readonly endpointId: string;
-  readonly operationId: string;
   readonly input: Readonly<Record<string, BindingValue>>;
+  readonly operationId: string;
 }
 
 /*** A host-owned external-operation boundary that accepts identity and validated binding input only. */
@@ -111,12 +111,12 @@ function resolveApiCapabilityTarget(
   capability: string,
   apis: ApiDefinitionRegistry,
 ):
+  | undefined
   | {
       readonly api: ApiDefinitionRegistry[string];
       readonly endpointId: string;
       readonly operationId: string;
-    }
-  | undefined {
+    } {
   if (!capability.startsWith('api.')) return undefined;
   const target = capability.slice(4);
   const delimiter = target.indexOf('.');

@@ -1,16 +1,17 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { isCapabilityCatalog } from '@ankhorage/capability';
 import { describe, expect, it } from 'bun:test';
 
+import { isCapabilityCatalog } from '@ankhorage/capability';
+
 interface RuntimePackageManifest {
+  readonly ankh?: { readonly capabilities?: unknown };
   readonly dependencies?: Readonly<Record<string, string>>;
   readonly devDependencies?: Readonly<Record<string, string>>;
+  readonly imports?: Readonly<Record<string, Readonly<Record<string, string>>>>;
   readonly peerDependencies?: Readonly<Record<string, string>>;
   readonly peerDependenciesMeta?: Readonly<Record<string, { readonly optional?: boolean }>>;
-  readonly imports?: Readonly<Record<string, Readonly<Record<string, string>>>>;
-  readonly ankh?: { readonly capabilities?: unknown };
 }
 
 function listSourceFiles(directoryPath: string): string[] {

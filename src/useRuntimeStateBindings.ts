@@ -1,18 +1,19 @@
+import React from 'react';
+
 import type {
   BindingExpression,
   ComponentDataBindingRegistry,
   StateAdapter,
   StatePath,
 } from '@ankhorage/contracts';
-import React from 'react';
 
 import { resolveStatePathExpressionSync } from './runtimeBindings.js';
 
 /*** Re-renders a Runtime node when one of its state-backed presentation bindings changes. */
 export function useRuntimeStateBindings(args: {
-  readonly dataBindings?: ComponentDataBindingRegistry;
-  readonly bindingContext?: Record<string, unknown>;
   readonly nodeId: string;
+  readonly bindingContext?: Record<string, unknown>;
+  readonly dataBindings?: ComponentDataBindingRegistry;
   readonly repeatSource?: BindingExpression;
   readonly stateAdapter?: StateAdapter;
 }): void {
@@ -52,9 +53,9 @@ function findDataBindingProps(
 }
 
 function collectStateBindingPaths(args: {
-  readonly bindingContext?: Record<string, unknown>;
   readonly props: ComponentDataBindingRegistry[string]['props'] | undefined;
   readonly repeatSource: BindingExpression | undefined;
+  readonly bindingContext?: Record<string, unknown>;
   readonly stateAdapter?: StateAdapter;
 }): readonly StatePath[] {
   const { bindingContext, props, repeatSource, stateAdapter } = args;

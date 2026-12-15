@@ -1,5 +1,6 @@
-import type { DataSourceDiagnostic } from '@ankhorage/contracts';
 import { describe, expect, it } from 'bun:test';
+
+import type { DataSourceDiagnostic } from '@ankhorage/contracts';
 
 import { shouldRenderRuntimeRepeatEmptyState } from './runtimeRepeatEmptyState';
 

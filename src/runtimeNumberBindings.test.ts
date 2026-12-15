@@ -1,5 +1,6 @@
-import type { ComponentDataBindingRegistry } from '@ankhorage/contracts';
 import { expect, it } from 'bun:test';
+
+import type { ComponentDataBindingRegistry } from '@ankhorage/contracts';
 
 import { dispatchRuntimeComponentEvent, wrapRuntimeEventProps } from './runtimeActionRegistry';
 import { composeRuntimeCapabilityExecutor } from './runtimeCapabilityExecutor';

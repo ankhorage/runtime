@@ -1,5 +1,6 @@
-import type { FlowRunSnapshot } from '@ankhorage/contracts/flow';
 import { expect, it } from 'bun:test';
+
+import type { FlowRunSnapshot } from '@ankhorage/contracts/flow';
 
 import { composeRuntimeCapabilityExecutor } from './runtimeCapabilityExecutor.js';
 import type { RuntimeFlowPort } from './types/runtimeFlow.js';

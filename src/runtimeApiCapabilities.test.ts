@@ -1,5 +1,6 @@
-import type { ApiDefinitionRegistry } from '@ankhorage/contracts';
 import { expect, it, mock } from 'bun:test';
+
+import type { ApiDefinitionRegistry } from '@ankhorage/contracts';
 
 import { createRuntimeApiCapabilityExecutor } from './runtimeApiCapabilities';
 

@@ -5,7 +5,7 @@ import {
   type RuntimeMediaResolutionCache,
 } from './runtimeMedia.js';
 
-const RuntimeMediaCacheContext = createContext<RuntimeMediaResolutionCache | null>(null);
+const RuntimeMediaCacheContext = createContext<null | RuntimeMediaResolutionCache>(null);
 
 export function useRuntimeMediaResolutionCache(): RuntimeMediaResolutionCache {
   const inherited = use(RuntimeMediaCacheContext);
@@ -14,8 +14,8 @@ export function useRuntimeMediaResolutionCache(): RuntimeMediaResolutionCache {
 }
 
 export function RuntimeMediaResolutionCacheProvider(props: {
-  readonly value: RuntimeMediaResolutionCache;
   readonly children: React.ReactNode;
+  readonly value: RuntimeMediaResolutionCache;
 }) {
   return <RuntimeMediaCacheContext value={props.value}>{props.children}</RuntimeMediaCacheContext>;
 }

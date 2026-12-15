@@ -1,5 +1,6 @@
-import type { BindingExpression } from '@ankhorage/contracts';
 import { expect, it } from 'bun:test';
+
+import type { BindingExpression } from '@ankhorage/contracts';
 
 import {
   resolveRuntimeBindingExpression,

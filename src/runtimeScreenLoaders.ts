@@ -1,10 +1,11 @@
+import React from 'react';
+
 import type {
   BindingValue,
   DataSourceDiagnostic,
   ScreenDataLoaderDefinition,
   ScreenSpec,
 } from '@ankhorage/contracts';
-import React from 'react';
 
 import {
   executeRuntimeBindingInvocation,
@@ -18,8 +19,8 @@ import {
 export interface RuntimeScreenOperationLoaderState {
   readonly dependencyKey: string;
   readonly diagnostics: readonly DataSourceDiagnostic[];
-  readonly resultSlots: RuntimeBindingResultCache;
   readonly renderVersion: number;
+  readonly resultSlots: RuntimeBindingResultCache;
 }
 
 export interface RuntimeScreenOperationLoaderExecutionResult {
@@ -30,8 +31,8 @@ export interface RuntimeScreenOperationLoaderExecutionResult {
 
 interface RuntimeScreenOperationLoaderRequestLifecycle {
   invalidate(): void;
-  start(dependencyKey: string): number | undefined;
   isCurrent(args: { readonly dependencyKey: string; readonly requestId: number }): boolean;
+  start(dependencyKey: string): number | undefined;
 }
 
 /*** Tracks one active screen-loader request per effective dependency key. */
@@ -64,8 +65,8 @@ export function resolveScreenOperationLoaders(
 
 /*** Creates a deterministic loader request key from resolved inputs and declared result slots. */
 export function createRuntimeScreenLoaderRequestKey(args: {
-  readonly screenId: string;
   readonly loaders: readonly ScreenDataLoaderDefinition[];
+  readonly screenId: string;
   readonly bindingContext?: Record<string, unknown>;
   readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>;
   readonly resultSlots?: RuntimeBindingResultCache;
@@ -101,12 +102,12 @@ export function createPendingRuntimeScreenOperationLoaderState(args: {
 
 /*** Executes screen loaders through the same invocation and result-slot machinery as events. */
 export async function executeRuntimeScreenOperationLoaders(args: {
+  readonly loaders: readonly ScreenDataLoaderDefinition[];
+  readonly screen: ScreenSpec;
   readonly bindingContext?: Record<string, unknown>;
   readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>;
   readonly executeCapability?: RuntimeCapabilityExecutor;
   readonly resultSlots?: RuntimeBindingResultCache;
-  readonly screen: ScreenSpec;
-  readonly loaders: readonly ScreenDataLoaderDefinition[];
   readonly stateAdapter?: RuntimeBindingResolutionContext['stateAdapter'];
 }): Promise<RuntimeScreenOperationLoaderExecutionResult> {
   const resultSlots: Record<string, BindingValue | undefined> = { ...(args.resultSlots ?? {}) };
@@ -155,13 +156,13 @@ export async function executeRuntimeScreenOperationLoaders(args: {
 
 /*** Runs screen capability invocations when their serialized request input changes. */
 export function useRuntimeScreenOperationLoaders(args: {
+  readonly screen: ScreenSpec;
   readonly bindingContext?: Record<string, unknown>;
   readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>;
   readonly executeCapability?: RuntimeCapabilityExecutor;
   readonly resultSlots?: RuntimeBindingResultCache;
-  readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void;
-  readonly screen: ScreenSpec;
   readonly stateAdapter?: RuntimeBindingResolutionContext['stateAdapter'];
+  readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void;
 }): RuntimeScreenOperationLoaderState {
   const { onDiagnostics } = args;
   const loaders = React.useMemo(() => resolveScreenOperationLoaders(args.screen), [args.screen]);

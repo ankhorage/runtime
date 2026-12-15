@@ -164,7 +164,7 @@ async function executeApplicationCapabilityAsync(
 
 function resolveStateSetInput(
   input: RuntimeCapabilityExecutionArgs['input'],
-): { readonly path: StatePath; readonly value: StateValue } | undefined {
+): undefined | { readonly path: StatePath; readonly value: StateValue } {
   if (!isRecord(input) || !('value' in input)) return undefined;
   const { path, value } = input;
   if (!isStatePath(path) || !isStateValue(value)) return undefined;
@@ -182,7 +182,7 @@ function resolveStateDeleteInput(
 /*** Validates a portable append update before it reaches the StateAdapter boundary. */
 function resolveStateUpdateInput(
   input: RuntimeCapabilityExecutionArgs['input'],
-): { readonly path: StatePath; readonly update: StateUpdate } | undefined {
+): undefined | { readonly path: StatePath; readonly update: StateUpdate } {
   if (!isRecord(input)) return undefined;
   const { path, update } = input;
   if (!isStatePath(path) || !isStateUpdate(update)) return undefined;

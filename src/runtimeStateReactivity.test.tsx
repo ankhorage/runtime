@@ -1,7 +1,8 @@
-import type { ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts';
 import { describe, expect, it, mock } from 'bun:test';
 import React from 'react';
 import { act, create } from 'react-test-renderer';
+
+import type { ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts';
 
 import type { ComponentRegistry } from './registry';
 import type {
@@ -57,9 +58,9 @@ function mountAsyncRepeat(
   act(() => {
     renderer = create(
       <RuntimeRenderer
+        isRoot
         bindingContext={bindingContext}
         executeCapability={executeCapability}
-        isRoot
         node={asyncRepeatNode}
         registry={registry}
       />,
@@ -268,9 +269,9 @@ describe('Runtime async repeat reactivity', () => {
     act(() => {
       renderer.update(
         <RuntimeRenderer
+          isRoot
           bindingContext={updatedContext}
           executeCapability={executeCapability}
-          isRoot
           node={asyncRepeatNode}
           registry={registry}
         />,

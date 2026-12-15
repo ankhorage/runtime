@@ -1,18 +1,19 @@
-import type { UiNode } from '@ankhorage/contracts';
 import type React from 'react';
+
+import type { UiNode } from '@ankhorage/contracts';
 
 import type { RuntimeRendererConfig, RuntimeRendererWrapArgs } from './RuntimeRendererConfig.js';
 
 export type RuntimeAuthoringMode = 'edit' | 'preview';
 
 export interface RuntimeAuthoringBounds {
+  readonly height: number;
+  readonly width: number;
   readonly x: number;
   readonly y: number;
-  readonly width: number;
-  readonly height: number;
 }
 
-export type RuntimeAuthoringGestureDisposition = 'pass-through' | 'select' | 'drag';
+export type RuntimeAuthoringGestureDisposition = 'drag' | 'pass-through' | 'select';
 
 export interface RuntimeAuthoringComponentIdentity {
   readonly componentId: string;
@@ -21,24 +22,24 @@ export interface RuntimeAuthoringComponentIdentity {
 
 export interface RuntimeAuthoringOverlayNodeArgs extends RuntimeRendererWrapArgs {
   readonly component: RuntimeAuthoringComponentIdentity;
+  readonly arbitrateGesture: (input: unknown) => RuntimeAuthoringGestureDisposition;
   readonly reportBounds: (bounds: RuntimeAuthoringBounds) => void;
   readonly select: (input: unknown) => boolean;
-  readonly arbitrateGesture: (input: unknown) => RuntimeAuthoringGestureDisposition;
 }
 
 export interface RuntimeAuthoringOverlayAdapter {
   readonly mode: RuntimeAuthoringMode;
   readonly getComponentId: (node: UiNode) => string | undefined;
   readonly wrapNode: (args: RuntimeAuthoringOverlayNodeArgs) => React.ReactNode;
+  readonly arbitrateGesture?: (
+    args: RuntimeAuthoringComponentIdentity & { readonly input: unknown },
+  ) => RuntimeAuthoringGestureDisposition;
   readonly hitTest?: (
     args: RuntimeAuthoringComponentIdentity & { readonly input: unknown },
   ) => boolean;
   readonly onBounds?: (
     args: RuntimeAuthoringComponentIdentity & { readonly bounds: RuntimeAuthoringBounds },
   ) => void;
-  readonly arbitrateGesture?: (
-    args: RuntimeAuthoringComponentIdentity & { readonly input: unknown },
-  ) => RuntimeAuthoringGestureDisposition;
 }
 
 /*** Creates the renderer configuration that connects a host authoring overlay without importing its UI toolkit. */

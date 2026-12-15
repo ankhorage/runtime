@@ -1,9 +1,10 @@
+import { expect, it } from 'bun:test';
+
 import type {
   BindingValue,
   ComponentDataBindingRegistry,
   DataSourceDiagnostic,
 } from '@ankhorage/contracts';
-import { expect, it } from 'bun:test';
 
 import type { dispatchRuntimeComponentEvent } from './runtimeActionRegistry';
 import { composeRuntimeCapabilityExecutor } from './runtimeCapabilityExecutor';
@@ -34,8 +35,8 @@ const ownerDiscoveryBindings = {
               path: { kind: 'literal', value: 'repositorySource.owner' },
               value: {
                 capability: 'repository.ownerInput',
-                result: 'repository-source-owner-change',
                 path: 'owner',
+                result: 'repository-source-owner-change',
               },
             },
           },
@@ -46,8 +47,8 @@ const ownerDiscoveryBindings = {
             input: {
               source: {
                 capability: 'repository.ownerInput',
-                result: 'repository-source-owner-change',
                 path: 'owner',
+                result: 'repository-source-owner-change',
               },
             },
             result: 'repository-source-discovery',
@@ -56,8 +57,8 @@ const ownerDiscoveryBindings = {
           when: {
             source: {
               capability: 'repository.ownerInput',
-              result: 'repository-source-owner-change',
               path: 'accepted',
+              result: 'repository-source-owner-change',
             },
             operator: 'eq',
             value: { kind: 'literal', value: true },
@@ -157,13 +158,13 @@ it('releases a cancelled scheduled lifecycle before accepting its superseding ow
 
 /*** Dispatches the Atlas owner-to-discovery binding sequence through Runtime's event boundary. */
 function dispatchOwnerChange(args: {
-  readonly eventOperationLifecycle?: ReturnType<typeof createRuntimeEventOperationLifecycle>;
   readonly executeCapability: Parameters<
     typeof dispatchRuntimeComponentEvent
   >[0]['executeCapability'];
   readonly scheduling: ReturnType<typeof createRuntimeInvocationSchedulingContext>;
   readonly stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>;
   readonly value: string;
+  readonly eventOperationLifecycle?: ReturnType<typeof createRuntimeEventOperationLifecycle>;
 }): Promise<readonly DataSourceDiagnostic[]> {
   return dispatchRuntimeComponentEventWithReporting({
     dataBindings: ownerDiscoveryBindings,

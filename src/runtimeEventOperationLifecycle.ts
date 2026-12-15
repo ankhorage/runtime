@@ -2,14 +2,14 @@ import type { DataSourceDiagnostic } from '@ankhorage/contracts';
 import type { Capability } from '@ankhorage/contracts/capability';
 import { isRecord } from '@ankhorage/utility/object';
 
-export type RuntimeEventOperationStatus = 'idle' | 'loading' | 'success' | 'error';
+export type RuntimeEventOperationStatus = 'error' | 'idle' | 'loading' | 'success';
 
 export interface RuntimeEventOperationState {
-  readonly status: RuntimeEventOperationStatus;
-  readonly loading: boolean;
   readonly errorMessage: string;
-  readonly nodeId?: string;
+  readonly loading: boolean;
+  readonly status: RuntimeEventOperationStatus;
   readonly capability?: Capability['id'];
+  readonly nodeId?: string;
 }
 
 export interface RuntimeEventOperationInvocation {
@@ -17,19 +17,19 @@ export interface RuntimeEventOperationInvocation {
 }
 
 export interface RuntimeEventOperationLifecycle {
-  start(args: {
-    readonly nodeId: string;
-    readonly capability: Capability['id'];
-  }): RuntimeEventOperationInvocation | undefined;
   cancel(invocation: RuntimeEventOperationInvocation): void;
-  succeed(invocation: RuntimeEventOperationInvocation): void;
   fail(invocation: RuntimeEventOperationInvocation, message: string): void;
+  start(args: {
+    readonly capability: Capability['id'];
+    readonly nodeId: string;
+  }): RuntimeEventOperationInvocation | undefined;
+  succeed(invocation: RuntimeEventOperationInvocation): void;
 }
 
 export const IDLE_RUNTIME_EVENT_OPERATION_STATE: RuntimeEventOperationState = {
-  status: 'idle',
-  loading: false,
   errorMessage: '',
+  loading: false,
+  status: 'idle',
 };
 
 /**
@@ -48,7 +48,7 @@ export function createRuntimeEventOperationLifecycle(
 
   const finish = (
     invocation: RuntimeEventOperationInvocation,
-    status: Extract<RuntimeEventOperationStatus, 'success' | 'error'>,
+    status: Extract<RuntimeEventOperationStatus, 'error' | 'success'>,
     errorMessage: string,
   ) => {
     if (activeInvocationId !== invocation.id) return;
