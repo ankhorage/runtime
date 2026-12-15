@@ -15,7 +15,7 @@ Export paths: `src/index.ts`
 
 ## ManifestContext
 
-Source: `src/ManifestContext.tsx:13:14`
+Source: `src/ManifestContext.tsx:14:14`
 
 Export paths: `src/index.ts`
 
@@ -26,7 +26,7 @@ Export paths: `src/index.ts`
 
 ## ManifestProvider
 
-Source: `src/ManifestContext.tsx:16:1`
+Source: `src/ManifestContext.tsx:17:1`
 
 Owns one configured state adapter for every Runtime screen in an application tree.
 
@@ -68,7 +68,7 @@ Export paths: `src/index.ts`
 
 ## RuntimeRendererConfigProvider
 
-Source: `src/RuntimeRendererConfig.tsx:157:1`
+Source: `src/RuntimeRendererConfig.tsx:158:1`
 
 Export paths: `src/index.ts`
 
@@ -80,7 +80,7 @@ Export paths: `src/index.ts`
 
 ## RuntimeScreen
 
-Source: `src/RuntimeScreen.tsx:19:1`
+Source: `src/RuntimeScreen.tsx:20:1`
 
 Export paths: `src/index.ts`
 

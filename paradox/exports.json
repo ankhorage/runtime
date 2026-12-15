@@ -205,7 +205,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 91,
+      "line": 92,
       "column": 1
     },
     "exportPaths": [
@@ -249,7 +249,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 76,
+      "line": 77,
       "column": 1
     },
     "exportPaths": [
@@ -302,11 +302,11 @@
     "relatedSymbols": [],
     "signatures": [
       {
-        "label": "(args: { readonly capability?: Capability[\"id\"]; readonly node: UiNode; readonly eventName: string; readonly handlerArgs: readonly unknown[]; }) => ComponentEventDto<string, RuntimeEventPayload>",
+        "label": "(args: { readonly eventName: string; readonly handlerArgs: readonly unknown[]; readonly node: UiNode; readonly capability?: Capability[\"id\"]; }) => ComponentEventDto<string, RuntimeEventPayload>",
         "parameters": [
           {
             "name": "args",
-            "type": "{ readonly capability?: Capability[\"id\"]; readonly node: UiNode; readonly eventName: string; readonly handlerArgs: readonly unknown[]; }",
+            "type": "{ readonly eventName: string; readonly handlerArgs: readonly unknown[]; readonly node: UiNode; readonly capability?: Capability[\"id\"]; }",
             "required": true,
             "description": null
           }
@@ -365,7 +365,7 @@
     "modulePath": "src/runtimeScreenLoaders.ts",
     "sourceLocation": {
       "filePath": "src/runtimeScreenLoaders.ts",
-      "line": 90,
+      "line": 91,
       "column": 1
     },
     "exportPaths": [
@@ -481,7 +481,7 @@
     "modulePath": "src/runtimeAuthoringOverlay.ts",
     "sourceLocation": {
       "filePath": "src/runtimeAuthoringOverlay.ts",
-      "line": 45,
+      "line": 46,
       "column": 1
     },
     "exportPaths": [
@@ -641,7 +641,7 @@
     "modulePath": "src/runtimeScreenLoaders.ts",
     "sourceLocation": {
       "filePath": "src/runtimeScreenLoaders.ts",
-      "line": 66,
+      "line": 67,
       "column": 1
     },
     "exportPaths": [
@@ -653,11 +653,11 @@
     ],
     "signatures": [
       {
-        "label": "(args: { readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }) => string",
+        "label": "(args: { readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly screenId: string; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }) => string",
         "parameters": [
           {
             "name": "args",
-            "type": "{ readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }",
+            "type": "{ readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly screenId: string; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }",
             "required": true,
             "description": null
           }
@@ -680,7 +680,7 @@
     "modulePath": "src/runtimeScreenLoaders.ts",
     "sourceLocation": {
       "filePath": "src/runtimeScreenLoaders.ts",
-      "line": 38,
+      "line": 39,
       "column": 1
     },
     "exportPaths": [
@@ -844,7 +844,7 @@
     "modulePath": "src/runtimeScreenLoaders.ts",
     "sourceLocation": {
       "filePath": "src/runtimeScreenLoaders.ts",
-      "line": 103,
+      "line": 104,
       "column": 1
     },
     "exportPaths": [
@@ -858,11 +858,11 @@
     ],
     "signatures": [
       {
-        "label": "(args: { readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }) => Promise<RuntimeScreenOperationLoaderExecutionResult>",
+        "label": "(args: { readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }) => Promise<RuntimeScreenOperationLoaderExecutionResult>",
         "parameters": [
           {
             "name": "args",
-            "type": "{ readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }",
+            "type": "{ readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }",
             "required": true,
             "description": null
           }
@@ -943,7 +943,7 @@
     "modulePath": "src/ManifestContext.tsx",
     "sourceLocation": {
       "filePath": "src/ManifestContext.tsx",
-      "line": 13,
+      "line": 14,
       "column": 14
     },
     "exportPaths": [
@@ -965,7 +965,7 @@
     "modulePath": "src/ManifestContext.tsx",
     "sourceLocation": {
       "filePath": "src/ManifestContext.tsx",
-      "line": 16,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -1001,7 +1001,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 109,
+      "line": 110,
       "column": 1
     },
     "exportPaths": [
@@ -1541,7 +1541,7 @@
     "modulePath": "src/runtimeScreenLoaders.ts",
     "sourceLocation": {
       "filePath": "src/runtimeScreenLoaders.ts",
-      "line": 59,
+      "line": 60,
       "column": 1
     },
     "exportPaths": [
@@ -1830,7 +1830,7 @@
     "modulePath": "src/runtimeAuthoringOverlay.ts",
     "sourceLocation": {
       "filePath": "src/runtimeAuthoringOverlay.ts",
-      "line": 8,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -1881,7 +1881,7 @@
     "modulePath": "src/runtimeAuthoringOverlay.ts",
     "sourceLocation": {
       "filePath": "src/runtimeAuthoringOverlay.ts",
-      "line": 17,
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
@@ -1918,7 +1918,7 @@
     "modulePath": "src/runtimeAuthoringOverlay.ts",
     "sourceLocation": {
       "filePath": "src/runtimeAuthoringOverlay.ts",
-      "line": 15,
+      "line": 16,
       "column": 1
     },
     "exportPaths": [
@@ -1940,7 +1940,7 @@
     "modulePath": "src/runtimeAuthoringOverlay.ts",
     "sourceLocation": {
       "filePath": "src/runtimeAuthoringOverlay.ts",
-      "line": 6,
+      "line": 7,
       "column": 1
     },
     "exportPaths": [
@@ -1962,7 +1962,7 @@
     "modulePath": "src/runtimeAuthoringOverlay.ts",
     "sourceLocation": {
       "filePath": "src/runtimeAuthoringOverlay.ts",
-      "line": 29,
+      "line": 30,
       "column": 1
     },
     "exportPaths": [
@@ -2033,7 +2033,7 @@
     "modulePath": "src/runtimeAuthoringOverlay.ts",
     "sourceLocation": {
       "filePath": "src/runtimeAuthoringOverlay.ts",
-      "line": 22,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -2803,7 +2803,7 @@
       {
         "name": "start",
         "kind": "method",
-        "type": "(args: { readonly nodeId: string; readonly capability: Capability[\"id\"]; }) => RuntimeEventOperationInvocation | undefined",
+        "type": "(args: { readonly capability: Capability[\"id\"]; readonly nodeId: string; }) => RuntimeEventOperationInvocation | undefined",
         "required": true,
         "description": null
       },
@@ -3223,7 +3223,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 39,
+      "line": 40,
       "column": 1
     },
     "exportPaths": [
@@ -3396,7 +3396,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 157,
+      "line": 158,
       "column": 1
     },
     "exportPaths": [
@@ -3407,11 +3407,11 @@
     ],
     "signatures": [
       {
-        "label": "(props: { value: RuntimeRendererConfig; children: React.ReactNode; replace?: boolean; }) => React.JSX.Element",
+        "label": "(props: { children: React.ReactNode; value: RuntimeRendererConfig; replace?: boolean; }) => React.JSX.Element",
         "parameters": [
           {
             "name": "props",
-            "type": "{ value: RuntimeRendererConfig; children: React.ReactNode; replace?: boolean; }",
+            "type": "{ children: React.ReactNode; value: RuntimeRendererConfig; replace?: boolean; }",
             "required": true,
             "description": null
           }
@@ -3581,7 +3581,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 33,
+      "line": 34,
       "column": 1
     },
     "exportPaths": [
@@ -3684,7 +3684,7 @@
     "modulePath": "src/RuntimeScreen.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeScreen.tsx",
-      "line": 19,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -3722,7 +3722,7 @@
     "modulePath": "src/runtimeScreenLoaders.ts",
     "sourceLocation": {
       "filePath": "src/runtimeScreenLoaders.ts",
-      "line": 25,
+      "line": 26,
       "column": 1
     },
     "exportPaths": [
@@ -3766,7 +3766,7 @@
     "modulePath": "src/runtimeScreenLoaders.ts",
     "sourceLocation": {
       "filePath": "src/runtimeScreenLoaders.ts",
-      "line": 18,
+      "line": 19,
       "column": 1
     },
     "exportPaths": [
@@ -3817,7 +3817,7 @@
     "modulePath": "src/RuntimeScreen.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeScreen.tsx",
-      "line": 12,
+      "line": 13,
       "column": 1
     },
     "exportPaths": [
@@ -3935,7 +3935,7 @@
     "modulePath": "src/ManifestContext.tsx",
     "sourceLocation": {
       "filePath": "src/ManifestContext.tsx",
-      "line": 38,
+      "line": 39,
       "column": 1
     },
     "exportPaths": [
@@ -3964,7 +3964,7 @@
     "modulePath": "src/ManifestContext.tsx",
     "sourceLocation": {
       "filePath": "src/ManifestContext.tsx",
-      "line": 47,
+      "line": 48,
       "column": 1
     },
     "exportPaths": [
@@ -3993,7 +3993,7 @@
     "modulePath": "src/ManifestContext.tsx",
     "sourceLocation": {
       "filePath": "src/ManifestContext.tsx",
-      "line": 56,
+      "line": 57,
       "column": 1
     },
     "exportPaths": [
@@ -4022,7 +4022,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 171,
+      "line": 172,
       "column": 1
     },
     "exportPaths": [
@@ -4053,7 +4053,7 @@
     "modulePath": "src/runtimeScreenLoaders.ts",
     "sourceLocation": {
       "filePath": "src/runtimeScreenLoaders.ts",
-      "line": 157,
+      "line": 158,
       "column": 1
     },
     "exportPaths": [
@@ -4067,11 +4067,11 @@
     ],
     "signatures": [
       {
-        "label": "(args: { readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; readonly screen: ScreenSpec; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }) => RuntimeScreenOperationLoaderState",
+        "label": "(args: { readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; }) => RuntimeScreenOperationLoaderState",
         "parameters": [
           {
             "name": "args",
-            "type": "{ readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; readonly screen: ScreenSpec; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }",
+            "type": "{ readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; }",
             "required": true,
             "description": null
           }

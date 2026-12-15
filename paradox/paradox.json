@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v6.0.0",
+      "value": "v6.0.1",
       "color": "cb3837"
     },
     {
@@ -123,35 +123,35 @@
       "severity": "warning",
       "message": "Exported function composeRuntimeNodePropsResolver has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 91
+      "line": 92
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function composeRuntimeRendererWrapNode has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 76
+      "line": 77
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function mergeRuntimeRendererConfig has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 109
+      "line": 110
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function RuntimeRendererConfigProvider has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 157
+      "line": 158
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function useRuntimeRendererConfig has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 171
+      "line": 172
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -165,7 +165,7 @@
       "severity": "warning",
       "message": "Exported function RuntimeScreen has no documentation description.",
       "sourcePath": "src/RuntimeScreen.tsx",
-      "line": 19
+      "line": 20
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -1352,7 +1352,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 91,
+        "line": 92,
         "column": 1
       },
       "exportPaths": [
@@ -1396,7 +1396,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 76,
+        "line": 77,
         "column": 1
       },
       "exportPaths": [
@@ -1449,11 +1449,11 @@
       "relatedSymbols": [],
       "signatures": [
         {
-          "label": "(args: { readonly capability?: Capability[\"id\"]; readonly node: UiNode; readonly eventName: string; readonly handlerArgs: readonly unknown[]; }) => ComponentEventDto<string, RuntimeEventPayload>",
+          "label": "(args: { readonly eventName: string; readonly handlerArgs: readonly unknown[]; readonly node: UiNode; readonly capability?: Capability[\"id\"]; }) => ComponentEventDto<string, RuntimeEventPayload>",
           "parameters": [
             {
               "name": "args",
-              "type": "{ readonly capability?: Capability[\"id\"]; readonly node: UiNode; readonly eventName: string; readonly handlerArgs: readonly unknown[]; }",
+              "type": "{ readonly eventName: string; readonly handlerArgs: readonly unknown[]; readonly node: UiNode; readonly capability?: Capability[\"id\"]; }",
               "required": true,
               "description": null
             }
@@ -1512,7 +1512,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 90,
+        "line": 91,
         "column": 1
       },
       "exportPaths": [
@@ -1628,7 +1628,7 @@
       "modulePath": "src/runtimeAuthoringOverlay.ts",
       "sourceLocation": {
         "filePath": "src/runtimeAuthoringOverlay.ts",
-        "line": 45,
+        "line": 46,
         "column": 1
       },
       "exportPaths": [
@@ -1788,7 +1788,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 66,
+        "line": 67,
         "column": 1
       },
       "exportPaths": [
@@ -1800,11 +1800,11 @@
       ],
       "signatures": [
         {
-          "label": "(args: { readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }) => string",
+          "label": "(args: { readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly screenId: string; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }) => string",
           "parameters": [
             {
               "name": "args",
-              "type": "{ readonly screenId: string; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }",
+              "type": "{ readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly screenId: string; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }",
               "required": true,
               "description": null
             }
@@ -1827,7 +1827,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 38,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -1991,7 +1991,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 103,
+        "line": 104,
         "column": 1
       },
       "exportPaths": [
@@ -2005,11 +2005,11 @@
       ],
       "signatures": [
         {
-          "label": "(args: { readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }) => Promise<RuntimeScreenOperationLoaderExecutionResult>",
+          "label": "(args: { readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }) => Promise<RuntimeScreenOperationLoaderExecutionResult>",
           "parameters": [
             {
               "name": "args",
-              "type": "{ readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly screen: ScreenSpec; readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }",
+              "type": "{ readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }",
               "required": true,
               "description": null
             }
@@ -2090,7 +2090,7 @@
       "modulePath": "src/ManifestContext.tsx",
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 13,
+        "line": 14,
         "column": 14
       },
       "exportPaths": [
@@ -2112,7 +2112,7 @@
       "modulePath": "src/ManifestContext.tsx",
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 16,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -2148,7 +2148,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 109,
+        "line": 110,
         "column": 1
       },
       "exportPaths": [
@@ -2688,7 +2688,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 59,
+        "line": 60,
         "column": 1
       },
       "exportPaths": [
@@ -2977,7 +2977,7 @@
       "modulePath": "src/runtimeAuthoringOverlay.ts",
       "sourceLocation": {
         "filePath": "src/runtimeAuthoringOverlay.ts",
-        "line": 8,
+        "line": 9,
         "column": 1
       },
       "exportPaths": [
@@ -3028,7 +3028,7 @@
       "modulePath": "src/runtimeAuthoringOverlay.ts",
       "sourceLocation": {
         "filePath": "src/runtimeAuthoringOverlay.ts",
-        "line": 17,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -3065,7 +3065,7 @@
       "modulePath": "src/runtimeAuthoringOverlay.ts",
       "sourceLocation": {
         "filePath": "src/runtimeAuthoringOverlay.ts",
-        "line": 15,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
@@ -3087,7 +3087,7 @@
       "modulePath": "src/runtimeAuthoringOverlay.ts",
       "sourceLocation": {
         "filePath": "src/runtimeAuthoringOverlay.ts",
-        "line": 6,
+        "line": 7,
         "column": 1
       },
       "exportPaths": [
@@ -3109,7 +3109,7 @@
       "modulePath": "src/runtimeAuthoringOverlay.ts",
       "sourceLocation": {
         "filePath": "src/runtimeAuthoringOverlay.ts",
-        "line": 29,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -3180,7 +3180,7 @@
       "modulePath": "src/runtimeAuthoringOverlay.ts",
       "sourceLocation": {
         "filePath": "src/runtimeAuthoringOverlay.ts",
-        "line": 22,
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -3950,7 +3950,7 @@
         {
           "name": "start",
           "kind": "method",
-          "type": "(args: { readonly nodeId: string; readonly capability: Capability[\"id\"]; }) => RuntimeEventOperationInvocation | undefined",
+          "type": "(args: { readonly capability: Capability[\"id\"]; readonly nodeId: string; }) => RuntimeEventOperationInvocation | undefined",
           "required": true,
           "description": null
         },
@@ -4370,7 +4370,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 39,
+        "line": 40,
         "column": 1
       },
       "exportPaths": [
@@ -4543,7 +4543,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 157,
+        "line": 158,
         "column": 1
       },
       "exportPaths": [
@@ -4554,11 +4554,11 @@
       ],
       "signatures": [
         {
-          "label": "(props: { value: RuntimeRendererConfig; children: React.ReactNode; replace?: boolean; }) => React.JSX.Element",
+          "label": "(props: { children: React.ReactNode; value: RuntimeRendererConfig; replace?: boolean; }) => React.JSX.Element",
           "parameters": [
             {
               "name": "props",
-              "type": "{ value: RuntimeRendererConfig; children: React.ReactNode; replace?: boolean; }",
+              "type": "{ children: React.ReactNode; value: RuntimeRendererConfig; replace?: boolean; }",
               "required": true,
               "description": null
             }
@@ -4728,7 +4728,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 33,
+        "line": 34,
         "column": 1
       },
       "exportPaths": [
@@ -4831,7 +4831,7 @@
       "modulePath": "src/RuntimeScreen.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.tsx",
-        "line": 19,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -4869,7 +4869,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 25,
+        "line": 26,
         "column": 1
       },
       "exportPaths": [
@@ -4913,7 +4913,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 18,
+        "line": 19,
         "column": 1
       },
       "exportPaths": [
@@ -4964,7 +4964,7 @@
       "modulePath": "src/RuntimeScreen.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.tsx",
-        "line": 12,
+        "line": 13,
         "column": 1
       },
       "exportPaths": [
@@ -5082,7 +5082,7 @@
       "modulePath": "src/ManifestContext.tsx",
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 38,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -5111,7 +5111,7 @@
       "modulePath": "src/ManifestContext.tsx",
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 47,
+        "line": 48,
         "column": 1
       },
       "exportPaths": [
@@ -5140,7 +5140,7 @@
       "modulePath": "src/ManifestContext.tsx",
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 56,
+        "line": 57,
         "column": 1
       },
       "exportPaths": [
@@ -5169,7 +5169,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 171,
+        "line": 172,
         "column": 1
       },
       "exportPaths": [
@@ -5200,7 +5200,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 157,
+        "line": 158,
         "column": 1
       },
       "exportPaths": [
@@ -5214,11 +5214,11 @@
       ],
       "signatures": [
         {
-          "label": "(args: { readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; readonly screen: ScreenSpec; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }) => RuntimeScreenOperationLoaderState",
+          "label": "(args: { readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; }) => RuntimeScreenOperationLoaderState",
           "parameters": [
             {
               "name": "args",
-              "type": "{ readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; readonly screen: ScreenSpec; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; }",
+              "type": "{ readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; }",
               "required": true,
               "description": null
             }
@@ -5354,7 +5354,7 @@
       "modulePath": "src/ManifestContext.tsx",
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 13,
+        "line": 14,
         "column": 14
       },
       "exportPaths": [
@@ -5384,7 +5384,7 @@
       "modulePath": "src/ManifestContext.tsx",
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 16,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -5552,7 +5552,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 157,
+        "line": 158,
         "column": 1
       },
       "exportPaths": [
@@ -5588,7 +5588,7 @@
       "modulePath": "src/RuntimeScreen.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.tsx",
-        "line": 19,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -6004,7 +6004,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 16,
+        "line": 17,
         "column": 1
       }
     },
@@ -6015,7 +6015,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 38,
+        "line": 39,
         "column": 1
       }
     },
@@ -6026,7 +6026,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 47,
+        "line": 48,
         "column": 1
       }
     },
@@ -6037,7 +6037,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 56,
+        "line": 57,
         "column": 1
       }
     },
@@ -6048,7 +6048,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/react19Compatibility.test.tsx",
-        "line": 43,
+        "line": 44,
         "column": 1
       }
     },
@@ -6059,7 +6059,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/react19Compatibility.test.tsx",
-        "line": 48,
+        "line": 49,
         "column": 1
       }
     },
@@ -6070,7 +6070,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/react19Compatibility.test.tsx",
-        "line": 53,
+        "line": 54,
         "column": 1
       }
     },
@@ -6180,7 +6180,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.test.ts",
-        "line": 171,
+        "line": 172,
         "column": 9
       }
     },
@@ -6191,7 +6191,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.test.ts",
-        "line": 253,
+        "line": 254,
         "column": 9
       }
     },
@@ -6433,7 +6433,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeAuthoringOverlay.test.ts",
-        "line": 67,
+        "line": 68,
         "column": 1
       }
     },
@@ -6444,7 +6444,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeAuthoringOverlay.test.ts",
-        "line": 93,
+        "line": 94,
         "column": 1
       }
     },
@@ -6455,7 +6455,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeAuthoringOverlay.ts",
-        "line": 45,
+        "line": 46,
         "column": 1
       }
     },
@@ -6466,7 +6466,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeAuthoringOverlay.ts",
-        "line": 55,
+        "line": 56,
         "column": 1
       }
     },
@@ -6477,7 +6477,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.contracts26.test.ts",
-        "line": 126,
+        "line": 127,
         "column": 9
       }
     },
@@ -6488,7 +6488,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.contracts26.test.ts",
-        "line": 174,
+        "line": 175,
         "column": 9
       }
     },
@@ -6499,7 +6499,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.contracts26.test.ts",
-        "line": 201,
+        "line": 202,
         "column": 9
       }
     },
@@ -6510,7 +6510,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.contracts26.test.ts",
-        "line": 221,
+        "line": 222,
         "column": 9
       }
     },
@@ -6521,7 +6521,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.filter.test.ts",
-        "line": 75,
+        "line": 76,
         "column": 9
       }
     },
@@ -6532,7 +6532,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.transforms.test.ts",
-        "line": 6,
+        "line": 7,
         "column": 1
       }
     },
@@ -6983,7 +6983,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.test.ts",
-        "line": 195,
+        "line": 196,
         "column": 1
       }
     },
@@ -7236,7 +7236,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 21,
+        "line": 22,
         "column": 7
       }
     },
@@ -7247,7 +7247,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 24,
+        "line": 25,
         "column": 7
       }
     },
@@ -7258,7 +7258,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 27,
+        "line": 28,
         "column": 7
       }
     },
@@ -7269,7 +7269,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 143,
+        "line": 144,
         "column": 1
       }
     },
@@ -7280,7 +7280,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 155,
+        "line": 156,
         "column": 1
       }
     },
@@ -7291,7 +7291,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 164,
+        "line": 165,
         "column": 1
       }
     },
@@ -7302,7 +7302,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 176,
+        "line": 177,
         "column": 1
       }
     },
@@ -7313,7 +7313,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 191,
+        "line": 192,
         "column": 1
       }
     },
@@ -7324,7 +7324,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 195,
+        "line": 196,
         "column": 1
       }
     },
@@ -7335,7 +7335,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 202,
+        "line": 203,
         "column": 1
       }
     },
@@ -7346,7 +7346,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 244,
+        "line": 245,
         "column": 1
       }
     },
@@ -7434,7 +7434,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeFlowCapabilities.test.ts",
-        "line": 55,
+        "line": 56,
         "column": 7
       }
     },
@@ -7445,7 +7445,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeFlowSafety.test.ts",
-        "line": 17,
+        "line": 18,
         "column": 7
       }
     },
@@ -7456,7 +7456,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeHostApiExecution.test.tsx",
-        "line": 28,
+        "line": 29,
         "column": 7
       }
     },
@@ -7467,7 +7467,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeInvocationScheduling.test.ts",
-        "line": 49,
+        "line": 50,
         "column": 9
       }
     },
@@ -7478,7 +7478,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeInvocationScheduling.test.ts",
-        "line": 135,
+        "line": 136,
         "column": 1
       }
     },
@@ -7489,7 +7489,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeInvocationScheduling.test.ts",
-        "line": 144,
+        "line": 145,
         "column": 9
       }
     },
@@ -7500,7 +7500,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeInvocationScheduling.test.ts",
-        "line": 187,
+        "line": 188,
         "column": 1
       }
     },
@@ -7511,7 +7511,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeInvocationScheduling.test.ts",
-        "line": 211,
+        "line": 212,
         "column": 1
       }
     },
@@ -7522,7 +7522,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeInvocationScheduling.test.ts",
-        "line": 225,
+        "line": 226,
         "column": 1
       }
     },
@@ -7566,7 +7566,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeInvocationSchedulingOwner.test.ts",
-        "line": 159,
+        "line": 160,
         "column": 1
       }
     },
@@ -7577,7 +7577,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeInvocationSchedulingOwner.test.ts",
-        "line": 181,
+        "line": 182,
         "column": 1
       }
     },
@@ -7588,7 +7588,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeInvocationSchedulingOwner.test.ts",
-        "line": 207,
+        "line": 208,
         "column": 1
       }
     },
@@ -7599,7 +7599,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeInvocationSchedulingOwner.test.ts",
-        "line": 213,
+        "line": 214,
         "column": 1
       }
     },
@@ -7610,7 +7610,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeMedia.test.ts",
-        "line": 59,
+        "line": 60,
         "column": 11
       }
     },
@@ -7621,7 +7621,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeMedia.test.ts",
-        "line": 84,
+        "line": 85,
         "column": 11
       }
     },
@@ -7632,7 +7632,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeMedia.test.ts",
-        "line": 85,
+        "line": 86,
         "column": 11
       }
     },
@@ -7753,7 +7753,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeMediaConfig.test.ts",
-        "line": 26,
+        "line": 27,
         "column": 11
       }
     },
@@ -7764,7 +7764,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeMediaConfig.test.ts",
-        "line": 40,
+        "line": 41,
         "column": 11
       }
     },
@@ -7775,7 +7775,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeMediaConfig.test.ts",
-        "line": 41,
+        "line": 42,
         "column": 11
       }
     },
@@ -7808,7 +7808,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimePackageIsolation.test.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       }
     },
@@ -7819,7 +7819,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimePackageIsolation.test.ts",
-        "line": 31,
+        "line": 32,
         "column": 1
       }
     },
@@ -7841,7 +7841,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 76,
+        "line": 77,
         "column": 1
       }
     },
@@ -7852,7 +7852,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 91,
+        "line": 92,
         "column": 1
       }
     },
@@ -7863,7 +7863,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 109,
+        "line": 110,
         "column": 1
       }
     },
@@ -7874,7 +7874,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 157,
+        "line": 158,
         "column": 1
       }
     },
@@ -7885,7 +7885,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 171,
+        "line": 172,
         "column": 1
       }
     },
@@ -7896,7 +7896,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 175,
+        "line": 176,
         "column": 1
       }
     },
@@ -7907,7 +7907,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 29,
+        "line": 30,
         "column": 7
       }
     },
@@ -7918,7 +7918,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 34,
+        "line": 35,
         "column": 7
       }
     },
@@ -7929,7 +7929,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 38,
+        "line": 39,
         "column": 7
       }
     },
@@ -7940,7 +7940,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 42,
+        "line": 43,
         "column": 7
       }
     },
@@ -7951,7 +7951,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 57,
+        "line": 58,
         "column": 7
       }
     },
@@ -7962,7 +7962,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 129,
+        "line": 130,
         "column": 1
       }
     },
@@ -7973,7 +7973,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 142,
+        "line": 143,
         "column": 1
       }
     },
@@ -7984,7 +7984,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 155,
+        "line": 156,
         "column": 1
       }
     },
@@ -7995,7 +7995,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 179,
+        "line": 180,
         "column": 1
       }
     },
@@ -8006,7 +8006,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 188,
+        "line": 189,
         "column": 1
       }
     },
@@ -8017,7 +8017,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 194,
+        "line": 195,
         "column": 1
       }
     },
@@ -8028,7 +8028,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 198,
+        "line": 199,
         "column": 1
       }
     },
@@ -8127,7 +8127,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.test.tsx",
-        "line": 33,
+        "line": 34,
         "column": 7
       }
     },
@@ -8138,7 +8138,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.test.tsx",
-        "line": 193,
+        "line": 194,
         "column": 9
       }
     },
@@ -8149,7 +8149,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.tsx",
-        "line": 19,
+        "line": 20,
         "column": 1
       }
     },
@@ -8160,7 +8160,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 38,
+        "line": 39,
         "column": 1
       }
     },
@@ -8171,7 +8171,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 59,
+        "line": 60,
         "column": 1
       }
     },
@@ -8182,7 +8182,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 66,
+        "line": 67,
         "column": 1
       }
     },
@@ -8193,7 +8193,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 90,
+        "line": 91,
         "column": 1
       }
     },
@@ -8204,7 +8204,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 103,
+        "line": 104,
         "column": 1
       }
     },
@@ -8215,7 +8215,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 114,
+        "line": 115,
         "column": 9
       }
     },
@@ -8226,7 +8226,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 157,
+        "line": 158,
         "column": 1
       }
     },
@@ -8237,7 +8237,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 245,
+        "line": 246,
         "column": 1
       }
     },
@@ -8402,7 +8402,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStateReactivity.test.tsx",
-        "line": 25,
+        "line": 26,
         "column": 7
       }
     },
@@ -8413,7 +8413,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStateReactivity.test.tsx",
-        "line": 29,
+        "line": 30,
         "column": 7
       }
     },
@@ -8424,7 +8424,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStateReactivity.test.tsx",
-        "line": 33,
+        "line": 34,
         "column": 7
       }
     },
@@ -8435,7 +8435,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStateReactivity.test.tsx",
-        "line": 51,
+        "line": 52,
         "column": 1
       }
     },
@@ -8446,7 +8446,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStructuredResultProjection.test.tsx",
-        "line": 28,
+        "line": 29,
         "column": 7
       }
     },
@@ -8457,7 +8457,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStructuredResultProjection.test.tsx",
-        "line": 33,
+        "line": 34,
         "column": 7
       }
     },
@@ -8468,7 +8468,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStructuredResultProjection.test.tsx",
-        "line": 119,
+        "line": 120,
         "column": 1
       }
     },
@@ -8479,7 +8479,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStructuredResultProjection.test.tsx",
-        "line": 123,
+        "line": 124,
         "column": 9
       }
     },
@@ -8490,7 +8490,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStructuredResultProjection.test.tsx",
-        "line": 147,
+        "line": 148,
         "column": 1
       }
     },
@@ -8501,7 +8501,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStructuredResultProjection.test.tsx",
-        "line": 154,
+        "line": 155,
         "column": 1
       }
     },
@@ -8512,7 +8512,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStructuredResultProjection.test.tsx",
-        "line": 166,
+        "line": 167,
         "column": 1
       }
     },
@@ -8534,7 +8534,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeMediaProps.ts",
-        "line": 14,
+        "line": 15,
         "column": 1
       }
     },
@@ -8545,7 +8545,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeMediaProps.ts",
-        "line": 64,
+        "line": 65,
         "column": 1
       }
     },
@@ -8556,7 +8556,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeStateBindings.ts",
-        "line": 12,
+        "line": 13,
         "column": 1
       }
     },
@@ -8567,7 +8567,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeStateBindings.ts",
-        "line": 47,
+        "line": 48,
         "column": 1
       }
     },
@@ -8578,7 +8578,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeStateBindings.ts",
-        "line": 54,
+        "line": 55,
         "column": 1
       }
     },
@@ -8589,7 +8589,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeStateBindings.ts",
-        "line": 74,
+        "line": 75,
         "column": 1
       }
     },
@@ -8600,7 +8600,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeStateBindings.ts",
-        "line": 122,
+        "line": 123,
         "column": 1
       }
     },
@@ -8611,7 +8611,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeStateBindings.ts",
-        "line": 146,
+        "line": 147,
         "column": 1
       }
     },
@@ -8622,7 +8622,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeStateBindings.ts",
-        "line": 153,
+        "line": 154,
         "column": 1
       }
     },
@@ -8633,7 +8633,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeStateBindings.ts",
-        "line": 161,
+        "line": 162,
         "column": 1
       }
     },
@@ -8644,7 +8644,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeStateBindings.ts",
-        "line": 166,
+        "line": 167,
         "column": 1
       }
     },
@@ -8655,7 +8655,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeStateBindings.ts",
-        "line": 171,
+        "line": 172,
         "column": 1
       }
     },
@@ -8666,7 +8666,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeStateBindings.ts",
-        "line": 176,
+        "line": 177,
         "column": 1
       }
     },
@@ -15347,19 +15347,19 @@
       {
         "fromComponent": "RuntimeRenderer",
         "toComponent": "RuntimeRendererConfigProvider",
-        "jsxElement": "<RuntimeRendererConfigProvider\n                key={`${child.id}:${String(repeatKey)}`}\n                replace\n                value={effectiveConfig}\n              >",
+        "jsxElement": "<RuntimeRendererConfigProvider\n                replace\n                key={`${child.id}:${String(repeatKey)}`}\n                value={effectiveConfig}\n              >",
         "sourcePath": "src/RuntimeRenderer.tsx"
       },
       {
         "fromComponent": "RuntimeRenderer",
         "toComponent": "RuntimeRenderer",
-        "jsxElement": "<RuntimeRenderer\n                  node={child}\n                  registry={effectiveRegistry}\n                  bindingContext={createRuntimeRepeatBindingContext({\n                    baseContext: effectiveConfig.bindingContext,\n                    item,\n                    itemAlias,\n                  })}\n                />",
+        "jsxElement": "<RuntimeRenderer\n                  bindingContext={createRuntimeRepeatBindingContext({\n                    baseContext: effectiveConfig.bindingContext,\n                    item,\n                    itemAlias,\n                  })}\n                  node={child}\n                  registry={effectiveRegistry}\n                />",
         "sourcePath": "src/RuntimeRenderer.tsx"
       },
       {
         "fromComponent": "RuntimeRenderer",
         "toComponent": "RuntimeRendererConfigProvider",
-        "jsxElement": "<RuntimeRendererConfigProvider key={child.id} replace value={effectiveConfig}>",
+        "jsxElement": "<RuntimeRendererConfigProvider replace key={child.id} value={effectiveConfig}>",
         "sourcePath": "src/RuntimeRenderer.tsx"
       },
       {
@@ -15395,7 +15395,7 @@
       {
         "fromComponent": "RuntimeScreen",
         "toComponent": "RuntimeRenderer",
-        "jsxElement": "<RuntimeRenderer\n      key={`${screen.id}:${screenOperationLoaders.renderVersion}`}\n      node={screen.root}\n      isRoot\n      registry={registry}\n      stateAdapter={stateAdapter}\n      dataBindings={manifest.dataBindings}\n      mediaAssets={manifest.media?.assets}\n      resultSlots={screenOperationLoaders.resultSlots}\n      executeCapability={executeCapability}\n    />",
+        "jsxElement": "<RuntimeRenderer\n      isRoot\n      dataBindings={manifest.dataBindings}\n      executeCapability={executeCapability}\n      key={`${screen.id}:${screenOperationLoaders.renderVersion}`}\n      mediaAssets={manifest.media?.assets}\n      node={screen.root}\n      registry={registry}\n      resultSlots={screenOperationLoaders.resultSlots}\n      stateAdapter={stateAdapter}\n    />",
         "sourcePath": "src/RuntimeScreen.tsx"
       }
     ]
