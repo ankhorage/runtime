@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.1.0
+
+### Minor Changes
+
+- 2020304: Support the `string` binding value transform: finite numbers are converted to strings, strings are preserved unchanged, and unsupported values resolve to `undefined`.
+
 ## 6.0.4
 
 ### Patch Changes

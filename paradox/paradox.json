@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v6.0.4",
+      "value": "v6.1.0",
       "color": "cb3837"
     },
     {
@@ -6537,6 +6537,17 @@
       }
     },
     {
+      "name": "resolveStringTransform",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.transforms.test.ts",
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveRuntimeBindingsAsync",
       "description": "Resolves every property binding through the canonical expression boundary.",
       "see": [],
@@ -6933,13 +6944,46 @@
       }
     },
     {
+      "name": "applyBindingValueTransform",
+      "description": "Applies one binding value transform, resolving unsupported input to `undefined`.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 630,
+        "column": 1
+      }
+    },
+    {
+      "name": "transformToNumber",
+      "description": "Converts finite numbers and numeric strings to numbers without coercing blank or malformed input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 647,
+        "column": 1
+      }
+    },
+    {
+      "name": "transformToString",
+      "description": "Preserves strings and converts finite numbers to strings; null, objects, arrays, booleans, and\nnon-finite numbers are rejected rather than implicitly coerced.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeBindings.ts",
+        "line": 658,
+        "column": 1
+      }
+    },
+    {
       "name": "createMissingCapabilityExecutorDiagnostic",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 640,
+        "line": 663,
         "column": 1
       }
     },
@@ -6950,7 +6994,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 648,
+        "line": 671,
         "column": 1
       }
     },
@@ -6961,7 +7005,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 657,
+        "line": 680,
         "column": 1
       }
     },
@@ -6972,7 +7016,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 661,
+        "line": 684,
         "column": 1
       }
     },
@@ -10940,6 +10984,18 @@
         "sourcePath": "src/runtimeBindings.transforms.test.ts"
       },
       {
+        "fromSymbol": "resolveStringTransform",
+        "toSymbol": "resolveRuntimeBindingExpressionSync",
+        "callExpression": "resolveRuntimeBindingExpressionSync",
+        "sourcePath": "src/runtimeBindings.transforms.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeBindings.transforms.test.ts",
+        "toSymbol": "resolveStringTransform",
+        "callExpression": "resolveStringTransform",
+        "sourcePath": "src/runtimeBindings.transforms.test.ts"
+      },
+      {
         "fromSymbol": "resolveRuntimeBindingsAsync",
         "toSymbol": "prepareRuntimeBindingResolution",
         "callExpression": "prepareRuntimeBindingResolution",
@@ -11399,6 +11455,18 @@
         "fromSymbol": "src/runtimeBindings.ts",
         "toSymbol": "readPath",
         "callExpression": "readPath",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "applyBindingValueTransform",
+        "toSymbol": "transformToNumber",
+        "callExpression": "transformToNumber",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "applyBindingValueTransform",
+        "toSymbol": "transformToString",
+        "callExpression": "transformToString",
         "sourcePath": "src/runtimeBindings.ts"
       },
       {
