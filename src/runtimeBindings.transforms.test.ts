@@ -58,3 +58,41 @@ it('rejects empty, malformed, and non-finite numeric transform values', () => {
     expect(resolveNumberTransform(value)).toBeUndefined();
   }
 });
+
+function resolveStringTransform(
+  value: BindingValue,
+  transforms: readonly ('number' | 'string' | 'trim' | 'uppercase')[] = ['string'],
+): BindingValue | undefined {
+  return resolveRuntimeBindingExpressionSync(
+    { kind: 'transform', transforms, value: { kind: 'literal', value } },
+    {},
+  );
+}
+
+it('converts finite numbers to strings and preserves strings unchanged', () => {
+  expect(resolveStringTransform(42)).toBe('42');
+  expect(resolveStringTransform(-1.25)).toBe('-1.25');
+  expect(resolveStringTransform(0)).toBe('0');
+  expect(resolveStringTransform(' kept ')).toBe(' kept ');
+  expect(resolveStringTransform('')).toBe('');
+});
+
+it('rejects unsupported string transform values without implicit coercion', () => {
+  for (const value of [
+    Number.NaN,
+    Number.POSITIVE_INFINITY,
+    null,
+    true,
+    ['a'],
+    { meal: 'Breakfast' },
+  ]) {
+    expect(resolveStringTransform(value)).toBeUndefined();
+  }
+});
+
+it('composes the string transform with other transforms in authored order', () => {
+  expect(resolveStringTransform(7, ['string', 'uppercase'])).toBe('7');
+  expect(resolveStringTransform('12', ['number', 'string'])).toBe('12');
+  expect(resolveStringTransform(' 5 ', ['trim', 'number', 'string'])).toBe('5');
+  expect(resolveStringTransform(5, ['string', 'trim', 'number'])).toBe(5);
+});

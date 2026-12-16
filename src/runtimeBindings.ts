@@ -621,20 +621,43 @@ function applyBindingValueTransforms(
   value: BindingValue | undefined,
   transforms: readonly BindingValueTransform[],
 ): BindingValue | undefined {
-  return transforms.reduce((current, transform) => {
-    if (transform === 'length')
-      return typeof current === 'string' || Array.isArray(current) ? current.length : undefined;
-    if (transform === 'number') {
-      if (typeof current === 'number') return Number.isFinite(current) ? current : undefined;
-      if (typeof current !== 'string' || current.trim().length === 0) return undefined;
-      const numericValue = Number(current);
-      return Number.isFinite(numericValue) ? numericValue : undefined;
-    }
-    if (typeof current !== 'string') return undefined;
-    if (transform === 'trim') return current.trim();
-    if (transform === 'uppercase') return current.toUpperCase();
-    return current.toLowerCase();
-  }, value);
+  return transforms.reduce(applyBindingValueTransform, value);
+}
+
+/***
+ * Applies one binding value transform, resolving unsupported input to `undefined`.
+ */
+function applyBindingValueTransform(
+  current: BindingValue | undefined,
+  transform: BindingValueTransform,
+): BindingValue | undefined {
+  if (transform === 'length')
+    return typeof current === 'string' || Array.isArray(current) ? current.length : undefined;
+  if (transform === 'number') return transformToNumber(current);
+  if (transform === 'string') return transformToString(current);
+  if (typeof current !== 'string') return undefined;
+  if (transform === 'trim') return current.trim();
+  if (transform === 'uppercase') return current.toUpperCase();
+  return current.toLowerCase();
+}
+
+/***
+ * Converts finite numbers and numeric strings to numbers without coercing blank or malformed input.
+ */
+function transformToNumber(current: BindingValue | undefined): BindingValue | undefined {
+  if (typeof current === 'number') return Number.isFinite(current) ? current : undefined;
+  if (typeof current !== 'string' || current.trim().length === 0) return undefined;
+  const numericValue = Number(current);
+  return Number.isFinite(numericValue) ? numericValue : undefined;
+}
+
+/***
+ * Preserves strings and converts finite numbers to strings; null, objects, arrays, booleans, and
+ * non-finite numbers are rejected rather than implicitly coerced.
+ */
+function transformToString(current: BindingValue | undefined): BindingValue | undefined {
+  if (typeof current === 'string') return current;
+  return typeof current === 'number' && Number.isFinite(current) ? String(current) : undefined;
 }
 
 function createMissingCapabilityExecutorDiagnostic(capability: string): DataSourceDiagnostic {
