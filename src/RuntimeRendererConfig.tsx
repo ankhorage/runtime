@@ -8,6 +8,7 @@ import type {
   DbRealtimeAdapter,
   MediaAssetRegistry,
   StateAdapter,
+  UiComponentMetaRegistry,
   UiNode,
 } from '@ankhorage/contracts';
 import type { RuntimeNodePropsResolver } from '@ankhorage/contracts/runtime';
@@ -40,6 +41,8 @@ export interface RuntimeRendererWrapArgs {
 export interface RuntimeRendererConfig {
   bindingContext?: Record<string, unknown>;
   capabilityValues?: Readonly<Record<string, BindingValue | undefined>>;
+  /*** Published component metadata; its declared slots decide which authored UI slots render. */
+  componentMeta?: UiComponentMetaRegistry;
   dataBindings?: ComponentDataBindingRegistry;
   dbAdapter?: DbAdapter;
   dbRealtimeAdapter?: DbRealtimeAdapter;
@@ -129,6 +132,7 @@ export function mergeRuntimeRendererConfig(
     disableActions:
       localConfig?.disableActions === true || inheritedConfig?.disableActions === true,
     registry: localConfig?.registry ?? inheritedConfig?.registry,
+    componentMeta: localConfig?.componentMeta ?? inheritedConfig?.componentMeta,
     wrapNode: composeRuntimeRendererWrapNode(localConfig?.wrapNode, inheritedConfig?.wrapNode),
     resolveNodeProps: composeRuntimeNodePropsResolver(
       localConfig?.resolveNodeProps,
