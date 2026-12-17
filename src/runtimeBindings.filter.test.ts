@@ -150,3 +150,36 @@ it('resolves projection fallbacks in order and ignores unsafe or missing fallbac
   expect(resolveRuntimeBindingExpressionSync(expression, context)).toEqual(expected);
   expect(await resolveRuntimeBindingExpression(expression, context)).toEqual(expected);
 });
+
+it('ignores inherited properties in existence rules and projection fallbacks in both resolution modes', async () => {
+  const context = { context: { items: [{ id: 'a', name: 'n' }, { id: 'b' }] } };
+  const existence = {
+    kind: 'filter',
+    existence: [
+      { operator: 'exists', path: 'toString' },
+      { operator: 'notExists', path: 'constructor' },
+    ],
+    rules: [],
+    source: { capability: 'context.items' },
+  } satisfies BindingExpression;
+  const exists = {
+    kind: 'filter',
+    existence: [{ operator: 'exists', path: 'constructor' }],
+    rules: [],
+    source: { capability: 'context.items' },
+  } satisfies BindingExpression;
+  const fallbacks = {
+    fallbacks: { title: ['toString', 'constructor', 'name'] },
+    fields: { title: 'missing' },
+    kind: 'project',
+    source: { capability: 'context.items' },
+  } satisfies BindingExpression;
+
+  expect(resolveRuntimeBindingExpressionSync(existence, context)).toEqual([]);
+  expect(await resolveRuntimeBindingExpression(existence, context)).toEqual([]);
+  expect(resolveRuntimeBindingExpressionSync(exists, context)).toEqual([]);
+  expect(await resolveRuntimeBindingExpression(exists, context)).toEqual([]);
+  const expected: BindingValue = [{ title: 'n' }, {}];
+  expect(resolveRuntimeBindingExpressionSync(fallbacks, context)).toEqual(expected);
+  expect(await resolveRuntimeBindingExpression(fallbacks, context)).toEqual(expected);
+});

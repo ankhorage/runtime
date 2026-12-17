@@ -734,7 +734,7 @@ function readPath(value: unknown, path: string): unknown {
   return path.split('.').reduce<unknown>((current, part) => {
     if (Array.isArray(current))
       return /^(0|[1-9]\\d*)$/.test(part) ? current[Number(part)] : undefined;
-    return isRecord(current) ? current[part] : undefined;
+    return isRecord(current) && Object.hasOwn(current, part) ? current[part] : undefined;
   }, value);
 }
 
