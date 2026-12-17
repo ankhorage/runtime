@@ -1,3 +1,6 @@
+export { collectBindingCapabilityOptions } from './features/bindingMetadata/collectBindingCapabilityOptions.js';
+export { findBindingCapabilityOption } from './features/bindingMetadata/findBindingCapabilityOption.js';
+export { projectBindingInputFieldMetadata } from './features/bindingMetadata/projectBindingInputFieldMetadata.js';
 export type {
   RuntimeApiCapabilityExecutorOptions,
   RuntimeApiOperationTransport,
@@ -26,3 +29,10 @@ export {
   resolveRuntimeBindingValue,
   resolveRuntimeBindingValueSync,
 } from './runtimeBindings.js';
+export type {
+  BindingCapabilityOption,
+  BindingInputFieldMetadataProjection,
+  BindingInputFieldMetadataProjectionContext,
+  BindingInputFieldOption,
+  BindingResponsePathOption,
+} from './types/bindingMetadata.js';
