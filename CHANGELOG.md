@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.1.4
+
+### Patch Changes
+
+- 63557a5: Update dependencies: `@ankhorage/data-sources`, `@ankhorage/paradox`, `@ankhorage/utility`.
+
 ## 6.1.3
 
 ### Patch Changes
