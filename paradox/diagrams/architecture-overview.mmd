@@ -56,6 +56,8 @@ graph TD
   module_src_rendering_ts["src/rendering.ts"]
   package__ankhorage_runtime -.-> module_src_rendering_ts
   module_src_rendering_ts --> module_src_registry_tsx
+  module_src_resolveRuntimeSlotProps_tsx["src/resolveRuntimeSlotProps.tsx"]
+  package__ankhorage_runtime -.-> module_src_resolveRuntimeSlotProps_tsx
   module_src_runtimeActionRegistry_test_ts["src/runtimeActionRegistry.test.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeActionRegistry_test_ts
   module_src_runtimeActionRegistry_test_ts --> module_src_runtimeActionRegistry_ts
@@ -91,6 +93,9 @@ graph TD
   package__ankhorage_runtime -.-> module_src_runtimeBindings_filter_test_ts
   module_src_runtimeBindings_filter_test_ts --> module_src_runtimeBindings_ts
   module_src_runtimeBindings_filter_test_ts --> module_src_runtimeStateAdapter_ts
+  module_src_runtimeBindings_project_test_ts["src/runtimeBindings.project.test.ts"]
+  package__ankhorage_runtime -.-> module_src_runtimeBindings_project_test_ts
+  module_src_runtimeBindings_project_test_ts --> module_src_runtimeBindings_ts
   module_src_runtimeBindings_transforms_test_ts["src/runtimeBindings.transforms.test.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeBindings_transforms_test_ts
   module_src_runtimeBindings_transforms_test_ts --> module_src_runtimeBindings_ts
@@ -183,6 +188,7 @@ graph TD
   package__ankhorage_runtime -.-> module_src_RuntimeRenderer_tsx
   module_src_RuntimeRenderer_tsx --> module_src_registry_tsx
   module_src_RuntimeRenderer_tsx --> module_src_rendering_ts
+  module_src_RuntimeRenderer_tsx --> module_src_resolveRuntimeSlotProps_tsx
   module_src_RuntimeRenderer_tsx --> module_src_runtimeActionRegistry_ts
   module_src_RuntimeRenderer_tsx --> module_src_runtimeBindings_ts
   module_src_RuntimeRenderer_tsx --> module_src_runtimeEventExecution_ts
@@ -245,6 +251,9 @@ graph TD
   module_src_runtimeScreenLoaders_ts["src/runtimeScreenLoaders.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeScreenLoaders_ts
   module_src_runtimeScreenLoaders_ts --> module_src_runtimeBindings_ts
+  module_src_runtimeSlots_test_tsx["src/runtimeSlots.test.tsx"]
+  package__ankhorage_runtime -.-> module_src_runtimeSlots_test_tsx
+  module_src_runtimeSlots_test_tsx --> module_src_registry_tsx
   module_src_runtimeStateAdapter_test_ts["src/runtimeStateAdapter.test.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeStateAdapter_test_ts
   module_src_runtimeStateAdapter_test_ts --> module_src_runtimeStateAdapter_ts

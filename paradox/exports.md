@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:283:1`
+Source: `src/runtimeBindings.ts:293:1`
 
 Applies a dotted path to a serializable binding value.
 
@@ -71,7 +71,7 @@ Keeps local state mutations while preferring the configured host executor for AP
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:92:1`
+Source: `src/RuntimeRendererConfig.tsx:95:1`
 
 ### Signatures
 
@@ -84,7 +84,7 @@ Source: `src/RuntimeRendererConfig.tsx:92:1`
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:77:1`
+Source: `src/RuntimeRendererConfig.tsx:80:1`
 
 ### Signatures
 
@@ -269,7 +269,7 @@ Source: `src/runtimeEventExecution.ts:13:1`
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:252:1`
+Source: `src/runtimeBindings.ts:262:1`
 
 Invokes one capability and records its structured result under its declared local slot.
 
@@ -340,7 +340,7 @@ Owns one configured state adapter for every Runtime screen in an application tre
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:110:1`
+Source: `src/RuntimeRendererConfig.tsx:113:1`
 
 ### Signatures
 
@@ -353,7 +353,7 @@ Source: `src/RuntimeRendererConfig.tsx:110:1`
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:232:1`
+Source: `src/runtimeBindings.ts:242:1`
 
 Resolves an invocation input map recursively.
 
@@ -369,7 +369,7 @@ Resolves an invocation input map recursively.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:243:1`
+Source: `src/runtimeBindings.ts:253:1`
 
 Resolves an invocation input map without executing a capability.
 
@@ -416,7 +416,7 @@ Resolves one recursive Contracts expression, executing a capability only when ne
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:138:1`
+Source: `src/runtimeBindings.ts:143:1`
 
 Resolves one expression without side effects for synchronous rendering.
 
@@ -460,7 +460,7 @@ Resolves every property binding through the canonical expression boundary.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:184:1`
+Source: `src/runtimeBindings.ts:194:1`
 
 Resolves a property binding expression.
 
@@ -476,7 +476,7 @@ Resolves a property binding expression.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:193:1`
+Source: `src/runtimeBindings.ts:203:1`
 
 Resolves a property binding expression without executing a capability.
 
@@ -980,7 +980,7 @@ Source: `node_modules/@ankhorage/contracts/dist/runtimeCallbacks.d.ts:6:1`
 
 Kind: `function`
 Module: `src/RuntimeRenderer.tsx`
-Source: `src/RuntimeRenderer.tsx:77:1`
+Source: `src/RuntimeRenderer.tsx:80:1`
 
 ### Signatures
 
@@ -992,7 +992,7 @@ Source: `src/RuntimeRenderer.tsx:77:1`
 
 Kind: `type`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:40:1`
+Source: `src/RuntimeRendererConfig.tsx:41:1`
 
 ### Members
 
@@ -1000,6 +1000,7 @@ Source: `src/RuntimeRendererConfig.tsx:40:1`
 | --- | --- | --- | --- | --- |
 | bindingContext | property | `Record<string, unknown> \| undefined` | no |  |
 | capabilityValues | property | `Readonly<Record<string, import("@ankhorage/contracts").SerializableValue \| undefined>> \| undefined` | no |  |
+| componentMeta | property | `Readonly<Record<string, import("@ankhorage/contracts").UiComponentMeta>> \| undefined` | no | Published component metadata; its declared slots decide which authored UI slots render. |
 | dataBindings | property | `ComponentDataBindingRegistry \| undefined` | no |  |
 | dbAdapter | property | `DbAdapter \| undefined` | no |  |
 | dbRealtimeAdapter | property | `DbRealtimeAdapter \| undefined` | no |  |
@@ -1027,7 +1028,7 @@ must not provide credential resolution. |
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:158:1`
+Source: `src/RuntimeRendererConfig.tsx:162:1`
 
 ### Signatures
 
@@ -1039,7 +1040,7 @@ Source: `src/RuntimeRendererConfig.tsx:158:1`
 
 Kind: `type`
 Module: `src/RuntimeRenderer.tsx`
-Source: `src/RuntimeRenderer.tsx:57:1`
+Source: `src/RuntimeRenderer.tsx:59:1`
 
 ### Members
 
@@ -1047,6 +1048,7 @@ Source: `src/RuntimeRenderer.tsx:57:1`
 | --- | --- | --- | --- | --- |
 | bindingContext | property | `Record<string, unknown> \| undefined` | no |  |
 | capabilityValues | property | `Readonly<Record<string, import("@ankhorage/contracts").SerializableValue \| undefined>> \| undefined` | no |  |
+| componentMeta | property | `Readonly<Record<string, import("@ankhorage/contracts").UiComponentMeta>> \| undefined` | no |  |
 | dataBindings | property | `ComponentDataBindingRegistry \| undefined` | no |  |
 | dbAdapter | property | `DbAdapter \| undefined` | no |  |
 | dbRealtimeAdapter | property | `DbRealtimeAdapter \| undefined` | no |  |
@@ -1067,7 +1069,7 @@ Source: `src/RuntimeRenderer.tsx:57:1`
 
 Kind: `type`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:34:1`
+Source: `src/RuntimeRendererConfig.tsx:35:1`
 
 ### Members
 
@@ -1220,7 +1222,7 @@ Reads an enclosing manifest scope without requiring hosts to provide one.
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:172:1`
+Source: `src/RuntimeRendererConfig.tsx:176:1`
 
 ### Signatures
 

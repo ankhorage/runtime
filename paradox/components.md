@@ -42,7 +42,7 @@ Export paths: `src/index.ts`
 
 ## RuntimeRenderer
 
-Source: `src/RuntimeRenderer.tsx:77:1`
+Source: `src/RuntimeRenderer.tsx:80:1`
 
 Export paths: `src/index.ts`
 
@@ -50,6 +50,7 @@ Export paths: `src/index.ts`
 | --- | --- | --- | --- | --- |
 | bindingContext | `Record<string, unknown> \| undefined` | no | — |  |
 | capabilityValues | `Readonly<Record<string, BindingValue \| undefined>>` | no | — |  |
+| componentMeta | `UiComponentMetaRegistry \| undefined` | no | — |  |
 | dataBindings | `ComponentDataBindingRegistry \| undefined` | no | — |  |
 | dbAdapter | `DbAdapter \| undefined` | no | — |  |
 | dbRealtimeAdapter | `DbRealtimeAdapter \| undefined` | no | — |  |
@@ -68,7 +69,7 @@ Export paths: `src/index.ts`
 
 ## RuntimeRendererConfigProvider
 
-Source: `src/RuntimeRendererConfig.tsx:158:1`
+Source: `src/RuntimeRendererConfig.tsx:162:1`
 
 Export paths: `src/index.ts`
 

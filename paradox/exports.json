@@ -10,7 +10,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 283,
+      "line": 293,
       "column": 1
     },
     "exportPaths": [
@@ -205,7 +205,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 92,
+      "line": 95,
       "column": 1
     },
     "exportPaths": [
@@ -249,7 +249,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 77,
+      "line": 80,
       "column": 1
     },
     "exportPaths": [
@@ -786,7 +786,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 252,
+      "line": 262,
       "column": 1
     },
     "exportPaths": [
@@ -1001,7 +1001,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 110,
+      "line": 113,
       "column": 1
     },
     "exportPaths": [
@@ -1045,7 +1045,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 232,
+      "line": 242,
       "column": 1
     },
     "exportPaths": [
@@ -1095,7 +1095,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 243,
+      "line": 253,
       "column": 1
     },
     "exportPaths": [
@@ -1239,7 +1239,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 138,
+      "line": 143,
       "column": 1
     },
     "exportPaths": [
@@ -1367,7 +1367,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 184,
+      "line": 194,
       "column": 1
     },
     "exportPaths": [
@@ -1417,7 +1417,7 @@
     "modulePath": "src/runtimeBindings.ts",
     "sourceLocation": {
       "filePath": "src/runtimeBindings.ts",
-      "line": 193,
+      "line": 203,
       "column": 1
     },
     "exportPaths": [
@@ -3185,7 +3185,7 @@
     "modulePath": "src/RuntimeRenderer.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRenderer.tsx",
-      "line": 77,
+      "line": 80,
       "column": 1
     },
     "exportPaths": [
@@ -3223,7 +3223,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 40,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -3255,6 +3255,13 @@
         "type": "Readonly<Record<string, import(\"@ankhorage/contracts\").SerializableValue | undefined>> | undefined",
         "required": false,
         "description": null
+      },
+      {
+        "name": "componentMeta",
+        "kind": "property",
+        "type": "Readonly<Record<string, import(\"@ankhorage/contracts\").UiComponentMeta>> | undefined",
+        "required": false,
+        "description": "Published component metadata; its declared slots decide which authored UI slots render."
       },
       {
         "name": "dataBindings",
@@ -3396,7 +3403,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 158,
+      "line": 162,
       "column": 1
     },
     "exportPaths": [
@@ -3434,7 +3441,7 @@
     "modulePath": "src/RuntimeRenderer.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRenderer.tsx",
-      "line": 57,
+      "line": 59,
       "column": 1
     },
     "exportPaths": [
@@ -3459,6 +3466,13 @@
         "name": "capabilityValues",
         "kind": "property",
         "type": "Readonly<Record<string, import(\"@ankhorage/contracts\").SerializableValue | undefined>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "componentMeta",
+        "kind": "property",
+        "type": "Readonly<Record<string, import(\"@ankhorage/contracts\").UiComponentMeta>> | undefined",
         "required": false,
         "description": null
       },
@@ -3581,7 +3595,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 34,
+      "line": 35,
       "column": 1
     },
     "exportPaths": [
@@ -4022,7 +4036,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 172,
+      "line": 176,
       "column": 1
     },
     "exportPaths": [

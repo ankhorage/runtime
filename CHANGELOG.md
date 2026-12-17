@@ -1,5 +1,17 @@
 # @ankhorage/runtime
 
+## 6.2.0
+
+### Minor Changes
+
+- 9f146b2: Execute the published generic slot and array-projection contracts: declared named UI slots render through `RuntimeRenderer` into the matching component props using `componentMeta`, and `project` binding expressions map array records (for example API results into select options) within the existing binding evaluation.
+
+### Patch Changes
+
+- b7031e2: Update dependencies: `@ankhorage/data-sources`.
+- 765907f: Update dependencies: `@ankhorage/data-sources`.
+- 5e5aa34: Update dependencies: `@ankhorage/data-sources`.
+
 ## 6.1.7
 
 ### Patch Changes

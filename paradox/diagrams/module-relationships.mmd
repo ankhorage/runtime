@@ -18,6 +18,7 @@ graph LR
   module_src_registry_tsx["src/registry.tsx"]
   module_src_rendering_test_ts["src/rendering.test.ts"]
   module_src_rendering_ts["src/rendering.ts"]
+  module_src_resolveRuntimeSlotProps_tsx["src/resolveRuntimeSlotProps.tsx"]
   module_src_runtimeActionRegistry_test_ts["src/runtimeActionRegistry.test.ts"]
   module_src_runtimeActionRegistry_ts["src/runtimeActionRegistry.ts"]
   module_src_runtimeApiCapabilities_test_ts["src/runtimeApiCapabilities.test.ts"]
@@ -26,6 +27,7 @@ graph LR
   module_src_runtimeAuthoringOverlay_ts["src/runtimeAuthoringOverlay.ts"]
   module_src_runtimeBindings_contracts26_test_ts["src/runtimeBindings.contracts26.test.ts"]
   module_src_runtimeBindings_filter_test_ts["src/runtimeBindings.filter.test.ts"]
+  module_src_runtimeBindings_project_test_ts["src/runtimeBindings.project.test.ts"]
   module_src_runtimeBindings_transforms_test_ts["src/runtimeBindings.transforms.test.ts"]
   module_src_runtimeBindings_ts["src/runtimeBindings.ts"]
   module_src_runtimeCapabilityExecutor_test_ts["src/runtimeCapabilityExecutor.test.ts"]
@@ -60,6 +62,7 @@ graph LR
   module_src_RuntimeScreen_tsx["src/RuntimeScreen.tsx"]
   module_src_runtimeScreenLoaders_test_ts["src/runtimeScreenLoaders.test.ts"]
   module_src_runtimeScreenLoaders_ts["src/runtimeScreenLoaders.ts"]
+  module_src_runtimeSlots_test_tsx["src/runtimeSlots.test.tsx"]
   module_src_runtimeStateAdapter_test_ts["src/runtimeStateAdapter.test.ts"]
   module_src_runtimeStateAdapter_ts["src/runtimeStateAdapter.ts"]
   module_src_runtimeStateDelete_test_ts["src/runtimeStateDelete.test.ts"]
@@ -113,6 +116,7 @@ graph LR
   module_src_runtimeBindings_contracts26_test_ts --> module_src_runtimeStateAdapter_ts
   module_src_runtimeBindings_filter_test_ts --> module_src_runtimeBindings_ts
   module_src_runtimeBindings_filter_test_ts --> module_src_runtimeStateAdapter_ts
+  module_src_runtimeBindings_project_test_ts --> module_src_runtimeBindings_ts
   module_src_runtimeBindings_transforms_test_ts --> module_src_runtimeBindings_ts
   module_src_runtimeCapabilityExecutor_test_ts --> module_src_runtimeActionRegistry_ts
   module_src_runtimeCapabilityExecutor_test_ts --> module_src_runtimeCapabilityExecutor_ts
@@ -159,6 +163,7 @@ graph LR
   module_src_RuntimeRenderer_test_ts --> module_src_runtimeRepeatEmptyState_ts
   module_src_RuntimeRenderer_tsx --> module_src_registry_tsx
   module_src_RuntimeRenderer_tsx --> module_src_rendering_ts
+  module_src_RuntimeRenderer_tsx --> module_src_resolveRuntimeSlotProps_tsx
   module_src_RuntimeRenderer_tsx --> module_src_runtimeActionRegistry_ts
   module_src_RuntimeRenderer_tsx --> module_src_runtimeBindings_ts
   module_src_RuntimeRenderer_tsx --> module_src_runtimeEventExecution_ts
@@ -199,6 +204,7 @@ graph LR
   module_src_runtimeScreenLoaders_test_ts --> module_src_runtimeScreenLoaders_ts
   module_src_runtimeScreenLoaders_test_ts --> module_src_runtimeStateAdapter_ts
   module_src_runtimeScreenLoaders_ts --> module_src_runtimeBindings_ts
+  module_src_runtimeSlots_test_tsx --> module_src_registry_tsx
   module_src_runtimeStateAdapter_test_ts --> module_src_runtimeStateAdapter_ts
   module_src_runtimeStateDelete_test_ts --> module_src_runtimeBindings_ts
   module_src_runtimeStateDelete_test_ts --> module_src_runtimeCapabilityExecutor_ts
