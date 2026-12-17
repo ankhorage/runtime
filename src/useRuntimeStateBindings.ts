@@ -101,6 +101,7 @@ function collectStateExpressionPaths(
   if (expression.kind === 'array')
     return expression.items.flatMap((item) => collectStateExpressionPaths(item, context));
   if (expression.kind === 'filter') return collectFilterStateExpressionPaths(expression, context);
+  if (expression.kind === 'project') return collectStateExpressionPaths(expression.source, context);
   if (expression.kind === 'object')
     return Object.values(expression.fields).flatMap((field) =>
       collectStateExpressionPaths(field, context),

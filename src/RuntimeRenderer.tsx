@@ -9,6 +9,7 @@ import type {
   DbRealtimeAdapter,
   MediaAssetRegistry,
   StateAdapter,
+  UiComponentMetaRegistry,
   UiNode,
 } from '@ankhorage/contracts';
 
@@ -18,6 +19,7 @@ import {
   resolveRenderedChildren,
   resolveRuntimeRegistry,
 } from './rendering.js';
+import { resolveRuntimeSlotProps } from './resolveRuntimeSlotProps.js';
 import {
   type RuntimeComponentEventDispatchArgs,
   type RuntimeEventCapabilityResolver,
@@ -58,6 +60,7 @@ export interface RuntimeRendererProps {
   node: UiNode;
   bindingContext?: Record<string, unknown>;
   capabilityValues?: Readonly<Record<string, BindingValue | undefined>>;
+  componentMeta?: UiComponentMetaRegistry;
   dataBindings?: ComponentDataBindingRegistry;
   dbAdapter?: DbAdapter;
   dbRealtimeAdapter?: DbRealtimeAdapter;
@@ -86,6 +89,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
     stateAdapter,
     bindingContext,
     capabilityValues,
+    componentMeta,
     dataBindings,
     mediaAssets,
     resolveMediaAsset,
@@ -146,6 +150,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
     () => ({
       bindingContext: effectiveBindingContext,
       capabilityValues,
+      componentMeta,
       dataBindings,
       dbAdapter,
       dbRealtimeAdapter,
@@ -168,6 +173,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
     [
       effectiveBindingContext,
       capabilityValues,
+      componentMeta,
       dataBindings,
       dbAdapter,
       dbRealtimeAdapter,
@@ -431,12 +437,26 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
     resolveEventCapability: effectiveConfig.resolveEventCapability,
   });
 
+  const slotProps = resolveRuntimeSlotProps({
+    meta: effectiveConfig.componentMeta?.[node.type],
+    node,
+    renderSlotNode: (slotNode) => (
+      <RuntimeRendererConfigProvider replace key={slotNode.id} value={effectiveConfig}>
+        <RuntimeRenderer node={slotNode} registry={effectiveRegistry} />
+      </RuntimeRendererConfigProvider>
+    ),
+  });
+
   const componentChildren = resolveRenderedChildren({
     propChildren: propsWithEvents.children as React.ReactNode,
     renderedChildren,
   });
 
-  let content: React.ReactNode = <Component {...propsWithEvents}>{componentChildren}</Component>;
+  let content: React.ReactNode = (
+    <Component {...propsWithEvents} {...slotProps}>
+      {componentChildren}
+    </Component>
+  );
   if (effectiveConfig.wrapNode) {
     content = effectiveConfig.wrapNode({ node, rendered: content, isRoot });
   }

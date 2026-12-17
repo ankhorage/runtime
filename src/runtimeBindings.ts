@@ -111,6 +111,11 @@ export async function resolveRuntimeBindingExpression(
   if (expression.kind === 'array') return resolveArrayAsync(expression.items, context, diagnostics);
   if (expression.kind === 'filter')
     return resolveBindingArrayFilterAsync(expression, context, diagnostics);
+  if (expression.kind === 'project')
+    return projectBindingArray(
+      await resolveRuntimeBindingExpression(expression.source, context, diagnostics),
+      expression.fields,
+    );
   if (expression.kind === 'object')
     return resolveObjectAsync(expression.fields, context, diagnostics);
   if (expression.kind === 'lookup') {
@@ -149,6 +154,11 @@ export function resolveRuntimeBindingExpressionSync(
   if (expression.kind === 'array') return resolveArraySync(expression.items, context, diagnostics);
   if (expression.kind === 'filter')
     return resolveBindingArrayFilterSync(expression, context, diagnostics);
+  if (expression.kind === 'project')
+    return projectBindingArray(
+      resolveRuntimeBindingExpressionSync(expression.source, context, diagnostics),
+      expression.fields,
+    );
   if (expression.kind === 'object')
     return resolveObjectSync(expression.fields, context, diagnostics);
   if (expression.kind === 'lookup') {
@@ -397,7 +407,7 @@ async function resolveStatePathExpressionAsync(
     );
     return values.every(isBindingValue) ? values : undefined;
   }
-  if (expression.kind === 'filter')
+  if (expression.kind === 'filter' || expression.kind === 'project')
     return resolveRuntimeBindingExpression(expression, context, diagnostics);
   if (expression.kind === 'object')
     return resolveRuntimeBindingExpression(expression, context, diagnostics);
@@ -439,7 +449,7 @@ export function resolveStatePathExpressionSync(
     );
     return values.every(isBindingValue) ? values : undefined;
   }
-  if (expression.kind === 'filter')
+  if (expression.kind === 'filter' || expression.kind === 'project')
     return resolveRuntimeBindingExpressionSync(expression, context, diagnostics);
   if (expression.kind === 'object')
     return resolveRuntimeBindingExpressionSync(expression, context, diagnostics);
@@ -563,6 +573,22 @@ function filterBindingArray(
       const value = readPath(record, rule.path);
       return value !== undefined && value === rule.value;
     }),
+  );
+}
+
+/*** Maps each record of a resolved array to an object of the declared output fields and source paths. */
+function projectBindingArray(
+  source: BindingValue | undefined,
+  fields: Readonly<Record<string, string>>,
+): BindingValue | undefined {
+  if (!Array.isArray(source)) return undefined;
+  return source.filter(isRecord).map((record) =>
+    Object.fromEntries(
+      Object.entries(fields).flatMap(([name, path]) => {
+        const value = asBindingValue(readPath(record, path));
+        return value === undefined ? [] : [[name, value] as const];
+      }),
+    ),
   );
 }
 
