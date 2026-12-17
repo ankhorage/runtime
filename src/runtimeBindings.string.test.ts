@@ -68,3 +68,25 @@ it('composes recursively and resolves dynamic state paths from string parts', as
   );
   expect(await resolveBoth({ kind: 'state', path }, { ...context, context: {} })).toBeUndefined();
 });
+
+it('keeps existence and projection fallback semantics inside string parts', async () => {
+  const projected = {
+    fallbacks: { label: ['alt'] },
+    fields: { label: 'name' },
+    kind: 'project',
+    source: {
+      existence: [{ operator: 'exists', path: 'alt' }],
+      kind: 'filter',
+      rules: [],
+      source: { capability: 'context.rows' },
+    },
+  } satisfies BindingExpression;
+  const rows = [{ alt: 'Alternate', id: 'a' }, { name: 'Beta' }];
+
+  expect(
+    await resolveBoth(
+      compose(literal('rows:'), { kind: 'transform', transforms: ['length'], value: projected }),
+      { context: { rows } },
+    ),
+  ).toBe('rows:1');
+});
