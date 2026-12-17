@@ -1,5 +1,16 @@
 # @ankhorage/runtime
 
+## 6.4.0
+
+### Minor Changes
+
+- 0835711: Resolve the Contracts 29.9 binding extensions `filter.existence` and `project.fallbacks` in synchronous and asynchronous binding evaluation, and require `@ankhorage/contracts` ^29.9.0.
+- 306e066: Resolve the Contracts 29.10 recursive binding `string` expression in synchronous and asynchronous binding evaluation, dynamic state paths and state subscriptions, and require `@ankhorage/contracts` ^29.11.0.
+
+### Patch Changes
+
+- 00fa3d0: Update dependencies: `@ankhorage/data-sources`.
+
 ## 6.3.5
 
 ### Patch Changes

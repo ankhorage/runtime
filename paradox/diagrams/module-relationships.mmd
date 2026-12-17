@@ -32,6 +32,7 @@ graph LR
   module_src_runtimeBindings_contracts26_test_ts["src/runtimeBindings.contracts26.test.ts"]
   module_src_runtimeBindings_filter_test_ts["src/runtimeBindings.filter.test.ts"]
   module_src_runtimeBindings_project_test_ts["src/runtimeBindings.project.test.ts"]
+  module_src_runtimeBindings_string_test_ts["src/runtimeBindings.string.test.ts"]
   module_src_runtimeBindings_transforms_test_ts["src/runtimeBindings.transforms.test.ts"]
   module_src_runtimeBindings_ts["src/runtimeBindings.ts"]
   module_src_runtimeCapabilityExecutor_test_ts["src/runtimeCapabilityExecutor.test.ts"]
@@ -126,6 +127,8 @@ graph LR
   module_src_runtimeBindings_filter_test_ts --> module_src_runtimeBindings_ts
   module_src_runtimeBindings_filter_test_ts --> module_src_runtimeStateAdapter_ts
   module_src_runtimeBindings_project_test_ts --> module_src_runtimeBindings_ts
+  module_src_runtimeBindings_string_test_ts --> module_src_runtimeBindings_ts
+  module_src_runtimeBindings_string_test_ts --> module_src_runtimeStateAdapter_ts
   module_src_runtimeBindings_transforms_test_ts --> module_src_runtimeBindings_ts
   module_src_runtimeCapabilityExecutor_test_ts --> module_src_runtimeActionRegistry_ts
   module_src_runtimeCapabilityExecutor_test_ts --> module_src_runtimeCapabilityExecutor_ts
