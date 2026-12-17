@@ -7,6 +7,9 @@ export {
   resolveRuntimeContextCapability,
 } from './capabilities/resolveRuntimeContextCapability.js';
 export { ClipboardWriterProvider } from './ClipboardWriterProvider.js';
+export { collectBindingCapabilityOptions } from './features/bindingMetadata/collectBindingCapabilityOptions.js';
+export { findBindingCapabilityOption } from './features/bindingMetadata/findBindingCapabilityOption.js';
+export { projectBindingInputFieldMetadata } from './features/bindingMetadata/projectBindingInputFieldMetadata.js';
 export {
   ManifestContext,
   ManifestProvider,
@@ -121,6 +124,13 @@ export {
 } from './runtimeScreenLoaders.js';
 export type { RuntimeMemoryStateAdapterOptions } from './runtimeStateAdapter.js';
 export { createRuntimeMemoryStateAdapter } from './runtimeStateAdapter.js';
+export type {
+  BindingCapabilityOption,
+  BindingInputFieldMetadataProjection,
+  BindingInputFieldMetadataProjectionContext,
+  BindingInputFieldOption,
+  BindingResponsePathOption,
+} from './types/bindingMetadata.js';
 export type { ClipboardWriter, ClipboardWriteResult } from './types/clipboard.js';
 export type { RuntimeFlowPort, RuntimeFlowStartRequest } from './types/runtimeFlow.js';
 export { useClipboardWriter } from './useClipboardWriter.js';
