@@ -106,6 +106,8 @@ function collectStateExpressionPaths(
     return Object.values(expression.fields).flatMap((field) =>
       collectStateExpressionPaths(field, context),
     );
+  if (expression.kind === 'string')
+    return expression.parts.flatMap((part) => collectStateExpressionPaths(part, context));
   if (expression.kind === 'lookup')
     return [
       ...collectStateExpressionPaths(expression.source, context),

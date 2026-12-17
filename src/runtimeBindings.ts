@@ -120,6 +120,13 @@ export async function resolveRuntimeBindingExpression(
     );
   if (expression.kind === 'object')
     return resolveObjectAsync(expression.fields, context, diagnostics);
+  if (expression.kind === 'string') {
+    return composeBindingString(
+      await Promise.all(
+        expression.parts.map((part) => resolveRuntimeBindingExpression(part, context, diagnostics)),
+      ),
+    );
+  }
   if (expression.kind === 'lookup') {
     const source = await resolveRuntimeBindingExpression(expression.source, context, diagnostics);
     return resolveRuntimeBindingExpression(
@@ -164,6 +171,13 @@ export function resolveRuntimeBindingExpressionSync(
     );
   if (expression.kind === 'object')
     return resolveObjectSync(expression.fields, context, diagnostics);
+  if (expression.kind === 'string') {
+    return composeBindingString(
+      expression.parts.map((part) =>
+        resolveRuntimeBindingExpressionSync(part, context, diagnostics),
+      ),
+    );
+  }
   if (expression.kind === 'lookup') {
     const source = resolveRuntimeBindingExpressionSync(expression.source, context, diagnostics);
     return resolveRuntimeBindingExpressionSync(
@@ -414,6 +428,13 @@ async function resolveStatePathExpressionAsync(
     return resolveRuntimeBindingExpression(expression, context, diagnostics);
   if (expression.kind === 'object')
     return resolveRuntimeBindingExpression(expression, context, diagnostics);
+  if (expression.kind === 'string') {
+    return composeBindingString(
+      await Promise.all(
+        expression.parts.map((part) => resolveStatePathExpressionAsync(part, context, diagnostics)),
+      ),
+    );
+  }
   if (expression.kind === 'lookup') {
     const source = await resolveRuntimeBindingExpression(expression.source, context, diagnostics);
     return resolveStatePathExpressionAsync(
@@ -456,6 +477,11 @@ export function resolveStatePathExpressionSync(
     return resolveRuntimeBindingExpressionSync(expression, context, diagnostics);
   if (expression.kind === 'object')
     return resolveRuntimeBindingExpressionSync(expression, context, diagnostics);
+  if (expression.kind === 'string') {
+    return composeBindingString(
+      expression.parts.map((part) => resolveStatePathExpressionSync(part, context, diagnostics)),
+    );
+  }
   if (expression.kind === 'lookup') {
     const source = resolveRuntimeBindingExpressionSync(expression.source, context, diagnostics);
     return resolveStatePathExpressionSync(
@@ -719,6 +745,17 @@ function transformToNumber(current: BindingValue | undefined): BindingValue | un
 function transformToString(current: BindingValue | undefined): BindingValue | undefined {
   if (typeof current === 'string') return current;
   return typeof current === 'number' && Number.isFinite(current) ? String(current) : undefined;
+}
+
+/***
+ * Concatenates resolved string parts in order. The composition is missing when any part is missing
+ * or null, and parts that are not strings or finite numbers are never implicitly coerced.
+ */
+function composeBindingString(
+  parts: readonly (BindingValue | undefined)[],
+): BindingValue | undefined {
+  const texts = parts.map(transformToString);
+  return texts.every((text) => typeof text === 'string') ? texts.join('') : undefined;
 }
 
 function createMissingCapabilityExecutorDiagnostic(capability: string): DataSourceDiagnostic {
