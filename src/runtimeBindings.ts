@@ -1,4 +1,5 @@
 import type {
+  BindingArrayExistenceRule,
   BindingArrayFilterRule,
   BindingCapabilityReference,
   BindingCondition,
@@ -115,6 +116,7 @@ export async function resolveRuntimeBindingExpression(
     return projectBindingArray(
       await resolveRuntimeBindingExpression(expression.source, context, diagnostics),
       expression.fields,
+      expression.fallbacks,
     );
   if (expression.kind === 'object')
     return resolveObjectAsync(expression.fields, context, diagnostics);
@@ -158,6 +160,7 @@ export function resolveRuntimeBindingExpressionSync(
     return projectBindingArray(
       resolveRuntimeBindingExpressionSync(expression.source, context, diagnostics),
       expression.fields,
+      expression.fallbacks,
     );
   if (expression.kind === 'object')
     return resolveObjectSync(expression.fields, context, diagnostics);
@@ -513,7 +516,12 @@ async function resolveBindingArrayFilterAsync(
   const source = await resolveRuntimeBindingExpression(expression.source, context, diagnostics);
   if (!Array.isArray(source)) return undefined;
   const rules = await resolveBindingArrayFilterRulesAsync(expression.rules, context, diagnostics);
-  return filterBindingArray(source, rules);
+  const existence = await resolveBindingArrayExistenceRulesAsync(
+    expression.existence ?? [],
+    context,
+    diagnostics,
+  );
+  return filterBindingArray(source, rules, existence);
 }
 
 /*** Resolves an already materialized array source and each enabled equality rule. */
@@ -525,7 +533,10 @@ function resolveBindingArrayFilterSync(
   const source = resolveRuntimeBindingExpressionSync(expression.source, context, diagnostics);
   if (!Array.isArray(source)) return undefined;
   const rules = resolveBindingArrayFilterRulesSync(expression.rules, context, diagnostics);
-  return filterBindingArray(source, rules);
+  const existence = (expression.existence ?? []).filter((rule) =>
+    matchesRuntimeBindingCondition(rule.when, context, diagnostics),
+  );
+  return filterBindingArray(source, rules, existence);
 }
 
 /*** Resolves every enabled filter value once in authored order. */
@@ -543,6 +554,21 @@ async function resolveBindingArrayFilterRulesAsync(
     });
   }
   return resolvedRules;
+}
+
+/*** Keeps the existence rules whose optional enablement condition holds, in authored order. */
+async function resolveBindingArrayExistenceRulesAsync(
+  rules: readonly BindingArrayExistenceRule[],
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): Promise<readonly BindingArrayExistenceRule[]> {
+  const enabled: BindingArrayExistenceRule[] = [];
+  for (const rule of rules) {
+    if (await matchesRuntimeBindingConditionAsync(rule.when, context, diagnostics)) {
+      enabled.push(rule);
+    }
+  }
+  return enabled;
 }
 
 /*** Resolves every enabled filter value once in authored order without side effects. */
@@ -563,29 +589,38 @@ function resolveBindingArrayFilterRulesSync(
   );
 }
 
-/*** Retains records that satisfy every enabled equality rule without changing their order. */
+/*** Retains records that satisfy every enabled equality and existence rule without changing their order. */
 function filterBindingArray(
   source: readonly BindingValue[],
   rules: readonly ResolvedBindingArrayFilterRule[],
+  existence: readonly BindingArrayExistenceRule[],
 ): BindingValue {
-  return source.filter((record) =>
-    rules.every((rule) => {
-      const value = readPath(record, rule.path);
-      return value !== undefined && value === rule.value;
-    }),
+  return source.filter(
+    (record) =>
+      rules.every((rule) => {
+        const value = readPath(record, rule.path);
+        return value !== undefined && value === rule.value;
+      }) &&
+      existence.every((rule) => {
+        const exists = readPath(record, rule.path) !== undefined;
+        return rule.operator === 'exists' ? exists : !exists;
+      }),
   );
 }
 
-/*** Maps each record of a resolved array to an object of the declared output fields and source paths. */
+/*** Maps each record of a resolved array to an object of the declared output fields; a field takes the first existing value of its primary path followed by its ordered fallback paths. */
 function projectBindingArray(
   source: BindingValue | undefined,
   fields: Readonly<Record<string, string>>,
+  fallbacks: Readonly<Record<string, readonly string[]>> = {},
 ): BindingValue | undefined {
   if (!Array.isArray(source)) return undefined;
   return source.filter(isRecord).map((record) =>
     Object.fromEntries(
       Object.entries(fields).flatMap(([name, path]) => {
-        const value = asBindingValue(readPath(record, path));
+        const value = [path, ...(Object.hasOwn(fallbacks, name) ? (fallbacks[name] ?? []) : [])]
+          .map((candidate) => asBindingValue(readPath(record, candidate)))
+          .find((candidate) => candidate !== undefined);
         return value === undefined ? [] : [[name, value] as const];
       }),
     ),
@@ -699,7 +734,7 @@ function readPath(value: unknown, path: string): unknown {
   return path.split('.').reduce<unknown>((current, part) => {
     if (Array.isArray(current))
       return /^(0|[1-9]\\d*)$/.test(part) ? current[Number(part)] : undefined;
-    return isRecord(current) ? current[part] : undefined;
+    return isRecord(current) && Object.hasOwn(current, part) ? current[part] : undefined;
   }, value);
 }
 
