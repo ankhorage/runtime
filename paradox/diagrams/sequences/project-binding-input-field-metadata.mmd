@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant participant_collectInputFieldSchemas as collectInputFieldSchemas
+  participant participant_findApiOperationForCapability as findApiOperationForCapability
+  participant participant_projectBindingInputFieldMetadata as projectBindingInputFieldMetadata
+  participant participant_resolveSchema as resolveSchema
+  participant_projectBindingInputFieldMetadata->>participant_findApiOperationForCapability: findApiOperationForCapability()
+  participant_findApiOperationForCapability-->>participant_projectBindingInputFieldMetadata: return
+  participant_projectBindingInputFieldMetadata->>participant_collectInputFieldSchemas: collectInputFieldSchemas()
+  participant_collectInputFieldSchemas->>participant_resolveSchema: resolveSchema()
+  participant_resolveSchema-->>participant_collectInputFieldSchemas: return
+  participant_collectInputFieldSchemas-->>participant_projectBindingInputFieldMetadata: return

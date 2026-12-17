@@ -11,6 +11,10 @@ graph LR
   module_src_ClipboardWriterProvider_tsx["src/ClipboardWriterProvider.tsx"]
   module_src_componentRegistry_ts["src/componentRegistry.ts"]
   module_src_executeRuntimeFlowCapabilityAsync_ts["src/executeRuntimeFlowCapabilityAsync.ts"]
+  module_src_features_bindingMetadata_bindingMetadata_test_ts["src/features/bindingMetadata/bindingMetadata.test.ts"]
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts["src/features/bindingMetadata/collectBindingCapabilityOptions.ts"]
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts["src/features/bindingMetadata/findBindingCapabilityOption.ts"]
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts["src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_ManifestContext_tsx["src/ManifestContext.tsx"]
   module_src_react19Compatibility_test_tsx["src/react19Compatibility.test.tsx"]
@@ -68,6 +72,7 @@ graph LR
   module_src_runtimeStateDelete_test_ts["src/runtimeStateDelete.test.ts"]
   module_src_runtimeStateReactivity_test_tsx["src/runtimeStateReactivity.test.tsx"]
   module_src_runtimeStructuredResultProjection_test_tsx["src/runtimeStructuredResultProjection.test.tsx"]
+  module_src_types_bindingMetadata_ts["src/types/bindingMetadata.ts"]
   module_src_types_clipboard_ts["src/types/clipboard.ts"]
   module_src_types_runtimeFlow_ts["src/types/runtimeFlow.ts"]
   module_src_useClipboardWriter_ts["src/useClipboardWriter.ts"]
@@ -90,6 +95,10 @@ graph LR
   module_src_ClipboardWriterProvider_tsx --> module_src_types_clipboard_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --> module_src_runtimeBindings_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --> module_src_types_runtimeFlow_ts
+  module_src_features_bindingMetadata_bindingMetadata_test_ts --> module_src_bindings_ts
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts --> module_src_types_bindingMetadata_ts
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts --> module_src_types_bindingMetadata_ts
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts --> module_src_types_bindingMetadata_ts
   module_src_ManifestContext_tsx --> module_src_runtimeStateAdapter_ts
   module_src_react19Compatibility_test_tsx --> module_src_ManifestContext_tsx
   module_src_react19Compatibility_test_tsx --> module_src_RuntimeRendererConfig_tsx

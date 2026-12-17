@@ -11,6 +11,10 @@ graph LR
   module_src_ClipboardWriterProvider_tsx["src/ClipboardWriterProvider.tsx"]
   module_src_componentRegistry_ts["src/componentRegistry.ts"]
   module_src_executeRuntimeFlowCapabilityAsync_ts["src/executeRuntimeFlowCapabilityAsync.ts"]
+  module_src_features_bindingMetadata_bindingMetadata_test_ts["src/features/bindingMetadata/bindingMetadata.test.ts"]
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts["src/features/bindingMetadata/collectBindingCapabilityOptions.ts"]
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts["src/features/bindingMetadata/findBindingCapabilityOption.ts"]
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts["src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_ManifestContext_tsx["src/ManifestContext.tsx"]
   module_src_react19Compatibility_test_tsx["src/react19Compatibility.test.tsx"]
@@ -68,6 +72,7 @@ graph LR
   module_src_runtimeStateDelete_test_ts["src/runtimeStateDelete.test.ts"]
   module_src_runtimeStateReactivity_test_tsx["src/runtimeStateReactivity.test.tsx"]
   module_src_runtimeStructuredResultProjection_test_tsx["src/runtimeStructuredResultProjection.test.tsx"]
+  module_src_types_bindingMetadata_ts["src/types/bindingMetadata.ts"]
   module_src_types_clipboard_ts["src/types/clipboard.ts"]
   module_src_types_runtimeFlow_ts["src/types/runtimeFlow.ts"]
   module_src_useClipboardWriter_ts["src/useClipboardWriter.ts"]
@@ -82,6 +87,20 @@ graph LR
   module_tests_runtimeServerApiArtifact_test_ts["tests/runtimeServerApiArtifact.test.ts"]
   export_applyRuntimeBindingDataPath["applyRuntimeBindingDataPath"]
   module_src_runtimeBindings_ts --> export_applyRuntimeBindingDataPath
+  export_BindingCapabilityOption["BindingCapabilityOption"]
+  module_src_types_bindingMetadata_ts --> export_BindingCapabilityOption
+  export_BindingCapabilityOption -.-> export_BindingInputFieldOption
+  export_BindingCapabilityOption -.-> export_BindingResponsePathOption
+  export_BindingInputFieldMetadataProjection["BindingInputFieldMetadataProjection"]
+  module_src_types_bindingMetadata_ts --> export_BindingInputFieldMetadataProjection
+  export_BindingInputFieldMetadataProjection -.-> export_BindingInputFieldOption
+  export_BindingInputFieldMetadataProjectionContext["BindingInputFieldMetadataProjectionContext"]
+  module_src_types_bindingMetadata_ts --> export_BindingInputFieldMetadataProjectionContext
+  export_BindingInputFieldMetadataProjectionContext -.-> export_BindingInputFieldOption
+  export_BindingInputFieldOption["BindingInputFieldOption"]
+  module_src_types_bindingMetadata_ts --> export_BindingInputFieldOption
+  export_BindingResponsePathOption["BindingResponsePathOption"]
+  module_src_types_bindingMetadata_ts --> export_BindingResponsePathOption
   export_ClipboardWriter["ClipboardWriter"]
   module_src_types_clipboard_ts --> export_ClipboardWriter
   export_ClipboardWriter -.-> export_ClipboardWriteResult
@@ -90,6 +109,9 @@ graph LR
   export_ClipboardWriterProvider["ClipboardWriterProvider"]
   module_src_ClipboardWriterProvider_tsx --> export_ClipboardWriterProvider
   export_ClipboardWriterProvider -.-> export_ClipboardWriter
+  export_collectBindingCapabilityOptions["collectBindingCapabilityOptions"]
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts --> export_collectBindingCapabilityOptions
+  export_collectBindingCapabilityOptions -.-> export_BindingCapabilityOption
   export_ComponentRegistry["ComponentRegistry"]
   module_src_componentRegistry_ts --> export_ComponentRegistry
   export_composeRuntimeCapabilityExecutor["composeRuntimeCapabilityExecutor"]
@@ -155,6 +177,9 @@ graph LR
   export_executeRuntimeScreenOperationLoaders -.-> export_RuntimeBindingResultCache
   export_executeRuntimeScreenOperationLoaders -.-> export_RuntimeCapabilityExecutor
   export_executeRuntimeScreenOperationLoaders -.-> export_RuntimeScreenOperationLoaderExecutionResult
+  export_findBindingCapabilityOption["findBindingCapabilityOption"]
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts --> export_findBindingCapabilityOption
+  export_findBindingCapabilityOption -.-> export_BindingCapabilityOption
   export_IDLE_RUNTIME_EVENT_OPERATION_STATE["IDLE_RUNTIME_EVENT_OPERATION_STATE"]
   module_src_runtimeEventOperationLifecycle_ts --> export_IDLE_RUNTIME_EVENT_OPERATION_STATE
   export_isRuntimeContextCapabilityOutputPath["isRuntimeContextCapabilityOutputPath"]
@@ -166,6 +191,11 @@ graph LR
   export_mergeRuntimeRendererConfig["mergeRuntimeRendererConfig"]
   module_src_RuntimeRendererConfig_tsx --> export_mergeRuntimeRendererConfig
   export_mergeRuntimeRendererConfig -.-> export_RuntimeRendererConfig
+  export_projectBindingInputFieldMetadata["projectBindingInputFieldMetadata"]
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts --> export_projectBindingInputFieldMetadata
+  export_projectBindingInputFieldMetadata -.-> export_BindingCapabilityOption
+  export_projectBindingInputFieldMetadata -.-> export_BindingInputFieldMetadataProjection
+  export_projectBindingInputFieldMetadata -.-> export_BindingInputFieldMetadataProjectionContext
   export_resolveBindingInputMap["resolveBindingInputMap"]
   module_src_runtimeBindings_ts --> export_resolveBindingInputMap
   export_resolveBindingInputMap -.-> export_RuntimeBindingResolutionContext

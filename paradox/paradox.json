@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v6.2.0",
+      "value": "v6.3.0",
       "color": "cb3837"
     },
     {
@@ -213,8 +213,16 @@
       "dependencies": [],
       "exports": [
         "applyRuntimeBindingDataPath",
+        "BindingCapabilityOption",
+        "BindingInputFieldMetadataProjection",
+        "BindingInputFieldMetadataProjectionContext",
+        "BindingInputFieldOption",
+        "BindingResponsePathOption",
+        "collectBindingCapabilityOptions",
         "createRuntimeApiCapabilityExecutor",
         "executeRuntimeBindingInvocation",
+        "findBindingCapabilityOption",
+        "projectBindingInputFieldMetadata",
         "resolveBindingInputMap",
         "resolveBindingInputMapSync",
         "resolveRuntimeBindingExpression",
@@ -316,14 +324,58 @@
       ]
     },
     {
+      "path": "src/features/bindingMetadata/bindingMetadata.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/bindings.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/bindingMetadata.ts"
+      ],
+      "exports": [
+        "collectBindingCapabilityOptions"
+      ]
+    },
+    {
+      "path": "src/features/bindingMetadata/findBindingCapabilityOption.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/bindingMetadata.ts"
+      ],
+      "exports": [
+        "findBindingCapabilityOption"
+      ]
+    },
+    {
+      "path": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/bindingMetadata.ts"
+      ],
+      "exports": [
+        "projectBindingInputFieldMetadata"
+      ]
+    },
+    {
       "path": "src/index.ts",
       "isEntrypoint": true,
       "dependencies": [],
       "exports": [
         "applyRuntimeBindingDataPath",
+        "BindingCapabilityOption",
+        "BindingInputFieldMetadataProjection",
+        "BindingInputFieldMetadataProjectionContext",
+        "BindingInputFieldOption",
+        "BindingResponsePathOption",
         "ClipboardWriter",
         "ClipboardWriteResult",
         "ClipboardWriterProvider",
+        "collectBindingCapabilityOptions",
         "ComponentRegistry",
         "composeRuntimeCapabilityExecutor",
         "composeRuntimeNodePropsResolver",
@@ -343,11 +395,13 @@
         "dispatchRuntimeComponentEventWithReporting",
         "executeRuntimeBindingInvocation",
         "executeRuntimeScreenOperationLoaders",
+        "findBindingCapabilityOption",
         "IDLE_RUNTIME_EVENT_OPERATION_STATE",
         "isRuntimeContextCapabilityOutputPath",
         "ManifestContext",
         "ManifestProvider",
         "mergeRuntimeRendererConfig",
+        "projectBindingInputFieldMetadata",
         "resolveBindingInputMap",
         "resolveBindingInputMapSync",
         "resolveRuntimeActionValue",
@@ -1067,6 +1121,18 @@
       "exports": []
     },
     {
+      "path": "src/types/bindingMetadata.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "BindingCapabilityOption",
+        "BindingInputFieldMetadataProjection",
+        "BindingInputFieldMetadataProjectionContext",
+        "BindingInputFieldOption",
+        "BindingResponsePathOption"
+      ]
+    },
+    {
       "path": "src/types/clipboard.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1214,6 +1280,247 @@
       "structuredRows": []
     },
     {
+      "name": "BindingCapabilityOption",
+      "title": null,
+      "description": "One selectable capability together with its projected input fields and response paths.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/bindingMetadata.ts",
+      "sourceLocation": {
+        "filePath": "src/types/bindingMetadata.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BindingInputFieldOption",
+        "BindingResponsePathOption"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "apiLabel",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "capability",
+          "kind": "property",
+          "type": "Capability",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "inputFields",
+          "kind": "property",
+          "type": "readonly BindingInputFieldOption[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "responsePaths",
+          "kind": "property",
+          "type": "readonly BindingResponsePathOption[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "BindingInputFieldMetadataProjection",
+      "title": null,
+      "description": "Host-owned metadata projected onto one input field without changing the capability option.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/bindingMetadata.ts",
+      "sourceLocation": {
+        "filePath": "src/types/bindingMetadata.ts",
+        "line": 29,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BindingInputFieldOption"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "inputField",
+          "kind": "property",
+          "type": "BindingInputFieldOption",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "metadata",
+          "kind": "property",
+          "type": "TMetadata",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "BindingInputFieldMetadataProjectionContext",
+      "title": null,
+      "description": "Context supplied to a host when it projects metadata for one selected input field.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/bindingMetadata.ts",
+      "sourceLocation": {
+        "filePath": "src/types/bindingMetadata.ts",
+        "line": 35,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BindingInputFieldOption"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "api",
+          "kind": "property",
+          "type": "ApiDefinition | undefined",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "inputField",
+          "kind": "property",
+          "type": "BindingInputFieldOption",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "schema",
+          "kind": "property",
+          "type": "DataSchema | undefined",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "BindingInputFieldOption",
+      "title": null,
+      "description": "One input field of a capability, expressed in the bindable value vocabulary.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/bindingMetadata.ts",
+      "sourceLocation": {
+        "filePath": "src/types/bindingMetadata.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "label",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "required",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "type": "UiBindableValueMeta",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "BindingResponsePathOption",
+      "title": null,
+      "description": "One selectable response path of a capability, expressed in the bindable value vocabulary.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/bindingMetadata.ts",
+      "sourceLocation": {
+        "filePath": "src/types/bindingMetadata.ts",
+        "line": 22,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "label",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "path",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "type": "UiBindableValueMeta",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "ClipboardWriter",
       "title": null,
       "description": null,
@@ -1299,6 +1606,44 @@
             }
           ],
           "returnType": "React.JSX.Element",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "collectBindingCapabilityOptions",
+      "title": null,
+      "description": "Project injected host capabilities and declared API operations into deterministic binding choices.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts",
+      "sourceLocation": {
+        "filePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts",
+        "line": 17,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BindingCapabilityOption"
+      ],
+      "signatures": [
+        {
+          "label": "(args: { readonly apis: ApiDefinitionRegistry; readonly capabilities: readonly Capability[]; }) => readonly BindingCapabilityOption[]",
+          "parameters": [
+            {
+              "name": "args",
+              "type": "{ readonly apis: ApiDefinitionRegistry; readonly capabilities: readonly Capability[]; }",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "readonly BindingCapabilityOption[]",
           "returnDescription": null
         }
       ],
@@ -2047,6 +2392,50 @@
       "structuredRows": []
     },
     {
+      "name": "findBindingCapabilityOption",
+      "title": null,
+      "description": "Find a selected capability option without coupling the lookup to any host-owned catalog.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/bindingMetadata/findBindingCapabilityOption.ts",
+      "sourceLocation": {
+        "filePath": "src/features/bindingMetadata/findBindingCapabilityOption.ts",
+        "line": 6,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BindingCapabilityOption"
+      ],
+      "signatures": [
+        {
+          "label": "(options: readonly BindingCapabilityOption[], capability: `${string}.${string}`) => BindingCapabilityOption | undefined",
+          "parameters": [
+            {
+              "name": "capability",
+              "type": "`${string}.${string}`",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "options",
+              "type": "readonly BindingCapabilityOption[]",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "BindingCapabilityOption | undefined",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "IDLE_RUNTIME_EVENT_OPERATION_STATE",
       "title": null,
       "description": null,
@@ -2200,6 +2589,46 @@
             }
           ],
           "returnType": "RuntimeRendererConfig",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "projectBindingInputFieldMetadata",
+      "title": null,
+      "description": "Project host-owned metadata from an already selected capability option.\n\nThe option is neither changed nor annotated: hosts receive an overlay they can apply in their own\npresentation model. Inline and API-local referenced schemas are resolved only to provide\nprojection context.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts",
+      "sourceLocation": {
+        "filePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts",
+        "line": 22,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BindingCapabilityOption",
+        "BindingInputFieldMetadataProjection",
+        "BindingInputFieldMetadataProjectionContext"
+      ],
+      "signatures": [
+        {
+          "label": "(args: { readonly apis: ApiDefinitionRegistry; readonly option: BindingCapabilityOption; readonly project: (context: BindingInputFieldMetadataProjectionContext) => TMetadata; }) => readonly BindingInputFieldMetadataProjection<TMetadata>[]",
+          "parameters": [
+            {
+              "name": "args",
+              "type": "{ readonly apis: ApiDefinitionRegistry; readonly option: BindingCapabilityOption; readonly project: (context: BindingInputFieldMetadataProjectionContext) => TMetadata; }",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "readonly BindingInputFieldMetadataProjection<TMetadata>[]",
           "returnDescription": null
         }
       ],
@@ -6043,6 +6472,138 @@
       }
     },
     {
+      "name": "collectBindingCapabilityOptions",
+      "description": "Project injected host capabilities and declared API operations into deterministic binding choices.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectCapability",
+      "description": "Convert one injected executable capability into binding metadata.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectApiOperations",
+      "description": "Project every declared API operation into an executable capability choice.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts",
+        "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectOperationFields",
+      "description": "Project parameters and request-body fields while preserving parameter precedence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts",
+        "line": 59,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectObjectFields",
+      "description": "Project one object schema's immediate fields for capability input authoring.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts",
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectResponsePaths",
+      "description": "Project the response root and its immediate fields into deterministic selectable paths.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts",
+        "line": 87,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectSchema",
+      "description": "Translate schema primitives into the bindable value vocabulary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts",
+        "line": 101,
+        "column": 1
+      }
+    },
+    {
+      "name": "findBindingCapabilityOption",
+      "description": "Find a selected capability option without coupling the lookup to any host-owned catalog.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/bindingMetadata/findBindingCapabilityOption.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectBindingInputFieldMetadata",
+      "description": "Project host-owned metadata from an already selected capability option.\n\nThe option is neither changed nor annotated: hosts receive an overlay they can apply in their own\npresentation model. Inline and API-local referenced schemas are resolved only to provide\nprojection context.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "findApiOperationForCapability",
+      "description": "Find the API operation represented by a generated API capability.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectInputFieldSchemas",
+      "description": "Resolve the source schemas for input fields, preserving parameter precedence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts",
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSchema",
+      "description": "Resolve an inline or API-local referenced schema.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts",
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
       "name": "ManifestProvider",
       "description": "Owns one configured state adapter for every Runtime screen in an application tree.",
       "see": [],
@@ -8867,6 +9428,14 @@
     },
     {
       "kind": "export",
+      "name": "collectBindingCapabilityOptions",
+      "sourcePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts",
+      "symbolName": "collectBindingCapabilityOptions",
+      "description": "Project injected host capabilities and declared API operations into deterministic binding choices.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "composeRuntimeCapabilityExecutor",
       "sourcePath": "src/runtimeCapabilityExecutor.ts",
       "symbolName": "composeRuntimeCapabilityExecutor",
@@ -9011,6 +9580,14 @@
     },
     {
       "kind": "export",
+      "name": "findBindingCapabilityOption",
+      "sourcePath": "src/features/bindingMetadata/findBindingCapabilityOption.ts",
+      "symbolName": "findBindingCapabilityOption",
+      "description": "Find a selected capability option without coupling the lookup to any host-owned catalog.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "isRuntimeContextCapabilityOutputPath",
       "sourcePath": "src/capabilities/resolveRuntimeContextCapability.ts",
       "symbolName": "isRuntimeContextCapabilityOutputPath",
@@ -9031,6 +9608,14 @@
       "sourcePath": "src/RuntimeRendererConfig.tsx",
       "symbolName": "mergeRuntimeRendererConfig",
       "description": null,
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "projectBindingInputFieldMetadata",
+      "sourcePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts",
+      "symbolName": "projectBindingInputFieldMetadata",
+      "description": "Project host-owned metadata from an already selected capability option.\n\nThe option is neither changed nor annotated: hosts receive an overlay they can apply in their own\npresentation model. Inline and API-local referenced schemas are resolved only to provide\nprojection context.",
       "isReadme": false
     },
     {
@@ -9240,12 +9825,32 @@
       },
       {
         "fromPath": "src/bindings.ts",
+        "toPath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts",
+        "sourcePath": "src/bindings.ts"
+      },
+      {
+        "fromPath": "src/bindings.ts",
+        "toPath": "src/features/bindingMetadata/findBindingCapabilityOption.ts",
+        "sourcePath": "src/bindings.ts"
+      },
+      {
+        "fromPath": "src/bindings.ts",
+        "toPath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts",
+        "sourcePath": "src/bindings.ts"
+      },
+      {
+        "fromPath": "src/bindings.ts",
         "toPath": "src/runtimeApiCapabilities.ts",
         "sourcePath": "src/bindings.ts"
       },
       {
         "fromPath": "src/bindings.ts",
         "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/bindings.ts"
+      },
+      {
+        "fromPath": "src/bindings.ts",
+        "toPath": "src/types/bindingMetadata.ts",
         "sourcePath": "src/bindings.ts"
       },
       {
@@ -9291,6 +9896,21 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/ClipboardWriterProvider.tsx",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/bindingMetadata/findBindingCapabilityOption.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -9371,6 +9991,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/runtimeStateAdapter.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/bindingMetadata.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -10067,6 +10692,26 @@
         "fromPath": "src/capabilities/resolveRuntimeContextCapability.ts",
         "toPath": "src/capabilities/index.ts",
         "sourcePath": "src/capabilities/resolveRuntimeContextCapability.ts"
+      },
+      {
+        "fromPath": "src/features/bindingMetadata/bindingMetadata.test.ts",
+        "toPath": "src/bindings.ts",
+        "sourcePath": "src/features/bindingMetadata/bindingMetadata.test.ts"
+      },
+      {
+        "fromPath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts",
+        "toPath": "src/types/bindingMetadata.ts",
+        "sourcePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts"
+      },
+      {
+        "fromPath": "src/features/bindingMetadata/findBindingCapabilityOption.ts",
+        "toPath": "src/types/bindingMetadata.ts",
+        "sourcePath": "src/features/bindingMetadata/findBindingCapabilityOption.ts"
+      },
+      {
+        "fromPath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts",
+        "toPath": "src/types/bindingMetadata.ts",
+        "sourcePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"
       }
     ],
     "calls": [
@@ -14287,6 +14932,108 @@
         "toSymbol": "resolveSchemaPathPart",
         "callExpression": "resolveSchemaPathPart",
         "sourcePath": "src/capabilities/resolveRuntimeContextCapability.ts"
+      },
+      {
+        "fromSymbol": "src/features/bindingMetadata/bindingMetadata.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/bindingMetadata/bindingMetadata.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/bindingMetadata/bindingMetadata.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/bindingMetadata/bindingMetadata.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/bindingMetadata/bindingMetadata.test.ts",
+        "toSymbol": "collectBindingCapabilityOptions",
+        "callExpression": "collectBindingCapabilityOptions",
+        "sourcePath": "src/features/bindingMetadata/bindingMetadata.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/bindingMetadata/bindingMetadata.test.ts",
+        "toSymbol": "findBindingCapabilityOption",
+        "callExpression": "findBindingCapabilityOption",
+        "sourcePath": "src/features/bindingMetadata/bindingMetadata.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/bindingMetadata/bindingMetadata.test.ts",
+        "toSymbol": "projectBindingInputFieldMetadata",
+        "callExpression": "projectBindingInputFieldMetadata",
+        "sourcePath": "src/features/bindingMetadata/bindingMetadata.test.ts"
+      },
+      {
+        "fromSymbol": "projectCapability",
+        "toSymbol": "projectObjectFields",
+        "callExpression": "projectObjectFields",
+        "sourcePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts"
+      },
+      {
+        "fromSymbol": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts",
+        "toSymbol": "projectOperationFields",
+        "callExpression": "projectOperationFields",
+        "sourcePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts"
+      },
+      {
+        "fromSymbol": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts",
+        "toSymbol": "projectResponsePaths",
+        "callExpression": "projectResponsePaths",
+        "sourcePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts"
+      },
+      {
+        "fromSymbol": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts",
+        "toSymbol": "projectSchema",
+        "callExpression": "projectSchema",
+        "sourcePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOperationFields",
+        "toSymbol": "projectObjectFields",
+        "callExpression": "projectObjectFields",
+        "sourcePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts"
+      },
+      {
+        "fromSymbol": "projectResponsePaths",
+        "toSymbol": "projectSchema",
+        "callExpression": "projectSchema",
+        "sourcePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts"
+      },
+      {
+        "fromSymbol": "projectSchema",
+        "toSymbol": "projectSchema",
+        "callExpression": "projectSchema",
+        "sourcePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts"
+      },
+      {
+        "fromSymbol": "projectBindingInputFieldMetadata",
+        "toSymbol": "findApiOperationForCapability",
+        "callExpression": "findApiOperationForCapability",
+        "sourcePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"
+      },
+      {
+        "fromSymbol": "projectBindingInputFieldMetadata",
+        "toSymbol": "collectInputFieldSchemas",
+        "callExpression": "collectInputFieldSchemas",
+        "sourcePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"
+      },
+      {
+        "fromSymbol": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts",
+        "toSymbol": "project",
+        "callExpression": "args.project",
+        "sourcePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"
+      },
+      {
+        "fromSymbol": "collectInputFieldSchemas",
+        "toSymbol": "resolveSchema",
+        "callExpression": "resolveSchema",
+        "sourcePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"
+      },
+      {
+        "fromSymbol": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts",
+        "toSymbol": "resolveSchema",
+        "callExpression": "resolveSchema",
+        "sourcePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"
       }
     ],
     "typeReferences": [
@@ -14319,6 +15066,51 @@
         "fromSymbol": "ClipboardWriterProvider",
         "toType": "ReactNode",
         "sourcePath": "src/ClipboardWriterProvider.tsx"
+      },
+      {
+        "fromSymbol": "collectBindingCapabilityOptions",
+        "toType": "ApiDefinitionRegistry",
+        "sourcePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts"
+      },
+      {
+        "fromSymbol": "collectBindingCapabilityOptions",
+        "toType": "BindingCapabilityOption",
+        "sourcePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts"
+      },
+      {
+        "fromSymbol": "collectBindingCapabilityOptions",
+        "toType": "Capability",
+        "sourcePath": "src/features/bindingMetadata/collectBindingCapabilityOptions.ts"
+      },
+      {
+        "fromSymbol": "findBindingCapabilityOption",
+        "toType": "BindingCapabilityOption",
+        "sourcePath": "src/features/bindingMetadata/findBindingCapabilityOption.ts"
+      },
+      {
+        "fromSymbol": "projectBindingInputFieldMetadata",
+        "toType": "ApiDefinitionRegistry",
+        "sourcePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"
+      },
+      {
+        "fromSymbol": "projectBindingInputFieldMetadata",
+        "toType": "BindingCapabilityOption",
+        "sourcePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"
+      },
+      {
+        "fromSymbol": "projectBindingInputFieldMetadata",
+        "toType": "BindingInputFieldMetadataProjection",
+        "sourcePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"
+      },
+      {
+        "fromSymbol": "projectBindingInputFieldMetadata",
+        "toType": "BindingInputFieldMetadataProjectionContext",
+        "sourcePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"
+      },
+      {
+        "fromSymbol": "projectBindingInputFieldMetadata",
+        "toType": "TMetadata",
+        "sourcePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"
       },
       {
         "fromSymbol": "ManifestProvider",
@@ -15564,6 +16356,56 @@
         "fromSymbol": "createRuntimeMemoryStateAdapter",
         "toType": "StateAdapter",
         "sourcePath": "src/runtimeStateAdapter.ts"
+      },
+      {
+        "fromSymbol": "BindingCapabilityOption",
+        "toType": "BindingInputFieldOption",
+        "sourcePath": "src/types/bindingMetadata.ts"
+      },
+      {
+        "fromSymbol": "BindingCapabilityOption",
+        "toType": "BindingResponsePathOption",
+        "sourcePath": "src/types/bindingMetadata.ts"
+      },
+      {
+        "fromSymbol": "BindingCapabilityOption",
+        "toType": "Capability",
+        "sourcePath": "src/types/bindingMetadata.ts"
+      },
+      {
+        "fromSymbol": "BindingInputFieldMetadataProjection",
+        "toType": "BindingInputFieldOption",
+        "sourcePath": "src/types/bindingMetadata.ts"
+      },
+      {
+        "fromSymbol": "BindingInputFieldMetadataProjection",
+        "toType": "TMetadata",
+        "sourcePath": "src/types/bindingMetadata.ts"
+      },
+      {
+        "fromSymbol": "BindingInputFieldMetadataProjectionContext",
+        "toType": "ApiDefinition",
+        "sourcePath": "src/types/bindingMetadata.ts"
+      },
+      {
+        "fromSymbol": "BindingInputFieldMetadataProjectionContext",
+        "toType": "BindingInputFieldOption",
+        "sourcePath": "src/types/bindingMetadata.ts"
+      },
+      {
+        "fromSymbol": "BindingInputFieldMetadataProjectionContext",
+        "toType": "DataSchema",
+        "sourcePath": "src/types/bindingMetadata.ts"
+      },
+      {
+        "fromSymbol": "BindingInputFieldOption",
+        "toType": "UiBindableValueMeta",
+        "sourcePath": "src/types/bindingMetadata.ts"
+      },
+      {
+        "fromSymbol": "BindingResponsePathOption",
+        "toType": "UiBindableValueMeta",
+        "sourcePath": "src/types/bindingMetadata.ts"
       },
       {
         "fromSymbol": "ClipboardWriter",

@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.3.0
+
+### Minor Changes
+
+- a041874: Expose the canonical binding capability metadata projection: `collectBindingCapabilityOptions`, `findBindingCapabilityOption`, and `projectBindingInputFieldMetadata` with their option and projection types, from `@ankhorage/runtime` and `@ankhorage/runtime/bindings`.
+
 ## 6.2.0
 
 ### Minor Changes

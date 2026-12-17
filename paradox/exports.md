@@ -15,6 +15,88 @@ Applies a dotted path to a serializable binding value.
   - value: `import("@ankhorage/contracts").SerializableValue | undefined`
   - returns: `import("@ankhorage/contracts").SerializableValue | undefined`
 
+## BindingCapabilityOption
+
+Kind: `type`
+Module: `src/types/bindingMetadata.ts`
+Source: `src/types/bindingMetadata.ts:5:1`
+
+One selectable capability together with its projected input fields and response paths.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| apiLabel | property | `string` | yes |  |
+| capability | property | `Capability` | yes |  |
+| inputFields | property | `readonly BindingInputFieldOption[]` | yes |  |
+| label | property | `string` | yes |  |
+| responsePaths | property | `readonly BindingResponsePathOption[]` | yes |  |
+
+## BindingInputFieldMetadataProjection
+
+Kind: `type`
+Module: `src/types/bindingMetadata.ts`
+Source: `src/types/bindingMetadata.ts:29:1`
+
+Host-owned metadata projected onto one input field without changing the capability option.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| inputField | property | `BindingInputFieldOption` | yes |  |
+| metadata | property | `TMetadata` | yes |  |
+
+## BindingInputFieldMetadataProjectionContext
+
+Kind: `type`
+Module: `src/types/bindingMetadata.ts`
+Source: `src/types/bindingMetadata.ts:35:1`
+
+Context supplied to a host when it projects metadata for one selected input field.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| api | property | `ApiDefinition \| undefined` | yes |  |
+| inputField | property | `BindingInputFieldOption` | yes |  |
+| schema | property | `DataSchema \| undefined` | yes |  |
+
+## BindingInputFieldOption
+
+Kind: `type`
+Module: `src/types/bindingMetadata.ts`
+Source: `src/types/bindingMetadata.ts:14:1`
+
+One input field of a capability, expressed in the bindable value vocabulary.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| label | property | `string` | yes |  |
+| name | property | `string` | yes |  |
+| required | property | `boolean` | yes |  |
+| value | property | `UiBindableValueMeta` | yes |  |
+
+## BindingResponsePathOption
+
+Kind: `type`
+Module: `src/types/bindingMetadata.ts`
+Source: `src/types/bindingMetadata.ts:22:1`
+
+One selectable response path of a capability, expressed in the bindable value vocabulary.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| label | property | `string` | yes |  |
+| path | property | `string` | yes |  |
+| value | property | `UiBindableValueMeta` | yes |  |
+
 ## ClipboardWriter
 
 Kind: `type`
@@ -46,6 +128,20 @@ Supplies the host-owned clipboard writer without selecting a browser or native i
 - `(props: { readonly children: React.ReactNode; readonly writer: ClipboardWriter; }) => React.JSX.Element`
   - props: `{ readonly children: React.ReactNode; readonly writer: ClipboardWriter; }`
   - returns: `React.JSX.Element`
+
+## collectBindingCapabilityOptions
+
+Kind: `function`
+Module: `src/features/bindingMetadata/collectBindingCapabilityOptions.ts`
+Source: `src/features/bindingMetadata/collectBindingCapabilityOptions.ts:17:1`
+
+Project injected host capabilities and declared API operations into deterministic binding choices.
+
+### Signatures
+
+- `(args: { readonly apis: ApiDefinitionRegistry; readonly capabilities: readonly Capability[]; }) => readonly BindingCapabilityOption[]`
+  - args: `{ readonly apis: ApiDefinitionRegistry; readonly capabilities: readonly Capability[]; }`
+  - returns: `readonly BindingCapabilityOption[]`
 
 ## ComponentRegistry
 
@@ -296,6 +392,21 @@ Executes screen loaders through the same invocation and result-slot machinery as
   - args: `{ readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext["stateAdapter"]; }`
   - returns: `Promise<RuntimeScreenOperationLoaderExecutionResult>`
 
+## findBindingCapabilityOption
+
+Kind: `function`
+Module: `src/features/bindingMetadata/findBindingCapabilityOption.ts`
+Source: `src/features/bindingMetadata/findBindingCapabilityOption.ts:6:1`
+
+Find a selected capability option without coupling the lookup to any host-owned catalog.
+
+### Signatures
+
+- `(options: readonly BindingCapabilityOption[], capability: `${string}.${string}`) => BindingCapabilityOption | undefined`
+  - capability: ``${string}.${string}``
+  - options: `readonly BindingCapabilityOption[]`
+  - returns: `BindingCapabilityOption | undefined`
+
 ## IDLE_RUNTIME_EVENT_OPERATION_STATE
 
 Kind: `value`
@@ -348,6 +459,24 @@ Source: `src/RuntimeRendererConfig.tsx:113:1`
   - inheritedConfig: `RuntimeRendererConfig | undefined`
   - localConfig: `RuntimeRendererConfig | undefined`
   - returns: `RuntimeRendererConfig`
+
+## projectBindingInputFieldMetadata
+
+Kind: `function`
+Module: `src/features/bindingMetadata/projectBindingInputFieldMetadata.ts`
+Source: `src/features/bindingMetadata/projectBindingInputFieldMetadata.ts:22:1`
+
+Project host-owned metadata from an already selected capability option.
+
+The option is neither changed nor annotated: hosts receive an overlay they can apply in their own
+presentation model. Inline and API-local referenced schemas are resolved only to provide
+projection context.
+
+### Signatures
+
+- `(args: { readonly apis: ApiDefinitionRegistry; readonly option: BindingCapabilityOption; readonly project: (context: BindingInputFieldMetadataProjectionContext) => TMetadata; }) => readonly BindingInputFieldMetadataProjection<TMetadata>[]`
+  - args: `{ readonly apis: ApiDefinitionRegistry; readonly option: BindingCapabilityOption; readonly project: (context: BindingInputFieldMetadataProjectionContext) => TMetadata; }`
+  - returns: `readonly BindingInputFieldMetadataProjection<TMetadata>[]`
 
 ## resolveBindingInputMap
 

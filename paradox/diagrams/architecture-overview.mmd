@@ -36,6 +36,18 @@ graph TD
   package__ankhorage_runtime -.-> module_src_executeRuntimeFlowCapabilityAsync_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --> module_src_runtimeBindings_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --> module_src_types_runtimeFlow_ts
+  module_src_features_bindingMetadata_bindingMetadata_test_ts["src/features/bindingMetadata/bindingMetadata.test.ts"]
+  package__ankhorage_runtime -.-> module_src_features_bindingMetadata_bindingMetadata_test_ts
+  module_src_features_bindingMetadata_bindingMetadata_test_ts --> module_src_bindings_ts
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts["src/features/bindingMetadata/collectBindingCapabilityOptions.ts"]
+  package__ankhorage_runtime -.-> module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts --> module_src_types_bindingMetadata_ts
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts["src/features/bindingMetadata/findBindingCapabilityOption.ts"]
+  package__ankhorage_runtime -.-> module_src_features_bindingMetadata_findBindingCapabilityOption_ts
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts --> module_src_types_bindingMetadata_ts
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts["src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"]
+  package__ankhorage_runtime -.-> module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts --> module_src_types_bindingMetadata_ts
   module_src_index_ts["src/index.ts"]
   module_src_ManifestContext_tsx["src/ManifestContext.tsx"]
   package__ankhorage_runtime -.-> module_src_ManifestContext_tsx
@@ -273,6 +285,8 @@ graph TD
   package__ankhorage_runtime -.-> module_src_runtimeStructuredResultProjection_test_tsx
   module_src_runtimeStructuredResultProjection_test_tsx --> module_src_registry_tsx
   module_src_runtimeStructuredResultProjection_test_tsx --> module_src_runtimeBindings_ts
+  module_src_types_bindingMetadata_ts["src/types/bindingMetadata.ts"]
+  package__ankhorage_runtime -.-> module_src_types_bindingMetadata_ts
   module_src_types_clipboard_ts["src/types/clipboard.ts"]
   package__ankhorage_runtime -.-> module_src_types_clipboard_ts
   module_src_types_runtimeFlow_ts["src/types/runtimeFlow.ts"]

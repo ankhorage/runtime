@@ -158,6 +158,21 @@
       <small>23 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/bindingMetadata/collectBindingCapabilityOptions.ts">
+      src/features/bindingMetadata/collectBindingCapabilityOptions.ts
+      <small>7 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/bindingMetadata/findBindingCapabilityOption.ts">
+      src/features/bindingMetadata/findBindingCapabilityOption.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/bindingMetadata/projectBindingInputFieldMetadata.ts">
+      src/features/bindingMetadata/projectBindingInputFieldMetadata.ts
+      <small>4 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/ManifestContext.tsx">
       src/ManifestContext.tsx
       <small>4 functions</small>
@@ -412,9 +427,9 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>97</strong><span class="muted">public exports</span></div>
+        <div><strong>105</strong><span class="muted">public exports</span></div>
         <div><strong>6</strong><span class="muted">components</span></div>
-        <div><strong>81</strong><span class="muted">modules</span></div>
+        <div><strong>86</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -510,11 +525,11 @@ inject it at the runtime boundary.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>createRuntimeApiCapabilityExecutor</code>, <code>RuntimeApiCapabilityExecutorOptions</code>, <code>RuntimeApiOperationTransport</code>, <code>RuntimeApiOperationTransportInput</code></p>
-  </article><article class="item" data-search="src/bindings.ts applyRuntimeBindingDataPath createRuntimeApiCapabilityExecutor executeRuntimeBindingInvocation resolveBindingInputMap resolveBindingInputMapSync resolveRuntimeBindingExpression resolveRuntimeBindingExpressionSync resolveRuntimeBindings resolveRuntimeBindingsAsync resolveRuntimeBindingValue resolveRuntimeBindingValueSync RuntimeApiCapabilityExecutorOptions RuntimeApiOperationTransport RuntimeApiOperationTransportInput RuntimeBindingResolutionArgs RuntimeBindingResolutionContext RuntimeBindingResolutionResult RuntimeBindingResultCache RuntimeBindingResultWriter RuntimeCapabilityExecutionArgs RuntimeCapabilityExecutionResult RuntimeCapabilityExecutor">
+  </article><article class="item" data-search="src/bindings.ts applyRuntimeBindingDataPath BindingCapabilityOption BindingInputFieldMetadataProjection BindingInputFieldMetadataProjectionContext BindingInputFieldOption BindingResponsePathOption collectBindingCapabilityOptions createRuntimeApiCapabilityExecutor executeRuntimeBindingInvocation findBindingCapabilityOption projectBindingInputFieldMetadata resolveBindingInputMap resolveBindingInputMapSync resolveRuntimeBindingExpression resolveRuntimeBindingExpressionSync resolveRuntimeBindings resolveRuntimeBindingsAsync resolveRuntimeBindingValue resolveRuntimeBindingValueSync RuntimeApiCapabilityExecutorOptions RuntimeApiOperationTransport RuntimeApiOperationTransportInput RuntimeBindingResolutionArgs RuntimeBindingResolutionContext RuntimeBindingResolutionResult RuntimeBindingResultCache RuntimeBindingResultWriter RuntimeCapabilityExecutionArgs RuntimeCapabilityExecutionResult RuntimeCapabilityExecutor">
     <h3>src/bindings.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>applyRuntimeBindingDataPath</code>, <code>createRuntimeApiCapabilityExecutor</code>, <code>executeRuntimeBindingInvocation</code>, <code>resolveBindingInputMap</code>, <code>resolveBindingInputMapSync</code>, <code>resolveRuntimeBindingExpression</code>, <code>resolveRuntimeBindingExpressionSync</code>, <code>resolveRuntimeBindings</code>, <code>resolveRuntimeBindingsAsync</code>, <code>resolveRuntimeBindingValue</code>, <code>resolveRuntimeBindingValueSync</code>, <code>RuntimeApiCapabilityExecutorOptions</code>, <code>RuntimeApiOperationTransport</code>, <code>RuntimeApiOperationTransportInput</code>, <code>RuntimeBindingResolutionArgs</code>, <code>RuntimeBindingResolutionContext</code>, <code>RuntimeBindingResolutionResult</code>, <code>RuntimeBindingResultCache</code>, <code>RuntimeBindingResultWriter</code>, <code>RuntimeCapabilityExecutionArgs</code>, <code>RuntimeCapabilityExecutionResult</code>, <code>RuntimeCapabilityExecutor</code></p>
+    <p><strong>Exports:</strong> <code>applyRuntimeBindingDataPath</code>, <code>BindingCapabilityOption</code>, <code>BindingInputFieldMetadataProjection</code>, <code>BindingInputFieldMetadataProjectionContext</code>, <code>BindingInputFieldOption</code>, <code>BindingResponsePathOption</code>, <code>collectBindingCapabilityOptions</code>, <code>createRuntimeApiCapabilityExecutor</code>, <code>executeRuntimeBindingInvocation</code>, <code>findBindingCapabilityOption</code>, <code>projectBindingInputFieldMetadata</code>, <code>resolveBindingInputMap</code>, <code>resolveBindingInputMapSync</code>, <code>resolveRuntimeBindingExpression</code>, <code>resolveRuntimeBindingExpressionSync</code>, <code>resolveRuntimeBindings</code>, <code>resolveRuntimeBindingsAsync</code>, <code>resolveRuntimeBindingValue</code>, <code>resolveRuntimeBindingValueSync</code>, <code>RuntimeApiCapabilityExecutorOptions</code>, <code>RuntimeApiOperationTransport</code>, <code>RuntimeApiOperationTransportInput</code>, <code>RuntimeBindingResolutionArgs</code>, <code>RuntimeBindingResolutionContext</code>, <code>RuntimeBindingResolutionResult</code>, <code>RuntimeBindingResultCache</code>, <code>RuntimeBindingResultWriter</code>, <code>RuntimeCapabilityExecutionArgs</code>, <code>RuntimeCapabilityExecutionResult</code>, <code>RuntimeCapabilityExecutor</code></p>
   </article><article class="item" data-search="src/capabilities/index.ts CAPABILITIES">
     <h3>src/capabilities/index.ts</h3>
     <p class="muted">Referenced module</p>
@@ -555,11 +570,31 @@ inject it at the runtime boundary.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/runtimeBindings.ts</code>, <code>src/types/runtimeFlow.ts</code></p>
     <p><strong>Exports:</strong> <code>executeRuntimeFlowCapabilityAsync</code></p>
-  </article><article class="item" data-search="src/index.ts applyRuntimeBindingDataPath ClipboardWriter ClipboardWriteResult ClipboardWriterProvider ComponentRegistry composeRuntimeCapabilityExecutor composeRuntimeNodePropsResolver composeRuntimeRendererWrapNode createComponentEventFromHandlerArgs createComponentRegistry createPendingRuntimeScreenOperationLoaderState createRuntimeActionRegistry createRuntimeApiCapabilityExecutor createRuntimeAuthoringOverlayConfig createRuntimeEventOperationBindingContext createRuntimeEventOperationLifecycle createRuntimeMemoryStateAdapter createRuntimeScreenLoaderRequestKey createRuntimeScreenOperationLoaderRequestLifecycle dispatchRuntimeComponentEvent dispatchRuntimeComponentEventWithReporting executeRuntimeBindingInvocation executeRuntimeScreenOperationLoaders IDLE_RUNTIME_EVENT_OPERATION_STATE isRuntimeContextCapabilityOutputPath ManifestContext ManifestProvider mergeRuntimeRendererConfig resolveBindingInputMap resolveBindingInputMapSync resolveRuntimeActionValue resolveRuntimeBindingExpression resolveRuntimeBindingExpressionSync resolveRuntimeBindings resolveRuntimeBindingsAsync resolveRuntimeBindingValue resolveRuntimeBindingValueSync resolveRuntimeContextCapability resolveRuntimeEventOperationErrorMessage resolveScreenOperationLoaders RuntimeActionRegistry RuntimeActionResolutionArgs RuntimeActionResolutionScope RuntimeApiCapabilityExecutorOptions RuntimeApiOperationTransport RuntimeApiOperationTransportInput RuntimeAuthoringBounds RuntimeAuthoringComponentIdentity RuntimeAuthoringGestureDisposition RuntimeAuthoringMode RuntimeAuthoringOverlayAdapter RuntimeAuthoringOverlayNodeArgs RuntimeBindingResolutionArgs RuntimeBindingResolutionContext RuntimeBindingResolutionResult RuntimeBindingResultCache RuntimeBindingResultWriter RuntimeCapabilityExecutionArgs RuntimeCapabilityExecutionResult RuntimeCapabilityExecutor RuntimeCapabilityExecutorComposition RuntimeComponentEventDispatchArgs RuntimeContextCapabilityId RuntimeContextCapabilityResolution RuntimeEventCapabilityResolver RuntimeEventDiagnosticsReporter RuntimeEventOperationInvocation RuntimeEventOperationLifecycle RuntimeEventOperationState RuntimeEventOperationStatus RuntimeEventPropWrapArgs RuntimeFlowPort RuntimeFlowStartRequest RuntimeMediaAssetResolver RuntimeMediaAssetResolverArgs RuntimeMemoryStateAdapterOptions RuntimeNodePropsResolver RuntimeRenderer RuntimeRendererConfig RuntimeRendererConfigProvider RuntimeRendererProps RuntimeRendererWrapArgs RuntimeResolvedMediaValue RuntimeResolveNodePropsArgs RuntimeScreen RuntimeScreenOperationLoaderExecutionResult RuntimeScreenOperationLoaderState RuntimeScreenProps shouldRenderRuntimeRepeatEmptyState useClipboardWriter useManifest useManifestContext useOptionalManifestContext useRuntimeRendererConfig useRuntimeScreenOperationLoaders wrapRuntimeEventProps writeClipboardTextAsync">
+  </article><article class="item" data-search="src/features/bindingMetadata/bindingMetadata.test.ts src/bindings.ts">
+    <h3>src/features/bindingMetadata/bindingMetadata.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/bindings.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/features/bindingMetadata/collectBindingCapabilityOptions.ts src/types/bindingMetadata.ts collectBindingCapabilityOptions">
+    <h3>src/features/bindingMetadata/collectBindingCapabilityOptions.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/bindingMetadata.ts</code></p>
+    <p><strong>Exports:</strong> <code>collectBindingCapabilityOptions</code></p>
+  </article><article class="item" data-search="src/features/bindingMetadata/findBindingCapabilityOption.ts src/types/bindingMetadata.ts findBindingCapabilityOption">
+    <h3>src/features/bindingMetadata/findBindingCapabilityOption.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/bindingMetadata.ts</code></p>
+    <p><strong>Exports:</strong> <code>findBindingCapabilityOption</code></p>
+  </article><article class="item" data-search="src/features/bindingMetadata/projectBindingInputFieldMetadata.ts src/types/bindingMetadata.ts projectBindingInputFieldMetadata">
+    <h3>src/features/bindingMetadata/projectBindingInputFieldMetadata.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/bindingMetadata.ts</code></p>
+    <p><strong>Exports:</strong> <code>projectBindingInputFieldMetadata</code></p>
+  </article><article class="item" data-search="src/index.ts applyRuntimeBindingDataPath BindingCapabilityOption BindingInputFieldMetadataProjection BindingInputFieldMetadataProjectionContext BindingInputFieldOption BindingResponsePathOption ClipboardWriter ClipboardWriteResult ClipboardWriterProvider collectBindingCapabilityOptions ComponentRegistry composeRuntimeCapabilityExecutor composeRuntimeNodePropsResolver composeRuntimeRendererWrapNode createComponentEventFromHandlerArgs createComponentRegistry createPendingRuntimeScreenOperationLoaderState createRuntimeActionRegistry createRuntimeApiCapabilityExecutor createRuntimeAuthoringOverlayConfig createRuntimeEventOperationBindingContext createRuntimeEventOperationLifecycle createRuntimeMemoryStateAdapter createRuntimeScreenLoaderRequestKey createRuntimeScreenOperationLoaderRequestLifecycle dispatchRuntimeComponentEvent dispatchRuntimeComponentEventWithReporting executeRuntimeBindingInvocation executeRuntimeScreenOperationLoaders findBindingCapabilityOption IDLE_RUNTIME_EVENT_OPERATION_STATE isRuntimeContextCapabilityOutputPath ManifestContext ManifestProvider mergeRuntimeRendererConfig projectBindingInputFieldMetadata resolveBindingInputMap resolveBindingInputMapSync resolveRuntimeActionValue resolveRuntimeBindingExpression resolveRuntimeBindingExpressionSync resolveRuntimeBindings resolveRuntimeBindingsAsync resolveRuntimeBindingValue resolveRuntimeBindingValueSync resolveRuntimeContextCapability resolveRuntimeEventOperationErrorMessage resolveScreenOperationLoaders RuntimeActionRegistry RuntimeActionResolutionArgs RuntimeActionResolutionScope RuntimeApiCapabilityExecutorOptions RuntimeApiOperationTransport RuntimeApiOperationTransportInput RuntimeAuthoringBounds RuntimeAuthoringComponentIdentity RuntimeAuthoringGestureDisposition RuntimeAuthoringMode RuntimeAuthoringOverlayAdapter RuntimeAuthoringOverlayNodeArgs RuntimeBindingResolutionArgs RuntimeBindingResolutionContext RuntimeBindingResolutionResult RuntimeBindingResultCache RuntimeBindingResultWriter RuntimeCapabilityExecutionArgs RuntimeCapabilityExecutionResult RuntimeCapabilityExecutor RuntimeCapabilityExecutorComposition RuntimeComponentEventDispatchArgs RuntimeContextCapabilityId RuntimeContextCapabilityResolution RuntimeEventCapabilityResolver RuntimeEventDiagnosticsReporter RuntimeEventOperationInvocation RuntimeEventOperationLifecycle RuntimeEventOperationState RuntimeEventOperationStatus RuntimeEventPropWrapArgs RuntimeFlowPort RuntimeFlowStartRequest RuntimeMediaAssetResolver RuntimeMediaAssetResolverArgs RuntimeMemoryStateAdapterOptions RuntimeNodePropsResolver RuntimeRenderer RuntimeRendererConfig RuntimeRendererConfigProvider RuntimeRendererProps RuntimeRendererWrapArgs RuntimeResolvedMediaValue RuntimeResolveNodePropsArgs RuntimeScreen RuntimeScreenOperationLoaderExecutionResult RuntimeScreenOperationLoaderState RuntimeScreenProps shouldRenderRuntimeRepeatEmptyState useClipboardWriter useManifest useManifestContext useOptionalManifestContext useRuntimeRendererConfig useRuntimeScreenOperationLoaders wrapRuntimeEventProps writeClipboardTextAsync">
     <h3>src/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>applyRuntimeBindingDataPath</code>, <code>ClipboardWriter</code>, <code>ClipboardWriteResult</code>, <code>ClipboardWriterProvider</code>, <code>ComponentRegistry</code>, <code>composeRuntimeCapabilityExecutor</code>, <code>composeRuntimeNodePropsResolver</code>, <code>composeRuntimeRendererWrapNode</code>, <code>createComponentEventFromHandlerArgs</code>, <code>createComponentRegistry</code>, <code>createPendingRuntimeScreenOperationLoaderState</code>, <code>createRuntimeActionRegistry</code>, <code>createRuntimeApiCapabilityExecutor</code>, <code>createRuntimeAuthoringOverlayConfig</code>, <code>createRuntimeEventOperationBindingContext</code>, <code>createRuntimeEventOperationLifecycle</code>, <code>createRuntimeMemoryStateAdapter</code>, <code>createRuntimeScreenLoaderRequestKey</code>, <code>createRuntimeScreenOperationLoaderRequestLifecycle</code>, <code>dispatchRuntimeComponentEvent</code>, <code>dispatchRuntimeComponentEventWithReporting</code>, <code>executeRuntimeBindingInvocation</code>, <code>executeRuntimeScreenOperationLoaders</code>, <code>IDLE_RUNTIME_EVENT_OPERATION_STATE</code>, <code>isRuntimeContextCapabilityOutputPath</code>, <code>ManifestContext</code>, <code>ManifestProvider</code>, <code>mergeRuntimeRendererConfig</code>, <code>resolveBindingInputMap</code>, <code>resolveBindingInputMapSync</code>, <code>resolveRuntimeActionValue</code>, <code>resolveRuntimeBindingExpression</code>, <code>resolveRuntimeBindingExpressionSync</code>, <code>resolveRuntimeBindings</code>, <code>resolveRuntimeBindingsAsync</code>, <code>resolveRuntimeBindingValue</code>, <code>resolveRuntimeBindingValueSync</code>, <code>resolveRuntimeContextCapability</code>, <code>resolveRuntimeEventOperationErrorMessage</code>, <code>resolveScreenOperationLoaders</code>, <code>RuntimeActionRegistry</code>, <code>RuntimeActionResolutionArgs</code>, <code>RuntimeActionResolutionScope</code>, <code>RuntimeApiCapabilityExecutorOptions</code>, <code>RuntimeApiOperationTransport</code>, <code>RuntimeApiOperationTransportInput</code>, <code>RuntimeAuthoringBounds</code>, <code>RuntimeAuthoringComponentIdentity</code>, <code>RuntimeAuthoringGestureDisposition</code>, <code>RuntimeAuthoringMode</code>, <code>RuntimeAuthoringOverlayAdapter</code>, <code>RuntimeAuthoringOverlayNodeArgs</code>, <code>RuntimeBindingResolutionArgs</code>, <code>RuntimeBindingResolutionContext</code>, <code>RuntimeBindingResolutionResult</code>, <code>RuntimeBindingResultCache</code>, <code>RuntimeBindingResultWriter</code>, <code>RuntimeCapabilityExecutionArgs</code>, <code>RuntimeCapabilityExecutionResult</code>, <code>RuntimeCapabilityExecutor</code>, <code>RuntimeCapabilityExecutorComposition</code>, <code>RuntimeComponentEventDispatchArgs</code>, <code>RuntimeContextCapabilityId</code>, <code>RuntimeContextCapabilityResolution</code>, <code>RuntimeEventCapabilityResolver</code>, <code>RuntimeEventDiagnosticsReporter</code>, <code>RuntimeEventOperationInvocation</code>, <code>RuntimeEventOperationLifecycle</code>, <code>RuntimeEventOperationState</code>, <code>RuntimeEventOperationStatus</code>, <code>RuntimeEventPropWrapArgs</code>, <code>RuntimeFlowPort</code>, <code>RuntimeFlowStartRequest</code>, <code>RuntimeMediaAssetResolver</code>, <code>RuntimeMediaAssetResolverArgs</code>, <code>RuntimeMemoryStateAdapterOptions</code>, <code>RuntimeNodePropsResolver</code>, <code>RuntimeRenderer</code>, <code>RuntimeRendererConfig</code>, <code>RuntimeRendererConfigProvider</code>, <code>RuntimeRendererProps</code>, <code>RuntimeRendererWrapArgs</code>, <code>RuntimeResolvedMediaValue</code>, <code>RuntimeResolveNodePropsArgs</code>, <code>RuntimeScreen</code>, <code>RuntimeScreenOperationLoaderExecutionResult</code>, <code>RuntimeScreenOperationLoaderState</code>, <code>RuntimeScreenProps</code>, <code>shouldRenderRuntimeRepeatEmptyState</code>, <code>useClipboardWriter</code>, <code>useManifest</code>, <code>useManifestContext</code>, <code>useOptionalManifestContext</code>, <code>useRuntimeRendererConfig</code>, <code>useRuntimeScreenOperationLoaders</code>, <code>wrapRuntimeEventProps</code>, <code>writeClipboardTextAsync</code></p>
+    <p><strong>Exports:</strong> <code>applyRuntimeBindingDataPath</code>, <code>BindingCapabilityOption</code>, <code>BindingInputFieldMetadataProjection</code>, <code>BindingInputFieldMetadataProjectionContext</code>, <code>BindingInputFieldOption</code>, <code>BindingResponsePathOption</code>, <code>ClipboardWriter</code>, <code>ClipboardWriteResult</code>, <code>ClipboardWriterProvider</code>, <code>collectBindingCapabilityOptions</code>, <code>ComponentRegistry</code>, <code>composeRuntimeCapabilityExecutor</code>, <code>composeRuntimeNodePropsResolver</code>, <code>composeRuntimeRendererWrapNode</code>, <code>createComponentEventFromHandlerArgs</code>, <code>createComponentRegistry</code>, <code>createPendingRuntimeScreenOperationLoaderState</code>, <code>createRuntimeActionRegistry</code>, <code>createRuntimeApiCapabilityExecutor</code>, <code>createRuntimeAuthoringOverlayConfig</code>, <code>createRuntimeEventOperationBindingContext</code>, <code>createRuntimeEventOperationLifecycle</code>, <code>createRuntimeMemoryStateAdapter</code>, <code>createRuntimeScreenLoaderRequestKey</code>, <code>createRuntimeScreenOperationLoaderRequestLifecycle</code>, <code>dispatchRuntimeComponentEvent</code>, <code>dispatchRuntimeComponentEventWithReporting</code>, <code>executeRuntimeBindingInvocation</code>, <code>executeRuntimeScreenOperationLoaders</code>, <code>findBindingCapabilityOption</code>, <code>IDLE_RUNTIME_EVENT_OPERATION_STATE</code>, <code>isRuntimeContextCapabilityOutputPath</code>, <code>ManifestContext</code>, <code>ManifestProvider</code>, <code>mergeRuntimeRendererConfig</code>, <code>projectBindingInputFieldMetadata</code>, <code>resolveBindingInputMap</code>, <code>resolveBindingInputMapSync</code>, <code>resolveRuntimeActionValue</code>, <code>resolveRuntimeBindingExpression</code>, <code>resolveRuntimeBindingExpressionSync</code>, <code>resolveRuntimeBindings</code>, <code>resolveRuntimeBindingsAsync</code>, <code>resolveRuntimeBindingValue</code>, <code>resolveRuntimeBindingValueSync</code>, <code>resolveRuntimeContextCapability</code>, <code>resolveRuntimeEventOperationErrorMessage</code>, <code>resolveScreenOperationLoaders</code>, <code>RuntimeActionRegistry</code>, <code>RuntimeActionResolutionArgs</code>, <code>RuntimeActionResolutionScope</code>, <code>RuntimeApiCapabilityExecutorOptions</code>, <code>RuntimeApiOperationTransport</code>, <code>RuntimeApiOperationTransportInput</code>, <code>RuntimeAuthoringBounds</code>, <code>RuntimeAuthoringComponentIdentity</code>, <code>RuntimeAuthoringGestureDisposition</code>, <code>RuntimeAuthoringMode</code>, <code>RuntimeAuthoringOverlayAdapter</code>, <code>RuntimeAuthoringOverlayNodeArgs</code>, <code>RuntimeBindingResolutionArgs</code>, <code>RuntimeBindingResolutionContext</code>, <code>RuntimeBindingResolutionResult</code>, <code>RuntimeBindingResultCache</code>, <code>RuntimeBindingResultWriter</code>, <code>RuntimeCapabilityExecutionArgs</code>, <code>RuntimeCapabilityExecutionResult</code>, <code>RuntimeCapabilityExecutor</code>, <code>RuntimeCapabilityExecutorComposition</code>, <code>RuntimeComponentEventDispatchArgs</code>, <code>RuntimeContextCapabilityId</code>, <code>RuntimeContextCapabilityResolution</code>, <code>RuntimeEventCapabilityResolver</code>, <code>RuntimeEventDiagnosticsReporter</code>, <code>RuntimeEventOperationInvocation</code>, <code>RuntimeEventOperationLifecycle</code>, <code>RuntimeEventOperationState</code>, <code>RuntimeEventOperationStatus</code>, <code>RuntimeEventPropWrapArgs</code>, <code>RuntimeFlowPort</code>, <code>RuntimeFlowStartRequest</code>, <code>RuntimeMediaAssetResolver</code>, <code>RuntimeMediaAssetResolverArgs</code>, <code>RuntimeMemoryStateAdapterOptions</code>, <code>RuntimeNodePropsResolver</code>, <code>RuntimeRenderer</code>, <code>RuntimeRendererConfig</code>, <code>RuntimeRendererConfigProvider</code>, <code>RuntimeRendererProps</code>, <code>RuntimeRendererWrapArgs</code>, <code>RuntimeResolvedMediaValue</code>, <code>RuntimeResolveNodePropsArgs</code>, <code>RuntimeScreen</code>, <code>RuntimeScreenOperationLoaderExecutionResult</code>, <code>RuntimeScreenOperationLoaderState</code>, <code>RuntimeScreenProps</code>, <code>shouldRenderRuntimeRepeatEmptyState</code>, <code>useClipboardWriter</code>, <code>useManifest</code>, <code>useManifestContext</code>, <code>useOptionalManifestContext</code>, <code>useRuntimeRendererConfig</code>, <code>useRuntimeScreenOperationLoaders</code>, <code>wrapRuntimeEventProps</code>, <code>writeClipboardTextAsync</code></p>
   </article><article class="item" data-search="src/ManifestContext.tsx src/runtimeStateAdapter.ts ManifestContext ManifestContextValue ManifestProvider useManifest useManifestContext useOptionalManifestContext">
     <h3>src/ManifestContext.tsx</h3>
     <p class="muted">Referenced module</p>
@@ -840,6 +875,11 @@ inject it at the runtime boundary.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/registry.tsx</code>, <code>src/runtimeBindings.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/types/bindingMetadata.ts BindingCapabilityOption BindingInputFieldMetadataProjection BindingInputFieldMetadataProjectionContext BindingInputFieldOption BindingResponsePathOption">
+    <h3>src/types/bindingMetadata.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>BindingCapabilityOption</code>, <code>BindingInputFieldMetadataProjection</code>, <code>BindingInputFieldMetadataProjectionContext</code>, <code>BindingInputFieldOption</code>, <code>BindingResponsePathOption</code></p>
   </article><article class="item" data-search="src/types/clipboard.ts ClipboardWriter ClipboardWriteResult">
     <h3>src/types/clipboard.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1084,6 +1124,102 @@ inject it at the runtime boundary.</p>
                 </tbody>
               </table>
         <p><strong>Returns:</strong> <code>Readonly&lt;Record&lt;string, React.ElementType&lt;any, keyof React.JSX.IntrinsicElements&gt;&gt;&gt;</code></p>
+      </div>
+    
+  </article>
+            </section>
+            <section>
+              <h3>src/features/bindingMetadata/collectBindingCapabilityOptions.ts</h3>
+              <article class="item" id="symbol-collectbindingcapabilityoptions" data-search="collectBindingCapabilityOptions  function src/features/bindingMetadata/collectBindingCapabilityOptions.ts Project injected host capabilities and declared API operations into deterministic binding choices. BindingCapabilityOption (args: { readonly apis: ApiDefinitionRegistry; readonly capabilities: readonly Capability[]; }) =&gt; readonly BindingCapabilityOption[]">
+    <h4>collectBindingCapabilityOptions</h4>
+    
+    <p class="muted">function • <code>src/features/bindingMetadata/collectBindingCapabilityOptions.ts:17:1</code></p>
+    <p>Project injected host capabilities and declared API operations into deterministic binding choices.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">BindingCapabilityOption</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(args: { readonly apis: ApiDefinitionRegistry; readonly capabilities: readonly Capability[]; }) =&gt; readonly BindingCapabilityOption[]</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>args</code></td>
+                        <td><code>{ readonly apis: ApiDefinitionRegistry; readonly capabilities: readonly Capability[]; }</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>readonly BindingCapabilityOption[]</code></p>
+      </div>
+    
+  </article>
+            </section>
+            <section>
+              <h3>src/features/bindingMetadata/findBindingCapabilityOption.ts</h3>
+              <article class="item" id="symbol-findbindingcapabilityoption" data-search="findBindingCapabilityOption  function src/features/bindingMetadata/findBindingCapabilityOption.ts Find a selected capability option without coupling the lookup to any host-owned catalog. BindingCapabilityOption (options: readonly BindingCapabilityOption[], capability: `${string}.${string}`) =&gt; BindingCapabilityOption | undefined">
+    <h4>findBindingCapabilityOption</h4>
+    
+    <p class="muted">function • <code>src/features/bindingMetadata/findBindingCapabilityOption.ts:6:1</code></p>
+    <p>Find a selected capability option without coupling the lookup to any host-owned catalog.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">BindingCapabilityOption</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(options: readonly BindingCapabilityOption[], capability: `${string}.${string}`) =&gt; BindingCapabilityOption | undefined</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>capability</code></td>
+                        <td><code>`${string}.${string}`</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr><tr>
+                        <td><code>options</code></td>
+                        <td><code>readonly BindingCapabilityOption[]</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>BindingCapabilityOption | undefined</code></p>
+      </div>
+    
+  </article>
+            </section>
+            <section>
+              <h3>src/features/bindingMetadata/projectBindingInputFieldMetadata.ts</h3>
+              <article class="item" id="symbol-projectbindinginputfieldmetadata" data-search="projectBindingInputFieldMetadata  function src/features/bindingMetadata/projectBindingInputFieldMetadata.ts Project host-owned metadata from an already selected capability option.&#10;&#10;The option is neither changed nor annotated: hosts receive an overlay they can apply in their own&#10;presentation model. Inline and API-local referenced schemas are resolved only to provide&#10;projection context. BindingCapabilityOption BindingInputFieldMetadataProjection BindingInputFieldMetadataProjectionContext (args: { readonly apis: ApiDefinitionRegistry; readonly option: BindingCapabilityOption; readonly project: (context: BindingInputFieldMetadataProjectionContext) =&gt; TMetadata; }) =&gt; readonly BindingInputFieldMetadataProjection&lt;TMetadata&gt;[]">
+    <h4>projectBindingInputFieldMetadata</h4>
+    
+    <p class="muted">function • <code>src/features/bindingMetadata/projectBindingInputFieldMetadata.ts:22:1</code></p>
+    <p>Project host-owned metadata from an already selected capability option.
+
+The option is neither changed nor annotated: hosts receive an overlay they can apply in their own
+presentation model. Inline and API-local referenced schemas are resolved only to provide
+projection context.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">BindingCapabilityOption</li><li class="chip">BindingInputFieldMetadataProjection</li><li class="chip">BindingInputFieldMetadataProjectionContext</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(args: { readonly apis: ApiDefinitionRegistry; readonly option: BindingCapabilityOption; readonly project: (context: BindingInputFieldMetadataProjectionContext) =&gt; TMetadata; }) =&gt; readonly BindingInputFieldMetadataProjection&lt;TMetadata&gt;[]</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>args</code></td>
+                        <td><code>{ readonly apis: ApiDefinitionRegistry; readonly option: BindingCapabilityOption; readonly project: (context: BindingInputFieldMetadataProjectionContext) =&gt; TMetadata; }</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>readonly BindingInputFieldMetadataProjection&lt;TMetadata&gt;[]</code></p>
       </div>
     
   </article>
@@ -3701,6 +3837,187 @@ must not provide credential resolution.</td>
   </article>
             </section>
             <section>
+              <h3>src/types/bindingMetadata.ts</h3>
+              <article class="item" id="symbol-bindingcapabilityoption" data-search="BindingCapabilityOption  type src/types/bindingMetadata.ts One selectable capability together with its projected input fields and response paths. BindingInputFieldOption BindingResponsePathOption">
+    <h4>BindingCapabilityOption</h4>
+    
+    <p class="muted">type • <code>src/types/bindingMetadata.ts:5:1</code></p>
+    <p>One selectable capability together with its projected input fields and response paths.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">BindingInputFieldOption</li><li class="chip">BindingResponsePathOption</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>apiLabel</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>capability</code></td>
+            <td>property</td>
+            <td><code>Capability</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>inputFields</code></td>
+            <td>property</td>
+            <td><code>readonly BindingInputFieldOption[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>label</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>responsePaths</code></td>
+            <td>property</td>
+            <td><code>readonly BindingResponsePathOption[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-bindinginputfieldmetadataprojection" data-search="BindingInputFieldMetadataProjection  type src/types/bindingMetadata.ts Host-owned metadata projected onto one input field without changing the capability option. BindingInputFieldOption">
+    <h4>BindingInputFieldMetadataProjection</h4>
+    
+    <p class="muted">type • <code>src/types/bindingMetadata.ts:29:1</code></p>
+    <p>Host-owned metadata projected onto one input field without changing the capability option.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">BindingInputFieldOption</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>inputField</code></td>
+            <td>property</td>
+            <td><code>BindingInputFieldOption</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>metadata</code></td>
+            <td>property</td>
+            <td><code>TMetadata</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-bindinginputfieldmetadataprojectioncontext" data-search="BindingInputFieldMetadataProjectionContext  type src/types/bindingMetadata.ts Context supplied to a host when it projects metadata for one selected input field. BindingInputFieldOption">
+    <h4>BindingInputFieldMetadataProjectionContext</h4>
+    
+    <p class="muted">type • <code>src/types/bindingMetadata.ts:35:1</code></p>
+    <p>Context supplied to a host when it projects metadata for one selected input field.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">BindingInputFieldOption</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>api</code></td>
+            <td>property</td>
+            <td><code>ApiDefinition | undefined</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>inputField</code></td>
+            <td>property</td>
+            <td><code>BindingInputFieldOption</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>schema</code></td>
+            <td>property</td>
+            <td><code>DataSchema | undefined</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-bindinginputfieldoption" data-search="BindingInputFieldOption  type src/types/bindingMetadata.ts One input field of a capability, expressed in the bindable value vocabulary.">
+    <h4>BindingInputFieldOption</h4>
+    
+    <p class="muted">type • <code>src/types/bindingMetadata.ts:14:1</code></p>
+    <p>One input field of a capability, expressed in the bindable value vocabulary.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>label</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>name</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>required</code></td>
+            <td>property</td>
+            <td><code>boolean</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>value</code></td>
+            <td>property</td>
+            <td><code>UiBindableValueMeta</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-bindingresponsepathoption" data-search="BindingResponsePathOption  type src/types/bindingMetadata.ts One selectable response path of a capability, expressed in the bindable value vocabulary.">
+    <h4>BindingResponsePathOption</h4>
+    
+    <p class="muted">type • <code>src/types/bindingMetadata.ts:22:1</code></p>
+    <p>One selectable response path of a capability, expressed in the bindable value vocabulary.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>label</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>path</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>value</code></td>
+            <td>property</td>
+            <td><code>UiBindableValueMeta</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article>
+            </section>
+            <section>
               <h3>src/types/clipboard.ts</h3>
               <article class="item" id="symbol-clipboardwriter" data-search="ClipboardWriter  type src/types/clipboard.ts  ClipboardWriteResult">
     <h4>ClipboardWriter</h4>
@@ -4137,6 +4454,18 @@ must not provide credential resolution.</td>
   package__ankhorage_runtime -.-&gt; module_src_executeRuntimeFlowCapabilityAsync_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --&gt; module_src_runtimeBindings_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --&gt; module_src_types_runtimeFlow_ts
+  module_src_features_bindingMetadata_bindingMetadata_test_ts[&quot;src/features/bindingMetadata/bindingMetadata.test.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_features_bindingMetadata_bindingMetadata_test_ts
+  module_src_features_bindingMetadata_bindingMetadata_test_ts --&gt; module_src_bindings_ts
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts[&quot;src/features/bindingMetadata/collectBindingCapabilityOptions.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts --&gt; module_src_types_bindingMetadata_ts
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts[&quot;src/features/bindingMetadata/findBindingCapabilityOption.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_features_bindingMetadata_findBindingCapabilityOption_ts
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts --&gt; module_src_types_bindingMetadata_ts
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts[&quot;src/features/bindingMetadata/projectBindingInputFieldMetadata.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts --&gt; module_src_types_bindingMetadata_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_ManifestContext_tsx[&quot;src/ManifestContext.tsx&quot;]
   package__ankhorage_runtime -.-&gt; module_src_ManifestContext_tsx
@@ -4374,6 +4703,8 @@ must not provide credential resolution.</td>
   package__ankhorage_runtime -.-&gt; module_src_runtimeStructuredResultProjection_test_tsx
   module_src_runtimeStructuredResultProjection_test_tsx --&gt; module_src_registry_tsx
   module_src_runtimeStructuredResultProjection_test_tsx --&gt; module_src_runtimeBindings_ts
+  module_src_types_bindingMetadata_ts[&quot;src/types/bindingMetadata.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_types_bindingMetadata_ts
   module_src_types_clipboard_ts[&quot;src/types/clipboard.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_types_clipboard_ts
   module_src_types_runtimeFlow_ts[&quot;src/types/runtimeFlow.ts&quot;]
@@ -4447,6 +4778,18 @@ must not provide credential resolution.</td>
   package__ankhorage_runtime -.-&gt; module_src_executeRuntimeFlowCapabilityAsync_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --&gt; module_src_runtimeBindings_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --&gt; module_src_types_runtimeFlow_ts
+  module_src_features_bindingMetadata_bindingMetadata_test_ts[&quot;src/features/bindingMetadata/bindingMetadata.test.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_features_bindingMetadata_bindingMetadata_test_ts
+  module_src_features_bindingMetadata_bindingMetadata_test_ts --&gt; module_src_bindings_ts
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts[&quot;src/features/bindingMetadata/collectBindingCapabilityOptions.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts --&gt; module_src_types_bindingMetadata_ts
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts[&quot;src/features/bindingMetadata/findBindingCapabilityOption.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_features_bindingMetadata_findBindingCapabilityOption_ts
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts --&gt; module_src_types_bindingMetadata_ts
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts[&quot;src/features/bindingMetadata/projectBindingInputFieldMetadata.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts --&gt; module_src_types_bindingMetadata_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_ManifestContext_tsx[&quot;src/ManifestContext.tsx&quot;]
   package__ankhorage_runtime -.-&gt; module_src_ManifestContext_tsx
@@ -4684,6 +5027,8 @@ must not provide credential resolution.</td>
   package__ankhorage_runtime -.-&gt; module_src_runtimeStructuredResultProjection_test_tsx
   module_src_runtimeStructuredResultProjection_test_tsx --&gt; module_src_registry_tsx
   module_src_runtimeStructuredResultProjection_test_tsx --&gt; module_src_runtimeBindings_ts
+  module_src_types_bindingMetadata_ts[&quot;src/types/bindingMetadata.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_types_bindingMetadata_ts
   module_src_types_clipboard_ts[&quot;src/types/clipboard.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_types_clipboard_ts
   module_src_types_runtimeFlow_ts[&quot;src/types/runtimeFlow.ts&quot;]
@@ -4734,6 +5079,10 @@ must not provide credential resolution.</td>
   module_src_ClipboardWriterProvider_tsx[&quot;src/ClipboardWriterProvider.tsx&quot;]
   module_src_componentRegistry_ts[&quot;src/componentRegistry.ts&quot;]
   module_src_executeRuntimeFlowCapabilityAsync_ts[&quot;src/executeRuntimeFlowCapabilityAsync.ts&quot;]
+  module_src_features_bindingMetadata_bindingMetadata_test_ts[&quot;src/features/bindingMetadata/bindingMetadata.test.ts&quot;]
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts[&quot;src/features/bindingMetadata/collectBindingCapabilityOptions.ts&quot;]
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts[&quot;src/features/bindingMetadata/findBindingCapabilityOption.ts&quot;]
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts[&quot;src/features/bindingMetadata/projectBindingInputFieldMetadata.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_ManifestContext_tsx[&quot;src/ManifestContext.tsx&quot;]
   module_src_react19Compatibility_test_tsx[&quot;src/react19Compatibility.test.tsx&quot;]
@@ -4791,6 +5140,7 @@ must not provide credential resolution.</td>
   module_src_runtimeStateDelete_test_ts[&quot;src/runtimeStateDelete.test.ts&quot;]
   module_src_runtimeStateReactivity_test_tsx[&quot;src/runtimeStateReactivity.test.tsx&quot;]
   module_src_runtimeStructuredResultProjection_test_tsx[&quot;src/runtimeStructuredResultProjection.test.tsx&quot;]
+  module_src_types_bindingMetadata_ts[&quot;src/types/bindingMetadata.ts&quot;]
   module_src_types_clipboard_ts[&quot;src/types/clipboard.ts&quot;]
   module_src_types_runtimeFlow_ts[&quot;src/types/runtimeFlow.ts&quot;]
   module_src_useClipboardWriter_ts[&quot;src/useClipboardWriter.ts&quot;]
@@ -4813,6 +5163,10 @@ must not provide credential resolution.</td>
   module_src_ClipboardWriterProvider_tsx --&gt; module_src_types_clipboard_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --&gt; module_src_runtimeBindings_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --&gt; module_src_types_runtimeFlow_ts
+  module_src_features_bindingMetadata_bindingMetadata_test_ts --&gt; module_src_bindings_ts
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts --&gt; module_src_types_bindingMetadata_ts
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts --&gt; module_src_types_bindingMetadata_ts
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts --&gt; module_src_types_bindingMetadata_ts
   module_src_ManifestContext_tsx --&gt; module_src_runtimeStateAdapter_ts
   module_src_react19Compatibility_test_tsx --&gt; module_src_ManifestContext_tsx
   module_src_react19Compatibility_test_tsx --&gt; module_src_RuntimeRendererConfig_tsx
@@ -4961,6 +5315,10 @@ must not provide credential resolution.</td>
   module_src_ClipboardWriterProvider_tsx[&quot;src/ClipboardWriterProvider.tsx&quot;]
   module_src_componentRegistry_ts[&quot;src/componentRegistry.ts&quot;]
   module_src_executeRuntimeFlowCapabilityAsync_ts[&quot;src/executeRuntimeFlowCapabilityAsync.ts&quot;]
+  module_src_features_bindingMetadata_bindingMetadata_test_ts[&quot;src/features/bindingMetadata/bindingMetadata.test.ts&quot;]
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts[&quot;src/features/bindingMetadata/collectBindingCapabilityOptions.ts&quot;]
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts[&quot;src/features/bindingMetadata/findBindingCapabilityOption.ts&quot;]
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts[&quot;src/features/bindingMetadata/projectBindingInputFieldMetadata.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_ManifestContext_tsx[&quot;src/ManifestContext.tsx&quot;]
   module_src_react19Compatibility_test_tsx[&quot;src/react19Compatibility.test.tsx&quot;]
@@ -5018,6 +5376,7 @@ must not provide credential resolution.</td>
   module_src_runtimeStateDelete_test_ts[&quot;src/runtimeStateDelete.test.ts&quot;]
   module_src_runtimeStateReactivity_test_tsx[&quot;src/runtimeStateReactivity.test.tsx&quot;]
   module_src_runtimeStructuredResultProjection_test_tsx[&quot;src/runtimeStructuredResultProjection.test.tsx&quot;]
+  module_src_types_bindingMetadata_ts[&quot;src/types/bindingMetadata.ts&quot;]
   module_src_types_clipboard_ts[&quot;src/types/clipboard.ts&quot;]
   module_src_types_runtimeFlow_ts[&quot;src/types/runtimeFlow.ts&quot;]
   module_src_useClipboardWriter_ts[&quot;src/useClipboardWriter.ts&quot;]
@@ -5040,6 +5399,10 @@ must not provide credential resolution.</td>
   module_src_ClipboardWriterProvider_tsx --&gt; module_src_types_clipboard_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --&gt; module_src_runtimeBindings_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --&gt; module_src_types_runtimeFlow_ts
+  module_src_features_bindingMetadata_bindingMetadata_test_ts --&gt; module_src_bindings_ts
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts --&gt; module_src_types_bindingMetadata_ts
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts --&gt; module_src_types_bindingMetadata_ts
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts --&gt; module_src_types_bindingMetadata_ts
   module_src_ManifestContext_tsx --&gt; module_src_runtimeStateAdapter_ts
   module_src_react19Compatibility_test_tsx --&gt; module_src_ManifestContext_tsx
   module_src_react19Compatibility_test_tsx --&gt; module_src_RuntimeRendererConfig_tsx
@@ -5190,6 +5553,10 @@ must not provide credential resolution.</td>
   module_src_ClipboardWriterProvider_tsx[&quot;src/ClipboardWriterProvider.tsx&quot;]
   module_src_componentRegistry_ts[&quot;src/componentRegistry.ts&quot;]
   module_src_executeRuntimeFlowCapabilityAsync_ts[&quot;src/executeRuntimeFlowCapabilityAsync.ts&quot;]
+  module_src_features_bindingMetadata_bindingMetadata_test_ts[&quot;src/features/bindingMetadata/bindingMetadata.test.ts&quot;]
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts[&quot;src/features/bindingMetadata/collectBindingCapabilityOptions.ts&quot;]
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts[&quot;src/features/bindingMetadata/findBindingCapabilityOption.ts&quot;]
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts[&quot;src/features/bindingMetadata/projectBindingInputFieldMetadata.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_ManifestContext_tsx[&quot;src/ManifestContext.tsx&quot;]
   module_src_react19Compatibility_test_tsx[&quot;src/react19Compatibility.test.tsx&quot;]
@@ -5247,6 +5614,7 @@ must not provide credential resolution.</td>
   module_src_runtimeStateDelete_test_ts[&quot;src/runtimeStateDelete.test.ts&quot;]
   module_src_runtimeStateReactivity_test_tsx[&quot;src/runtimeStateReactivity.test.tsx&quot;]
   module_src_runtimeStructuredResultProjection_test_tsx[&quot;src/runtimeStructuredResultProjection.test.tsx&quot;]
+  module_src_types_bindingMetadata_ts[&quot;src/types/bindingMetadata.ts&quot;]
   module_src_types_clipboard_ts[&quot;src/types/clipboard.ts&quot;]
   module_src_types_runtimeFlow_ts[&quot;src/types/runtimeFlow.ts&quot;]
   module_src_useClipboardWriter_ts[&quot;src/useClipboardWriter.ts&quot;]
@@ -5261,6 +5629,20 @@ must not provide credential resolution.</td>
   module_tests_runtimeServerApiArtifact_test_ts[&quot;tests/runtimeServerApiArtifact.test.ts&quot;]
   export_applyRuntimeBindingDataPath[&quot;applyRuntimeBindingDataPath&quot;]
   module_src_runtimeBindings_ts --&gt; export_applyRuntimeBindingDataPath
+  export_BindingCapabilityOption[&quot;BindingCapabilityOption&quot;]
+  module_src_types_bindingMetadata_ts --&gt; export_BindingCapabilityOption
+  export_BindingCapabilityOption -.-&gt; export_BindingInputFieldOption
+  export_BindingCapabilityOption -.-&gt; export_BindingResponsePathOption
+  export_BindingInputFieldMetadataProjection[&quot;BindingInputFieldMetadataProjection&quot;]
+  module_src_types_bindingMetadata_ts --&gt; export_BindingInputFieldMetadataProjection
+  export_BindingInputFieldMetadataProjection -.-&gt; export_BindingInputFieldOption
+  export_BindingInputFieldMetadataProjectionContext[&quot;BindingInputFieldMetadataProjectionContext&quot;]
+  module_src_types_bindingMetadata_ts --&gt; export_BindingInputFieldMetadataProjectionContext
+  export_BindingInputFieldMetadataProjectionContext -.-&gt; export_BindingInputFieldOption
+  export_BindingInputFieldOption[&quot;BindingInputFieldOption&quot;]
+  module_src_types_bindingMetadata_ts --&gt; export_BindingInputFieldOption
+  export_BindingResponsePathOption[&quot;BindingResponsePathOption&quot;]
+  module_src_types_bindingMetadata_ts --&gt; export_BindingResponsePathOption
   export_ClipboardWriter[&quot;ClipboardWriter&quot;]
   module_src_types_clipboard_ts --&gt; export_ClipboardWriter
   export_ClipboardWriter -.-&gt; export_ClipboardWriteResult
@@ -5269,6 +5651,9 @@ must not provide credential resolution.</td>
   export_ClipboardWriterProvider[&quot;ClipboardWriterProvider&quot;]
   module_src_ClipboardWriterProvider_tsx --&gt; export_ClipboardWriterProvider
   export_ClipboardWriterProvider -.-&gt; export_ClipboardWriter
+  export_collectBindingCapabilityOptions[&quot;collectBindingCapabilityOptions&quot;]
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts --&gt; export_collectBindingCapabilityOptions
+  export_collectBindingCapabilityOptions -.-&gt; export_BindingCapabilityOption
   export_ComponentRegistry[&quot;ComponentRegistry&quot;]
   module_src_componentRegistry_ts --&gt; export_ComponentRegistry
   export_composeRuntimeCapabilityExecutor[&quot;composeRuntimeCapabilityExecutor&quot;]
@@ -5334,6 +5719,9 @@ must not provide credential resolution.</td>
   export_executeRuntimeScreenOperationLoaders -.-&gt; export_RuntimeBindingResultCache
   export_executeRuntimeScreenOperationLoaders -.-&gt; export_RuntimeCapabilityExecutor
   export_executeRuntimeScreenOperationLoaders -.-&gt; export_RuntimeScreenOperationLoaderExecutionResult
+  export_findBindingCapabilityOption[&quot;findBindingCapabilityOption&quot;]
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts --&gt; export_findBindingCapabilityOption
+  export_findBindingCapabilityOption -.-&gt; export_BindingCapabilityOption
   export_IDLE_RUNTIME_EVENT_OPERATION_STATE[&quot;IDLE_RUNTIME_EVENT_OPERATION_STATE&quot;]
   module_src_runtimeEventOperationLifecycle_ts --&gt; export_IDLE_RUNTIME_EVENT_OPERATION_STATE
   export_isRuntimeContextCapabilityOutputPath[&quot;isRuntimeContextCapabilityOutputPath&quot;]
@@ -5345,6 +5733,11 @@ must not provide credential resolution.</td>
   export_mergeRuntimeRendererConfig[&quot;mergeRuntimeRendererConfig&quot;]
   module_src_RuntimeRendererConfig_tsx --&gt; export_mergeRuntimeRendererConfig
   export_mergeRuntimeRendererConfig -.-&gt; export_RuntimeRendererConfig
+  export_projectBindingInputFieldMetadata[&quot;projectBindingInputFieldMetadata&quot;]
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts --&gt; export_projectBindingInputFieldMetadata
+  export_projectBindingInputFieldMetadata -.-&gt; export_BindingCapabilityOption
+  export_projectBindingInputFieldMetadata -.-&gt; export_BindingInputFieldMetadataProjection
+  export_projectBindingInputFieldMetadata -.-&gt; export_BindingInputFieldMetadataProjectionContext
   export_resolveBindingInputMap[&quot;resolveBindingInputMap&quot;]
   module_src_runtimeBindings_ts --&gt; export_resolveBindingInputMap
   export_resolveBindingInputMap -.-&gt; export_RuntimeBindingResolutionContext
@@ -5560,6 +5953,10 @@ must not provide credential resolution.</td>
   module_src_ClipboardWriterProvider_tsx[&quot;src/ClipboardWriterProvider.tsx&quot;]
   module_src_componentRegistry_ts[&quot;src/componentRegistry.ts&quot;]
   module_src_executeRuntimeFlowCapabilityAsync_ts[&quot;src/executeRuntimeFlowCapabilityAsync.ts&quot;]
+  module_src_features_bindingMetadata_bindingMetadata_test_ts[&quot;src/features/bindingMetadata/bindingMetadata.test.ts&quot;]
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts[&quot;src/features/bindingMetadata/collectBindingCapabilityOptions.ts&quot;]
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts[&quot;src/features/bindingMetadata/findBindingCapabilityOption.ts&quot;]
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts[&quot;src/features/bindingMetadata/projectBindingInputFieldMetadata.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_ManifestContext_tsx[&quot;src/ManifestContext.tsx&quot;]
   module_src_react19Compatibility_test_tsx[&quot;src/react19Compatibility.test.tsx&quot;]
@@ -5617,6 +6014,7 @@ must not provide credential resolution.</td>
   module_src_runtimeStateDelete_test_ts[&quot;src/runtimeStateDelete.test.ts&quot;]
   module_src_runtimeStateReactivity_test_tsx[&quot;src/runtimeStateReactivity.test.tsx&quot;]
   module_src_runtimeStructuredResultProjection_test_tsx[&quot;src/runtimeStructuredResultProjection.test.tsx&quot;]
+  module_src_types_bindingMetadata_ts[&quot;src/types/bindingMetadata.ts&quot;]
   module_src_types_clipboard_ts[&quot;src/types/clipboard.ts&quot;]
   module_src_types_runtimeFlow_ts[&quot;src/types/runtimeFlow.ts&quot;]
   module_src_useClipboardWriter_ts[&quot;src/useClipboardWriter.ts&quot;]
@@ -5631,6 +6029,20 @@ must not provide credential resolution.</td>
   module_tests_runtimeServerApiArtifact_test_ts[&quot;tests/runtimeServerApiArtifact.test.ts&quot;]
   export_applyRuntimeBindingDataPath[&quot;applyRuntimeBindingDataPath&quot;]
   module_src_runtimeBindings_ts --&gt; export_applyRuntimeBindingDataPath
+  export_BindingCapabilityOption[&quot;BindingCapabilityOption&quot;]
+  module_src_types_bindingMetadata_ts --&gt; export_BindingCapabilityOption
+  export_BindingCapabilityOption -.-&gt; export_BindingInputFieldOption
+  export_BindingCapabilityOption -.-&gt; export_BindingResponsePathOption
+  export_BindingInputFieldMetadataProjection[&quot;BindingInputFieldMetadataProjection&quot;]
+  module_src_types_bindingMetadata_ts --&gt; export_BindingInputFieldMetadataProjection
+  export_BindingInputFieldMetadataProjection -.-&gt; export_BindingInputFieldOption
+  export_BindingInputFieldMetadataProjectionContext[&quot;BindingInputFieldMetadataProjectionContext&quot;]
+  module_src_types_bindingMetadata_ts --&gt; export_BindingInputFieldMetadataProjectionContext
+  export_BindingInputFieldMetadataProjectionContext -.-&gt; export_BindingInputFieldOption
+  export_BindingInputFieldOption[&quot;BindingInputFieldOption&quot;]
+  module_src_types_bindingMetadata_ts --&gt; export_BindingInputFieldOption
+  export_BindingResponsePathOption[&quot;BindingResponsePathOption&quot;]
+  module_src_types_bindingMetadata_ts --&gt; export_BindingResponsePathOption
   export_ClipboardWriter[&quot;ClipboardWriter&quot;]
   module_src_types_clipboard_ts --&gt; export_ClipboardWriter
   export_ClipboardWriter -.-&gt; export_ClipboardWriteResult
@@ -5639,6 +6051,9 @@ must not provide credential resolution.</td>
   export_ClipboardWriterProvider[&quot;ClipboardWriterProvider&quot;]
   module_src_ClipboardWriterProvider_tsx --&gt; export_ClipboardWriterProvider
   export_ClipboardWriterProvider -.-&gt; export_ClipboardWriter
+  export_collectBindingCapabilityOptions[&quot;collectBindingCapabilityOptions&quot;]
+  module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts --&gt; export_collectBindingCapabilityOptions
+  export_collectBindingCapabilityOptions -.-&gt; export_BindingCapabilityOption
   export_ComponentRegistry[&quot;ComponentRegistry&quot;]
   module_src_componentRegistry_ts --&gt; export_ComponentRegistry
   export_composeRuntimeCapabilityExecutor[&quot;composeRuntimeCapabilityExecutor&quot;]
@@ -5704,6 +6119,9 @@ must not provide credential resolution.</td>
   export_executeRuntimeScreenOperationLoaders -.-&gt; export_RuntimeBindingResultCache
   export_executeRuntimeScreenOperationLoaders -.-&gt; export_RuntimeCapabilityExecutor
   export_executeRuntimeScreenOperationLoaders -.-&gt; export_RuntimeScreenOperationLoaderExecutionResult
+  export_findBindingCapabilityOption[&quot;findBindingCapabilityOption&quot;]
+  module_src_features_bindingMetadata_findBindingCapabilityOption_ts --&gt; export_findBindingCapabilityOption
+  export_findBindingCapabilityOption -.-&gt; export_BindingCapabilityOption
   export_IDLE_RUNTIME_EVENT_OPERATION_STATE[&quot;IDLE_RUNTIME_EVENT_OPERATION_STATE&quot;]
   module_src_runtimeEventOperationLifecycle_ts --&gt; export_IDLE_RUNTIME_EVENT_OPERATION_STATE
   export_isRuntimeContextCapabilityOutputPath[&quot;isRuntimeContextCapabilityOutputPath&quot;]
@@ -5715,6 +6133,11 @@ must not provide credential resolution.</td>
   export_mergeRuntimeRendererConfig[&quot;mergeRuntimeRendererConfig&quot;]
   module_src_RuntimeRendererConfig_tsx --&gt; export_mergeRuntimeRendererConfig
   export_mergeRuntimeRendererConfig -.-&gt; export_RuntimeRendererConfig
+  export_projectBindingInputFieldMetadata[&quot;projectBindingInputFieldMetadata&quot;]
+  module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts --&gt; export_projectBindingInputFieldMetadata
+  export_projectBindingInputFieldMetadata -.-&gt; export_BindingCapabilityOption
+  export_projectBindingInputFieldMetadata -.-&gt; export_BindingInputFieldMetadataProjection
+  export_projectBindingInputFieldMetadata -.-&gt; export_BindingInputFieldMetadataProjectionContext
   export_resolveBindingInputMap[&quot;resolveBindingInputMap&quot;]
   module_src_runtimeBindings_ts --&gt; export_resolveBindingInputMap
   export_resolveBindingInputMap -.-&gt; export_RuntimeBindingResolutionContext
@@ -6056,6 +6479,36 @@ must not provide credential resolution.</td>
   participant_composeRuntimeRendererWrapNode--&gt;&gt;participant_mergeRuntimeRendererConfig: return
   participant_mergeRuntimeRendererConfig-&gt;&gt;participant_composeRuntimeNodePropsResolver: composeRuntimeNodePropsResolver()
   participant_composeRuntimeNodePropsResolver--&gt;&gt;participant_mergeRuntimeRendererConfig: return
+</pre>
+    </details>
+  </article><article class="item" data-search="projectBindingInputFieldMetadata sequence diagrams/sequences/project-binding-input-field-metadata.mmd">
+    <h3>projectBindingInputFieldMetadata sequence</h3>
+    <p class="muted"><code>diagrams/sequences/project-binding-input-field-metadata.mmd</code></p>
+    <div class="mermaid">sequenceDiagram
+  participant participant_collectInputFieldSchemas as collectInputFieldSchemas
+  participant participant_findApiOperationForCapability as findApiOperationForCapability
+  participant participant_projectBindingInputFieldMetadata as projectBindingInputFieldMetadata
+  participant participant_resolveSchema as resolveSchema
+  participant_projectBindingInputFieldMetadata-&gt;&gt;participant_findApiOperationForCapability: findApiOperationForCapability()
+  participant_findApiOperationForCapability--&gt;&gt;participant_projectBindingInputFieldMetadata: return
+  participant_projectBindingInputFieldMetadata-&gt;&gt;participant_collectInputFieldSchemas: collectInputFieldSchemas()
+  participant_collectInputFieldSchemas-&gt;&gt;participant_resolveSchema: resolveSchema()
+  participant_resolveSchema--&gt;&gt;participant_collectInputFieldSchemas: return
+  participant_collectInputFieldSchemas--&gt;&gt;participant_projectBindingInputFieldMetadata: return
+</div>
+    <details>
+      <summary>View Mermaid source</summary>
+      <pre>sequenceDiagram
+  participant participant_collectInputFieldSchemas as collectInputFieldSchemas
+  participant participant_findApiOperationForCapability as findApiOperationForCapability
+  participant participant_projectBindingInputFieldMetadata as projectBindingInputFieldMetadata
+  participant participant_resolveSchema as resolveSchema
+  participant_projectBindingInputFieldMetadata-&gt;&gt;participant_findApiOperationForCapability: findApiOperationForCapability()
+  participant_findApiOperationForCapability--&gt;&gt;participant_projectBindingInputFieldMetadata: return
+  participant_projectBindingInputFieldMetadata-&gt;&gt;participant_collectInputFieldSchemas: collectInputFieldSchemas()
+  participant_collectInputFieldSchemas-&gt;&gt;participant_resolveSchema: resolveSchema()
+  participant_resolveSchema--&gt;&gt;participant_collectInputFieldSchemas: return
+  participant_collectInputFieldSchemas--&gt;&gt;participant_projectBindingInputFieldMetadata: return
 </pre>
     </details>
   </article><article class="item" data-search="resolveBindingInputMap sequence diagrams/sequences/resolve-binding-input-map.mmd">
@@ -6534,6 +6987,73 @@ must not provide credential resolution.</td>
     <h3>flowRevisionMismatchResult</h3>
     <p class="muted"><code>src/executeRuntimeFlowCapabilityAsync.ts:297:1</code></p>
     <p>Refuses a successful provider response that does not match the requested immutable revision.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-bindingmetadata-collectbindingcapabilityoptions-ts" class="view" data-view="src/features/bindingMetadata/collectBindingCapabilityOptions.ts" hidden>
+    <section class="panel">
+      <h2>src/features/bindingMetadata/collectBindingCapabilityOptions.ts</h2>
+      <article class="item" data-search="collectBindingCapabilityOptions src/features/bindingMetadata/collectBindingCapabilityOptions.ts Project injected host capabilities and declared API operations into deterministic binding choices.">
+    <h3>collectBindingCapabilityOptions</h3>
+    <p class="muted"><code>src/features/bindingMetadata/collectBindingCapabilityOptions.ts:17:1</code></p>
+    <p>Project injected host capabilities and declared API operations into deterministic binding choices.</p>
+</article><article class="item" data-search="projectCapability src/features/bindingMetadata/collectBindingCapabilityOptions.ts Convert one injected executable capability into binding metadata.">
+    <h3>projectCapability</h3>
+    <p class="muted"><code>src/features/bindingMetadata/collectBindingCapabilityOptions.ts:28:1</code></p>
+    <p>Convert one injected executable capability into binding metadata.</p>
+</article><article class="item" data-search="projectApiOperations src/features/bindingMetadata/collectBindingCapabilityOptions.ts Project every declared API operation into an executable capability choice.">
+    <h3>projectApiOperations</h3>
+    <p class="muted"><code>src/features/bindingMetadata/collectBindingCapabilityOptions.ts:39:1</code></p>
+    <p>Project every declared API operation into an executable capability choice.</p>
+</article><article class="item" data-search="projectOperationFields src/features/bindingMetadata/collectBindingCapabilityOptions.ts Project parameters and request-body fields while preserving parameter precedence.">
+    <h3>projectOperationFields</h3>
+    <p class="muted"><code>src/features/bindingMetadata/collectBindingCapabilityOptions.ts:59:1</code></p>
+    <p>Project parameters and request-body fields while preserving parameter precedence.</p>
+</article><article class="item" data-search="projectObjectFields src/features/bindingMetadata/collectBindingCapabilityOptions.ts Project one object schema&#39;s immediate fields for capability input authoring.">
+    <h3>projectObjectFields</h3>
+    <p class="muted"><code>src/features/bindingMetadata/collectBindingCapabilityOptions.ts:77:1</code></p>
+    <p>Project one object schema&#39;s immediate fields for capability input authoring.</p>
+</article><article class="item" data-search="projectResponsePaths src/features/bindingMetadata/collectBindingCapabilityOptions.ts Project the response root and its immediate fields into deterministic selectable paths.">
+    <h3>projectResponsePaths</h3>
+    <p class="muted"><code>src/features/bindingMetadata/collectBindingCapabilityOptions.ts:87:1</code></p>
+    <p>Project the response root and its immediate fields into deterministic selectable paths.</p>
+</article><article class="item" data-search="projectSchema src/features/bindingMetadata/collectBindingCapabilityOptions.ts Translate schema primitives into the bindable value vocabulary.">
+    <h3>projectSchema</h3>
+    <p class="muted"><code>src/features/bindingMetadata/collectBindingCapabilityOptions.ts:101:1</code></p>
+    <p>Translate schema primitives into the bindable value vocabulary.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-bindingmetadata-findbindingcapabilityoption-ts" class="view" data-view="src/features/bindingMetadata/findBindingCapabilityOption.ts" hidden>
+    <section class="panel">
+      <h2>src/features/bindingMetadata/findBindingCapabilityOption.ts</h2>
+      <article class="item" data-search="findBindingCapabilityOption src/features/bindingMetadata/findBindingCapabilityOption.ts Find a selected capability option without coupling the lookup to any host-owned catalog.">
+    <h3>findBindingCapabilityOption</h3>
+    <p class="muted"><code>src/features/bindingMetadata/findBindingCapabilityOption.ts:6:1</code></p>
+    <p>Find a selected capability option without coupling the lookup to any host-owned catalog.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-bindingmetadata-projectbindinginputfieldmetadata-ts" class="view" data-view="src/features/bindingMetadata/projectBindingInputFieldMetadata.ts" hidden>
+    <section class="panel">
+      <h2>src/features/bindingMetadata/projectBindingInputFieldMetadata.ts</h2>
+      <article class="item" data-search="projectBindingInputFieldMetadata src/features/bindingMetadata/projectBindingInputFieldMetadata.ts Project host-owned metadata from an already selected capability option.&#10;&#10;The option is neither changed nor annotated: hosts receive an overlay they can apply in their own&#10;presentation model. Inline and API-local referenced schemas are resolved only to provide&#10;projection context.">
+    <h3>projectBindingInputFieldMetadata</h3>
+    <p class="muted"><code>src/features/bindingMetadata/projectBindingInputFieldMetadata.ts:22:1</code></p>
+    <p>Project host-owned metadata from an already selected capability option.
+
+The option is neither changed nor annotated: hosts receive an overlay they can apply in their own
+presentation model. Inline and API-local referenced schemas are resolved only to provide
+projection context.</p>
+</article><article class="item" data-search="findApiOperationForCapability src/features/bindingMetadata/projectBindingInputFieldMetadata.ts Find the API operation represented by a generated API capability.">
+    <h3>findApiOperationForCapability</h3>
+    <p class="muted"><code>src/features/bindingMetadata/projectBindingInputFieldMetadata.ts:41:1</code></p>
+    <p>Find the API operation represented by a generated API capability.</p>
+</article><article class="item" data-search="collectInputFieldSchemas src/features/bindingMetadata/projectBindingInputFieldMetadata.ts Resolve the source schemas for input fields, preserving parameter precedence.">
+    <h3>collectInputFieldSchemas</h3>
+    <p class="muted"><code>src/features/bindingMetadata/projectBindingInputFieldMetadata.ts:55:1</code></p>
+    <p>Resolve the source schemas for input fields, preserving parameter precedence.</p>
+</article><article class="item" data-search="resolveSchema src/features/bindingMetadata/projectBindingInputFieldMetadata.ts Resolve an inline or API-local referenced schema.">
+    <h3>resolveSchema</h3>
+    <p class="muted"><code>src/features/bindingMetadata/projectBindingInputFieldMetadata.ts:70:1</code></p>
+    <p>Resolve an inline or API-local referenced schema.</p>
 </article>
     </section>
   </section><section id="view-src-manifestcontext-tsx" class="view" data-view="src/ManifestContext.tsx" hidden>
