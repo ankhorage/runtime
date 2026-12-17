@@ -1,6 +1,6 @@
 import { expect, it } from 'bun:test';
 
-import type { BindingExpression } from '@ankhorage/contracts';
+import type { BindingExpression, BindingValue } from '@ankhorage/contracts';
 
 import {
   resolveRuntimeBindingExpression,
@@ -89,4 +89,64 @@ it('does not invoke a filtered source more than once', async () => {
     ),
   ).toEqual([{ id: 'first' }]);
   expect(calls).toBe(1);
+});
+
+it('filters by enabled existence rules combined with equality rules in both resolution modes', async () => {
+  const source = [
+    { id: 'a', kind: 'x', note: 'n', details: { deleted: true } },
+    { id: 'b', kind: 'x', details: {} },
+    { id: 'c', kind: 'y', note: 'n', details: {} },
+    { id: 'd', kind: 'x', note: 'n', details: {} },
+  ];
+  const expression = {
+    kind: 'filter',
+    existence: [
+      { operator: 'exists', path: 'note' },
+      { operator: 'notExists', path: 'details.deleted' },
+      {
+        operator: 'exists',
+        path: 'missing',
+        when: {
+          operator: 'eq',
+          source: { kind: 'literal', value: false },
+          value: { kind: 'literal', value: true },
+        },
+      },
+    ],
+    rules: [{ path: 'kind', value: { kind: 'literal', value: 'x' } }],
+    source: { capability: 'context.items' },
+  } satisfies BindingExpression;
+  const context = { context: { items: source } };
+
+  const expected: BindingValue = [{ details: {}, id: 'd', kind: 'x', note: 'n' }];
+  expect(resolveRuntimeBindingExpressionSync(expression, context)).toEqual(expected);
+  expect(await resolveRuntimeBindingExpression(expression, context)).toEqual(expected);
+});
+
+it('resolves projection fallbacks in order and ignores unsafe or missing fallback paths', async () => {
+  const expression = {
+    fallbacks: { title: ['name', 'label'], safe: ['__proto__.polluted', 'constructor'] },
+    fields: { safe: 'absent', title: 'title' },
+    kind: 'project',
+    source: { capability: 'context.items' },
+  } satisfies BindingExpression;
+  const context = {
+    context: {
+      items: [
+        { label: 'l', name: 'n', title: 'primary' },
+        { label: 'l', name: 'second' },
+        { label: 'third' },
+        {},
+      ],
+    },
+  };
+
+  const expected: BindingValue = [
+    { title: 'primary' },
+    { title: 'second' },
+    { title: 'third' },
+    {},
+  ];
+  expect(resolveRuntimeBindingExpressionSync(expression, context)).toEqual(expected);
+  expect(await resolveRuntimeBindingExpression(expression, context)).toEqual(expected);
 });
