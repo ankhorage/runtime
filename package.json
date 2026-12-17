@@ -404,7 +404,7 @@
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/contracts": "^29.4.0",
-    "@ankhorage/data-sources": "^2.4.5",
+    "@ankhorage/data-sources": "^2.5.0",
     "@ankhorage/flow": "^0.12.0",
     "@ankhorage/utility": "^1.14.0"
   },
