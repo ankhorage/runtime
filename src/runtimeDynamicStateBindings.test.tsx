@@ -141,6 +141,46 @@ it('reactively recalculates filtered values when an enabled rule changes', () =>
   expect(readFilteredCompanies(renderer)).toEqual(['[{"canton":"BE","id":"second"}]']);
 });
 
+it('subscribes to state paths read inside string compositions', () => {
+  const stateAdapter = createRuntimeMemoryStateAdapter({
+    initialState: { greeting: { name: 'Ada' }, prefix: 'Hi' },
+  });
+  let renderer: ReturnType<typeof create> | undefined;
+  act(() => {
+    renderer = create(
+      <RuntimeRenderer
+        dataBindings={{
+          greeting: {
+            componentId: 'greeting',
+            props: {
+              value: {
+                value: {
+                  kind: 'string',
+                  parts: [
+                    { capability: 'state.prefix' },
+                    { kind: 'literal', value: ' ' },
+                    { kind: 'state', path: { kind: 'literal', value: 'greeting.name' } },
+                  ],
+                },
+              },
+            },
+          },
+        }}
+        node={{ id: 'greeting', type: 'ValueProbe' }}
+        registry={registry}
+        stateAdapter={stateAdapter}
+      />,
+    );
+  });
+  if (renderer === undefined) throw new Error('Expected mounted RuntimeRenderer.');
+
+  expect(renderer.root.findByType('output').children).toEqual(['Hi Ada']);
+  act(() => expect(stateAdapter.set('prefix', 'Hello')).toEqual({ ok: true }));
+  expect(renderer.root.findByType('output').children).toEqual(['Hello Ada']);
+  act(() => expect(stateAdapter.set('greeting.name', 'Grace')).toEqual({ ok: true }));
+  expect(renderer.root.findByType('output').children).toEqual(['Hello Grace']);
+});
+
 function mountRepositoryRows(
   stateAdapter: ReturnType<typeof createRuntimeMemoryStateAdapter>,
   keys: readonly string[],
