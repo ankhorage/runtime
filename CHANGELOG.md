@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.3.4
+
+### Patch Changes
+
+- cfe965c: Update dependencies: `@ankhorage/data-sources`.
+
 ## 6.3.3
 
 ### Patch Changes
