@@ -68,7 +68,8 @@ export async function resolveRuntimeBindingsAsync(
 ): Promise<RuntimeBindingResolutionResult> {
   const { props, diagnostics, bindings } = prepareRuntimeBindingResolution(args);
   for (const [name, binding] of bindings) {
-    props[name] = await resolveRuntimeBindingValue(binding, args, diagnostics);
+    const value = await resolveRuntimeBindingValue(binding, args, diagnostics);
+    if (value !== undefined) props[name] = value;
   }
 
   return { props, diagnostics };
@@ -80,7 +81,8 @@ export function resolveRuntimeBindings(
 ): RuntimeBindingResolutionResult {
   const { props, diagnostics, bindings } = prepareRuntimeBindingResolution(args);
   for (const [name, binding] of bindings) {
-    props[name] = resolveRuntimeBindingValueSync(binding, args, diagnostics);
+    const value = resolveRuntimeBindingValueSync(binding, args, diagnostics);
+    if (value !== undefined) props[name] = value;
   }
 
   return { props, diagnostics };
@@ -213,7 +215,33 @@ export function resolveRuntimeBindingValue(
   context: RuntimeBindingResolutionContext,
   diagnostics: DataSourceDiagnostic[] = [],
 ): Promise<BindingValue | undefined> {
-  return resolveRuntimeBindingExpression(binding.value, context, diagnostics);
+  return resolveRuntimeBindingValueAsync(binding, context, diagnostics);
+}
+
+/*** Resolves a prop value, then its declared lifecycle expressions when the value is unavailable. */
+async function resolveRuntimeBindingValueAsync(
+  binding: PropBinding,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): Promise<BindingValue | undefined> {
+  const value = await resolveRuntimeBindingExpression(binding.value, context, diagnostics);
+  return value === undefined
+    ? resolveRuntimeBindingLifecycleValueAsync(binding, context, diagnostics)
+    : value;
+}
+
+/*** Resolves the first available lifecycle expression in its published loading, empty, error order. */
+async function resolveRuntimeBindingLifecycleValueAsync(
+  binding: PropBinding,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): Promise<BindingValue | undefined> {
+  for (const behavior of [binding.loading, binding.empty, binding.error]) {
+    if (behavior?.value === undefined) continue;
+    const value = await resolveRuntimeBindingExpression(behavior.value, context, diagnostics);
+    if (value !== undefined) return value;
+  }
+  return undefined;
 }
 
 /*** Resolves a property binding expression without executing a capability. */
@@ -222,7 +250,24 @@ export function resolveRuntimeBindingValueSync(
   context: RuntimeBindingResolutionContext,
   diagnostics: DataSourceDiagnostic[] = [],
 ): BindingValue | undefined {
-  return resolveRuntimeBindingExpressionSync(binding.value, context, diagnostics);
+  const value = resolveRuntimeBindingExpressionSync(binding.value, context, diagnostics);
+  return value === undefined
+    ? resolveRuntimeBindingLifecycleValueSync(binding, context, diagnostics)
+    : value;
+}
+
+/*** Resolves the first available lifecycle expression without executing a capability. */
+function resolveRuntimeBindingLifecycleValueSync(
+  binding: PropBinding,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): BindingValue | undefined {
+  for (const behavior of [binding.loading, binding.empty, binding.error]) {
+    if (behavior?.value === undefined) continue;
+    const value = resolveRuntimeBindingExpressionSync(behavior.value, context, diagnostics);
+    if (value !== undefined) return value;
+  }
+  return undefined;
 }
 
 /*** Evaluates one portable condition without executing a capability. */
