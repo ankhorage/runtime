@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/runtime",
-  "version": "6.4.6",
+  "version": "6.4.7",
   "description": "Platform-neutral runtime renderer, contracts, and helpers for Ankhorage generated apps.",
   "keywords": [
     "adapters",
