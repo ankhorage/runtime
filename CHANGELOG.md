@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.4.1
+
+### Patch Changes
+
+- 5def2db: Update dependencies: `@ankhorage/data-sources`.
+
 ## 6.4.0
 
 ### Minor Changes
