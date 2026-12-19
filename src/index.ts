@@ -93,6 +93,7 @@ export {
 export type {
   RuntimeMediaAssetResolver,
   RuntimeMediaAssetResolverArgs,
+  RuntimeResolvedMediaAsset,
   RuntimeResolvedMediaValue,
 } from './runtimeMedia.js';
 export type { RuntimeRendererProps } from './RuntimeRenderer.js';
