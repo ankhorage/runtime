@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.5.0
+
+### Minor Changes
+
+- efe0dad: Preserve canonical font media identity, kind, reference, and resolved platform payload for component mappings.
+
 ## 6.4.12
 
 ### Patch Changes

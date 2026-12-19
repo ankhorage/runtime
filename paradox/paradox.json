@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v6.4.12",
+      "value": "v6.5.0",
       "color": "cb3837"
     },
     {
@@ -457,6 +457,7 @@
         "RuntimeRendererConfigProvider",
         "RuntimeRendererProps",
         "RuntimeRendererWrapArgs",
+        "RuntimeResolvedMediaAsset",
         "RuntimeResolvedMediaValue",
         "RuntimeResolveNodePropsArgs",
         "RuntimeScreen",
@@ -852,13 +853,16 @@
       "dependencies": [],
       "exports": [
         "collectRuntimeMediaReferenceIds",
+        "createRuntimeMediaComponentResolutionMap",
         "createRuntimeMediaResolutionCache",
         "createSyncRuntimeMediaResolutionMap",
+        "replaceRuntimeMediaComponentReferences",
         "replaceRuntimeMediaReferences",
         "resolveRuntimeMediaAsset",
         "RuntimeMediaAssetResolver",
         "RuntimeMediaAssetResolverArgs",
         "RuntimeMediaResolutionCache",
+        "RuntimeResolvedMediaAsset",
         "RuntimeResolvedMediaValue"
       ]
     },
@@ -4737,7 +4741,7 @@
       "modulePath": "src/runtimeMedia.ts",
       "sourceLocation": {
         "filePath": "src/runtimeMedia.ts",
-        "line": 13,
+        "line": 21,
         "column": 1
       },
       "exportPaths": [
@@ -4759,7 +4763,7 @@
       "modulePath": "src/runtimeMedia.ts",
       "sourceLocation": {
         "filePath": "src/runtimeMedia.ts",
-        "line": 9,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -5299,6 +5303,59 @@
       "structuredRows": []
     },
     {
+      "name": "RuntimeResolvedMediaAsset",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/runtimeMedia.ts",
+      "sourceLocation": {
+        "filePath": "src/runtimeMedia.ts",
+        "line": 10,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "RuntimeResolvedMediaValue"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "asset",
+          "kind": "property",
+          "type": "MediaAsset",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"audio\" | \"video\" | \"image\" | \"font\" | \"file\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "payload",
+          "kind": "property",
+          "type": "RuntimeResolvedMediaValue",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "reference",
+          "kind": "property",
+          "type": "MediaAssetReference",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "RuntimeResolvedMediaValue",
       "title": null,
       "description": null,
@@ -5309,7 +5366,7 @@
       "modulePath": "src/runtimeMedia.ts",
       "sourceLocation": {
         "filePath": "src/runtimeMedia.ts",
-        "line": 7,
+        "line": 8,
         "column": 1
       },
       "exportPaths": [
@@ -8492,7 +8549,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeMedia.test.ts",
-        "line": 60,
+        "line": 179,
         "column": 11
       }
     },
@@ -8503,7 +8560,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeMedia.test.ts",
-        "line": 85,
+        "line": 204,
         "column": 11
       }
     },
@@ -8514,18 +8571,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeMedia.test.ts",
-        "line": 86,
+        "line": 205,
         "column": 11
       }
     },
     {
       "name": "createRuntimeMediaResolutionCache",
-      "description": null,
+      "description": "Create one renderer-local cache for resolver results and component media identities.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeMedia.ts",
-        "line": 24,
+        "line": 39,
         "column": 1
       }
     },
@@ -8536,7 +8593,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeMedia.ts",
-        "line": 28,
+        "line": 43,
         "column": 1
       }
     },
@@ -8547,7 +8604,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeMedia.ts",
-        "line": 34,
+        "line": 49,
         "column": 1
       }
     },
@@ -8558,7 +8615,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeMedia.ts",
-        "line": 42,
+        "line": 60,
         "column": 1
       }
     },
@@ -8569,7 +8626,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeMedia.ts",
-        "line": 64,
+        "line": 82,
+        "column": 1
+      }
+    },
+    {
+      "name": "replaceRuntimeMediaComponentReferences",
+      "description": "Resolve component props while retaining canonical identity only for font assets.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeMedia.ts",
+        "line": 97,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRuntimeMediaComponentResolutionMap",
+      "description": "Build stable resolved-media envelopes from the existing Runtime media resolver payloads.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeMedia.ts",
+        "line": 110,
         "column": 1
       }
     },
@@ -8580,18 +8659,40 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeMedia.ts",
-        "line": 78,
+        "line": 128,
         "column": 1
       }
     },
     {
       "name": "replaceMediaValue",
+      "description": "Recursively replace authored media references while preserving the surrounding prop shape.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeMedia.ts",
+        "line": 144,
+        "column": 1
+      }
+    },
+    {
+      "name": "getSyncRuntimeMediaValue",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeMedia.ts",
-        "line": 93,
+        "line": 169,
+        "column": 1
+      }
+    },
+    {
+      "name": "getRuntimeResolvedMediaAsset",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeMedia.ts",
+        "line": 175,
         "column": 1
       }
     },
@@ -8602,7 +8703,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeMedia.ts",
-        "line": 118,
+        "line": 199,
         "column": 1
       }
     },
@@ -9471,7 +9572,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeMediaProps.ts",
-        "line": 15,
+        "line": 16,
         "column": 1
       }
     },
@@ -9482,7 +9583,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/useRuntimeMediaProps.ts",
-        "line": 65,
+        "line": 72,
         "column": 1
       }
     },
@@ -13594,6 +13695,18 @@
       },
       {
         "fromSymbol": "src/runtimeMedia.test.ts",
+        "toSymbol": "createRuntimeMediaComponentResolutionMap",
+        "callExpression": "createRuntimeMediaComponentResolutionMap",
+        "sourcePath": "src/runtimeMedia.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeMedia.test.ts",
+        "toSymbol": "replaceRuntimeMediaComponentReferences",
+        "callExpression": "replaceRuntimeMediaComponentReferences",
+        "sourcePath": "src/runtimeMedia.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeMedia.test.ts",
         "toSymbol": "resolveRuntimeMediaAsset",
         "callExpression": "resolveRuntimeMediaAsset",
         "sourcePath": "src/runtimeMedia.test.ts"
@@ -13614,6 +13727,24 @@
         "fromSymbol": "resolveRuntimeMediaAsset",
         "toSymbol": "resolver",
         "callExpression": "resolver",
+        "sourcePath": "src/runtimeMedia.ts"
+      },
+      {
+        "fromSymbol": "replaceRuntimeMediaComponentReferences",
+        "toSymbol": "replaceMediaValue",
+        "callExpression": "replaceMediaValue",
+        "sourcePath": "src/runtimeMedia.ts"
+      },
+      {
+        "fromSymbol": "createRuntimeMediaComponentResolutionMap",
+        "toSymbol": "getSyncRuntimeMediaValue",
+        "callExpression": "getSyncRuntimeMediaValue",
+        "sourcePath": "src/runtimeMedia.ts"
+      },
+      {
+        "fromSymbol": "createRuntimeMediaComponentResolutionMap",
+        "toSymbol": "getRuntimeResolvedMediaAsset",
+        "callExpression": "getRuntimeResolvedMediaAsset",
         "sourcePath": "src/runtimeMedia.ts"
       },
       {
@@ -13638,6 +13769,12 @@
         "fromSymbol": "replaceMediaValue",
         "toSymbol": "isMediaAssetReference",
         "callExpression": "isMediaAssetReference",
+        "sourcePath": "src/runtimeMedia.ts"
+      },
+      {
+        "fromSymbol": "replaceMediaValue",
+        "toSymbol": "resolveReference",
+        "callExpression": "resolveReference",
         "sourcePath": "src/runtimeMedia.ts"
       },
       {
@@ -14956,8 +15093,14 @@
       },
       {
         "fromSymbol": "useRuntimeMediaProps",
-        "toSymbol": "replaceRuntimeMediaReferences",
-        "callExpression": "replaceRuntimeMediaReferences",
+        "toSymbol": "createRuntimeMediaComponentResolutionMap",
+        "callExpression": "createRuntimeMediaComponentResolutionMap",
+        "sourcePath": "src/useRuntimeMediaProps.ts"
+      },
+      {
+        "fromSymbol": "useRuntimeMediaProps",
+        "toSymbol": "replaceRuntimeMediaComponentReferences",
+        "callExpression": "replaceRuntimeMediaComponentReferences",
         "sourcePath": "src/useRuntimeMediaProps.ts"
       },
       {
@@ -16277,6 +16420,21 @@
       {
         "fromSymbol": "RuntimeMediaAssetResolverArgs",
         "toType": "MediaAsset",
+        "sourcePath": "src/runtimeMedia.ts"
+      },
+      {
+        "fromSymbol": "RuntimeResolvedMediaAsset",
+        "toType": "MediaAsset",
+        "sourcePath": "src/runtimeMedia.ts"
+      },
+      {
+        "fromSymbol": "RuntimeResolvedMediaAsset",
+        "toType": "MediaAssetReference",
+        "sourcePath": "src/runtimeMedia.ts"
+      },
+      {
+        "fromSymbol": "RuntimeResolvedMediaAsset",
+        "toType": "RuntimeResolvedMediaValue",
         "sourcePath": "src/runtimeMedia.ts"
       },
       {

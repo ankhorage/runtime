@@ -3480,7 +3480,7 @@
     "modulePath": "src/runtimeMedia.ts",
     "sourceLocation": {
       "filePath": "src/runtimeMedia.ts",
-      "line": 13,
+      "line": 21,
       "column": 1
     },
     "exportPaths": [
@@ -3502,7 +3502,7 @@
     "modulePath": "src/runtimeMedia.ts",
     "sourceLocation": {
       "filePath": "src/runtimeMedia.ts",
-      "line": 9,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -4042,6 +4042,59 @@
     "structuredRows": []
   },
   {
+    "name": "RuntimeResolvedMediaAsset",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/runtimeMedia.ts",
+    "sourceLocation": {
+      "filePath": "src/runtimeMedia.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "RuntimeResolvedMediaValue"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "asset",
+        "kind": "property",
+        "type": "MediaAsset",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"audio\" | \"video\" | \"image\" | \"font\" | \"file\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "payload",
+        "kind": "property",
+        "type": "RuntimeResolvedMediaValue",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "reference",
+        "kind": "property",
+        "type": "MediaAssetReference",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "RuntimeResolvedMediaValue",
     "title": null,
     "description": null,
@@ -4052,7 +4105,7 @@
     "modulePath": "src/runtimeMedia.ts",
     "sourceLocation": {
       "filePath": "src/runtimeMedia.ts",
-      "line": 7,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [

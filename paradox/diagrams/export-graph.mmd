@@ -359,6 +359,9 @@ graph LR
   export_RuntimeRendererProps -.-> export_RuntimeRendererWrapArgs
   export_RuntimeRendererWrapArgs["RuntimeRendererWrapArgs"]
   module_src_RuntimeRendererConfig_tsx --> export_RuntimeRendererWrapArgs
+  export_RuntimeResolvedMediaAsset["RuntimeResolvedMediaAsset"]
+  module_src_runtimeMedia_ts --> export_RuntimeResolvedMediaAsset
+  export_RuntimeResolvedMediaAsset -.-> export_RuntimeResolvedMediaValue
   export_RuntimeResolvedMediaValue["RuntimeResolvedMediaValue"]
   module_src_runtimeMedia_ts --> export_RuntimeResolvedMediaValue
   export_RuntimeResolveNodePropsArgs["RuntimeResolveNodePropsArgs"]

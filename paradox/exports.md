@@ -1081,13 +1081,13 @@ Source: `src/types/runtimeFlow.ts:9:1`
 
 Kind: `unknown`
 Module: `src/runtimeMedia.ts`
-Source: `src/runtimeMedia.ts:13:1`
+Source: `src/runtimeMedia.ts:21:1`
 
 ## RuntimeMediaAssetResolverArgs
 
 Kind: `type`
 Module: `src/runtimeMedia.ts`
-Source: `src/runtimeMedia.ts:9:1`
+Source: `src/runtimeMedia.ts:17:1`
 
 ### Members
 
@@ -1218,11 +1218,26 @@ Source: `src/RuntimeRendererConfig.tsx:36:1`
 | node | property | `UiNode` | yes |  |
 | rendered | property | `React.ReactNode` | yes |  |
 
+## RuntimeResolvedMediaAsset
+
+Kind: `type`
+Module: `src/runtimeMedia.ts`
+Source: `src/runtimeMedia.ts:10:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| asset | property | `MediaAsset` | yes |  |
+| kind | property | `"audio" \| "video" \| "image" \| "font" \| "file"` | yes |  |
+| payload | property | `RuntimeResolvedMediaValue` | yes |  |
+| reference | property | `MediaAssetReference` | yes |  |
+
 ## RuntimeResolvedMediaValue
 
 Kind: `unknown`
 Module: `src/runtimeMedia.ts`
-Source: `src/runtimeMedia.ts:7:1`
+Source: `src/runtimeMedia.ts:8:1`
 
 ## RuntimeResolveNodePropsArgs
 
