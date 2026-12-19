@@ -1,6 +1,7 @@
 import React from 'react';
 
 import type {
+  BindingLifecycleState,
   BindingValue,
   DataSourceDiagnostic,
   ScreenDataLoaderDefinition,
@@ -12,6 +13,7 @@ import {
   resolveBindingInputMapSync,
   type RuntimeBindingResolutionContext,
   type RuntimeBindingResultCache,
+  type RuntimeBindingResultLifecycle,
   type RuntimeBindingResultWriter,
   type RuntimeCapabilityExecutor,
 } from './runtimeBindings.js';
@@ -20,12 +22,14 @@ export interface RuntimeScreenOperationLoaderState {
   readonly dependencyKey: string;
   readonly diagnostics: readonly DataSourceDiagnostic[];
   readonly renderVersion: number;
+  readonly resultLifecycle: RuntimeBindingResultLifecycle;
   readonly resultSlots: RuntimeBindingResultCache;
 }
 
 export interface RuntimeScreenOperationLoaderExecutionResult {
   readonly dependencyKey: string;
   readonly diagnostics: readonly DataSourceDiagnostic[];
+  readonly resultLifecycle: RuntimeBindingResultLifecycle;
   readonly resultSlots: RuntimeBindingResultCache;
 }
 
@@ -90,12 +94,18 @@ export function createRuntimeScreenLoaderRequestKey(args: {
 /*** Constructs a pending state for capability-backed screen loaders. */
 export function createPendingRuntimeScreenOperationLoaderState(args: {
   readonly dependencyKey: string;
+  readonly loaders?: readonly ScreenDataLoaderDefinition[];
   readonly previousState?: RuntimeScreenOperationLoaderState;
 }): RuntimeScreenOperationLoaderState {
   return {
     dependencyKey: args.dependencyKey,
     diagnostics: [],
     resultSlots: {},
+    resultLifecycle: Object.fromEntries(
+      (args.loaders ?? []).flatMap((loader) =>
+        loader.result === undefined ? [] : [[loader.result, 'loading'] as const],
+      ),
+    ),
     renderVersion: (args.previousState?.renderVersion ?? -1) + 1,
   };
 }
@@ -111,6 +121,7 @@ export async function executeRuntimeScreenOperationLoaders(args: {
   readonly stateAdapter?: RuntimeBindingResolutionContext['stateAdapter'];
 }): Promise<RuntimeScreenOperationLoaderExecutionResult> {
   const resultSlots: Record<string, BindingValue | undefined> = { ...(args.resultSlots ?? {}) };
+  const resultLifecycle: Record<string, BindingLifecycleState> = {};
   const diagnostics: DataSourceDiagnostic[] = [];
   const writeResultSlot: RuntimeBindingResultWriter = (slot, value) => {
     resultSlots[slot] = value;
@@ -118,7 +129,7 @@ export async function executeRuntimeScreenOperationLoaders(args: {
 
   for (const loader of args.loaders) {
     try {
-      await executeRuntimeBindingInvocation(
+      const result = await executeRuntimeBindingInvocation(
         loader,
         {
           capabilityValues: args.capabilityValues,
@@ -131,12 +142,15 @@ export async function executeRuntimeScreenOperationLoaders(args: {
         { node: args.screen.root },
         diagnostics,
       );
+      if (loader.result !== undefined && result?.ok !== true)
+        resultLifecycle[loader.result] = 'error';
     } catch {
       diagnostics.push({
         code: 'adapter-error',
         message: `Capability '${loader.capability}' could not be completed. Please try again.`,
         severity: 'error',
       });
+      if (loader.result !== undefined) resultLifecycle[loader.result] = 'error';
     }
   }
 
@@ -151,6 +165,7 @@ export async function executeRuntimeScreenOperationLoaders(args: {
     }),
     diagnostics,
     resultSlots,
+    resultLifecycle,
   };
 }
 
@@ -186,7 +201,7 @@ export function useRuntimeScreenOperationLoaders(args: {
     ],
   );
   const [state, setState] = React.useState<RuntimeScreenOperationLoaderState>(() =>
-    createPendingRuntimeScreenOperationLoaderState({ dependencyKey }),
+    createPendingRuntimeScreenOperationLoaderState({ dependencyKey, loaders }),
   );
   const requestLifecycle = React.useRef(createRuntimeScreenOperationLoaderRequestLifecycle());
 
@@ -240,7 +255,11 @@ export function useRuntimeScreenOperationLoaders(args: {
 
   return state.dependencyKey === dependencyKey
     ? state
-    : createPendingRuntimeScreenOperationLoaderState({ dependencyKey, previousState: state });
+    : createPendingRuntimeScreenOperationLoaderState({
+        dependencyKey,
+        loaders,
+        previousState: state,
+      });
 }
 
 function stableSerialize(value: unknown): string {

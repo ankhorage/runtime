@@ -17,6 +17,7 @@ import type { ComponentRegistry } from './registry.js';
 import type { RuntimeEventCapabilityResolver } from './runtimeActionRegistry.js';
 import type {
   RuntimeBindingResultCache,
+  RuntimeBindingResultLifecycle,
   RuntimeBindingResultWriter,
   RuntimeCapabilityExecutor,
 } from './runtimeBindings.js';
@@ -64,6 +65,7 @@ export interface RuntimeRendererConfig {
   resolveEventCapability?: RuntimeEventCapabilityResolver;
   resolveMediaAsset?: RuntimeMediaAssetResolver;
   resolveNodeProps?: RuntimeNodePropsResolver;
+  resultLifecycle?: RuntimeBindingResultLifecycle;
   resultSlots?: RuntimeBindingResultCache;
   stateAdapter?: StateAdapter;
   writeResultSlot?: RuntimeBindingResultWriter;
@@ -147,6 +149,7 @@ export function mergeRuntimeRendererConfig(
     capabilityValues,
     dataBindings: localConfig?.dataBindings ?? inheritedConfig?.dataBindings,
     resultSlots,
+    resultLifecycle: localConfig?.resultLifecycle ?? inheritedConfig?.resultLifecycle,
     writeResultSlot: localConfig?.writeResultSlot ?? inheritedConfig?.writeResultSlot,
     executeCapability: localConfig?.executeCapability ?? inheritedConfig?.executeCapability,
     flowPort: localConfig?.flowPort ?? inheritedConfig?.flowPort,

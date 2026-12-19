@@ -6,6 +6,7 @@ import type {
   BindingExpression,
   BindingInputMap,
   BindingInvocation,
+  BindingLifecycleState,
   BindingValue,
   BindingValueTransform,
   ComponentDataBindingRegistry,
@@ -19,6 +20,7 @@ import type { Capability } from '@ankhorage/contracts/capability';
 import { isRecord } from '@ankhorage/utility/object';
 
 export type RuntimeBindingResultCache = Readonly<Record<string, BindingValue | undefined>>;
+export type RuntimeBindingResultLifecycle = Readonly<Record<string, BindingLifecycleState>>;
 export type RuntimeBindingResultWriter = (slot: string, value: BindingValue | undefined) => void;
 
 export interface RuntimeCapabilityExecutionArgs {
@@ -47,6 +49,7 @@ export interface RuntimeBindingResolutionContext {
   readonly dataBindings?: ComponentDataBindingRegistry;
   readonly event?: ComponentEventDto<string, object>;
   readonly executeCapability?: RuntimeCapabilityExecutor;
+  readonly resultLifecycle?: RuntimeBindingResultLifecycle;
   readonly resultSlots?: RuntimeBindingResultCache;
   readonly stateAdapter?: StateAdapter;
   readonly writeResultSlot?: RuntimeBindingResultWriter;
@@ -218,30 +221,31 @@ export function resolveRuntimeBindingValue(
   return resolveRuntimeBindingValueAsync(binding, context, diagnostics);
 }
 
-/*** Resolves a prop value, then its declared lifecycle expressions when the value is unavailable. */
+/*** Resolves a prop value or the expression declared for its current result lifecycle. */
 async function resolveRuntimeBindingValueAsync(
   binding: PropBinding,
   context: RuntimeBindingResolutionContext,
   diagnostics: DataSourceDiagnostic[],
 ): Promise<BindingValue | undefined> {
   const value = await resolveRuntimeBindingExpression(binding.value, context, diagnostics);
-  return value === undefined
-    ? resolveRuntimeBindingLifecycleValueAsync(binding, context, diagnostics)
-    : value;
+  if (value !== undefined) return value;
+  const lifecycleState = resolveRuntimeBindingLifecycleState(binding.value, context);
+  return lifecycleState === undefined
+    ? undefined
+    : resolveRuntimeBindingLifecycleValueAsync(binding, lifecycleState, context, diagnostics);
 }
 
-/*** Resolves the first available lifecycle expression in its published loading, empty, error order. */
+/*** Resolves the expression declared for the result's current lifecycle state. */
 async function resolveRuntimeBindingLifecycleValueAsync(
   binding: PropBinding,
+  lifecycleState: BindingLifecycleState,
   context: RuntimeBindingResolutionContext,
   diagnostics: DataSourceDiagnostic[],
 ): Promise<BindingValue | undefined> {
-  for (const behavior of [binding.loading, binding.empty, binding.error]) {
-    if (behavior?.value === undefined) continue;
-    const value = await resolveRuntimeBindingExpression(behavior.value, context, diagnostics);
-    if (value !== undefined) return value;
-  }
-  return undefined;
+  const behavior = binding[lifecycleState];
+  return behavior?.state === lifecycleState && behavior.value !== undefined
+    ? resolveRuntimeBindingExpression(behavior.value, context, diagnostics)
+    : undefined;
 }
 
 /*** Resolves a property binding expression without executing a capability. */
@@ -251,23 +255,87 @@ export function resolveRuntimeBindingValueSync(
   diagnostics: DataSourceDiagnostic[] = [],
 ): BindingValue | undefined {
   const value = resolveRuntimeBindingExpressionSync(binding.value, context, diagnostics);
-  return value === undefined
-    ? resolveRuntimeBindingLifecycleValueSync(binding, context, diagnostics)
-    : value;
+  if (value !== undefined) return value;
+  const lifecycleState = resolveRuntimeBindingLifecycleState(binding.value, context);
+  return lifecycleState === undefined
+    ? undefined
+    : resolveRuntimeBindingLifecycleValueSync(binding, lifecycleState, context, diagnostics);
 }
 
-/*** Resolves the first available lifecycle expression without executing a capability. */
+/*** Resolves the expression declared for the result's current lifecycle state without side effects. */
 function resolveRuntimeBindingLifecycleValueSync(
   binding: PropBinding,
+  lifecycleState: BindingLifecycleState,
   context: RuntimeBindingResolutionContext,
   diagnostics: DataSourceDiagnostic[],
 ): BindingValue | undefined {
-  for (const behavior of [binding.loading, binding.empty, binding.error]) {
-    if (behavior?.value === undefined) continue;
-    const value = resolveRuntimeBindingExpressionSync(behavior.value, context, diagnostics);
-    if (value !== undefined) return value;
-  }
-  return undefined;
+  const behavior = binding[lifecycleState];
+  return behavior?.state === lifecycleState && behavior.value !== undefined
+    ? resolveRuntimeBindingExpressionSync(behavior.value, context, diagnostics)
+    : undefined;
+}
+
+/*** Finds the single result lifecycle governing an unavailable binding expression. */
+function resolveRuntimeBindingLifecycleState(
+  expression: BindingExpression,
+  context: RuntimeBindingResolutionContext,
+): BindingLifecycleState | undefined {
+  const lifecycleStates = new Set(
+    collectRuntimeBindingResultSlots(expression)
+      .map(
+        (slot) =>
+          context.resultLifecycle?.[slot] ??
+          (Object.hasOwn(context.resultSlots ?? {}, slot) ? 'empty' : undefined),
+      )
+      .filter((state): state is BindingLifecycleState => state !== undefined),
+  );
+  return lifecycleStates.size === 1 ? [...lifecycleStates][0] : undefined;
+}
+
+/*** Collects result slots referenced by a portable expression. */
+function collectRuntimeBindingResultSlots(expression: BindingExpression): readonly string[] {
+  if (isCapabilityReference(expression))
+    return expression.result === undefined ? [] : [expression.result];
+  if (expression.kind === 'state' || expression.kind === 'literal') return [];
+  if (expression.kind === 'array')
+    return expression.items.flatMap((item) => collectRuntimeBindingResultSlots(item));
+  if (expression.kind === 'filter')
+    return [
+      ...collectRuntimeBindingResultSlots(expression.source),
+      ...expression.rules.flatMap((rule) => [
+        ...collectRuntimeBindingResultSlots(rule.value),
+        ...(rule.when === undefined ? [] : collectRuntimeBindingConditionResultSlots(rule.when)),
+      ]),
+      ...(expression.existence ?? []).flatMap((rule) =>
+        rule.when === undefined ? [] : collectRuntimeBindingConditionResultSlots(rule.when),
+      ),
+    ];
+  if (expression.kind === 'project') return collectRuntimeBindingResultSlots(expression.source);
+  if (expression.kind === 'transform') return collectRuntimeBindingResultSlots(expression.value);
+  if (expression.kind === 'object')
+    return Object.values(expression.fields).flatMap((field) =>
+      collectRuntimeBindingResultSlots(field),
+    );
+  if (expression.kind === 'string')
+    return expression.parts.flatMap((part) => collectRuntimeBindingResultSlots(part));
+  if (expression.kind === 'lookup')
+    return [
+      ...collectRuntimeBindingResultSlots(expression.source),
+      ...collectRuntimeBindingResultSlots(expression.fallback),
+      ...expression.cases.flatMap((entry) => collectRuntimeBindingResultSlots(entry.value)),
+    ];
+  return [
+    ...collectRuntimeBindingResultSlots(expression.value),
+    ...collectRuntimeBindingResultSlots(expression.fallback),
+  ];
+}
+
+/*** Collects result slots used while evaluating one portable condition. */
+function collectRuntimeBindingConditionResultSlots(condition: BindingCondition): readonly string[] {
+  return [
+    ...collectRuntimeBindingResultSlots(condition.source),
+    ...(condition.value === undefined ? [] : collectRuntimeBindingResultSlots(condition.value)),
+  ];
 }
 
 /*** Evaluates one portable condition without executing a capability. */
@@ -389,7 +457,12 @@ function resolveCapabilityReferenceSync(
     reference.result === undefined
       ? resolveReadableCapability(reference.capability, context)
       : context.resultSlots?.[reference.result];
-  if (value === undefined && reference.result !== undefined && reportMissing) {
+  if (
+    value === undefined &&
+    reference.result !== undefined &&
+    reportMissing &&
+    context.resultLifecycle?.[reference.result] === undefined
+  ) {
     diagnostics.push({
       code: 'missing-adapter',
       message: `Result slot '${reference.result}' is not available.`,

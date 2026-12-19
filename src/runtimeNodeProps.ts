@@ -8,7 +8,11 @@ import type {
 } from '@ankhorage/contracts';
 import { isMediaAssetReference } from '@ankhorage/contracts';
 
-import { resolveRuntimeBindings, type RuntimeBindingResultCache } from './runtimeBindings.js';
+import {
+  resolveRuntimeBindings,
+  type RuntimeBindingResultCache,
+  type RuntimeBindingResultLifecycle,
+} from './runtimeBindings.js';
 import type { RuntimeRendererConfig } from './RuntimeRendererConfig.js';
 
 /*** Resolves a node's authored props and synchronous binding expressions for one render pass. */
@@ -20,6 +24,7 @@ export function resolveRuntimeNodeProps(args: {
   readonly dbAdapter?: DbAdapter;
   readonly dbRealtimeAdapter?: DbRealtimeAdapter;
   readonly resolveNodeProps?: RuntimeRendererConfig['resolveNodeProps'];
+  readonly resultLifecycle?: RuntimeBindingResultLifecycle;
   readonly resultSlots?: RuntimeBindingResultCache;
   readonly stateAdapter?: StateAdapter;
 }): Record<string, unknown> {
@@ -38,6 +43,7 @@ export function resolveRuntimeNodeProps(args: {
     node: args.node,
     props,
     resultSlots: args.resultSlots,
+    resultLifecycle: args.resultLifecycle,
     stateAdapter: args.stateAdapter,
   });
   return args.resolveNodeProps

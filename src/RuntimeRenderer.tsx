@@ -25,7 +25,11 @@ import {
   type RuntimeEventCapabilityResolver,
   wrapRuntimeEventProps,
 } from './runtimeActionRegistry.js';
-import type { RuntimeBindingResultCache, RuntimeCapabilityExecutor } from './runtimeBindings.js';
+import type {
+  RuntimeBindingResultCache,
+  RuntimeBindingResultLifecycle,
+  RuntimeCapabilityExecutor,
+} from './runtimeBindings.js';
 import { dispatchRuntimeComponentEventWithReporting } from './runtimeEventExecution.js';
 import {
   createRuntimeEventOperationBindingContext,
@@ -71,6 +75,7 @@ export interface RuntimeRendererProps {
   registry?: ComponentRegistry;
   resolveEventCapability?: RuntimeEventCapabilityResolver;
   resolveMediaAsset?: RuntimeMediaAssetResolver;
+  resultLifecycle?: RuntimeBindingResultLifecycle;
   resultSlots?: RuntimeBindingResultCache;
   stateAdapter?: StateAdapter;
   onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void;
@@ -94,6 +99,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
     mediaAssets,
     resolveMediaAsset,
     resultSlots,
+    resultLifecycle,
     executeCapability,
     resolveEventCapability,
     onDiagnostics,
@@ -159,6 +165,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
       resolveEventCapability,
       mediaAssets,
       resultSlots: effectiveResultSlots,
+      resultLifecycle: resultLifecycle ?? inheritedConfig.resultLifecycle,
       onDiagnostics,
       registry,
       resolveMediaAsset,
@@ -181,6 +188,8 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
       executeCapability,
       resolveEventCapability,
       effectiveResultSlots,
+      inheritedConfig.resultLifecycle,
+      resultLifecycle,
       inheritedConfig.writeResultSlot,
       inheritedConfig.eventOperationLifecycle,
       isRoot,
@@ -345,6 +354,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
     dbRealtimeAdapter: effectiveConfig.dbRealtimeAdapter,
     node,
     resultSlots: effectiveConfig.resultSlots,
+    resultLifecycle: effectiveConfig.resultLifecycle,
     stateAdapter: effectiveConfig.stateAdapter,
   });
   const mediaResolvedProps = useRuntimeMediaProps({
