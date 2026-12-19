@@ -4,8 +4,9 @@ import type { MediaAssetRegistry } from '@ankhorage/contracts';
 
 import {
   collectRuntimeMediaReferenceIds,
+  createRuntimeMediaComponentResolutionMap,
   createSyncRuntimeMediaResolutionMap,
-  replaceRuntimeMediaReferences,
+  replaceRuntimeMediaComponentReferences,
   resolveRuntimeMediaAsset,
   type RuntimeMediaAssetResolver,
   type RuntimeMediaResolutionCache,
@@ -50,15 +51,21 @@ export function useRuntimeMediaProps(args: {
     };
   }, [args.cache, args.mediaAssets, args.resolveMediaAsset, idsKey]);
 
-  const resolved = createSyncRuntimeMediaResolutionMap(ids, args.mediaAssets);
+  const values = createSyncRuntimeMediaResolutionMap(ids, args.mediaAssets);
   const currentIds = new Set(ids);
   if (asyncResolved.idsKey === idsKey) {
     asyncResolved.values.forEach((value, id) => {
-      if (currentIds.has(id)) resolved.set(id, value);
+      if (currentIds.has(id)) values.set(id, value);
     });
   }
 
-  const replaced = replaceRuntimeMediaReferences(args.props, resolved);
+  const resolved = createRuntimeMediaComponentResolutionMap({
+    cache: args.cache,
+    ids,
+    mediaAssets: args.mediaAssets,
+    values,
+  });
+  const replaced = replaceRuntimeMediaComponentReferences(args.props, resolved);
   return isRecord(replaced) ? replaced : {};
 }
 
