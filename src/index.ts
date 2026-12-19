@@ -54,6 +54,7 @@ export type {
   RuntimeBindingResolutionContext,
   RuntimeBindingResolutionResult,
   RuntimeBindingResultCache,
+  RuntimeBindingResultLifecycle,
   RuntimeBindingResultWriter,
   RuntimeCapabilityExecutionArgs,
   RuntimeCapabilityExecutionResult,

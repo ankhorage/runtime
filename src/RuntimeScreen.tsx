@@ -55,6 +55,7 @@ export function RuntimeScreen(props: RuntimeScreenProps) {
       mediaAssets={manifest.media?.assets}
       node={screen.root}
       registry={registry}
+      resultLifecycle={screenOperationLoaders.resultLifecycle}
       resultSlots={screenOperationLoaders.resultSlots}
       stateAdapter={stateAdapter}
     />

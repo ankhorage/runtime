@@ -122,7 +122,7 @@ it('requires an injected host executor before a credentialed manifest API can po
   });
   if (renderer === undefined) throw new Error('Expected mounted RuntimeScreen.');
 
-  expect(renderer.root.findByType('button').props['data-task-id']).toBe('undefined');
+  expect(renderer.root.findByType('button').props['data-task-id']).toBe('pending');
   expect(diagnostics).toEqual([
     {
       code: 'missing-adapter',
