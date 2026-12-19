@@ -42,7 +42,7 @@ Export paths: `src/index.ts`
 
 ## RuntimeRenderer
 
-Source: `src/RuntimeRenderer.tsx:80:1`
+Source: `src/RuntimeRenderer.tsx:85:1`
 
 Export paths: `src/index.ts`
 
@@ -63,13 +63,14 @@ Export paths: `src/index.ts`
 | registry | `ComponentRegistry \| undefined` | no | — |  |
 | resolveEventCapability | `RuntimeEventCapabilityResolver \| undefined` | no | — |  |
 | resolveMediaAsset | `RuntimeMediaAssetResolver \| undefined` | no | — |  |
+| resultLifecycle | `RuntimeBindingResultLifecycle \| undefined` | no | — |  |
 | resultSlots | `RuntimeBindingResultCache \| undefined` | no | — |  |
 | stateAdapter | `StateAdapter \| undefined` | no | — |  |
 | wrapNode | `(args: RuntimeRendererWrapArgs) => React.ReactNode \| undefined` | no | — |  |
 
 ## RuntimeRendererConfigProvider
 
-Source: `src/RuntimeRendererConfig.tsx:162:1`
+Source: `src/RuntimeRendererConfig.tsx:165:1`
 
 Export paths: `src/index.ts`
 

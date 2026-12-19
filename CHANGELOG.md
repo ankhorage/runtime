@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.4.10
+
+### Patch Changes
+
+- 8963787: Preserve authored props when PropBinding values are unavailable.
+
 ## 6.4.9
 
 ### Patch Changes

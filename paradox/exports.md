@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:310:1`
+Source: `src/runtimeBindings.ts:423:1`
 
 Applies a dotted path to a serializable binding value.
 
@@ -167,7 +167,7 @@ Keeps local state mutations while preferring the configured host executor for AP
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:95:1`
+Source: `src/RuntimeRendererConfig.tsx:97:1`
 
 ### Signatures
 
@@ -180,7 +180,7 @@ Source: `src/RuntimeRendererConfig.tsx:95:1`
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:80:1`
+Source: `src/RuntimeRendererConfig.tsx:82:1`
 
 ### Signatures
 
@@ -219,14 +219,14 @@ Source: `src/componentRegistry.ts:5:1`
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:91:1`
+Source: `src/runtimeScreenLoaders.ts:95:1`
 
 Constructs a pending state for capability-backed screen loaders.
 
 ### Signatures
 
-- `(args: { readonly dependencyKey: string; readonly previousState?: RuntimeScreenOperationLoaderState; }) => RuntimeScreenOperationLoaderState`
-  - args: `{ readonly dependencyKey: string; readonly previousState?: RuntimeScreenOperationLoaderState; }`
+- `(args: { readonly dependencyKey: string; readonly loaders?: readonly ScreenDataLoaderDefinition[]; readonly previousState?: RuntimeScreenOperationLoaderState; }) => RuntimeScreenOperationLoaderState`
+  - args: `{ readonly dependencyKey: string; readonly loaders?: readonly ScreenDataLoaderDefinition[]; readonly previousState?: RuntimeScreenOperationLoaderState; }`
   - returns: `RuntimeScreenOperationLoaderState`
 
 ## createRuntimeActionRegistry
@@ -312,7 +312,7 @@ Source: `src/runtimeStateAdapter.ts:29:1`
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:67:1`
+Source: `src/runtimeScreenLoaders.ts:71:1`
 
 Creates a deterministic loader request key from resolved inputs and declared result slots.
 
@@ -326,7 +326,7 @@ Creates a deterministic loader request key from resolved inputs and declared res
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:39:1`
+Source: `src/runtimeScreenLoaders.ts:43:1`
 
 Tracks one active screen-loader request per effective dependency key.
 
@@ -365,7 +365,7 @@ Source: `src/runtimeEventExecution.ts:13:1`
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:279:1`
+Source: `src/runtimeBindings.ts:392:1`
 
 Invokes one capability and records its structured result under its declared local slot.
 
@@ -382,7 +382,7 @@ Invokes one capability and records its structured result under its declared loca
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:104:1`
+Source: `src/runtimeScreenLoaders.ts:114:1`
 
 Executes screen loaders through the same invocation and result-slot machinery as events.
 
@@ -451,7 +451,7 @@ Owns one configured state adapter for every Runtime screen in an application tre
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:113:1`
+Source: `src/RuntimeRendererConfig.tsx:115:1`
 
 ### Signatures
 
@@ -482,7 +482,7 @@ projection context.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:259:1`
+Source: `src/runtimeBindings.ts:372:1`
 
 Resolves an invocation input map recursively.
 
@@ -498,7 +498,7 @@ Resolves an invocation input map recursively.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:270:1`
+Source: `src/runtimeBindings.ts:383:1`
 
 Resolves an invocation input map without executing a capability.
 
@@ -529,7 +529,7 @@ Resolves an authored expression-shaped payload for imperative consumers.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:100:1`
+Source: `src/runtimeBindings.ts:105:1`
 
 Resolves one recursive Contracts expression, executing a capability only when needed.
 
@@ -545,7 +545,7 @@ Resolves one recursive Contracts expression, executing a capability only when ne
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:152:1`
+Source: `src/runtimeBindings.ts:157:1`
 
 Resolves one expression without side effects for synchronous rendering.
 
@@ -561,7 +561,7 @@ Resolves one expression without side effects for synchronous rendering.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:78:1`
+Source: `src/runtimeBindings.ts:82:1`
 
 Resolves property bindings using only already materialized capability values.
 
@@ -575,7 +575,7 @@ Resolves property bindings using only already materialized capability values.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:66:1`
+Source: `src/runtimeBindings.ts:69:1`
 
 Resolves every property binding through the canonical expression boundary.
 
@@ -589,7 +589,7 @@ Resolves every property binding through the canonical expression boundary.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:211:1`
+Source: `src/runtimeBindings.ts:216:1`
 
 Resolves a property binding expression.
 
@@ -605,7 +605,7 @@ Resolves a property binding expression.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:220:1`
+Source: `src/runtimeBindings.ts:252:1`
 
 Resolves a property binding expression without executing a capability.
 
@@ -649,7 +649,7 @@ Returns the credential-safe error copy exposed through the public renderer conte
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:60:1`
+Source: `src/runtimeScreenLoaders.ts:64:1`
 
 Returns the portable capability invocations authored on a screen.
 
@@ -819,7 +819,7 @@ Source: `src/runtimeAuthoringOverlay.ts:23:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:55:1`
+Source: `src/runtimeBindings.ts:58:1`
 
 ### Members
 
@@ -832,6 +832,7 @@ Source: `src/runtimeBindings.ts:55:1`
 | executeCapability | property | `RuntimeCapabilityExecutor \| undefined` | no |  |
 | node | property | `UiNode` | yes |  |
 | props | property | `Record<string, unknown>` | yes |  |
+| resultLifecycle | property | `Readonly<Record<string, BindingLifecycleState>> \| undefined` | no |  |
 | resultSlots | property | `Readonly<Record<string, import("@ankhorage/contracts").SerializableValue \| undefined>> \| undefined` | no |  |
 | stateAdapter | property | `StateAdapter \| undefined` | no |  |
 | writeResultSlot | property | `RuntimeBindingResultWriter \| undefined` | no |  |
@@ -840,7 +841,7 @@ Source: `src/runtimeBindings.ts:55:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:44:1`
+Source: `src/runtimeBindings.ts:46:1`
 
 ### Members
 
@@ -851,6 +852,7 @@ Source: `src/runtimeBindings.ts:44:1`
 | dataBindings | property | `ComponentDataBindingRegistry \| undefined` | no |  |
 | event | property | `ComponentEventDto<string, object> \| undefined` | no |  |
 | executeCapability | property | `RuntimeCapabilityExecutor \| undefined` | no |  |
+| resultLifecycle | property | `Readonly<Record<string, BindingLifecycleState>> \| undefined` | no |  |
 | resultSlots | property | `Readonly<Record<string, import("@ankhorage/contracts").SerializableValue \| undefined>> \| undefined` | no |  |
 | stateAdapter | property | `StateAdapter \| undefined` | no |  |
 | writeResultSlot | property | `RuntimeBindingResultWriter \| undefined` | no |  |
@@ -859,7 +861,7 @@ Source: `src/runtimeBindings.ts:44:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:60:1`
+Source: `src/runtimeBindings.ts:63:1`
 
 ### Members
 
@@ -872,19 +874,25 @@ Source: `src/runtimeBindings.ts:60:1`
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:21:1`
+Source: `src/runtimeBindings.ts:22:1`
+
+## RuntimeBindingResultLifecycle
+
+Kind: `unknown`
+Module: `src/runtimeBindings.ts`
+Source: `src/runtimeBindings.ts:23:1`
 
 ## RuntimeBindingResultWriter
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:22:1`
+Source: `src/runtimeBindings.ts:24:1`
 
 ## RuntimeCapabilityExecutionArgs
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:24:1`
+Source: `src/runtimeBindings.ts:26:1`
 
 ### Members
 
@@ -900,13 +908,13 @@ Source: `src/runtimeBindings.ts:24:1`
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:32:1`
+Source: `src/runtimeBindings.ts:34:1`
 
 ## RuntimeCapabilityExecutor
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:40:1`
+Source: `src/runtimeBindings.ts:42:1`
 
 ## RuntimeCapabilityExecutorComposition
 
@@ -1109,7 +1117,7 @@ Source: `node_modules/@ankhorage/contracts/dist/runtimeCallbacks.d.ts:6:1`
 
 Kind: `function`
 Module: `src/RuntimeRenderer.tsx`
-Source: `src/RuntimeRenderer.tsx:80:1`
+Source: `src/RuntimeRenderer.tsx:85:1`
 
 ### Signatures
 
@@ -1121,7 +1129,7 @@ Source: `src/RuntimeRenderer.tsx:80:1`
 
 Kind: `type`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:41:1`
+Source: `src/RuntimeRendererConfig.tsx:42:1`
 
 ### Members
 
@@ -1148,6 +1156,7 @@ must not provide credential resolution. |
 | resolveEventCapability | property | `RuntimeEventCapabilityResolver \| undefined` | no |  |
 | resolveMediaAsset | property | `RuntimeMediaAssetResolver \| undefined` | no |  |
 | resolveNodeProps | property | `RuntimeNodePropsResolver \| undefined` | no |  |
+| resultLifecycle | property | `Readonly<Record<string, import("@ankhorage/contracts").BindingLifecycleState>> \| undefined` | no |  |
 | resultSlots | property | `Readonly<Record<string, import("@ankhorage/contracts").SerializableValue \| undefined>> \| undefined` | no |  |
 | stateAdapter | property | `StateAdapter \| undefined` | no |  |
 | wrapNode | property | `((args: RuntimeRendererWrapArgs) => React.ReactNode) \| undefined` | no |  |
@@ -1157,7 +1166,7 @@ must not provide credential resolution. |
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:162:1`
+Source: `src/RuntimeRendererConfig.tsx:165:1`
 
 ### Signatures
 
@@ -1169,7 +1178,7 @@ Source: `src/RuntimeRendererConfig.tsx:162:1`
 
 Kind: `type`
 Module: `src/RuntimeRenderer.tsx`
-Source: `src/RuntimeRenderer.tsx:59:1`
+Source: `src/RuntimeRenderer.tsx:63:1`
 
 ### Members
 
@@ -1190,6 +1199,7 @@ Source: `src/RuntimeRenderer.tsx:59:1`
 | registry | property | `Readonly<Record<string, React.ElementType<any, keyof React.JSX.IntrinsicElements>>> \| undefined` | no |  |
 | resolveEventCapability | property | `RuntimeEventCapabilityResolver \| undefined` | no |  |
 | resolveMediaAsset | property | `RuntimeMediaAssetResolver \| undefined` | no |  |
+| resultLifecycle | property | `Readonly<Record<string, import("@ankhorage/contracts").BindingLifecycleState>> \| undefined` | no |  |
 | resultSlots | property | `Readonly<Record<string, import("@ankhorage/contracts").SerializableValue \| undefined>> \| undefined` | no |  |
 | stateAdapter | property | `StateAdapter \| undefined` | no |  |
 | wrapNode | property | `((args: RuntimeRendererWrapArgs) => React.ReactNode) \| undefined` | no |  |
@@ -1198,7 +1208,7 @@ Source: `src/RuntimeRenderer.tsx:59:1`
 
 Kind: `type`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:35:1`
+Source: `src/RuntimeRendererConfig.tsx:36:1`
 
 ### Members
 
@@ -1243,7 +1253,7 @@ Source: `src/RuntimeScreen.tsx:20:1`
 
 Kind: `type`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:26:1`
+Source: `src/runtimeScreenLoaders.ts:29:1`
 
 ### Members
 
@@ -1251,13 +1261,14 @@ Source: `src/runtimeScreenLoaders.ts:26:1`
 | --- | --- | --- | --- | --- |
 | dependencyKey | property | `string` | yes |  |
 | diagnostics | property | `readonly DataSourceDiagnostic[]` | yes |  |
+| resultLifecycle | property | `Readonly<Record<string, BindingLifecycleState>>` | yes |  |
 | resultSlots | property | `Readonly<Record<string, import("@ankhorage/contracts").SerializableValue \| undefined>>` | yes |  |
 
 ## RuntimeScreenOperationLoaderState
 
 Kind: `type`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:19:1`
+Source: `src/runtimeScreenLoaders.ts:21:1`
 
 ### Members
 
@@ -1266,6 +1277,7 @@ Source: `src/runtimeScreenLoaders.ts:19:1`
 | dependencyKey | property | `string` | yes |  |
 | diagnostics | property | `readonly DataSourceDiagnostic[]` | yes |  |
 | renderVersion | property | `number` | yes |  |
+| resultLifecycle | property | `Readonly<Record<string, BindingLifecycleState>>` | yes |  |
 | resultSlots | property | `Readonly<Record<string, import("@ankhorage/contracts").SerializableValue \| undefined>>` | yes |  |
 
 ## RuntimeScreenProps
@@ -1351,7 +1363,7 @@ Reads an enclosing manifest scope without requiring hosts to provide one.
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:176:1`
+Source: `src/RuntimeRendererConfig.tsx:179:1`
 
 ### Signatures
 
@@ -1362,7 +1374,7 @@ Source: `src/RuntimeRendererConfig.tsx:176:1`
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:158:1`
+Source: `src/runtimeScreenLoaders.ts:173:1`
 
 Runs screen capability invocations when their serialized request input changes.
 
