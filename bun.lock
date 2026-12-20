@@ -7,7 +7,7 @@
       "dependencies": {
         "@ankhorage/capability": "^0.2.3",
         "@ankhorage/contracts": "^29.18.0",
-        "@ankhorage/data-sources": "^2.6.2",
+        "@ankhorage/data-sources": "^2.6.3",
         "@ankhorage/flow": "^0.12.0",
         "@ankhorage/utility": "^1.14.0",
       },
@@ -55,7 +55,7 @@
 
     "@ankhorage/contracts": ["@ankhorage/contracts@29.18.0", "", { "dependencies": { "@ankhorage/color-theory": "^0.4.0", "@ankhorage/structure": "^0.3.0", "@ankhorage/utility": "^1.14.0" } }, "sha512-sijzqnfCax9y65UcEgZmeSrkHGrzGYrXP2f943tLvhq06Iyrvf7L6pikMXNiZEY4kCv+OpOTa8T2ZKEY6x9gPQ=="],
 
-    "@ankhorage/data-sources": ["@ankhorage/data-sources@2.6.2", "", { "dependencies": { "@ankhorage/contracts": "^29.17.0" } }, "sha512-P0aI/i73XKL1+FdHFhaLtaKpnSEPk66rKg1SZ/LCTv8EiTCTt/SZuuYfm+3FdNG3T7S7r9TmhlpM6Se7U/opvA=="],
+    "@ankhorage/data-sources": ["@ankhorage/data-sources@2.6.3", "", { "dependencies": { "@ankhorage/contracts": "^29.18.0" } }, "sha512-7J5JQV1l8Lr9QTmy9FsXTMmh/RdvZecqTp929/cWMKSFylHwE5BTtfnH2rW2LYx1sb+QHizYzfZBmV9uHF1dSw=="],
 
     "@ankhorage/db-postgres": ["@ankhorage/db-postgres@0.3.1", "", { "dependencies": { "@ankhorage/contracts": "^29.9.0", "@neondatabase/serverless": "^1.2.2", "pg": "^8.23.1" } }, "sha512-/3SdRBPH8VE0a3jZI7aXUCDlm8V9Rn55+GgCA1vmEH2Z4iG/qOFqREEfvKFFW+pneJvnFbnjGnWcwaYY88YiTA=="],
 
