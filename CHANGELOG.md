@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.5.3
+
+### Patch Changes
+
+- 3edd717: Update dependencies: `@ankhorage/data-sources`.
+
 ## 6.5.2
 
 ### Patch Changes
