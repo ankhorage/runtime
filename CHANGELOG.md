@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.5.14
+
+### Patch Changes
+
+- edfd197: Update dependencies: `@ankhorage/contracts`.
+
 ## 6.5.13
 
 ### Patch Changes
