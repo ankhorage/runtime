@@ -203,6 +203,11 @@
       <small>1 function</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/runtimeActionRegistry.enrichment.test.ts">
+      src/runtimeActionRegistry.enrichment.test.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/runtimeActionRegistry.test.ts">
       src/runtimeActionRegistry.test.ts
       <small>2 functions</small>
@@ -250,7 +255,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/runtimeBindings.ts">
       src/runtimeBindings.ts
-      <small>52 functions</small>
+      <small>57 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/runtimeCapabilityExecutor.test.ts">
@@ -385,7 +390,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/runtimeScreenLoaders.ts">
       src/runtimeScreenLoaders.ts
-      <small>14 functions</small>
+      <small>8 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/runtimeSlots.test.tsx">
@@ -439,7 +444,7 @@
       <div class="summary">
         <div><strong>107</strong><span class="muted">public exports</span></div>
         <div><strong>6</strong><span class="muted">components</span></div>
-        <div><strong>89</strong><span class="muted">modules</span></div>
+        <div><strong>90</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -640,6 +645,11 @@ inject it at the runtime boundary.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>resolveRuntimeSlotProps</code></p>
+  </article><article class="item" data-search="src/runtimeActionRegistry.enrichment.test.ts src/runtimeActionRegistry.ts">
+    <h3>src/runtimeActionRegistry.enrichment.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/runtimeActionRegistry.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/runtimeActionRegistry.payload.test.ts src/runtimeActionRegistry.ts src/runtimeCapabilityExecutor.ts src/runtimeStateAdapter.ts">
     <h3>src/runtimeActionRegistry.payload.test.ts</h3>
     <p class="muted">Referenced module</p>
@@ -2077,7 +2087,7 @@ projection context.</p>
               <article class="item" id="symbol-applyruntimebindingdatapath" data-search="applyRuntimeBindingDataPath  function src/runtimeBindings.ts Applies a dotted path to a serializable binding value. (value: import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined, path: string | undefined) =&gt; import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined">
     <h4>applyRuntimeBindingDataPath</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:423:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:541:1</code></p>
     <p>Applies a dotted path to a serializable binding value.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2104,11 +2114,11 @@ projection context.</p>
         <p><strong>Returns:</strong> <code>import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined</code></p>
       </div>
     
-  </article><article class="item" id="symbol-executeruntimebindinginvocation" data-search="executeRuntimeBindingInvocation  function src/runtimeBindings.ts Invokes one capability and records its structured result under its declared local slot. RuntimeBindingResolutionContext RuntimeCapabilityExecutionArgs RuntimeCapabilityExecutionResult (invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick&lt;RuntimeCapabilityExecutionArgs, &quot;event&quot; | &quot;node&quot; | &quot;signal&quot;&gt;, diagnostics?: DataSourceDiagnostic[]) =&gt; Promise&lt;RuntimeCapabilityExecutionResult | undefined&gt;">
+  </article><article class="item" id="symbol-executeruntimebindinginvocation" data-search="executeRuntimeBindingInvocation  function src/runtimeBindings.ts Invokes one capability, enriches its successful collection result, and records its declared slot. RuntimeBindingResolutionContext RuntimeCapabilityExecutionArgs RuntimeCapabilityExecutionResult (invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick&lt;RuntimeCapabilityExecutionArgs, &quot;event&quot; | &quot;node&quot; | &quot;signal&quot;&gt;, diagnostics?: DataSourceDiagnostic[]) =&gt; Promise&lt;RuntimeCapabilityExecutionResult | undefined&gt;">
     <h4>executeRuntimeBindingInvocation</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:392:1</code></p>
-    <p>Invokes one capability and records its structured result under its declared local slot.</p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:393:1</code></p>
+    <p>Invokes one capability, enriches its successful collection result, and records its declared slot.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">RuntimeBindingResolutionContext</li><li class="chip">RuntimeCapabilityExecutionArgs</li><li class="chip">RuntimeCapabilityExecutionResult</li></ul></div>
@@ -2147,7 +2157,7 @@ projection context.</p>
   </article><article class="item" id="symbol-resolvebindinginputmap" data-search="resolveBindingInputMap  function src/runtimeBindings.ts Resolves an invocation input map recursively. RuntimeBindingResolutionContext (input: Readonly&lt;Record&lt;string, BindingExpression&gt;&gt; | undefined, context: RuntimeBindingResolutionContext, diagnostics?: DataSourceDiagnostic[]) =&gt; Promise&lt;import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined&gt;">
     <h4>resolveBindingInputMap</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:372:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:373:1</code></p>
     <p>Resolves an invocation input map recursively.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2182,7 +2192,7 @@ projection context.</p>
   </article><article class="item" id="symbol-resolvebindinginputmapsync" data-search="resolveBindingInputMapSync  function src/runtimeBindings.ts Resolves an invocation input map without executing a capability. RuntimeBindingResolutionContext (input: Readonly&lt;Record&lt;string, BindingExpression&gt;&gt; | undefined, context: RuntimeBindingResolutionContext, diagnostics?: DataSourceDiagnostic[]) =&gt; import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined">
     <h4>resolveBindingInputMapSync</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:383:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:384:1</code></p>
     <p>Resolves an invocation input map without executing a capability.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2217,7 +2227,7 @@ projection context.</p>
   </article><article class="item" id="symbol-resolveruntimebindingexpression" data-search="resolveRuntimeBindingExpression  function src/runtimeBindings.ts Resolves one recursive Contracts expression, executing a capability only when needed. RuntimeBindingResolutionContext (expression: BindingExpression, context: RuntimeBindingResolutionContext, diagnostics?: DataSourceDiagnostic[]) =&gt; Promise&lt;import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined&gt;">
     <h4>resolveRuntimeBindingExpression</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:105:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:106:1</code></p>
     <p>Resolves one recursive Contracts expression, executing a capability only when needed.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2252,7 +2262,7 @@ projection context.</p>
   </article><article class="item" id="symbol-resolveruntimebindingexpressionsync" data-search="resolveRuntimeBindingExpressionSync  function src/runtimeBindings.ts Resolves one expression without side effects for synchronous rendering. RuntimeBindingResolutionContext (expression: BindingExpression, context: RuntimeBindingResolutionContext, diagnostics?: DataSourceDiagnostic[]) =&gt; import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined">
     <h4>resolveRuntimeBindingExpressionSync</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:157:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:158:1</code></p>
     <p>Resolves one expression without side effects for synchronous rendering.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2287,7 +2297,7 @@ projection context.</p>
   </article><article class="item" id="symbol-resolveruntimebindings" data-search="resolveRuntimeBindings  function src/runtimeBindings.ts Resolves property bindings using only already materialized capability values. RuntimeBindingResolutionArgs RuntimeBindingResolutionResult (args: RuntimeBindingResolutionArgs) =&gt; RuntimeBindingResolutionResult">
     <h4>resolveRuntimeBindings</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:82:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:83:1</code></p>
     <p>Resolves property bindings using only already materialized capability values.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2312,7 +2322,7 @@ projection context.</p>
   </article><article class="item" id="symbol-resolveruntimebindingsasync" data-search="resolveRuntimeBindingsAsync  function src/runtimeBindings.ts Resolves every property binding through the canonical expression boundary. RuntimeBindingResolutionArgs RuntimeBindingResolutionResult (args: RuntimeBindingResolutionArgs) =&gt; Promise&lt;RuntimeBindingResolutionResult&gt;">
     <h4>resolveRuntimeBindingsAsync</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:69:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:70:1</code></p>
     <p>Resolves every property binding through the canonical expression boundary.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2337,7 +2347,7 @@ projection context.</p>
   </article><article class="item" id="symbol-resolveruntimebindingvalue" data-search="resolveRuntimeBindingValue  function src/runtimeBindings.ts Resolves a property binding expression. RuntimeBindingResolutionContext (binding: PropBinding, context: RuntimeBindingResolutionContext, diagnostics?: DataSourceDiagnostic[]) =&gt; Promise&lt;import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined&gt;">
     <h4>resolveRuntimeBindingValue</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:216:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:217:1</code></p>
     <p>Resolves a property binding expression.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2372,7 +2382,7 @@ projection context.</p>
   </article><article class="item" id="symbol-resolveruntimebindingvaluesync" data-search="resolveRuntimeBindingValueSync  function src/runtimeBindings.ts Resolves a property binding expression without executing a capability. RuntimeBindingResolutionContext (binding: PropBinding, context: RuntimeBindingResolutionContext, diagnostics?: DataSourceDiagnostic[]) =&gt; import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined">
     <h4>resolveRuntimeBindingValueSync</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:252:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:253:1</code></p>
     <p>Resolves a property binding expression without executing a capability.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2407,7 +2417,7 @@ projection context.</p>
   </article><article class="item" id="symbol-runtimebindingresolutionargs" data-search="RuntimeBindingResolutionArgs  type src/runtimeBindings.ts  RuntimeBindingResultWriter RuntimeCapabilityExecutor">
     <h4>RuntimeBindingResolutionArgs</h4>
     
-    <p class="muted">type • <code>src/runtimeBindings.ts:58:1</code></p>
+    <p class="muted">type • <code>src/runtimeBindings.ts:59:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2488,7 +2498,7 @@ projection context.</p>
   </article><article class="item" id="symbol-runtimebindingresolutioncontext" data-search="RuntimeBindingResolutionContext  type src/runtimeBindings.ts  RuntimeBindingResultWriter RuntimeCapabilityExecutor">
     <h4>RuntimeBindingResolutionContext</h4>
     
-    <p class="muted">type • <code>src/runtimeBindings.ts:46:1</code></p>
+    <p class="muted">type • <code>src/runtimeBindings.ts:47:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2557,7 +2567,7 @@ projection context.</p>
   </article><article class="item" id="symbol-runtimebindingresolutionresult" data-search="RuntimeBindingResolutionResult  type src/runtimeBindings.ts ">
     <h4>RuntimeBindingResolutionResult</h4>
     
-    <p class="muted">type • <code>src/runtimeBindings.ts:63:1</code></p>
+    <p class="muted">type • <code>src/runtimeBindings.ts:64:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2584,7 +2594,7 @@ projection context.</p>
   </article><article class="item" id="symbol-runtimebindingresultcache" data-search="RuntimeBindingResultCache  unknown src/runtimeBindings.ts ">
     <h4>RuntimeBindingResultCache</h4>
     
-    <p class="muted">unknown • <code>src/runtimeBindings.ts:22:1</code></p>
+    <p class="muted">unknown • <code>src/runtimeBindings.ts:23:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2594,7 +2604,7 @@ projection context.</p>
   </article><article class="item" id="symbol-runtimebindingresultlifecycle" data-search="RuntimeBindingResultLifecycle  unknown src/runtimeBindings.ts ">
     <h4>RuntimeBindingResultLifecycle</h4>
     
-    <p class="muted">unknown • <code>src/runtimeBindings.ts:23:1</code></p>
+    <p class="muted">unknown • <code>src/runtimeBindings.ts:24:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2604,7 +2614,7 @@ projection context.</p>
   </article><article class="item" id="symbol-runtimebindingresultwriter" data-search="RuntimeBindingResultWriter  unknown src/runtimeBindings.ts ">
     <h4>RuntimeBindingResultWriter</h4>
     
-    <p class="muted">unknown • <code>src/runtimeBindings.ts:24:1</code></p>
+    <p class="muted">unknown • <code>src/runtimeBindings.ts:25:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2614,7 +2624,7 @@ projection context.</p>
   </article><article class="item" id="symbol-runtimecapabilityexecutionargs" data-search="RuntimeCapabilityExecutionArgs  type src/runtimeBindings.ts ">
     <h4>RuntimeCapabilityExecutionArgs</h4>
     
-    <p class="muted">type • <code>src/runtimeBindings.ts:26:1</code></p>
+    <p class="muted">type • <code>src/runtimeBindings.ts:27:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2659,7 +2669,7 @@ projection context.</p>
   </article><article class="item" id="symbol-runtimecapabilityexecutionresult" data-search="RuntimeCapabilityExecutionResult  unknown src/runtimeBindings.ts ">
     <h4>RuntimeCapabilityExecutionResult</h4>
     
-    <p class="muted">unknown • <code>src/runtimeBindings.ts:34:1</code></p>
+    <p class="muted">unknown • <code>src/runtimeBindings.ts:35:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2669,7 +2679,7 @@ projection context.</p>
   </article><article class="item" id="symbol-runtimecapabilityexecutor" data-search="RuntimeCapabilityExecutor  unknown src/runtimeBindings.ts ">
     <h4>RuntimeCapabilityExecutor</h4>
     
-    <p class="muted">unknown • <code>src/runtimeBindings.ts:42:1</code></p>
+    <p class="muted">unknown • <code>src/runtimeBindings.ts:43:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3673,7 +3683,7 @@ must not provide credential resolution.</td>
               <article class="item" id="symbol-creatependingruntimescreenoperationloaderstate" data-search="createPendingRuntimeScreenOperationLoaderState  function src/runtimeScreenLoaders.ts Constructs a pending state for capability-backed screen loaders. RuntimeScreenOperationLoaderState (args: { readonly dependencyKey: string; readonly loaders?: readonly ScreenDataLoaderDefinition[]; readonly previousState?: RuntimeScreenOperationLoaderState; }) =&gt; RuntimeScreenOperationLoaderState">
     <h4>createPendingRuntimeScreenOperationLoaderState</h4>
     
-    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:98:1</code></p>
+    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:95:1</code></p>
     <p>Constructs a pending state for capability-backed screen loaders.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3698,7 +3708,7 @@ must not provide credential resolution.</td>
   </article><article class="item" id="symbol-createruntimescreenloaderrequestkey" data-search="createRuntimeScreenLoaderRequestKey  function src/runtimeScreenLoaders.ts Creates a deterministic loader request key from resolved inputs and declared result slots. RuntimeBindingResolutionContext RuntimeBindingResultCache (args: { readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly screenId: string; readonly bindingContext?: Record&lt;string, unknown&gt;; readonly capabilityValues?: Readonly&lt;Record&lt;string, BindingValue | undefined&gt;&gt;; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[&quot;stateAdapter&quot;]; }) =&gt; string">
     <h4>createRuntimeScreenLoaderRequestKey</h4>
     
-    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:74:1</code></p>
+    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:71:1</code></p>
     <p>Creates a deterministic loader request key from resolved inputs and declared result slots.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3723,7 +3733,7 @@ must not provide credential resolution.</td>
   </article><article class="item" id="symbol-createruntimescreenoperationloaderrequestlifecycle" data-search="createRuntimeScreenOperationLoaderRequestLifecycle  function src/runtimeScreenLoaders.ts Tracks one active screen-loader request per effective dependency key. () =&gt; RuntimeScreenOperationLoaderRequestLifecycle">
     <h4>createRuntimeScreenOperationLoaderRequestLifecycle</h4>
     
-    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:46:1</code></p>
+    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:43:1</code></p>
     <p>Tracks one active screen-loader request per effective dependency key.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3738,7 +3748,7 @@ must not provide credential resolution.</td>
   </article><article class="item" id="symbol-executeruntimescreenoperationloaders" data-search="executeRuntimeScreenOperationLoaders  function src/runtimeScreenLoaders.ts Executes screen loaders through the same invocation and result-slot machinery as events. RuntimeBindingResolutionContext RuntimeBindingResultCache RuntimeCapabilityExecutor RuntimeScreenOperationLoaderExecutionResult (args: { readonly loaders: readonly ScreenDataLoaderDefinition[]; readonly screen: ScreenSpec; readonly bindingContext?: Record&lt;string, unknown&gt;; readonly capabilityValues?: Readonly&lt;Record&lt;string, BindingValue | undefined&gt;&gt;; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[&quot;stateAdapter&quot;]; }) =&gt; Promise&lt;RuntimeScreenOperationLoaderExecutionResult&gt;">
     <h4>executeRuntimeScreenOperationLoaders</h4>
     
-    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:117:1</code></p>
+    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:114:1</code></p>
     <p>Executes screen loaders through the same invocation and result-slot machinery as events.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3763,7 +3773,7 @@ must not provide credential resolution.</td>
   </article><article class="item" id="symbol-resolvescreenoperationloaders" data-search="resolveScreenOperationLoaders  function src/runtimeScreenLoaders.ts Returns the portable capability invocations authored on a screen. (screen: ScreenSpec) =&gt; readonly import(&quot;@ankhorage/contracts&quot;).BindingInvocation[]">
     <h4>resolveScreenOperationLoaders</h4>
     
-    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:67:1</code></p>
+    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:64:1</code></p>
     <p>Returns the portable capability invocations authored on a screen.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3788,7 +3798,7 @@ must not provide credential resolution.</td>
   </article><article class="item" id="symbol-runtimescreenoperationloaderexecutionresult" data-search="RuntimeScreenOperationLoaderExecutionResult  type src/runtimeScreenLoaders.ts ">
     <h4>RuntimeScreenOperationLoaderExecutionResult</h4>
     
-    <p class="muted">type • <code>src/runtimeScreenLoaders.ts:32:1</code></p>
+    <p class="muted">type • <code>src/runtimeScreenLoaders.ts:29:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3827,7 +3837,7 @@ must not provide credential resolution.</td>
   </article><article class="item" id="symbol-runtimescreenoperationloaderstate" data-search="RuntimeScreenOperationLoaderState  type src/runtimeScreenLoaders.ts ">
     <h4>RuntimeScreenOperationLoaderState</h4>
     
-    <p class="muted">type • <code>src/runtimeScreenLoaders.ts:24:1</code></p>
+    <p class="muted">type • <code>src/runtimeScreenLoaders.ts:21:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3872,7 +3882,7 @@ must not provide credential resolution.</td>
   </article><article class="item" id="symbol-useruntimescreenoperationloaders" data-search="useRuntimeScreenOperationLoaders  function src/runtimeScreenLoaders.ts Runs screen capability invocations when their serialized request input changes. RuntimeBindingResolutionContext RuntimeBindingResultCache RuntimeCapabilityExecutor RuntimeScreenOperationLoaderState (args: { readonly screen: ScreenSpec; readonly bindingContext?: Record&lt;string, unknown&gt;; readonly capabilityValues?: Readonly&lt;Record&lt;string, BindingValue | undefined&gt;&gt;; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[&quot;stateAdapter&quot;]; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) =&gt; void; }) =&gt; RuntimeScreenOperationLoaderState">
     <h4>useRuntimeScreenOperationLoaders</h4>
     
-    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:313:1</code></p>
+    <p class="muted">function • <code>src/runtimeScreenLoaders.ts:173:1</code></p>
     <p>Runs screen capability invocations when their serialized request input changes.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4603,6 +4613,9 @@ must not provide credential resolution.</td>
   module_src_rendering_ts --&gt; module_src_registry_tsx
   module_src_resolveRuntimeSlotProps_tsx[&quot;src/resolveRuntimeSlotProps.tsx&quot;]
   package__ankhorage_runtime -.-&gt; module_src_resolveRuntimeSlotProps_tsx
+  module_src_runtimeActionRegistry_enrichment_test_ts[&quot;src/runtimeActionRegistry.enrichment.test.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_runtimeActionRegistry_enrichment_test_ts
+  module_src_runtimeActionRegistry_enrichment_test_ts --&gt; module_src_runtimeActionRegistry_ts
   module_src_runtimeActionRegistry_payload_test_ts[&quot;src/runtimeActionRegistry.payload.test.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimeActionRegistry_payload_test_ts
   module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeActionRegistry_ts
@@ -4939,6 +4952,9 @@ must not provide credential resolution.</td>
   module_src_rendering_ts --&gt; module_src_registry_tsx
   module_src_resolveRuntimeSlotProps_tsx[&quot;src/resolveRuntimeSlotProps.tsx&quot;]
   package__ankhorage_runtime -.-&gt; module_src_resolveRuntimeSlotProps_tsx
+  module_src_runtimeActionRegistry_enrichment_test_ts[&quot;src/runtimeActionRegistry.enrichment.test.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_runtimeActionRegistry_enrichment_test_ts
+  module_src_runtimeActionRegistry_enrichment_test_ts --&gt; module_src_runtimeActionRegistry_ts
   module_src_runtimeActionRegistry_payload_test_ts[&quot;src/runtimeActionRegistry.payload.test.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimeActionRegistry_payload_test_ts
   module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeActionRegistry_ts
@@ -5230,6 +5246,7 @@ must not provide credential resolution.</td>
   module_src_rendering_test_ts[&quot;src/rendering.test.ts&quot;]
   module_src_rendering_ts[&quot;src/rendering.ts&quot;]
   module_src_resolveRuntimeSlotProps_tsx[&quot;src/resolveRuntimeSlotProps.tsx&quot;]
+  module_src_runtimeActionRegistry_enrichment_test_ts[&quot;src/runtimeActionRegistry.enrichment.test.ts&quot;]
   module_src_runtimeActionRegistry_payload_test_ts[&quot;src/runtimeActionRegistry.payload.test.ts&quot;]
   module_src_runtimeActionRegistry_test_ts[&quot;src/runtimeActionRegistry.test.ts&quot;]
   module_src_runtimeActionRegistry_ts[&quot;src/runtimeActionRegistry.ts&quot;]
@@ -5316,6 +5333,7 @@ must not provide credential resolution.</td>
   module_src_rendering_test_ts --&gt; module_src_registry_tsx
   module_src_rendering_test_ts --&gt; module_src_rendering_ts
   module_src_rendering_ts --&gt; module_src_registry_tsx
+  module_src_runtimeActionRegistry_enrichment_test_ts --&gt; module_src_runtimeActionRegistry_ts
   module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeActionRegistry_ts
   module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeCapabilityExecutor_ts
   module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeStateAdapter_ts
@@ -5475,6 +5493,7 @@ must not provide credential resolution.</td>
   module_src_rendering_test_ts[&quot;src/rendering.test.ts&quot;]
   module_src_rendering_ts[&quot;src/rendering.ts&quot;]
   module_src_resolveRuntimeSlotProps_tsx[&quot;src/resolveRuntimeSlotProps.tsx&quot;]
+  module_src_runtimeActionRegistry_enrichment_test_ts[&quot;src/runtimeActionRegistry.enrichment.test.ts&quot;]
   module_src_runtimeActionRegistry_payload_test_ts[&quot;src/runtimeActionRegistry.payload.test.ts&quot;]
   module_src_runtimeActionRegistry_test_ts[&quot;src/runtimeActionRegistry.test.ts&quot;]
   module_src_runtimeActionRegistry_ts[&quot;src/runtimeActionRegistry.ts&quot;]
@@ -5561,6 +5580,7 @@ must not provide credential resolution.</td>
   module_src_rendering_test_ts --&gt; module_src_registry_tsx
   module_src_rendering_test_ts --&gt; module_src_rendering_ts
   module_src_rendering_ts --&gt; module_src_registry_tsx
+  module_src_runtimeActionRegistry_enrichment_test_ts --&gt; module_src_runtimeActionRegistry_ts
   module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeActionRegistry_ts
   module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeCapabilityExecutor_ts
   module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeStateAdapter_ts
@@ -5722,6 +5742,7 @@ must not provide credential resolution.</td>
   module_src_rendering_test_ts[&quot;src/rendering.test.ts&quot;]
   module_src_rendering_ts[&quot;src/rendering.ts&quot;]
   module_src_resolveRuntimeSlotProps_tsx[&quot;src/resolveRuntimeSlotProps.tsx&quot;]
+  module_src_runtimeActionRegistry_enrichment_test_ts[&quot;src/runtimeActionRegistry.enrichment.test.ts&quot;]
   module_src_runtimeActionRegistry_payload_test_ts[&quot;src/runtimeActionRegistry.payload.test.ts&quot;]
   module_src_runtimeActionRegistry_test_ts[&quot;src/runtimeActionRegistry.test.ts&quot;]
   module_src_runtimeActionRegistry_ts[&quot;src/runtimeActionRegistry.ts&quot;]
@@ -6130,6 +6151,7 @@ must not provide credential resolution.</td>
   module_src_rendering_test_ts[&quot;src/rendering.test.ts&quot;]
   module_src_rendering_ts[&quot;src/rendering.ts&quot;]
   module_src_resolveRuntimeSlotProps_tsx[&quot;src/resolveRuntimeSlotProps.tsx&quot;]
+  module_src_runtimeActionRegistry_enrichment_test_ts[&quot;src/runtimeActionRegistry.enrichment.test.ts&quot;]
   module_src_runtimeActionRegistry_payload_test_ts[&quot;src/runtimeActionRegistry.payload.test.ts&quot;]
   module_src_runtimeActionRegistry_test_ts[&quot;src/runtimeActionRegistry.test.ts&quot;]
   module_src_runtimeActionRegistry_ts[&quot;src/runtimeActionRegistry.ts&quot;]
@@ -7335,6 +7357,15 @@ the rendered nodes keyed by slot name, ready to be passed as the component&#39;s
 Slots the metadata does not declare are not rendered.</p>
 </article>
     </section>
+  </section><section id="view-src-runtimeactionregistry-enrichment-test-ts" class="view" data-view="src/runtimeActionRegistry.enrichment.test.ts" hidden>
+    <section class="panel">
+      <h2>src/runtimeActionRegistry.enrichment.test.ts</h2>
+      <article class="item" data-search="dispatchMediaRefresh src/runtimeActionRegistry.enrichment.test.ts ">
+    <h3>dispatchMediaRefresh</h3>
+    <p class="muted"><code>src/runtimeActionRegistry.enrichment.test.ts:52:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
   </section><section id="view-src-runtimeactionregistry-test-ts" class="view" data-view="src/runtimeActionRegistry.test.ts" hidden>
     <section class="panel">
       <h2>src/runtimeActionRegistry.test.ts</h2>
@@ -7537,213 +7568,233 @@ Slots the metadata does not declare are not rendered.</p>
       <h2>src/runtimeBindings.ts</h2>
       <article class="item" data-search="resolveRuntimeBindingsAsync src/runtimeBindings.ts Resolves every property binding through the canonical expression boundary.">
     <h3>resolveRuntimeBindingsAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:69:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:70:1</code></p>
     <p>Resolves every property binding through the canonical expression boundary.</p>
 </article><article class="item" data-search="resolveRuntimeBindings src/runtimeBindings.ts Resolves property bindings using only already materialized capability values.">
     <h3>resolveRuntimeBindings</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:82:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:83:1</code></p>
     <p>Resolves property bindings using only already materialized capability values.</p>
 </article><article class="item" data-search="prepareRuntimeBindingResolution src/runtimeBindings.ts Prepare the caller-owned property copy, diagnostics and authored binding entries.">
     <h3>prepareRuntimeBindingResolution</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:95:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:96:1</code></p>
     <p>Prepare the caller-owned property copy, diagnostics and authored binding entries.</p>
 </article><article class="item" data-search="resolveRuntimeBindingExpression src/runtimeBindings.ts Resolves one recursive Contracts expression, executing a capability only when needed.">
     <h3>resolveRuntimeBindingExpression</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:105:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:106:1</code></p>
     <p>Resolves one recursive Contracts expression, executing a capability only when needed.</p>
 </article><article class="item" data-search="resolveRuntimeBindingExpressionSync src/runtimeBindings.ts Resolves one expression without side effects for synchronous rendering.">
     <h3>resolveRuntimeBindingExpressionSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:157:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:158:1</code></p>
     <p>Resolves one expression without side effects for synchronous rendering.</p>
 </article><article class="item" data-search="selectLookupExpression src/runtimeBindings.ts Select the authored lookup case by primitive identity, retaining the declared fallback.">
     <h3>selectLookupExpression</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:208:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:209:1</code></p>
     <p>Select the authored lookup case by primitive identity, retaining the declared fallback.</p>
 </article><article class="item" data-search="resolveRuntimeBindingValue src/runtimeBindings.ts Resolves a property binding expression.">
     <h3>resolveRuntimeBindingValue</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:216:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:217:1</code></p>
     <p>Resolves a property binding expression.</p>
 </article><article class="item" data-search="resolveRuntimeBindingValueAsync src/runtimeBindings.ts Resolves a prop value or the expression declared for its current result lifecycle.">
     <h3>resolveRuntimeBindingValueAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:225:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:226:1</code></p>
     <p>Resolves a prop value or the expression declared for its current result lifecycle.</p>
 </article><article class="item" data-search="resolveRuntimeBindingLifecycleValueAsync src/runtimeBindings.ts Resolves the expression declared for the result&#39;s current lifecycle state.">
     <h3>resolveRuntimeBindingLifecycleValueAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:239:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:240:1</code></p>
     <p>Resolves the expression declared for the result&#39;s current lifecycle state.</p>
 </article><article class="item" data-search="resolveRuntimeBindingValueSync src/runtimeBindings.ts Resolves a property binding expression without executing a capability.">
     <h3>resolveRuntimeBindingValueSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:252:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:253:1</code></p>
     <p>Resolves a property binding expression without executing a capability.</p>
 </article><article class="item" data-search="resolveRuntimeBindingLifecycleValueSync src/runtimeBindings.ts Resolves the expression declared for the result&#39;s current lifecycle state without side effects.">
     <h3>resolveRuntimeBindingLifecycleValueSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:266:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:267:1</code></p>
     <p>Resolves the expression declared for the result&#39;s current lifecycle state without side effects.</p>
 </article><article class="item" data-search="resolveRuntimeBindingLifecycleState src/runtimeBindings.ts Finds the single result lifecycle governing an unavailable binding expression.">
     <h3>resolveRuntimeBindingLifecycleState</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:279:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:280:1</code></p>
     <p>Finds the single result lifecycle governing an unavailable binding expression.</p>
 </article><article class="item" data-search="collectRuntimeBindingResultSlots src/runtimeBindings.ts Collects result slots referenced by a portable expression.">
     <h3>collectRuntimeBindingResultSlots</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:296:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:297:1</code></p>
     <p>Collects result slots referenced by a portable expression.</p>
 </article><article class="item" data-search="collectRuntimeBindingConditionResultSlots src/runtimeBindings.ts Collects result slots used while evaluating one portable condition.">
     <h3>collectRuntimeBindingConditionResultSlots</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:334:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:335:1</code></p>
     <p>Collects result slots used while evaluating one portable condition.</p>
 </article><article class="item" data-search="matchesRuntimeBindingCondition src/runtimeBindings.ts Evaluates one portable condition without executing a capability.">
     <h3>matchesRuntimeBindingCondition</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:342:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:343:1</code></p>
     <p>Evaluates one portable condition without executing a capability.</p>
 </article><article class="item" data-search="matchesRuntimeBindingConditionAsync src/runtimeBindings.ts Evaluates one portable condition, resolving each operand at most once.">
     <h3>matchesRuntimeBindingConditionAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:357:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:358:1</code></p>
     <p>Evaluates one portable condition, resolving each operand at most once.</p>
 </article><article class="item" data-search="resolveBindingInputMap src/runtimeBindings.ts Resolves an invocation input map recursively.">
     <h3>resolveBindingInputMap</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:372:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:373:1</code></p>
     <p>Resolves an invocation input map recursively.</p>
 </article><article class="item" data-search="resolveBindingInputMapSync src/runtimeBindings.ts Resolves an invocation input map without executing a capability.">
     <h3>resolveBindingInputMapSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:383:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:384:1</code></p>
     <p>Resolves an invocation input map without executing a capability.</p>
-</article><article class="item" data-search="executeRuntimeBindingInvocation src/runtimeBindings.ts Invokes one capability and records its structured result under its declared local slot.">
+</article><article class="item" data-search="executeRuntimeBindingInvocation src/runtimeBindings.ts Invokes one capability, enriches its successful collection result, and records its declared slot.">
     <h3>executeRuntimeBindingInvocation</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:392:1</code></p>
-    <p>Invokes one capability and records its structured result under its declared local slot.</p>
+    <p class="muted"><code>src/runtimeBindings.ts:393:1</code></p>
+    <p>Invokes one capability, enriches its successful collection result, and records its declared slot.</p>
+</article><article class="item" data-search="enrichRuntimeBindingInvocationCollectionAsync src/runtimeBindings.ts Enriches each result collection item sequentially while retaining the result shape and source records.">
+    <h3>enrichRuntimeBindingInvocationCollectionAsync</h3>
+    <p class="muted"><code>src/runtimeBindings.ts:438:1</code></p>
+    <p>Enriches each result collection item sequentially while retaining the result shape and source records.</p>
+</article><article class="item" data-search="enrichRuntimeBindingInvocationItemAsync src/runtimeBindings.ts Reads one collection item through the invocation boundary without replacing the source item.">
+    <h3>enrichRuntimeBindingInvocationItemAsync</h3>
+    <p class="muted"><code>src/runtimeBindings.ts:465:1</code></p>
+    <p>Reads one collection item through the invocation boundary without replacing the source item.</p>
+</article><article class="item" data-search="replaceRuntimeBindingDataPath src/runtimeBindings.ts Replaces an existing dotted data path without creating or removing parent values.">
+    <h3>replaceRuntimeBindingDataPath</h3>
+    <p class="muted"><code>src/runtimeBindings.ts:502:1</code></p>
+    <p>Replaces an existing dotted data path without creating or removing parent values.</p>
+</article><article class="item" data-search="isRuntimeBindingRecord src/runtimeBindings.ts Narrows a serializable binding value to a record with serializable fields.">
+    <h3>isRuntimeBindingRecord</h3>
+    <p class="muted"><code>src/runtimeBindings.ts:529:1</code></p>
+    <p>Narrows a serializable binding value to a record with serializable fields.</p>
+</article><article class="item" data-search="isRuntimeBindingArray src/runtimeBindings.ts Narrows a serializable binding value to an array with serializable entries.">
+    <h3>isRuntimeBindingArray</h3>
+    <p class="muted"><code>src/runtimeBindings.ts:536:1</code></p>
+    <p>Narrows a serializable binding value to an array with serializable entries.</p>
 </article><article class="item" data-search="applyRuntimeBindingDataPath src/runtimeBindings.ts Applies a dotted path to a serializable binding value.">
     <h3>applyRuntimeBindingDataPath</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:423:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:541:1</code></p>
     <p>Applies a dotted path to a serializable binding value.</p>
 </article><article class="item" data-search="isCapabilityReference src/runtimeBindings.ts ">
     <h3>isCapabilityReference</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:430:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:548:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveCapabilityReferenceAsync src/runtimeBindings.ts ">
     <h3>resolveCapabilityReferenceAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:436:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:554:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveCapabilityReferenceSync src/runtimeBindings.ts ">
     <h3>resolveCapabilityReferenceSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:450:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:568:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveReadableCapability src/runtimeBindings.ts ">
     <h3>resolveReadableCapability</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:475:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:593:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveStateExpressionAsync src/runtimeBindings.ts Resolves a dynamic state path before reading it through the configured StateAdapter.">
     <h3>resolveStateExpressionAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:492:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:610:1</code></p>
     <p>Resolves a dynamic state path before reading it through the configured StateAdapter.</p>
 </article><article class="item" data-search="resolveStateExpressionSync src/runtimeBindings.ts Resolves an already materialized dynamic state path without side effects.">
     <h3>resolveStateExpressionSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:505:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:623:1</code></p>
     <p>Resolves an already materialized dynamic state path without side effects.</p>
 </article><article class="item" data-search="asStatePath src/runtimeBindings.ts Narrows a resolved binding value to the portable StateAdapter path input.">
     <h3>asStatePath</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:516:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:634:1</code></p>
     <p>Narrows a resolved binding value to the portable StateAdapter path input.</p>
 </article><article class="item" data-search="isNonEmptyString src/runtimeBindings.ts Narrows one serializable binding value to a non-empty path segment.">
     <h3>isNonEmptyString</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:524:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:642:1</code></p>
     <p>Narrows one serializable binding value to a non-empty path segment.</p>
 </article><article class="item" data-search="resolveStatePathExpressionAsync src/runtimeBindings.ts Resolves a state path without allowing unresolved array segments to collapse it.">
     <h3>resolveStatePathExpressionAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:529:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:647:1</code></p>
     <p>Resolves a state path without allowing unresolved array segments to collapse it.</p>
 </article><article class="item" data-search="resolveStatePathExpressionSync src/runtimeBindings.ts Resolves a synchronous state path without allowing unresolved array segments to collapse it.">
     <h3>resolveStatePathExpressionSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:578:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:696:1</code></p>
     <p>Resolves a synchronous state path without allowing unresolved array segments to collapse it.</p>
 </article><article class="item" data-search="resolveStateMutationBindingInputMap src/runtimeBindings.ts Resolves state-mutation inputs while preserving every dynamic path segment.">
     <h3>resolveStateMutationBindingInputMap</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:625:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:743:1</code></p>
     <p>Resolves state-mutation inputs while preserving every dynamic path segment.</p>
 </article><article class="item" data-search="resolveArrayAsync src/runtimeBindings.ts ">
     <h3>resolveArrayAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:633:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:751:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveArraySync src/runtimeBindings.ts ">
     <h3>resolveArraySync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:644:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:762:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveBindingArrayFilterAsync src/runtimeBindings.ts Resolves an array source and each enabled equality rule before preserving matching records.">
     <h3>resolveBindingArrayFilterAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:655:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:773:1</code></p>
     <p>Resolves an array source and each enabled equality rule before preserving matching records.</p>
 </article><article class="item" data-search="resolveBindingArrayFilterSync src/runtimeBindings.ts Resolves an already materialized array source and each enabled equality rule.">
     <h3>resolveBindingArrayFilterSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:672:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:790:1</code></p>
     <p>Resolves an already materialized array source and each enabled equality rule.</p>
 </article><article class="item" data-search="resolveBindingArrayFilterRulesAsync src/runtimeBindings.ts Resolves every enabled filter value once in authored order.">
     <h3>resolveBindingArrayFilterRulesAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:687:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:805:1</code></p>
     <p>Resolves every enabled filter value once in authored order.</p>
 </article><article class="item" data-search="resolveBindingArrayExistenceRulesAsync src/runtimeBindings.ts Keeps the existence rules whose optional enablement condition holds, in authored order.">
     <h3>resolveBindingArrayExistenceRulesAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:704:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:822:1</code></p>
     <p>Keeps the existence rules whose optional enablement condition holds, in authored order.</p>
 </article><article class="item" data-search="resolveBindingArrayFilterRulesSync src/runtimeBindings.ts Resolves every enabled filter value once in authored order without side effects.">
     <h3>resolveBindingArrayFilterRulesSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:719:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:837:1</code></p>
     <p>Resolves every enabled filter value once in authored order without side effects.</p>
 </article><article class="item" data-search="filterBindingArray src/runtimeBindings.ts Retains records that satisfy every enabled equality and existence rule without changing their order.">
     <h3>filterBindingArray</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:737:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:855:1</code></p>
     <p>Retains records that satisfy every enabled equality and existence rule without changing their order.</p>
 </article><article class="item" data-search="projectBindingArray src/runtimeBindings.ts Maps each record of a resolved array to an object of the declared output fields; a field takes the first existing value of its primary path followed by its ordered fallback paths.">
     <h3>projectBindingArray</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:756:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:874:1</code></p>
     <p>Maps each record of a resolved array to an object of the declared output fields; a field takes the first existing value of its primary path followed by its ordered fallback paths.</p>
 </article><article class="item" data-search="matchesResolvedBindingCondition src/runtimeBindings.ts Compares already resolved portable condition operands with canonical condition semantics.">
     <h3>matchesResolvedBindingCondition</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:775:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:893:1</code></p>
     <p>Compares already resolved portable condition operands with canonical condition semantics.</p>
 </article><article class="item" data-search="resolveObjectAsync src/runtimeBindings.ts Resolve object fields, preserving strict path segments for state mutation inputs.">
     <h3>resolveObjectAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:792:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:910:1</code></p>
     <p>Resolve object fields, preserving strict path segments for state mutation inputs.</p>
 </article><article class="item" data-search="resolveObjectSync src/runtimeBindings.ts ">
     <h3>resolveObjectSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:811:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:929:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="applyBindingValueTransforms src/runtimeBindings.ts ">
     <h3>applyBindingValueTransforms</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:825:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:943:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="applyBindingValueTransform src/runtimeBindings.ts Applies one binding value transform, resolving unsupported input to `undefined`.">
     <h3>applyBindingValueTransform</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:835:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:953:1</code></p>
     <p>Applies one binding value transform, resolving unsupported input to `undefined`.</p>
 </article><article class="item" data-search="transformToNumber src/runtimeBindings.ts Converts finite numbers and numeric strings to numbers without coercing blank or malformed input.">
     <h3>transformToNumber</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:852:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:970:1</code></p>
     <p>Converts finite numbers and numeric strings to numbers without coercing blank or malformed input.</p>
 </article><article class="item" data-search="transformToString src/runtimeBindings.ts Preserves strings and converts finite numbers to strings; null, objects, arrays, booleans, and&#10;non-finite numbers are rejected rather than implicitly coerced.">
     <h3>transformToString</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:863:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:981:1</code></p>
     <p>Preserves strings and converts finite numbers to strings; null, objects, arrays, booleans, and
 non-finite numbers are rejected rather than implicitly coerced.</p>
 </article><article class="item" data-search="composeBindingString src/runtimeBindings.ts Concatenates resolved string parts in order. The composition is missing when any part is missing&#10;or null, and parts that are not strings or finite numbers are never implicitly coerced.">
     <h3>composeBindingString</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:872:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:990:1</code></p>
     <p>Concatenates resolved string parts in order. The composition is missing when any part is missing
 or null, and parts that are not strings or finite numbers are never implicitly coerced.</p>
 </article><article class="item" data-search="createMissingCapabilityExecutorDiagnostic src/runtimeBindings.ts ">
     <h3>createMissingCapabilityExecutorDiagnostic</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:879:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:997:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="readPath src/runtimeBindings.ts ">
     <h3>readPath</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:887:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:1005:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="asBindingValue src/runtimeBindings.ts ">
     <h3>asBindingValue</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:896:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:1014:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isBindingValue src/runtimeBindings.ts ">
     <h3>isBindingValue</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:900:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:1018:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -8334,59 +8385,35 @@ or null, and parts that are not strings or finite numbers are never implicitly c
       <h2>src/runtimeScreenLoaders.ts</h2>
       <article class="item" data-search="createRuntimeScreenOperationLoaderRequestLifecycle src/runtimeScreenLoaders.ts Tracks one active screen-loader request per effective dependency key.">
     <h3>createRuntimeScreenOperationLoaderRequestLifecycle</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:46:1</code></p>
+    <p class="muted"><code>src/runtimeScreenLoaders.ts:43:1</code></p>
     <p>Tracks one active screen-loader request per effective dependency key.</p>
 </article><article class="item" data-search="resolveScreenOperationLoaders src/runtimeScreenLoaders.ts Returns the portable capability invocations authored on a screen.">
     <h3>resolveScreenOperationLoaders</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:67:1</code></p>
+    <p class="muted"><code>src/runtimeScreenLoaders.ts:64:1</code></p>
     <p>Returns the portable capability invocations authored on a screen.</p>
 </article><article class="item" data-search="createRuntimeScreenLoaderRequestKey src/runtimeScreenLoaders.ts Creates a deterministic loader request key from resolved inputs and declared result slots.">
     <h3>createRuntimeScreenLoaderRequestKey</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:74:1</code></p>
+    <p class="muted"><code>src/runtimeScreenLoaders.ts:71:1</code></p>
     <p>Creates a deterministic loader request key from resolved inputs and declared result slots.</p>
 </article><article class="item" data-search="createPendingRuntimeScreenOperationLoaderState src/runtimeScreenLoaders.ts Constructs a pending state for capability-backed screen loaders.">
     <h3>createPendingRuntimeScreenOperationLoaderState</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:98:1</code></p>
+    <p class="muted"><code>src/runtimeScreenLoaders.ts:95:1</code></p>
     <p>Constructs a pending state for capability-backed screen loaders.</p>
 </article><article class="item" data-search="executeRuntimeScreenOperationLoaders src/runtimeScreenLoaders.ts Executes screen loaders through the same invocation and result-slot machinery as events.">
     <h3>executeRuntimeScreenOperationLoaders</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:117:1</code></p>
+    <p class="muted"><code>src/runtimeScreenLoaders.ts:114:1</code></p>
     <p>Executes screen loaders through the same invocation and result-slot machinery as events.</p>
 </article><article class="item" data-search="writeResultSlot src/runtimeScreenLoaders.ts ">
     <h3>writeResultSlot</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:129:9</code></p>
+    <p class="muted"><code>src/runtimeScreenLoaders.ts:126:9</code></p>
     <p class="empty">No description available.</p>
-</article><article class="item" data-search="enrichRuntimeScreenLoaderCollectionAsync src/runtimeScreenLoaders.ts Enriches every collection record sequentially while retaining the loader result&#39;s shape.">
-    <h3>enrichRuntimeScreenLoaderCollectionAsync</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:189:1</code></p>
-    <p>Enriches every collection record sequentially while retaining the loader result&#39;s shape.</p>
-</article><article class="item" data-search="enrichRuntimeScreenLoaderCollectionItemAsync src/runtimeScreenLoaders.ts Reads one collection record through the canonical invocation boundary without losing the source.">
-    <h3>enrichRuntimeScreenLoaderCollectionItemAsync</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:219:1</code></p>
-    <p>Reads one collection record through the canonical invocation boundary without losing the source.</p>
-</article><article class="item" data-search="appendRuntimeScreenLoaderItemResult src/runtimeScreenLoaders.ts Adds a successful item result without replacing its identity or existing metadata.">
-    <h3>appendRuntimeScreenLoaderItemResult</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:265:1</code></p>
-    <p>Adds a successful item result without replacing its identity or existing metadata.</p>
-</article><article class="item" data-search="replaceRuntimeBindingDataPath src/runtimeScreenLoaders.ts Replaces an existing dotted collection path without creating or removing parent values.">
-    <h3>replaceRuntimeBindingDataPath</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:274:1</code></p>
-    <p>Replaces an existing dotted collection path without creating or removing parent values.</p>
-</article><article class="item" data-search="isRuntimeBindingRecord src/runtimeScreenLoaders.ts Narrows a serializable object value to a record with serializable field values.">
-    <h3>isRuntimeBindingRecord</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:301:1</code></p>
-    <p>Narrows a serializable object value to a record with serializable field values.</p>
-</article><article class="item" data-search="isRuntimeBindingArray src/runtimeScreenLoaders.ts Narrows a serializable binding value to an array with serializable entries.">
-    <h3>isRuntimeBindingArray</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:308:1</code></p>
-    <p>Narrows a serializable binding value to an array with serializable entries.</p>
 </article><article class="item" data-search="useRuntimeScreenOperationLoaders src/runtimeScreenLoaders.ts Runs screen capability invocations when their serialized request input changes.">
     <h3>useRuntimeScreenOperationLoaders</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:313:1</code></p>
+    <p class="muted"><code>src/runtimeScreenLoaders.ts:173:1</code></p>
     <p>Runs screen capability invocations when their serialized request input changes.</p>
 </article><article class="item" data-search="stableSerialize src/runtimeScreenLoaders.ts ">
     <h3>stableSerialize</h3>
-    <p class="muted"><code>src/runtimeScreenLoaders.ts:405:1</code></p>
+    <p class="muted"><code>src/runtimeScreenLoaders.ts:265:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>

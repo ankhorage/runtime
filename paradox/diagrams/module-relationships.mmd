@@ -23,6 +23,7 @@ graph LR
   module_src_rendering_test_ts["src/rendering.test.ts"]
   module_src_rendering_ts["src/rendering.ts"]
   module_src_resolveRuntimeSlotProps_tsx["src/resolveRuntimeSlotProps.tsx"]
+  module_src_runtimeActionRegistry_enrichment_test_ts["src/runtimeActionRegistry.enrichment.test.ts"]
   module_src_runtimeActionRegistry_payload_test_ts["src/runtimeActionRegistry.payload.test.ts"]
   module_src_runtimeActionRegistry_test_ts["src/runtimeActionRegistry.test.ts"]
   module_src_runtimeActionRegistry_ts["src/runtimeActionRegistry.ts"]
@@ -109,6 +110,7 @@ graph LR
   module_src_rendering_test_ts --> module_src_registry_tsx
   module_src_rendering_test_ts --> module_src_rendering_ts
   module_src_rendering_ts --> module_src_registry_tsx
+  module_src_runtimeActionRegistry_enrichment_test_ts --> module_src_runtimeActionRegistry_ts
   module_src_runtimeActionRegistry_payload_test_ts --> module_src_runtimeActionRegistry_ts
   module_src_runtimeActionRegistry_payload_test_ts --> module_src_runtimeCapabilityExecutor_ts
   module_src_runtimeActionRegistry_payload_test_ts --> module_src_runtimeStateAdapter_ts

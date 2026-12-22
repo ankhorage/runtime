@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.6.1
+
+### Patch Changes
+
+- 8489635: Apply collection enrichment to event invocations before their result slots are updated.
+
 ## 6.6.0
 
 ### Minor Changes

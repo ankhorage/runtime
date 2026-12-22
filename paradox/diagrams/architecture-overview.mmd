@@ -70,6 +70,9 @@ graph TD
   module_src_rendering_ts --> module_src_registry_tsx
   module_src_resolveRuntimeSlotProps_tsx["src/resolveRuntimeSlotProps.tsx"]
   package__ankhorage_runtime -.-> module_src_resolveRuntimeSlotProps_tsx
+  module_src_runtimeActionRegistry_enrichment_test_ts["src/runtimeActionRegistry.enrichment.test.ts"]
+  package__ankhorage_runtime -.-> module_src_runtimeActionRegistry_enrichment_test_ts
+  module_src_runtimeActionRegistry_enrichment_test_ts --> module_src_runtimeActionRegistry_ts
   module_src_runtimeActionRegistry_payload_test_ts["src/runtimeActionRegistry.payload.test.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeActionRegistry_payload_test_ts
   module_src_runtimeActionRegistry_payload_test_ts --> module_src_runtimeActionRegistry_ts

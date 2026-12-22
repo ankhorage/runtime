@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:423:1`
+Source: `src/runtimeBindings.ts:541:1`
 
 Applies a dotted path to a serializable binding value.
 
@@ -219,7 +219,7 @@ Source: `src/componentRegistry.ts:5:1`
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:98:1`
+Source: `src/runtimeScreenLoaders.ts:95:1`
 
 Constructs a pending state for capability-backed screen loaders.
 
@@ -312,7 +312,7 @@ Source: `src/runtimeStateAdapter.ts:29:1`
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:74:1`
+Source: `src/runtimeScreenLoaders.ts:71:1`
 
 Creates a deterministic loader request key from resolved inputs and declared result slots.
 
@@ -326,7 +326,7 @@ Creates a deterministic loader request key from resolved inputs and declared res
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:46:1`
+Source: `src/runtimeScreenLoaders.ts:43:1`
 
 Tracks one active screen-loader request per effective dependency key.
 
@@ -365,9 +365,9 @@ Source: `src/runtimeEventExecution.ts:13:1`
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:392:1`
+Source: `src/runtimeBindings.ts:393:1`
 
-Invokes one capability and records its structured result under its declared local slot.
+Invokes one capability, enriches its successful collection result, and records its declared slot.
 
 ### Signatures
 
@@ -382,7 +382,7 @@ Invokes one capability and records its structured result under its declared loca
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:117:1`
+Source: `src/runtimeScreenLoaders.ts:114:1`
 
 Executes screen loaders through the same invocation and result-slot machinery as events.
 
@@ -482,7 +482,7 @@ projection context.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:372:1`
+Source: `src/runtimeBindings.ts:373:1`
 
 Resolves an invocation input map recursively.
 
@@ -498,7 +498,7 @@ Resolves an invocation input map recursively.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:383:1`
+Source: `src/runtimeBindings.ts:384:1`
 
 Resolves an invocation input map without executing a capability.
 
@@ -529,7 +529,7 @@ Resolves an authored expression-shaped payload for imperative consumers.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:105:1`
+Source: `src/runtimeBindings.ts:106:1`
 
 Resolves one recursive Contracts expression, executing a capability only when needed.
 
@@ -545,7 +545,7 @@ Resolves one recursive Contracts expression, executing a capability only when ne
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:157:1`
+Source: `src/runtimeBindings.ts:158:1`
 
 Resolves one expression without side effects for synchronous rendering.
 
@@ -561,7 +561,7 @@ Resolves one expression without side effects for synchronous rendering.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:82:1`
+Source: `src/runtimeBindings.ts:83:1`
 
 Resolves property bindings using only already materialized capability values.
 
@@ -575,7 +575,7 @@ Resolves property bindings using only already materialized capability values.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:69:1`
+Source: `src/runtimeBindings.ts:70:1`
 
 Resolves every property binding through the canonical expression boundary.
 
@@ -589,7 +589,7 @@ Resolves every property binding through the canonical expression boundary.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:216:1`
+Source: `src/runtimeBindings.ts:217:1`
 
 Resolves a property binding expression.
 
@@ -605,7 +605,7 @@ Resolves a property binding expression.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:252:1`
+Source: `src/runtimeBindings.ts:253:1`
 
 Resolves a property binding expression without executing a capability.
 
@@ -649,7 +649,7 @@ Returns the credential-safe error copy exposed through the public renderer conte
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:67:1`
+Source: `src/runtimeScreenLoaders.ts:64:1`
 
 Returns the portable capability invocations authored on a screen.
 
@@ -819,7 +819,7 @@ Source: `src/runtimeAuthoringOverlay.ts:23:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:58:1`
+Source: `src/runtimeBindings.ts:59:1`
 
 ### Members
 
@@ -841,7 +841,7 @@ Source: `src/runtimeBindings.ts:58:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:46:1`
+Source: `src/runtimeBindings.ts:47:1`
 
 ### Members
 
@@ -861,7 +861,7 @@ Source: `src/runtimeBindings.ts:46:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:63:1`
+Source: `src/runtimeBindings.ts:64:1`
 
 ### Members
 
@@ -874,25 +874,25 @@ Source: `src/runtimeBindings.ts:63:1`
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:22:1`
+Source: `src/runtimeBindings.ts:23:1`
 
 ## RuntimeBindingResultLifecycle
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:23:1`
+Source: `src/runtimeBindings.ts:24:1`
 
 ## RuntimeBindingResultWriter
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:24:1`
+Source: `src/runtimeBindings.ts:25:1`
 
 ## RuntimeCapabilityExecutionArgs
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:26:1`
+Source: `src/runtimeBindings.ts:27:1`
 
 ### Members
 
@@ -908,13 +908,13 @@ Source: `src/runtimeBindings.ts:26:1`
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:34:1`
+Source: `src/runtimeBindings.ts:35:1`
 
 ## RuntimeCapabilityExecutor
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:42:1`
+Source: `src/runtimeBindings.ts:43:1`
 
 ## RuntimeCapabilityExecutorComposition
 
@@ -1268,7 +1268,7 @@ Source: `src/RuntimeScreen.tsx:20:1`
 
 Kind: `type`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:32:1`
+Source: `src/runtimeScreenLoaders.ts:29:1`
 
 ### Members
 
@@ -1283,7 +1283,7 @@ Source: `src/runtimeScreenLoaders.ts:32:1`
 
 Kind: `type`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:24:1`
+Source: `src/runtimeScreenLoaders.ts:21:1`
 
 ### Members
 
@@ -1389,7 +1389,7 @@ Source: `src/RuntimeRendererConfig.tsx:179:1`
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:313:1`
+Source: `src/runtimeScreenLoaders.ts:173:1`
 
 Runs screen capability invocations when their serialized request input changes.
 
