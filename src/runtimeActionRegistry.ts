@@ -262,6 +262,7 @@ export function resolveRuntimeActionValue(
   return resolveRuntimeBindingExpressionSync(value, args);
 }
 
+/*** Normalizes callback values into the portable object-shaped event payload contract. */
 function createPayloadForEvent(
   eventName: string,
   args: readonly unknown[],
@@ -278,7 +279,8 @@ function createPayloadForEvent(
       ? { item, itemId: item.id }
       : { item };
   }
-  return asRecord(args[0]) ?? {};
+  const [value] = args;
+  return asRecord(value) ?? (isSerializableScalar(value) ? { value } : {});
 }
 
 /*** Preserves published submit payload contracts at the Runtime event boundary. */
@@ -305,4 +307,14 @@ function isRuntimeEventHandler(value: unknown): value is RuntimeEventHandler {
 
 function asRecord(value: unknown): Record<string, unknown> | undefined {
   return isRecord(value) ? value : undefined;
+}
+
+/*** Accepts scalar values that retain their exact meaning through Runtime bindings. */
+function isSerializableScalar(value: unknown): value is boolean | null | number | string {
+  return (
+    value === null ||
+    typeof value === 'boolean' ||
+    typeof value === 'string' ||
+    (typeof value === 'number' && Number.isFinite(value))
+  );
 }
