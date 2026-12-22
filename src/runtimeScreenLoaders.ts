@@ -1,17 +1,14 @@
 import React from 'react';
 
 import type {
-  BindingCollectionItemEnrichment,
   BindingLifecycleState,
   BindingValue,
   DataSourceDiagnostic,
   ScreenDataLoaderDefinition,
   ScreenSpec,
 } from '@ankhorage/contracts';
-import { isRecord } from '@ankhorage/utility/object';
 
 import {
-  applyRuntimeBindingDataPath,
   executeRuntimeBindingInvocation,
   resolveBindingInputMapSync,
   type RuntimeBindingResolutionContext,
@@ -145,19 +142,6 @@ export async function executeRuntimeScreenOperationLoaders(args: {
         { node: args.screen.root },
         diagnostics,
       );
-      if (result?.ok && loader.enrich !== undefined && loader.result !== undefined) {
-        resultSlots[loader.result] = await enrichRuntimeScreenLoaderCollectionAsync({
-          bindingContext: args.bindingContext,
-          capabilityValues: args.capabilityValues,
-          diagnostics,
-          enrichment: loader.enrich,
-          executeCapability: args.executeCapability,
-          loaderResult: result.data,
-          resultSlots,
-          screen: args.screen,
-          stateAdapter: args.stateAdapter,
-        });
-      }
       if (loader.result !== undefined && result?.ok !== true)
         resultLifecycle[loader.result] = 'error';
     } catch {
@@ -183,130 +167,6 @@ export async function executeRuntimeScreenOperationLoaders(args: {
     resultSlots,
     resultLifecycle,
   };
-}
-
-/*** Enriches every collection record sequentially while retaining the loader result's shape. */
-async function enrichRuntimeScreenLoaderCollectionAsync(args: {
-  readonly diagnostics: DataSourceDiagnostic[];
-  readonly enrichment: BindingCollectionItemEnrichment;
-  readonly loaderResult: BindingValue;
-  readonly resultSlots: RuntimeBindingResultCache;
-  readonly screen: ScreenSpec;
-  readonly bindingContext?: Record<string, unknown>;
-  readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>;
-  readonly executeCapability?: RuntimeCapabilityExecutor;
-  readonly stateAdapter?: RuntimeBindingResolutionContext['stateAdapter'];
-}): Promise<BindingValue> {
-  const collection = applyRuntimeBindingDataPath(args.loaderResult, args.enrichment.path);
-  if (!isRuntimeBindingArray(collection)) {
-    args.diagnostics.push({
-      code: 'invalid-config',
-      message: `Collection enrichment path '${args.enrichment.path}' must resolve to an array.`,
-      severity: 'error',
-    });
-    return args.loaderResult;
-  }
-
-  const items: BindingValue[] = [];
-  for (const item of collection) {
-    items.push(await enrichRuntimeScreenLoaderCollectionItemAsync({ ...args, item }));
-  }
-
-  return replaceRuntimeBindingDataPath(args.loaderResult, args.enrichment.path, items);
-}
-
-/*** Reads one collection record through the canonical invocation boundary without losing the source. */
-async function enrichRuntimeScreenLoaderCollectionItemAsync(args: {
-  readonly diagnostics: DataSourceDiagnostic[];
-  readonly enrichment: BindingCollectionItemEnrichment;
-  readonly item: BindingValue;
-  readonly resultSlots: RuntimeBindingResultCache;
-  readonly screen: ScreenSpec;
-  readonly bindingContext?: Record<string, unknown>;
-  readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>;
-  readonly executeCapability?: RuntimeCapabilityExecutor;
-  readonly stateAdapter?: RuntimeBindingResolutionContext['stateAdapter'];
-}): Promise<BindingValue> {
-  try {
-    const itemResult = await executeRuntimeBindingInvocation(
-      args.enrichment.item,
-      {
-        capabilityValues: {
-          ...args.capabilityValues,
-          'runtime.repeat.item': args.item,
-        },
-        context: args.bindingContext,
-        executeCapability: args.executeCapability,
-        resultSlots: args.resultSlots,
-        stateAdapter: args.stateAdapter,
-        writeResultSlot: () => undefined,
-      },
-      { node: args.screen.root },
-      args.diagnostics,
-    );
-    return itemResult?.ok
-      ? appendRuntimeScreenLoaderItemResult(
-          args.item,
-          args.enrichment.item.result ?? '',
-          itemResult.data,
-        )
-      : args.item;
-  } catch {
-    args.diagnostics.push({
-      code: 'adapter-error',
-      message: `Capability '${args.enrichment.item.capability}' could not be completed. Please try again.`,
-      severity: 'error',
-    });
-    return args.item;
-  }
-}
-
-/*** Adds a successful item result without replacing its identity or existing metadata. */
-function appendRuntimeScreenLoaderItemResult(
-  item: BindingValue,
-  resultSlot: string,
-  value: BindingValue,
-): BindingValue {
-  return isRuntimeBindingRecord(item) ? { ...item, [resultSlot]: value } : item;
-}
-
-/*** Replaces an existing dotted collection path without creating or removing parent values. */
-function replaceRuntimeBindingDataPath(
-  value: BindingValue,
-  path: string,
-  replacement: readonly BindingValue[],
-): BindingValue {
-  if (path.length === 0) return [...replacement];
-  const [head, ...tail] = path.split('.');
-  if (head === undefined) return value;
-  if (isRuntimeBindingArray(value)) {
-    const index = /^(0|[1-9]\\d*)$/.test(head) ? Number(head) : undefined;
-    if (index === undefined || value[index] === undefined) return value;
-    return value.map((entry, entryIndex) =>
-      entryIndex === index
-        ? replaceRuntimeBindingDataPath(entry, tail.join('.'), replacement)
-        : entry,
-    );
-  }
-  if (!isRuntimeBindingRecord(value) || !Object.hasOwn(value, head)) return value;
-  const current = value[head];
-  if (current === undefined) return value;
-  return {
-    ...value,
-    [head]: replaceRuntimeBindingDataPath(current, tail.join('.'), replacement),
-  };
-}
-
-/*** Narrows a serializable object value to a record with serializable field values. */
-function isRuntimeBindingRecord(
-  value: BindingValue,
-): value is Readonly<Record<string, BindingValue>> {
-  return isRecord(value);
-}
-
-/*** Narrows a serializable binding value to an array with serializable entries. */
-function isRuntimeBindingArray(value: BindingValue | undefined): value is readonly BindingValue[] {
-  return Array.isArray(value);
 }
 
 /*** Runs screen capability invocations when their serialized request input changes. */
