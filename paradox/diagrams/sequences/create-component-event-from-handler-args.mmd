@@ -4,6 +4,7 @@ sequenceDiagram
   participant participant_createPayloadForEvent as createPayloadForEvent
   participant participant_createSubmitPayload as createSubmitPayload
   participant participant_isRecord as isRecord
+  participant participant_isSerializableScalar as isSerializableScalar
   participant_createComponentEventFromHandlerArgs->>participant_createPayloadForEvent: createPayloadForEvent()
   participant_createPayloadForEvent->>participant_createSubmitPayload: createSubmitPayload()
   participant_createSubmitPayload->>participant_asRecord: asRecord()
@@ -13,4 +14,6 @@ sequenceDiagram
   participant_createSubmitPayload-->>participant_createPayloadForEvent: return
   participant_createPayloadForEvent->>participant_asRecord: asRecord()
   participant_asRecord-->>participant_createPayloadForEvent: return
+  participant_createPayloadForEvent->>participant_isSerializableScalar: isSerializableScalar()
+  participant_isSerializableScalar-->>participant_createPayloadForEvent: return
   participant_createPayloadForEvent-->>participant_createComponentEventFromHandlerArgs: return

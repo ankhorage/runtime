@@ -210,7 +210,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/runtimeActionRegistry.ts">
       src/runtimeActionRegistry.ts
-      <small>12 functions</small>
+      <small>13 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/runtimeApiCapabilities.ts">
@@ -434,7 +434,7 @@
       <div class="summary">
         <div><strong>107</strong><span class="muted">public exports</span></div>
         <div><strong>6</strong><span class="muted">components</span></div>
-        <div><strong>88</strong><span class="muted">modules</span></div>
+        <div><strong>89</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -635,6 +635,11 @@ inject it at the runtime boundary.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>resolveRuntimeSlotProps</code></p>
+  </article><article class="item" data-search="src/runtimeActionRegistry.payload.test.ts src/runtimeActionRegistry.ts src/runtimeCapabilityExecutor.ts src/runtimeStateAdapter.ts">
+    <h3>src/runtimeActionRegistry.payload.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/runtimeActionRegistry.ts</code>, <code>src/runtimeCapabilityExecutor.ts</code>, <code>src/runtimeStateAdapter.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/runtimeActionRegistry.test.ts src/runtimeActionRegistry.ts src/runtimeCapabilityExecutor.ts src/runtimeInvocationScheduling.ts src/runtimeStateAdapter.ts">
     <h3>src/runtimeActionRegistry.test.ts</h3>
     <p class="muted">Referenced module</p>
@@ -4593,6 +4598,11 @@ must not provide credential resolution.</td>
   module_src_rendering_ts --&gt; module_src_registry_tsx
   module_src_resolveRuntimeSlotProps_tsx[&quot;src/resolveRuntimeSlotProps.tsx&quot;]
   package__ankhorage_runtime -.-&gt; module_src_resolveRuntimeSlotProps_tsx
+  module_src_runtimeActionRegistry_payload_test_ts[&quot;src/runtimeActionRegistry.payload.test.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_runtimeActionRegistry_payload_test_ts
+  module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeActionRegistry_ts
+  module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeCapabilityExecutor_ts
+  module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeActionRegistry_test_ts[&quot;src/runtimeActionRegistry.test.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimeActionRegistry_test_ts
   module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeActionRegistry_ts
@@ -4924,6 +4934,11 @@ must not provide credential resolution.</td>
   module_src_rendering_ts --&gt; module_src_registry_tsx
   module_src_resolveRuntimeSlotProps_tsx[&quot;src/resolveRuntimeSlotProps.tsx&quot;]
   package__ankhorage_runtime -.-&gt; module_src_resolveRuntimeSlotProps_tsx
+  module_src_runtimeActionRegistry_payload_test_ts[&quot;src/runtimeActionRegistry.payload.test.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_runtimeActionRegistry_payload_test_ts
+  module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeActionRegistry_ts
+  module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeCapabilityExecutor_ts
+  module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeActionRegistry_test_ts[&quot;src/runtimeActionRegistry.test.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimeActionRegistry_test_ts
   module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeActionRegistry_ts
@@ -5210,6 +5225,7 @@ must not provide credential resolution.</td>
   module_src_rendering_test_ts[&quot;src/rendering.test.ts&quot;]
   module_src_rendering_ts[&quot;src/rendering.ts&quot;]
   module_src_resolveRuntimeSlotProps_tsx[&quot;src/resolveRuntimeSlotProps.tsx&quot;]
+  module_src_runtimeActionRegistry_payload_test_ts[&quot;src/runtimeActionRegistry.payload.test.ts&quot;]
   module_src_runtimeActionRegistry_test_ts[&quot;src/runtimeActionRegistry.test.ts&quot;]
   module_src_runtimeActionRegistry_ts[&quot;src/runtimeActionRegistry.ts&quot;]
   module_src_runtimeApiCapabilities_test_ts[&quot;src/runtimeApiCapabilities.test.ts&quot;]
@@ -5295,6 +5311,9 @@ must not provide credential resolution.</td>
   module_src_rendering_test_ts --&gt; module_src_registry_tsx
   module_src_rendering_test_ts --&gt; module_src_rendering_ts
   module_src_rendering_ts --&gt; module_src_registry_tsx
+  module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeActionRegistry_ts
+  module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeCapabilityExecutor_ts
+  module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeActionRegistry_ts
   module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeCapabilityExecutor_ts
   module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeInvocationScheduling_ts
@@ -5451,6 +5470,7 @@ must not provide credential resolution.</td>
   module_src_rendering_test_ts[&quot;src/rendering.test.ts&quot;]
   module_src_rendering_ts[&quot;src/rendering.ts&quot;]
   module_src_resolveRuntimeSlotProps_tsx[&quot;src/resolveRuntimeSlotProps.tsx&quot;]
+  module_src_runtimeActionRegistry_payload_test_ts[&quot;src/runtimeActionRegistry.payload.test.ts&quot;]
   module_src_runtimeActionRegistry_test_ts[&quot;src/runtimeActionRegistry.test.ts&quot;]
   module_src_runtimeActionRegistry_ts[&quot;src/runtimeActionRegistry.ts&quot;]
   module_src_runtimeApiCapabilities_test_ts[&quot;src/runtimeApiCapabilities.test.ts&quot;]
@@ -5536,6 +5556,9 @@ must not provide credential resolution.</td>
   module_src_rendering_test_ts --&gt; module_src_registry_tsx
   module_src_rendering_test_ts --&gt; module_src_rendering_ts
   module_src_rendering_ts --&gt; module_src_registry_tsx
+  module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeActionRegistry_ts
+  module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeCapabilityExecutor_ts
+  module_src_runtimeActionRegistry_payload_test_ts --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeActionRegistry_ts
   module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeCapabilityExecutor_ts
   module_src_runtimeActionRegistry_test_ts --&gt; module_src_runtimeInvocationScheduling_ts
@@ -5694,6 +5717,7 @@ must not provide credential resolution.</td>
   module_src_rendering_test_ts[&quot;src/rendering.test.ts&quot;]
   module_src_rendering_ts[&quot;src/rendering.ts&quot;]
   module_src_resolveRuntimeSlotProps_tsx[&quot;src/resolveRuntimeSlotProps.tsx&quot;]
+  module_src_runtimeActionRegistry_payload_test_ts[&quot;src/runtimeActionRegistry.payload.test.ts&quot;]
   module_src_runtimeActionRegistry_test_ts[&quot;src/runtimeActionRegistry.test.ts&quot;]
   module_src_runtimeActionRegistry_ts[&quot;src/runtimeActionRegistry.ts&quot;]
   module_src_runtimeApiCapabilities_test_ts[&quot;src/runtimeApiCapabilities.test.ts&quot;]
@@ -6101,6 +6125,7 @@ must not provide credential resolution.</td>
   module_src_rendering_test_ts[&quot;src/rendering.test.ts&quot;]
   module_src_rendering_ts[&quot;src/rendering.ts&quot;]
   module_src_resolveRuntimeSlotProps_tsx[&quot;src/resolveRuntimeSlotProps.tsx&quot;]
+  module_src_runtimeActionRegistry_payload_test_ts[&quot;src/runtimeActionRegistry.payload.test.ts&quot;]
   module_src_runtimeActionRegistry_test_ts[&quot;src/runtimeActionRegistry.test.ts&quot;]
   module_src_runtimeActionRegistry_ts[&quot;src/runtimeActionRegistry.ts&quot;]
   module_src_runtimeApiCapabilities_test_ts[&quot;src/runtimeApiCapabilities.test.ts&quot;]
@@ -6527,6 +6552,7 @@ must not provide credential resolution.</td>
   participant participant_createPayloadForEvent as createPayloadForEvent
   participant participant_createSubmitPayload as createSubmitPayload
   participant participant_isRecord as isRecord
+  participant participant_isSerializableScalar as isSerializableScalar
   participant_createComponentEventFromHandlerArgs-&gt;&gt;participant_createPayloadForEvent: createPayloadForEvent()
   participant_createPayloadForEvent-&gt;&gt;participant_createSubmitPayload: createSubmitPayload()
   participant_createSubmitPayload-&gt;&gt;participant_asRecord: asRecord()
@@ -6536,6 +6562,8 @@ must not provide credential resolution.</td>
   participant_createSubmitPayload--&gt;&gt;participant_createPayloadForEvent: return
   participant_createPayloadForEvent-&gt;&gt;participant_asRecord: asRecord()
   participant_asRecord--&gt;&gt;participant_createPayloadForEvent: return
+  participant_createPayloadForEvent-&gt;&gt;participant_isSerializableScalar: isSerializableScalar()
+  participant_isSerializableScalar--&gt;&gt;participant_createPayloadForEvent: return
   participant_createPayloadForEvent--&gt;&gt;participant_createComponentEventFromHandlerArgs: return
 </div>
     <details>
@@ -6546,6 +6574,7 @@ must not provide credential resolution.</td>
   participant participant_createPayloadForEvent as createPayloadForEvent
   participant participant_createSubmitPayload as createSubmitPayload
   participant participant_isRecord as isRecord
+  participant participant_isSerializableScalar as isSerializableScalar
   participant_createComponentEventFromHandlerArgs-&gt;&gt;participant_createPayloadForEvent: createPayloadForEvent()
   participant_createPayloadForEvent-&gt;&gt;participant_createSubmitPayload: createSubmitPayload()
   participant_createSubmitPayload-&gt;&gt;participant_asRecord: asRecord()
@@ -6555,6 +6584,8 @@ must not provide credential resolution.</td>
   participant_createSubmitPayload--&gt;&gt;participant_createPayloadForEvent: return
   participant_createPayloadForEvent-&gt;&gt;participant_asRecord: asRecord()
   participant_asRecord--&gt;&gt;participant_createPayloadForEvent: return
+  participant_createPayloadForEvent-&gt;&gt;participant_isSerializableScalar: isSerializableScalar()
+  participant_isSerializableScalar--&gt;&gt;participant_createPayloadForEvent: return
   participant_createPayloadForEvent--&gt;&gt;participant_createComponentEventFromHandlerArgs: return
 </pre>
     </details>
@@ -7339,30 +7370,34 @@ Slots the metadata does not declare are not rendered.</p>
     <h3>resolveRuntimeActionValue</h3>
     <p class="muted"><code>src/runtimeActionRegistry.ts:258:1</code></p>
     <p>Resolves an authored expression-shaped payload for imperative consumers.</p>
-</article><article class="item" data-search="createPayloadForEvent src/runtimeActionRegistry.ts ">
+</article><article class="item" data-search="createPayloadForEvent src/runtimeActionRegistry.ts Normalizes callback values into the portable object-shaped event payload contract.">
     <h3>createPayloadForEvent</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:265:1</code></p>
-    <p class="empty">No description available.</p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:266:1</code></p>
+    <p>Normalizes callback values into the portable object-shaped event payload contract.</p>
 </article><article class="item" data-search="createSubmitPayload src/runtimeActionRegistry.ts Preserves published submit payload contracts at the Runtime event boundary.">
     <h3>createSubmitPayload</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:285:1</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:287:1</code></p>
     <p>Preserves published submit payload contracts at the Runtime event boundary.</p>
 </article><article class="item" data-search="inferLocalEventName src/runtimeActionRegistry.ts ">
     <h3>inferLocalEventName</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:294:1</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:296:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="eventNameToCallbackProp src/runtimeActionRegistry.ts ">
     <h3>eventNameToCallbackProp</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:298:1</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:300:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isRuntimeEventHandler src/runtimeActionRegistry.ts ">
     <h3>isRuntimeEventHandler</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:302:1</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:304:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="asRecord src/runtimeActionRegistry.ts ">
     <h3>asRecord</h3>
-    <p class="muted"><code>src/runtimeActionRegistry.ts:306:1</code></p>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:308:1</code></p>
     <p class="empty">No description available.</p>
+</article><article class="item" data-search="isSerializableScalar src/runtimeActionRegistry.ts Accepts scalar values that retain their exact meaning through Runtime bindings.">
+    <h3>isSerializableScalar</h3>
+    <p class="muted"><code>src/runtimeActionRegistry.ts:313:1</code></p>
+    <p>Accepts scalar values that retain their exact meaning through Runtime bindings.</p>
 </article>
     </section>
   </section><section id="view-src-runtimeapicapabilities-ts" class="view" data-view="src/runtimeApiCapabilities.ts" hidden>

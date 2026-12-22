@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.5.19
+
+### Patch Changes
+
+- 9f6ec34: Normalize supported scalar callback payloads for Runtime event bindings.
+
 ## 6.5.18
 
 ### Patch Changes

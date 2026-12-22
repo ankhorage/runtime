@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v6.5.18",
+      "value": "v6.5.19",
       "color": "cb3837"
     },
     {
@@ -544,6 +544,16 @@
       "exports": [
         "resolveRuntimeSlotProps"
       ]
+    },
+    {
+      "path": "src/runtimeActionRegistry.payload.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeActionRegistry.ts",
+        "src/runtimeCapabilityExecutor.ts",
+        "src/runtimeStateAdapter.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/runtimeActionRegistry.test.ts",
@@ -7026,12 +7036,12 @@
     },
     {
       "name": "createPayloadForEvent",
-      "description": null,
+      "description": "Normalizes callback values into the portable object-shaped event payload contract.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 265,
+        "line": 266,
         "column": 1
       }
     },
@@ -7042,7 +7052,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 285,
+        "line": 287,
         "column": 1
       }
     },
@@ -7053,7 +7063,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 294,
+        "line": 296,
         "column": 1
       }
     },
@@ -7064,7 +7074,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 298,
+        "line": 300,
         "column": 1
       }
     },
@@ -7075,7 +7085,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 302,
+        "line": 304,
         "column": 1
       }
     },
@@ -7086,7 +7096,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 306,
+        "line": 308,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSerializableScalar",
+      "description": "Accepts scalar values that retain their exact meaning through Runtime bindings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeActionRegistry.ts",
+        "line": 313,
         "column": 1
       }
     },
@@ -10370,6 +10391,21 @@
         "sourcePath": "src/rendering.ts"
       },
       {
+        "fromPath": "src/runtimeActionRegistry.payload.test.ts",
+        "toPath": "src/runtimeActionRegistry.ts",
+        "sourcePath": "src/runtimeActionRegistry.payload.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeActionRegistry.payload.test.ts",
+        "toPath": "src/runtimeCapabilityExecutor.ts",
+        "sourcePath": "src/runtimeActionRegistry.payload.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeActionRegistry.payload.test.ts",
+        "toPath": "src/runtimeStateAdapter.ts",
+        "sourcePath": "src/runtimeActionRegistry.payload.test.ts"
+      },
+      {
         "fromPath": "src/runtimeActionRegistry.test.ts",
         "toPath": "src/runtimeActionRegistry.ts",
         "sourcePath": "src/runtimeActionRegistry.test.ts"
@@ -11528,6 +11564,42 @@
         "sourcePath": "src/rendering.test.ts"
       },
       {
+        "fromSymbol": "src/runtimeActionRegistry.payload.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/runtimeActionRegistry.payload.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeActionRegistry.payload.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/runtimeActionRegistry.payload.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeActionRegistry.payload.test.ts",
+        "toSymbol": "createComponentEventFromHandlerArgs",
+        "callExpression": "createComponentEventFromHandlerArgs",
+        "sourcePath": "src/runtimeActionRegistry.payload.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeActionRegistry.payload.test.ts",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "src/runtimeActionRegistry.payload.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeActionRegistry.payload.test.ts",
+        "toSymbol": "dispatchRuntimeComponentEvent",
+        "callExpression": "dispatchRuntimeComponentEvent",
+        "sourcePath": "src/runtimeActionRegistry.payload.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeActionRegistry.payload.test.ts",
+        "toSymbol": "composeRuntimeCapabilityExecutor",
+        "callExpression": "composeRuntimeCapabilityExecutor",
+        "sourcePath": "src/runtimeActionRegistry.payload.test.ts"
+      },
+      {
         "fromSymbol": "src/runtimeActionRegistry.test.ts",
         "toSymbol": "it",
         "callExpression": "it",
@@ -11735,6 +11807,12 @@
         "fromSymbol": "createPayloadForEvent",
         "toSymbol": "asRecord",
         "callExpression": "asRecord",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "createPayloadForEvent",
+        "toSymbol": "isSerializableScalar",
+        "callExpression": "isSerializableScalar",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
       {
