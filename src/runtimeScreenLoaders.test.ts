@@ -1,10 +1,12 @@
 import { expect, it } from 'bun:test';
 
 import type { ScreenDataLoaderDefinition, ScreenSpec, UiNode } from '@ankhorage/contracts';
+import { isRecord } from '@ankhorage/utility/object';
 
 import {
   createRuntimeScreenLoaderRequestKey,
   createRuntimeScreenOperationLoaderRequestLifecycle,
+  executeRuntimeScreenOperationLoaders,
 } from './runtimeScreenLoaders';
 import { createRuntimeMemoryStateAdapter } from './runtimeStateAdapter';
 
@@ -67,3 +69,79 @@ it('includes canonical capability and state values resolved for loader input in 
   expect(projectAKey).not.toBe(projectBKey);
   expect(projectAKey).toContain('project-a');
 });
+
+it('enriches loader collection items in order without removing records whose reads fail', async () => {
+  const root = { id: 'media-root', type: 'View' } satisfies UiNode;
+  const screen = { id: 'media', name: 'Media', root } satisfies ScreenSpec;
+
+  const result = await executeRuntimeScreenOperationLoaders({
+    executeCapability: createMediaEnrichmentExecutor(),
+    loaders: createMediaEnrichmentLoaders(),
+    screen,
+  });
+
+  expect(result.resultSlots).toEqual({
+    media: {
+      items: [
+        {
+          content: { thumbnailUri: 'https://media.example/1' },
+          id: 'media-1',
+          metadata: { label: 'First' },
+        },
+        { id: 'media-2', metadata: { label: 'Second' } },
+      ],
+      page: { next: 'cursor-2' },
+    },
+  });
+  expect(result.diagnostics).toEqual([
+    { code: 'media-unavailable', message: 'Media is unavailable.', severity: 'error' },
+  ]);
+});
+
+function createMediaEnrichmentExecutor() {
+  return ({ capability, input }: { capability: string; input?: unknown }) => {
+    if (capability === 'projects.social.media.list') return Promise.resolve(mediaListResult);
+    if (isRecord(input) && input.mediaId === 'media-1') return Promise.resolve(mediaContentResult);
+    return Promise.resolve(mediaUnavailableResult);
+  };
+}
+
+function createMediaEnrichmentLoaders(): readonly ScreenDataLoaderDefinition[] {
+  return [
+    {
+      capability: 'projects.social.media.list',
+      enrich: {
+        item: {
+          capability: 'projects.social.media.content',
+          input: { mediaId: { capability: 'runtime.repeat.item', path: 'id' } },
+          result: 'content',
+        },
+        path: 'items',
+      },
+      result: 'media',
+    },
+  ];
+}
+
+const mediaListResult = {
+  data: {
+    items: [
+      { id: 'media-1', metadata: { label: 'First' } },
+      { id: 'media-2', metadata: { label: 'Second' } },
+    ],
+    page: { next: 'cursor-2' },
+  },
+  ok: true as const,
+};
+
+const mediaContentResult = {
+  data: { thumbnailUri: 'https://media.example/1' },
+  ok: true as const,
+};
+
+const mediaUnavailableResult = {
+  diagnostics: [
+    { code: 'media-unavailable', message: 'Media is unavailable.', severity: 'error' as const },
+  ],
+  ok: false as const,
+};
