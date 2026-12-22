@@ -2,6 +2,7 @@ import type {
   BindingArrayExistenceRule,
   BindingArrayFilterRule,
   BindingCapabilityReference,
+  BindingCollectionItemEnrichment,
   BindingCondition,
   BindingExpression,
   BindingInputMap,
@@ -388,7 +389,7 @@ export function resolveBindingInputMapSync(
   return input === undefined ? undefined : resolveObjectSync(input, context, diagnostics);
 }
 
-/*** Invokes one capability and records its structured result under its declared local slot. */
+/*** Invokes one capability, enriches its successful collection result, and records its declared slot. */
 export async function executeRuntimeBindingInvocation(
   invocation: BindingInvocation,
   context: RuntimeBindingResolutionContext,
@@ -412,11 +413,128 @@ export async function executeRuntimeBindingInvocation(
   });
   diagnostics.push(...(result.diagnostics ?? []));
 
-  if (!args.signal?.aborted && result.ok && invocation.result !== undefined) {
-    context.writeResultSlot?.(invocation.result, result.data);
+  if (!result.ok) return result;
+
+  const data =
+    invocation.enrich === undefined
+      ? result.data
+      : await enrichRuntimeBindingInvocationCollectionAsync({
+          context,
+          diagnostics,
+          enrichment: invocation.enrich,
+          executionArgs: args,
+          result: result.data,
+        });
+  const enrichedResult = { ...result, data };
+
+  if (!args.signal?.aborted && invocation.result !== undefined) {
+    context.writeResultSlot?.(invocation.result, data);
   }
 
-  return result;
+  return enrichedResult;
+}
+
+/*** Enriches each result collection item sequentially while retaining the result shape and source records. */
+async function enrichRuntimeBindingInvocationCollectionAsync(args: {
+  readonly context: RuntimeBindingResolutionContext;
+  readonly diagnostics: DataSourceDiagnostic[];
+  readonly enrichment: BindingCollectionItemEnrichment;
+  readonly executionArgs: Pick<RuntimeCapabilityExecutionArgs, 'event' | 'node' | 'signal'>;
+  readonly result: BindingValue;
+}): Promise<BindingValue> {
+  const collection = applyRuntimeBindingDataPath(args.result, args.enrichment.path);
+  if (!isRuntimeBindingArray(collection)) {
+    args.diagnostics.push({
+      code: 'invalid-config',
+      message: `Collection enrichment path '${args.enrichment.path}' must resolve to an array.`,
+      severity: 'error',
+    });
+    return args.result;
+  }
+
+  const items: BindingValue[] = [];
+  for (const item of collection) {
+    if (args.executionArgs.signal?.aborted) return args.result;
+    items.push(await enrichRuntimeBindingInvocationItemAsync({ ...args, item }));
+  }
+
+  return replaceRuntimeBindingDataPath(args.result, args.enrichment.path, items);
+}
+
+/*** Reads one collection item through the invocation boundary without replacing the source item. */
+async function enrichRuntimeBindingInvocationItemAsync(args: {
+  readonly context: RuntimeBindingResolutionContext;
+  readonly diagnostics: DataSourceDiagnostic[];
+  readonly enrichment: BindingCollectionItemEnrichment;
+  readonly executionArgs: Pick<RuntimeCapabilityExecutionArgs, 'event' | 'node' | 'signal'>;
+  readonly item: BindingValue;
+  readonly result: BindingValue;
+}): Promise<BindingValue> {
+  try {
+    const result = await executeRuntimeBindingInvocation(
+      args.enrichment.item,
+      {
+        ...args.context,
+        capabilityValues: {
+          ...args.context.capabilityValues,
+          'runtime.repeat.item': args.item,
+        },
+        writeResultSlot: () => undefined,
+      },
+      args.executionArgs,
+      args.diagnostics,
+    );
+    return result?.ok && isRuntimeBindingRecord(args.item)
+      ? { ...args.item, [args.enrichment.item.result ?? '']: result.data }
+      : args.item;
+  } catch {
+    if (args.executionArgs.signal?.aborted) return args.item;
+    args.diagnostics.push({
+      code: 'adapter-error',
+      message: `Capability '${args.enrichment.item.capability}' could not be completed. Please try again.`,
+      severity: 'error',
+    });
+    return args.item;
+  }
+}
+
+/*** Replaces an existing dotted data path without creating or removing parent values. */
+function replaceRuntimeBindingDataPath(
+  value: BindingValue,
+  path: string,
+  replacement: readonly BindingValue[],
+): BindingValue {
+  if (path.length === 0) return [...replacement];
+  const [head, ...tail] = path.split('.');
+  if (head === undefined) return value;
+  if (isRuntimeBindingArray(value)) {
+    const index = /^(0|[1-9]\\d*)$/.test(head) ? Number(head) : undefined;
+    if (index === undefined || value[index] === undefined) return value;
+    return value.map((entry, entryIndex) =>
+      entryIndex === index
+        ? replaceRuntimeBindingDataPath(entry, tail.join('.'), replacement)
+        : entry,
+    );
+  }
+  if (!isRuntimeBindingRecord(value) || !Object.hasOwn(value, head)) return value;
+  const current = value[head];
+  if (current === undefined) return value;
+  return {
+    ...value,
+    [head]: replaceRuntimeBindingDataPath(current, tail.join('.'), replacement),
+  };
+}
+
+/*** Narrows a serializable binding value to a record with serializable fields. */
+function isRuntimeBindingRecord(
+  value: BindingValue,
+): value is Readonly<Record<string, BindingValue>> {
+  return isRecord(value);
+}
+
+/*** Narrows a serializable binding value to an array with serializable entries. */
+function isRuntimeBindingArray(value: BindingValue | undefined): value is readonly BindingValue[] {
+  return Array.isArray(value);
 }
 
 /*** Applies a dotted path to a serializable binding value. */
