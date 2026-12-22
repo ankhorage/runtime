@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.6.0
+
+### Minor Changes
+
+- c34f161: Execute collection item enrichment reads through screen loaders.
+
 ## 6.5.19
 
 ### Patch Changes

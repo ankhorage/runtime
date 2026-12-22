@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v6.5.19",
+      "value": "v6.6.0",
       "color": "cb3837"
     },
     {
@@ -1915,7 +1915,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 95,
+        "line": 98,
         "column": 1
       },
       "exportPaths": [
@@ -2191,7 +2191,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 71,
+        "line": 74,
         "column": 1
       },
       "exportPaths": [
@@ -2230,7 +2230,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 43,
+        "line": 46,
         "column": 1
       },
       "exportPaths": [
@@ -2394,7 +2394,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 114,
+        "line": 117,
         "column": 1
       },
       "exportPaths": [
@@ -3175,7 +3175,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 64,
+        "line": 67,
         "column": 1
       },
       "exportPaths": [
@@ -5473,7 +5473,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 29,
+        "line": 32,
         "column": 1
       },
       "exportPaths": [
@@ -5524,7 +5524,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 21,
+        "line": 24,
         "column": 1
       },
       "exportPaths": [
@@ -5818,7 +5818,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 173,
+        "line": 313,
         "column": 1
       },
       "exportPaths": [
@@ -9158,13 +9158,35 @@
       }
     },
     {
+      "name": "createMediaEnrichmentExecutor",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeScreenLoaders.test.ts",
+        "line": 101,
+        "column": 1
+      }
+    },
+    {
+      "name": "createMediaEnrichmentLoaders",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeScreenLoaders.test.ts",
+        "line": 109,
+        "column": 1
+      }
+    },
+    {
       "name": "createRuntimeScreenOperationLoaderRequestLifecycle",
       "description": "Tracks one active screen-loader request per effective dependency key.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 43,
+        "line": 46,
         "column": 1
       }
     },
@@ -9175,7 +9197,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 64,
+        "line": 67,
         "column": 1
       }
     },
@@ -9186,7 +9208,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 71,
+        "line": 74,
         "column": 1
       }
     },
@@ -9197,7 +9219,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 95,
+        "line": 98,
         "column": 1
       }
     },
@@ -9208,7 +9230,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 114,
+        "line": 117,
         "column": 1
       }
     },
@@ -9219,8 +9241,74 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 126,
+        "line": 129,
         "column": 9
+      }
+    },
+    {
+      "name": "enrichRuntimeScreenLoaderCollectionAsync",
+      "description": "Enriches every collection record sequentially while retaining the loader result's shape.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeScreenLoaders.ts",
+        "line": 189,
+        "column": 1
+      }
+    },
+    {
+      "name": "enrichRuntimeScreenLoaderCollectionItemAsync",
+      "description": "Reads one collection record through the canonical invocation boundary without losing the source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeScreenLoaders.ts",
+        "line": 219,
+        "column": 1
+      }
+    },
+    {
+      "name": "appendRuntimeScreenLoaderItemResult",
+      "description": "Adds a successful item result without replacing its identity or existing metadata.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeScreenLoaders.ts",
+        "line": 265,
+        "column": 1
+      }
+    },
+    {
+      "name": "replaceRuntimeBindingDataPath",
+      "description": "Replaces an existing dotted collection path without creating or removing parent values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeScreenLoaders.ts",
+        "line": 274,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRuntimeBindingRecord",
+      "description": "Narrows a serializable object value to a record with serializable field values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeScreenLoaders.ts",
+        "line": 301,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRuntimeBindingArray",
+      "description": "Narrows a serializable binding value to an array with serializable entries.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeScreenLoaders.ts",
+        "line": 308,
+        "column": 1
       }
     },
     {
@@ -9230,7 +9318,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 173,
+        "line": 313,
         "column": 1
       }
     },
@@ -9241,7 +9329,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 265,
+        "line": 405,
         "column": 1
       }
     },
@@ -14600,6 +14688,30 @@
         "sourcePath": "src/runtimeScreenLoaders.test.ts"
       },
       {
+        "fromSymbol": "src/runtimeScreenLoaders.test.ts",
+        "toSymbol": "executeRuntimeScreenOperationLoaders",
+        "callExpression": "executeRuntimeScreenOperationLoaders",
+        "sourcePath": "src/runtimeScreenLoaders.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeScreenLoaders.test.ts",
+        "toSymbol": "createMediaEnrichmentExecutor",
+        "callExpression": "createMediaEnrichmentExecutor",
+        "sourcePath": "src/runtimeScreenLoaders.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeScreenLoaders.test.ts",
+        "toSymbol": "createMediaEnrichmentLoaders",
+        "callExpression": "createMediaEnrichmentLoaders",
+        "sourcePath": "src/runtimeScreenLoaders.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeScreenLoaders.test.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/runtimeScreenLoaders.test.ts"
+      },
+      {
         "fromSymbol": "createRuntimeScreenLoaderRequestKey",
         "toSymbol": "stableSerialize",
         "callExpression": "stableSerialize",
@@ -14619,8 +14731,86 @@
       },
       {
         "fromSymbol": "executeRuntimeScreenOperationLoaders",
+        "toSymbol": "enrichRuntimeScreenLoaderCollectionAsync",
+        "callExpression": "enrichRuntimeScreenLoaderCollectionAsync",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "executeRuntimeScreenOperationLoaders",
         "toSymbol": "createRuntimeScreenLoaderRequestKey",
         "callExpression": "createRuntimeScreenLoaderRequestKey",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "enrichRuntimeScreenLoaderCollectionAsync",
+        "toSymbol": "applyRuntimeBindingDataPath",
+        "callExpression": "applyRuntimeBindingDataPath",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "enrichRuntimeScreenLoaderCollectionAsync",
+        "toSymbol": "isRuntimeBindingArray",
+        "callExpression": "isRuntimeBindingArray",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "enrichRuntimeScreenLoaderCollectionAsync",
+        "toSymbol": "enrichRuntimeScreenLoaderCollectionItemAsync",
+        "callExpression": "enrichRuntimeScreenLoaderCollectionItemAsync",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "enrichRuntimeScreenLoaderCollectionAsync",
+        "toSymbol": "replaceRuntimeBindingDataPath",
+        "callExpression": "replaceRuntimeBindingDataPath",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "enrichRuntimeScreenLoaderCollectionItemAsync",
+        "toSymbol": "executeRuntimeBindingInvocation",
+        "callExpression": "executeRuntimeBindingInvocation",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "enrichRuntimeScreenLoaderCollectionItemAsync",
+        "toSymbol": "appendRuntimeScreenLoaderItemResult",
+        "callExpression": "appendRuntimeScreenLoaderItemResult",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "appendRuntimeScreenLoaderItemResult",
+        "toSymbol": "isRuntimeBindingRecord",
+        "callExpression": "isRuntimeBindingRecord",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "replaceRuntimeBindingDataPath",
+        "toSymbol": "isRuntimeBindingArray",
+        "callExpression": "isRuntimeBindingArray",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeScreenLoaders.ts",
+        "toSymbol": "replaceRuntimeBindingDataPath",
+        "callExpression": "replaceRuntimeBindingDataPath",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "replaceRuntimeBindingDataPath",
+        "toSymbol": "isRuntimeBindingRecord",
+        "callExpression": "isRuntimeBindingRecord",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "replaceRuntimeBindingDataPath",
+        "toSymbol": "replaceRuntimeBindingDataPath",
+        "callExpression": "replaceRuntimeBindingDataPath",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "isRuntimeBindingRecord",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
         "sourcePath": "src/runtimeScreenLoaders.ts"
       },
       {

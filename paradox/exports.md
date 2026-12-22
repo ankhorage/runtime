@@ -219,7 +219,7 @@ Source: `src/componentRegistry.ts:5:1`
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:95:1`
+Source: `src/runtimeScreenLoaders.ts:98:1`
 
 Constructs a pending state for capability-backed screen loaders.
 
@@ -312,7 +312,7 @@ Source: `src/runtimeStateAdapter.ts:29:1`
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:71:1`
+Source: `src/runtimeScreenLoaders.ts:74:1`
 
 Creates a deterministic loader request key from resolved inputs and declared result slots.
 
@@ -326,7 +326,7 @@ Creates a deterministic loader request key from resolved inputs and declared res
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:43:1`
+Source: `src/runtimeScreenLoaders.ts:46:1`
 
 Tracks one active screen-loader request per effective dependency key.
 
@@ -382,7 +382,7 @@ Invokes one capability and records its structured result under its declared loca
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:114:1`
+Source: `src/runtimeScreenLoaders.ts:117:1`
 
 Executes screen loaders through the same invocation and result-slot machinery as events.
 
@@ -649,7 +649,7 @@ Returns the credential-safe error copy exposed through the public renderer conte
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:64:1`
+Source: `src/runtimeScreenLoaders.ts:67:1`
 
 Returns the portable capability invocations authored on a screen.
 
@@ -1268,7 +1268,7 @@ Source: `src/RuntimeScreen.tsx:20:1`
 
 Kind: `type`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:29:1`
+Source: `src/runtimeScreenLoaders.ts:32:1`
 
 ### Members
 
@@ -1283,7 +1283,7 @@ Source: `src/runtimeScreenLoaders.ts:29:1`
 
 Kind: `type`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:21:1`
+Source: `src/runtimeScreenLoaders.ts:24:1`
 
 ### Members
 
@@ -1389,7 +1389,7 @@ Source: `src/RuntimeRendererConfig.tsx:179:1`
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:173:1`
+Source: `src/runtimeScreenLoaders.ts:313:1`
 
 Runs screen capability invocations when their serialized request input changes.
 
