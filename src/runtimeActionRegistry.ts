@@ -10,6 +10,7 @@ import type { Capability } from '@ankhorage/contracts/capability';
 import { isRecord } from '@ankhorage/utility/object';
 
 import { dispatchRuntimeEventBindingsAsync } from './features/eventDispatch/dispatchRuntimeEventBindingsAsync.js';
+import { createWriteSequences } from './features/writeSequences/createWriteSequences.js';
 import {
   resolveRuntimeBindingExpressionSync,
   type RuntimeBindingResolutionContext,
@@ -19,6 +20,7 @@ import {
 } from './runtimeBindings.js';
 import type { RuntimeEventOperationLifecycle } from './runtimeEventOperationLifecycle.js';
 import type { RuntimeInvocationSchedulingContext } from './runtimeInvocationScheduling.js';
+import type { WriteSequences } from './types/writeSequences.js';
 
 type RuntimeEventPayload = Record<string, unknown>;
 type RuntimeEventHandler = (...args: unknown[]) => unknown;
@@ -53,6 +55,8 @@ export interface RuntimeComponentEventDispatchArgs extends RuntimeActionResoluti
   readonly signal?: AbortSignal;
   readonly stateAdapter?: RuntimeBindingResolutionContext['stateAdapter'];
   readonly writeResultSlot?: RuntimeBindingResultWriter;
+  /*** Write sequences of the owning application instance; sequence bindings fail without them. */
+  readonly writeSequences?: WriteSequences;
 }
 
 export interface RuntimeEventPropWrapArgs extends RuntimeActionResolutionScope {
@@ -78,9 +82,10 @@ export function createRuntimeActionRegistry(
     | 'writeResultSlot'
   > = {},
 ): RuntimeActionRegistry {
+  const writeSequences = createWriteSequences();
   return {
     async dispatchComponentEvent(args) {
-      await dispatchRuntimeComponentEvent({ ...options, ...args });
+      await dispatchRuntimeComponentEvent({ writeSequences, ...options, ...args });
     },
   };
 }

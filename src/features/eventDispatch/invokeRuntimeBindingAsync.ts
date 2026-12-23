@@ -6,10 +6,9 @@ import {
   type RuntimeBindingResolutionContext,
 } from '../../runtimeBindings.js';
 import type { EventBinding, EventBindingStep, EventDispatch } from '../../types/eventDispatch.js';
-import { writeSequences } from '../writeSequences/writeSequences.js';
 
 import { createBindingOperation } from './createBindingOperation.js';
-import { createUndispatchedDiagnostic } from './createUndispatchedDiagnostic.js';
+import { failUndispatchedInvocation } from './failUndispatchedInvocation.js';
 
 interface Invocation {
   readonly binding: EventBinding;
@@ -19,20 +18,45 @@ interface Invocation {
   readonly isSequenceWrite: boolean;
 }
 
-/*** Executes one binding now, after any write sequence it depends on has been saved. */
+/***
+ * Executes one binding now. A dependent invocation first waits for its write sequence, so that its
+ * condition and input see the saved state and revision.
+ */
 export async function invokeRuntimeBindingAsync(
   dispatch: EventDispatch,
   index: number,
 ): Promise<EventBindingStep> {
   const binding = dispatch.bindings.at(index);
   if (binding === undefined) return {};
+  if (binding.target.awaitSequence !== undefined) {
+    const saved = await settleAwaitedSequenceAsync(dispatch, index);
+    if (dispatch.args.signal?.aborted) return {};
+    if (!saved) {
+      failUndispatchedInvocation(dispatch, binding.target.capability);
+      return {};
+    }
+  }
+
   const context = createInvocationContext(dispatch);
   if (!matchesRuntimeBindingCondition(binding.when, context)) return { next: index + 1 };
 
   const isSequenceWrite = dispatch.args.sequenceMember === true && index === 0;
   const invocation = { binding, context, dispatch, index, isSequenceWrite };
-  if (binding.target.awaitSequence === undefined) clearResultSlot(invocation);
+  clearResultSlot(invocation);
   return executeClaimedAsync(invocation);
+}
+
+/*** Flushes and awaits the sequence of a dependent invocation and adopts its results. */
+async function settleAwaitedSequenceAsync(
+  { args, identities, resultSlots }: EventDispatch,
+  index: number,
+): Promise<boolean> {
+  const identity = identities.at(index)?.awaited;
+  if (identity === undefined) return false;
+  const settlement = await args.writeSequences?.settleAsync(identity);
+  if (settlement?.succeeded !== true) return false;
+  Object.assign(resultSlots, settlement.resultSlots);
+  return true;
 }
 
 /*** Exposes the shared result slots of the event to binding resolution and execution. */
@@ -62,8 +86,9 @@ function clearResultSlot({ binding, context, isSequenceWrite }: Invocation): voi
 
 /*** Claims the event operation and executes, cancelling both together with the debounce. */
 async function executeClaimedAsync(invocation: Invocation): Promise<EventBindingStep> {
-  const { binding, dispatch, isSequenceWrite } = invocation;
-  const { signal } = dispatch.args;
+  const { binding, context, dispatch, isSequenceWrite } = invocation;
+  const { args, diagnostics } = dispatch;
+  const { signal } = args;
   const { capability } = binding.target;
   const operation = createBindingOperation(dispatch, capability, isSequenceWrite);
   if (operation.rejected) return {};
@@ -75,19 +100,24 @@ async function executeClaimedAsync(invocation: Invocation): Promise<EventBinding
   signal?.addEventListener('abort', cancel, { once: true });
 
   try {
-    const succeeded = await executeAfterSequenceAsync(invocation);
+    const result = await executeRuntimeBindingInvocation(
+      binding.target,
+      context,
+      { event: args.event, node: args.node, signal },
+      diagnostics,
+    );
     if (signal?.aborted) {
       cancel();
       return {};
     }
-    operation.settle(succeeded === true);
-    return createStep(invocation, succeeded);
+    operation.settle(result?.ok === true);
+    return createStep(invocation, result?.ok === true);
   } catch {
     if (signal?.aborted) {
       cancel();
       return {};
     }
-    dispatch.diagnostics.push({
+    diagnostics.push({
       code: 'adapter-error',
       message: `Capability '${capability}' could not be completed. Please try again.`,
       severity: 'error',
@@ -99,42 +129,8 @@ async function executeClaimedAsync(invocation: Invocation): Promise<EventBinding
   }
 }
 
-/***
- * Executes the invocation and returns whether it succeeded. `undefined` means it was withheld and
- * the remaining actions of the event must not run.
- */
-async function executeAfterSequenceAsync(invocation: Invocation): Promise<boolean | undefined> {
-  const { binding, context, dispatch, index } = invocation;
-  const { args, diagnostics, identities, resultSlots } = dispatch;
-
-  if (binding.target.awaitSequence !== undefined) {
-    const identity = identities.at(index)?.awaited;
-    const settlement =
-      identity === undefined ? undefined : await writeSequences.settleAsync(identity);
-    if (args.signal?.aborted) return false;
-    if (settlement?.succeeded !== true) {
-      diagnostics.push(createUndispatchedDiagnostic(binding.target.capability));
-      return undefined;
-    }
-    Object.assign(resultSlots, settlement.resultSlots);
-    clearResultSlot(invocation);
-  }
-
-  const result = await executeRuntimeBindingInvocation(
-    binding.target,
-    context,
-    { event: args.event, node: args.node, signal: args.signal },
-    diagnostics,
-  );
-  return result?.ok === true;
-}
-
-/*** A failed sequence write or a withheld invocation blocks the dependent actions. */
-function createStep(
-  { index, isSequenceWrite }: Invocation,
-  succeeded: boolean | undefined,
-): EventBindingStep {
-  if (succeeded === undefined) return {};
+/*** A failed sequence write blocks the dependent actions. */
+function createStep({ index, isSequenceWrite }: Invocation, succeeded: boolean): EventBindingStep {
   if (!isSequenceWrite) return { next: index + 1 };
   return succeeded ? { next: index + 1, status: 'succeeded' } : { status: 'failed' };
 }

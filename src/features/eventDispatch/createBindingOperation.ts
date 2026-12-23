@@ -14,26 +14,27 @@ interface BindingOperation {
 }
 
 /***
- * Claims the single-flight event operation for one invocation. A background sequence write never
- * occupies it while running and only reports its outcome.
+ * Claims the single-flight event operation for one invocation. A durable commit step, the sequence
+ * write or a local state update storing its outcome, neither occupies it nor is rejected by it.
  */
 export function createBindingOperation(
-  { args, diagnostics, holdsDurableWrite }: EventDispatch,
+  { args, diagnostics }: EventDispatch,
   capability: Capability['id'],
-  isBackground: boolean,
+  isSequenceWrite: boolean,
 ): BindingOperation {
+  const isCommitStep =
+    args.sequenceMember === true && (isSequenceWrite || capability.startsWith('state.'));
   const lifecycle = args.eventOperationLifecycle;
   const start = () => lifecycle?.start({ capability, nodeId: args.node.id });
-  const claimed: RuntimeEventOperationInvocation | undefined = isBackground ? undefined : start();
+  const claimed: RuntimeEventOperationInvocation | undefined = isCommitStep ? undefined : start();
 
   return {
-    rejected:
-      !isBackground && lifecycle !== undefined && claimed === undefined && !holdsDurableWrite,
+    rejected: !isCommitStep && lifecycle !== undefined && claimed === undefined,
     cancel() {
       if (claimed !== undefined) lifecycle?.cancel(claimed);
     },
     settle(succeeded) {
-      const operation = isBackground ? start() : claimed;
+      const operation = isCommitStep ? start() : claimed;
       if (operation === undefined) return;
       if (succeeded) lifecycle?.succeed(operation);
       else lifecycle?.fail(operation, resolveRuntimeEventOperationErrorMessage(diagnostics));

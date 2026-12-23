@@ -6,6 +6,7 @@ import type {
   StateAdapter,
 } from '@ankhorage/contracts';
 
+import { createWriteSequences } from './features/writeSequences/createWriteSequences.js';
 import { dispatchRuntimeComponentEvent } from './runtimeActionRegistry.js';
 import type {
   RuntimeCapabilityExecutionArgs,
@@ -142,6 +143,95 @@ describe('binding write sequence failures and lifetime', () => {
   });
 });
 
+describe('binding write sequence ownership', () => {
+  test('isolates application instances that author the same identity', async () => {
+    const first = createEditor('draft', { manual: true });
+    const second = createEditor('draft', { manual: true });
+
+    const firstSaving = first.fire('title');
+    const secondSaving = second.fire('title');
+    await first.waitForCalls(1);
+    await second.waitForCalls(1);
+    first.settle(false);
+    await firstSaving;
+    const publishing = second.fire('publish');
+    second.settle(true);
+    await second.waitForCalls(2);
+    second.settle(true);
+    await Promise.all([secondSaving, publishing]);
+
+    expect(second.capabilities()).toEqual(['api.drafts.update', 'api.drafts.publish']);
+    expect(first.writeSequences.getState().status).toBe('error');
+    expect(second.writeSequences.getState().status).toBe('success');
+  });
+});
+
+describe('binding write sequence guards and concurrency', () => {
+  test('evaluates a dependent condition against the state saved by the awaited write', async () => {
+    const editor = createEditor('guard', { manual: true });
+
+    const saving = editor.fire('title');
+    const publishing = editor.fire('publishSaved');
+    const stale = editor.fire('publishUnsaved');
+    await editor.waitForCalls(1);
+    editor.settle(true);
+    await editor.waitForCalls(2);
+    editor.settle(true);
+    await Promise.all([saving, publishing, stale]);
+
+    expect(editor.capabilities()).toEqual(['api.drafts.update', 'api.drafts.publish']);
+  });
+
+  test('accepts editor input during a write and keeps reporting it as saving', async () => {
+    const editor = createEditor('typing', { manual: true });
+
+    const first = editor.fire('type');
+    await editor.waitForCalls(1);
+    const second = editor.fire('type');
+
+    expect(await Promise.race([second, sleep(20).then(() => 'pending')])).toBe('pending');
+    expect(editor.writeSequences.getState()).toMatchObject({
+      capability: 'api.drafts.update',
+      status: 'loading',
+    });
+    editor.settle(true);
+    await editor.waitForCalls(2);
+    editor.settle(true);
+    await Promise.all([first, second]);
+
+    expect(editor.writeSequences.getState().status).toBe('success');
+  });
+});
+
+describe('binding write sequence single flight', () => {
+  test('stays single-flight for other invocations of an event holding a write', async () => {
+    const editor = createEditor('flight', { manual: true });
+
+    const refreshing = editor.fire('refresh');
+    await editor.waitForCalls(1);
+    await editor.fire('refreshAndSave');
+
+    expect(editor.capabilities()).toEqual(['api.drafts.read']);
+    editor.settle(true);
+    await refreshing;
+  });
+
+  test('dispatches a double-pressed dependent action once', async () => {
+    const editor = createEditor('double', { manual: true });
+
+    const saving = editor.fire('title');
+    const first = editor.fire('publish');
+    const second = editor.fire('publish');
+    await editor.waitForCalls(1);
+    editor.settle(true);
+    await editor.waitForCalls(2);
+    editor.settle(true);
+    await Promise.all([saving, first, second]);
+
+    expect(editor.capabilities()).toEqual(['api.drafts.update', 'api.drafts.publish']);
+  });
+});
+
 /*** Applies state writes and records API calls, optionally leaving them open for the test. */
 function createDraftApi(stateAdapter: StateAdapter, manual: boolean) {
   const calls: { capability: string; input: unknown }[] = [];
@@ -175,8 +265,28 @@ function createEditorEvents(delayMs: number) {
     ...write,
     schedule: { kind: 'debounce', delayMs, sequence: sequenceId },
   };
+  const savedRevision = { capability: 'state.editor', path: 'revision' } as const;
+  const whenRevision = (value: number) => ({
+    operator: 'eq' as const,
+    source: savedRevision,
+    value: { kind: 'literal' as const, value },
+  });
+  const refresh: BindingInvocation = { capability: 'api.drafts.read' };
+  const discard: BindingInvocation = { ...publish, capability: 'api.drafts.discard' };
+  const type: BindingInvocation = {
+    capability: 'state.set',
+    input: {
+      path: { kind: 'literal', value: 'editor.values' },
+      value: { kind: 'literal', value: 'typed' },
+    },
+  };
   return {
     body: [{ target: saved }, { target: storeRevision }],
+    publishSaved: [{ target: publish, when: whenRevision(2) }],
+    publishUnsaved: [{ target: discard, when: whenRevision(1) }],
+    refresh: [{ target: refresh }],
+    refreshAndSave: [{ target: refresh }, { target: saved }],
+    type: [{ target: type }, { target: saved }, { target: storeRevision }],
     publish: [{ target: publish }],
     saveAndPublish: [{ target: saved }, { target: storeRevision }, { target: publish }],
     title: [{ target: saved }, { target: storeRevision }],
@@ -199,12 +309,14 @@ function createEditor(
   );
   const scheduling = createRuntimeInvocationSchedulingContext();
   const events = createEditorEvents(options.delayMs ?? 5);
+  const writeSequences = createWriteSequences();
   const dataBindings: ComponentDataBindingRegistry = { editor: { componentId: 'editor', events } };
 
   return {
     calls,
     signals,
     scheduling,
+    writeSequences,
     capabilities: () => calls.map((call) => call.capability),
     operation: () => operations.at(-1),
     set: (key: string, value: Record<string, string> | string) =>
@@ -220,6 +332,7 @@ function createEditor(
         invocationSchedulingContext: scheduling,
         node: { id: 'editor', type: 'Editor' },
         stateAdapter,
+        writeSequences,
       }),
     waitForCalls: async (count: number) => {
       while (calls.length < count) await sleep(1);

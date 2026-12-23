@@ -13,6 +13,9 @@ import type {
   UiNode,
 } from '@ankhorage/contracts';
 
+import { useDurableEventOperationState } from './features/writeSequences/useDurableEventOperationState.js';
+import { useWriteSequences } from './features/writeSequences/useWriteSequences.js';
+import { useOptionalManifestContext } from './ManifestContext.js';
 import type { ComponentRegistry } from './registry.js';
 import {
   getUnknownComponentDiagnostic,
@@ -117,8 +120,18 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
     () => createRuntimeEventOperationLifecycle(setRootEventOperationState),
     [],
   );
+  const manifestContext = useOptionalManifestContext();
+  const writeSequences = useWriteSequences(
+    manifestContext?.writeSequences,
+    inheritedConfig.writeSequences,
+  );
+  const durableEventOperationState = useDurableEventOperationState({
+    foregroundState: rootEventOperationState,
+    onSaved: setRootEventOperationState,
+    writeSequences,
+  });
   const eventOperationState = isRoot
-    ? rootEventOperationState
+    ? durableEventOperationState
     : inheritedConfig.eventOperationState;
   const rootBindingContext = React.useMemo(
     () =>
@@ -172,6 +185,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
       stateAdapter,
       wrapNode,
       writeResultSlot: inheritedConfig.writeResultSlot ?? writeLocalResultSlot,
+      writeSequences,
       eventOperationLifecycle: isRoot
         ? rootEventOperationLifecycle
         : inheritedConfig.eventOperationLifecycle,
@@ -202,6 +216,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
       writeLocalResultSlot,
       eventOperationState,
       rootEventOperationLifecycle,
+      writeSequences,
     ],
   );
   const effectiveConfig = React.useMemo(
@@ -225,6 +240,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
         resultSlots: eventArgs.resultSlots ?? effectiveConfig.resultSlots,
         stateAdapter: eventArgs.stateAdapter ?? effectiveConfig.stateAdapter,
         writeResultSlot: eventArgs.writeResultSlot ?? effectiveConfig.writeResultSlot,
+        writeSequences: eventArgs.writeSequences ?? effectiveConfig.writeSequences,
         eventOperationLifecycle:
           eventArgs.eventOperationLifecycle ?? effectiveConfig.eventOperationLifecycle,
         invocationSchedulingContext,

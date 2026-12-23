@@ -36,9 +36,6 @@ function createEventDispatch(args: RuntimeEventBindingsDispatchArgs): EventDispa
     diagnostics: [],
     dispatchAsync: dispatchRuntimeEventBindingsAsync,
     eventName,
-    holdsDurableWrite:
-      args.sequenceMember === true ||
-      bindings.some(({ target }) => target.schedule?.sequence !== undefined),
     identities:
       args.sequenceIdentities ??
       bindings.map(({ target }) => resolveSequenceIdentities(target, args)),

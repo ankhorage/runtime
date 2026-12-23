@@ -2,7 +2,6 @@ import type { BindingValue } from '@ankhorage/contracts';
 
 import type { EventBindingStep, EventDispatch } from '../../types/eventDispatch.js';
 import type { WriteSequenceResults, WriteSequenceRun } from '../../types/writeSequences.js';
-import { writeSequences } from '../writeSequences/writeSequences.js';
 
 import { createSliceDispatchArgs } from './createSliceDispatchArgs.js';
 import { failUndispatchedInvocation } from './failUndispatchedInvocation.js';
@@ -12,10 +11,11 @@ export async function dispatchSequenceWriteAsync(
   dispatch: EventDispatch,
   index: number,
 ): Promise<EventBindingStep> {
-  const { bindings, diagnostics, identities } = dispatch;
+  const { args, bindings, diagnostics, identities } = dispatch;
+  const { writeSequences } = args;
   const target = bindings.at(index)?.target;
   const identity = identities.at(index)?.written;
-  if (target?.schedule === undefined || identity === undefined) {
+  if (target?.schedule === undefined || identity === undefined || writeSequences === undefined) {
     if (target !== undefined) failUndispatchedInvocation(dispatch, target.capability);
     return {};
   }
@@ -24,6 +24,7 @@ export async function dispatchSequenceWriteAsync(
   const outcome = await writeSequences.scheduleAsync({
     delayMs: target.schedule.delayMs,
     identity,
+    operation: { capability: target.capability, nodeId: args.node.id },
     runAsync: (results) => runMemberAsync(dispatch, index, end, results),
   });
   diagnostics.push(...outcome.diagnostics);

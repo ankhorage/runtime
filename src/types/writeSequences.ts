@@ -1,5 +1,7 @@
 import type { BindingValue, DataSourceDiagnostic } from '@ankhorage/contracts';
 
+import type { RuntimeEventOperationState } from '../runtimeEventOperationLifecycle.js';
+
 /** Outcome of the durable write that leads one sequence member. */
 export type WriteStatus = 'failed' | 'skipped' | 'succeeded';
 
@@ -25,10 +27,14 @@ export interface WriteSequenceSettlement {
 export interface WriteSequenceMember {
   readonly delayMs: number;
   readonly identity: string;
+  /** Reported through `runtime.eventOperation` while the sequence saves. */
+  readonly operation: Pick<RuntimeEventOperationState, 'capability' | 'nodeId'>;
   readonly runAsync: (results: WriteSequenceResults) => Promise<WriteSequenceRun>;
 }
 
 export interface WriteSequences {
-  scheduleAsync(member: WriteSequenceMember): Promise<WriteSequenceOutcome>;
-  settleAsync(identity: string): Promise<WriteSequenceSettlement>;
+  readonly getState: () => RuntimeEventOperationState;
+  readonly scheduleAsync: (member: WriteSequenceMember) => Promise<WriteSequenceOutcome>;
+  readonly settleAsync: (identity: string) => Promise<WriteSequenceSettlement>;
+  readonly subscribe: (listener: () => void) => () => void;
 }

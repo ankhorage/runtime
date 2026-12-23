@@ -33,8 +33,6 @@ export interface EventDispatch {
   readonly bindings: readonly EventBinding[];
   readonly diagnostics: DataSourceDiagnostic[];
   readonly eventName: string;
-  /** A durable write is never dropped because another operation is already running. */
-  readonly holdsDurableWrite: boolean;
   readonly identities: readonly SequenceIdentities[];
   readonly resultSlots: Record<string, BindingValue | undefined>;
   readonly dispatchAsync: (args: RuntimeEventBindingsDispatchArgs) => Promise<WriteSequenceRun>;
