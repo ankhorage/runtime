@@ -9,19 +9,15 @@ import type {
 import type { Capability } from '@ankhorage/contracts/capability';
 import { isRecord } from '@ankhorage/utility/object';
 
+import { dispatchRuntimeEventBindingsAsync } from './features/eventDispatch/dispatchRuntimeEventBindingsAsync.js';
 import {
-  executeRuntimeBindingInvocation,
-  matchesRuntimeBindingCondition,
   resolveRuntimeBindingExpressionSync,
   type RuntimeBindingResolutionContext,
   type RuntimeBindingResultCache,
   type RuntimeBindingResultWriter,
   type RuntimeCapabilityExecutor,
 } from './runtimeBindings.js';
-import {
-  resolveRuntimeEventOperationErrorMessage,
-  type RuntimeEventOperationLifecycle,
-} from './runtimeEventOperationLifecycle.js';
+import type { RuntimeEventOperationLifecycle } from './runtimeEventOperationLifecycle.js';
 import type { RuntimeInvocationSchedulingContext } from './runtimeInvocationScheduling.js';
 
 type RuntimeEventPayload = Record<string, unknown>;
@@ -93,121 +89,7 @@ export function createRuntimeActionRegistry(
 export async function dispatchRuntimeComponentEvent(
   args: RuntimeComponentEventDispatchArgs,
 ): Promise<readonly DataSourceDiagnostic[]> {
-  const eventName = args.eventName ?? inferLocalEventName(args.event.type);
-  const bindings =
-    args.dataBindings?.[args.node.id]?.events?.[eventName] ??
-    args.dataBindings?.[args.node.id]?.events?.[args.event.type] ??
-    [];
-  const diagnostics: DataSourceDiagnostic[] = [];
-  const resultSlots: Record<string, BindingValue | undefined> = { ...(args.resultSlots ?? {}) };
-
-  if (args.invocationSchedulingContext !== undefined) {
-    for (const [bindingIndex, binding] of bindings.entries()) {
-      if (binding.target.schedule !== undefined) {
-        args.invocationSchedulingContext.cancel(`${args.node.id}:${eventName}:${bindingIndex}`);
-      }
-    }
-  }
-
-  for (const [bindingIndex, binding] of bindings.entries()) {
-    if (binding.target.schedule !== undefined && args.invocationSchedulingContext !== undefined) {
-      diagnostics.push(
-        ...(await args.invocationSchedulingContext.scheduleAsync({
-          delayMs: binding.target.schedule.delayMs,
-          identity: `${args.node.id}:${eventName}:${bindingIndex}`,
-          runAsync: async (signal) =>
-            dispatchRuntimeComponentEvent({
-              ...args,
-              resultSlots,
-              dataBindings: {
-                [args.node.id]: {
-                  ...(args.dataBindings?.[args.node.id] ?? { componentId: args.node.id }),
-                  events: {
-                    [eventName]: bindings.slice(bindingIndex).map(({ target, when }) => ({
-                      target: { ...target, schedule: undefined },
-                      when,
-                    })),
-                  },
-                },
-              },
-              invocationSchedulingContext: undefined,
-              signal,
-            }),
-        })),
-      );
-      return diagnostics;
-    }
-    const context = {
-      context: args.context,
-      event: args.event,
-      executeCapability: args.executeCapability,
-      resultSlots,
-      stateAdapter: args.stateAdapter,
-      writeResultSlot: (slot: string, value: BindingValue | undefined) => {
-        resultSlots[slot] = value;
-        args.writeResultSlot?.(slot, value);
-      },
-    };
-    if (!matchesRuntimeBindingCondition(binding.when, context)) continue;
-
-    if (binding.target.result !== undefined) {
-      context.writeResultSlot(binding.target.result, undefined);
-    }
-
-    const lifecycle = args.eventOperationLifecycle?.start({
-      capability: binding.target.capability,
-      nodeId: args.node.id,
-    });
-    if (args.eventOperationLifecycle !== undefined && lifecycle === undefined) break;
-
-    const cancelLifecycle = () => {
-      if (lifecycle !== undefined) args.eventOperationLifecycle?.cancel(lifecycle);
-    };
-    if (args.signal?.aborted) {
-      cancelLifecycle();
-      break;
-    }
-    args.signal?.addEventListener('abort', cancelLifecycle, { once: true });
-
-    try {
-      const result = await executeRuntimeBindingInvocation(
-        binding.target,
-        context,
-        { event: args.event, node: args.node, signal: args.signal },
-        diagnostics,
-      );
-      if (args.signal?.aborted) {
-        cancelLifecycle();
-        break;
-      }
-      if (lifecycle !== undefined && result?.ok) args.eventOperationLifecycle?.succeed(lifecycle);
-      else if (lifecycle !== undefined)
-        args.eventOperationLifecycle?.fail(
-          lifecycle,
-          resolveRuntimeEventOperationErrorMessage(diagnostics),
-        );
-    } catch {
-      if (args.signal?.aborted) {
-        cancelLifecycle();
-        break;
-      }
-      diagnostics.push({
-        code: 'adapter-error',
-        message: `Capability '${binding.target.capability}' could not be completed. Please try again.`,
-        severity: 'error',
-      });
-      if (lifecycle !== undefined)
-        args.eventOperationLifecycle?.fail(
-          lifecycle,
-          resolveRuntimeEventOperationErrorMessage(diagnostics),
-        );
-      break;
-    } finally {
-      args.signal?.removeEventListener('abort', cancelLifecycle);
-    }
-  }
-
-  return diagnostics;
+  return (await dispatchRuntimeEventBindingsAsync(args)).diagnostics;
 }
 
 /*** Wraps component callbacks so manifest event bindings retain the original callback behavior. */
@@ -291,10 +173,6 @@ function createSubmitPayload(
   if (value === undefined) return {};
   if (capability === 'signUpForm.submit') return { values: asRecord(value) ?? {} };
   return asRecord(value) ?? { value };
-}
-
-function inferLocalEventName(eventType: string): string {
-  return eventType.split('.').at(-1) ?? eventType;
 }
 
 function eventNameToCallbackProp(eventName: string): string {

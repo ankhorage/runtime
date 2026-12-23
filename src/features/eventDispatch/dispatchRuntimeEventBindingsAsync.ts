@@ -1,0 +1,92 @@
+import type { BindingInvocation } from '@ankhorage/contracts';
+
+import type {
+  EventBindingStep,
+  EventDispatch,
+  RuntimeEventBindingsDispatchArgs,
+  SequenceIdentities,
+} from '../../types/eventDispatch.js';
+import type { WriteSequenceRun, WriteStatus } from '../../types/writeSequences.js';
+import { resolveWriteSequenceIdentity } from '../writeSequences/resolveWriteSequenceIdentity.js';
+
+import { dispatchDebouncedBindingsAsync } from './dispatchDebouncedBindingsAsync.js';
+import { dispatchSequenceWriteAsync } from './dispatchSequenceWriteAsync.js';
+import { invokeRuntimeBindingAsync } from './invokeRuntimeBindingAsync.js';
+import { isDebouncedInvocation } from './isDebouncedInvocation.js';
+
+/*** Dispatches the bindings of one event and reports the outcome of a leading sequence write. */
+export async function dispatchRuntimeEventBindingsAsync(
+  args: RuntimeEventBindingsDispatchArgs,
+): Promise<WriteSequenceRun> {
+  const dispatch = createEventDispatch(args);
+  cancelDebouncedInvocations(dispatch);
+  const status = await dispatchFromAsync(dispatch, 0);
+  return { diagnostics: dispatch.diagnostics, status };
+}
+
+/*** Collects the authored bindings and the identities they carry at the time the event fires. */
+function createEventDispatch(args: RuntimeEventBindingsDispatchArgs): EventDispatch {
+  const eventName = args.eventName ?? args.event.type.split('.').at(-1) ?? args.event.type;
+  const componentEvents = new Map(Object.entries(args.dataBindings ?? {})).get(args.node.id);
+  const events = new Map(Object.entries(componentEvents?.events ?? {}));
+  const bindings = events.get(eventName) ?? events.get(args.event.type) ?? [];
+  return {
+    args,
+    bindings,
+    diagnostics: [],
+    dispatchAsync: dispatchRuntimeEventBindingsAsync,
+    eventName,
+    holdsDurableWrite:
+      args.sequenceMember === true ||
+      bindings.some(({ target }) => target.schedule?.sequence !== undefined),
+    identities:
+      args.sequenceIdentities ??
+      bindings.map(({ target }) => resolveSequenceIdentities(target, args)),
+    resultSlots: { ...(args.resultSlots ?? {}) },
+  };
+}
+
+/*** Resolves both sequence identities of an invocation. */
+function resolveSequenceIdentities(
+  invocation: BindingInvocation,
+  args: RuntimeEventBindingsDispatchArgs,
+): SequenceIdentities {
+  const context = {
+    context: args.context,
+    event: args.event,
+    resultSlots: args.resultSlots,
+    stateAdapter: args.stateAdapter,
+  };
+  return {
+    awaited: resolveWriteSequenceIdentity(invocation.awaitSequence, context),
+    written: resolveWriteSequenceIdentity(invocation.schedule?.sequence, context),
+  };
+}
+
+/*** Cancels superseded debounced invocations of this event; sequence writes are never cancelled. */
+function cancelDebouncedInvocations({ args, bindings, eventName }: EventDispatch): void {
+  for (const [index, { target }] of bindings.entries()) {
+    if (isDebouncedInvocation(target)) {
+      args.invocationSchedulingContext?.cancel(`${args.node.id}:${eventName}:${index}`);
+    }
+  }
+}
+
+/*** Dispatches bindings in authored order and keeps the status of the leading write. */
+async function dispatchFromAsync(dispatch: EventDispatch, index: number): Promise<WriteStatus> {
+  if (index >= dispatch.bindings.length) return 'skipped';
+  const step = await dispatchBindingAsync(dispatch, index);
+  const rest = step.next === undefined ? 'skipped' : await dispatchFromAsync(dispatch, step.next);
+  return step.status ?? rest;
+}
+
+/*** Routes one binding to the debounce, the durable sequence or an immediate invocation. */
+function dispatchBindingAsync(dispatch: EventDispatch, index: number): Promise<EventBindingStep> {
+  const target = dispatch.bindings.at(index)?.target;
+  if (target?.schedule?.sequence !== undefined) return dispatchSequenceWriteAsync(dispatch, index);
+  return target !== undefined &&
+    isDebouncedInvocation(target) &&
+    dispatch.args.invocationSchedulingContext !== undefined
+    ? dispatchDebouncedBindingsAsync(dispatch, index)
+    : invokeRuntimeBindingAsync(dispatch, index);
+}
