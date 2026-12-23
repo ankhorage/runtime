@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v6.7.0",
+      "value": "v6.7.1",
       "color": "cb3837"
     },
     {
@@ -359,6 +359,60 @@
       ],
       "exports": [
         "projectBindingInputFieldMetadata"
+      ]
+    },
+    {
+      "path": "src/features/componentEvents/componentEventPayload.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/componentEvents/isPayloadlessComponentEvent.ts",
+        "src/runtimeActionRegistry.ts",
+        "src/runtimeBindings.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/componentEvents/createRuntimeEventCallbackStore.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createRuntimeEventCallbackStore"
+      ]
+    },
+    {
+      "path": "src/features/componentEvents/isPayloadlessComponentEvent.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isPayloadlessComponentEvent"
+      ]
+    },
+    {
+      "path": "src/features/componentEvents/omitUndefinedPayloadProperties.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "omitUndefinedPayloadProperties"
+      ]
+    },
+    {
+      "path": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeBindings.ts",
+        "src/runtimeStateAdapter.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/componentEvents/useRuntimeEventProps.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/componentEvents/createRuntimeEventCallbackStore.ts",
+        "src/runtimeActionRegistry.ts"
+      ],
+      "exports": [
+        "useRuntimeEventProps"
       ]
     },
     {
@@ -750,6 +804,8 @@
       "path": "src/runtimeActionRegistry.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/componentEvents/isPayloadlessComponentEvent.ts",
+        "src/features/componentEvents/omitUndefinedPayloadProperties.ts",
         "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
         "src/features/writeSequences/createWriteSequences.ts",
         "src/runtimeBindings.ts",
@@ -1118,6 +1174,7 @@
       "path": "src/RuntimeRenderer.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/componentEvents/useRuntimeEventProps.ts",
         "src/features/writeSequences/useDurableEventOperationState.ts",
         "src/features/writeSequences/useWriteSequences.ts",
         "src/ManifestContext.tsx",
@@ -2098,7 +2155,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 131,
+        "line": 137,
         "column": 1
       },
       "exportPaths": [
@@ -2107,11 +2164,11 @@
       "relatedSymbols": [],
       "signatures": [
         {
-          "label": "(args: { readonly eventName: string; readonly handlerArgs: readonly unknown[]; readonly node: UiNode; readonly capability?: Capability[\"id\"]; }) => ComponentEventDto<string, RuntimeEventPayload>",
+          "label": "(args: { readonly eventName: string; readonly handlerArgs: readonly unknown[]; readonly node: UiNode; readonly capability?: Capability[\"id\"]; readonly componentMeta?: UiComponentMeta; }) => ComponentEventDto<string, RuntimeEventPayload>",
           "parameters": [
             {
               "name": "args",
-              "type": "{ readonly eventName: string; readonly handlerArgs: readonly unknown[]; readonly node: UiNode; readonly capability?: Capability[\"id\"]; }",
+              "type": "{ readonly eventName: string; readonly handlerArgs: readonly unknown[]; readonly node: UiNode; readonly capability?: Capability[\"id\"]; readonly componentMeta?: UiComponentMeta; }",
               "required": true,
               "description": null
             }
@@ -2208,7 +2265,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 74,
+        "line": 79,
         "column": 1
       },
       "exportPaths": [
@@ -2514,7 +2571,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 94,
+        "line": 99,
         "column": 1
       },
       "exportPaths": [
@@ -3034,7 +3091,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 145,
+        "line": 156,
         "column": 1
       },
       "exportPaths": [
@@ -3466,7 +3523,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 33,
+        "line": 36,
         "column": 1
       },
       "exportPaths": [
@@ -3498,7 +3555,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 43,
+        "line": 46,
         "column": 1
       },
       "exportPaths": [
@@ -3549,7 +3606,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 37,
+        "line": 40,
         "column": 1
       },
       "exportPaths": [
@@ -4449,7 +4506,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 47,
+        "line": 50,
         "column": 1
       },
       "exportPaths": [
@@ -4618,7 +4675,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 28,
+        "line": 31,
         "column": 1
       },
       "exportPaths": [
@@ -4842,7 +4899,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 62,
+        "line": 65,
         "column": 1
       },
       "exportPaths": [
@@ -4854,6 +4911,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "componentMeta",
+          "kind": "property",
+          "type": "UiComponentMeta | undefined",
+          "required": false,
+          "description": "Published metadata of the node's component; explicitly payloadless events dispatch `{}`."
+        },
         {
           "name": "context",
           "kind": "property",
@@ -6128,7 +6192,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 101,
+        "line": 106,
         "column": 1
       },
       "exportPaths": [
@@ -7029,6 +7093,336 @@
       }
     },
     {
+      "name": "createPayload",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/componentEventPayload.test.ts",
+        "line": 15,
+        "column": 7
+      }
+    },
+    {
+      "name": "callback",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/componentEventPayload.test.ts",
+        "line": 40,
+        "column": 9
+      }
+    },
+    {
+      "name": "executeCapability",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/componentEventPayload.test.ts",
+        "line": 51,
+        "column": 11
+      }
+    },
+    {
+      "name": "meta",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/componentEventPayload.test.ts",
+        "line": 88,
+        "column": 9
+      }
+    },
+    {
+      "name": "binding",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/componentEventPayload.test.ts",
+        "line": 99,
+        "column": 9
+      }
+    },
+    {
+      "name": "isPayloadless",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/componentEventPayload.test.ts",
+        "line": 102,
+        "column": 9
+      }
+    },
+    {
+      "name": "press",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/componentEventPayload.test.ts",
+        "line": 129,
+        "column": 9
+      }
+    },
+    {
+      "name": "createRuntimeEventCallbackStore",
+      "description": "Creates the stable callbacks owned by one mounted component and node identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/createRuntimeEventCallbackStore.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCallbackSlot",
+      "description": "Creates one stable callback that reads its handler at invocation time.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/createRuntimeEventCallbackStore.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPayloadlessComponentEvent",
+      "description": "Reports whether published metadata explicitly declares that an event has no payload. An ordinary\nevent declaration is authoritative: it must list an empty set of payload fields itself, because\nbinding metadata may default an unspecified list to empty. A binding-only contract qualifies with\nits own empty list. Missing or conflicting declarations leave the payload unspecified.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/isPayloadlessComponentEvent.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "omitUndefinedPayloadProperties",
+      "description": "Omits `undefined` object properties from an event payload without mutating the callback value.\nArray entries, non-plain objects, functions and cyclic references are left in place so binding\nvalidation still rejects whatever it cannot serialize. Unchanged values keep their identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/omitUndefinedPayloadProperties.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeValue",
+      "description": "Normalizes one plain object or array and returns every other value untouched.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/omitUndefinedPayloadProperties.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeArray",
+      "description": "Normalizes array entries while retaining their count and order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/omitUndefinedPayloadProperties.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeObject",
+      "description": "Copies an object only when a property is omitted or a nested value changes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/omitUndefinedPayloadProperties.ts",
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPlainObject",
+      "description": "Accepts object literals and null-prototype records only.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/omitUndefinedPayloadProperties.ts",
+        "line": 50,
+        "column": 1
+      }
+    },
+    {
+      "name": "Control",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "line": 103,
+        "column": 9
+      }
+    },
+    {
+      "name": "Replacement",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "line": 107,
+        "column": 9
+      }
+    },
+    {
+      "name": "render",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "line": 108,
+        "column": 9
+      }
+    },
+    {
+      "name": "createHarness",
+      "description": "Renders one bound control whose original callback and context carry the given owner.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "line": 163,
+        "column": 1
+      }
+    },
+    {
+      "name": "Control",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "line": 167,
+        "column": 9
+      }
+    },
+    {
+      "name": "original",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "line": 180,
+        "column": 13
+      }
+    },
+    {
+      "name": "createPickerHarness",
+      "description": "Renders a picker that reports its selection from an effect depending on the callback.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "line": 207,
+        "column": 1
+      }
+    },
+    {
+      "name": "Picker",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "line": 210,
+        "column": 9
+      }
+    },
+    {
+      "name": "createButtonHarness",
+      "description": "Renders a nested button that passes a native press event, described as payloadless.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "line": 260,
+        "column": 1
+      }
+    },
+    {
+      "name": "Button",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "line": 263,
+        "column": 9
+      }
+    },
+    {
+      "name": "Root",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "line": 266,
+        "column": 9
+      }
+    },
+    {
+      "name": "onPress",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "line": 267,
+        "column": 9
+      }
+    },
+    {
+      "name": "settleAsync",
+      "description": "Runs an interaction and lets its effects and asynchronous event dispatch settle.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "line": 307,
+        "column": 1
+      }
+    },
+    {
+      "name": "mountAsync",
+      "description": "Mounts a tree and lets its initial effects settle.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "line": 315,
+        "column": 1
+      }
+    },
+    {
+      "name": "useRuntimeEventProps",
+      "description": "Wraps bound component callbacks like `wrapRuntimeEventProps`, but keeps each callback identity\nstable while the same component stays mounted for the same node. A stable callback delegates to\nthe latest committed handler, so removed bindings and disabled actions stop dispatching.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/componentEvents/useRuntimeEventProps.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
       "name": "createBindingOperation",
       "description": "Claims the single-flight event operation for one invocation. A durable commit step, the sequence\nwrite or a local state update storing its outcome, neither occupies it nor is rejected by it.",
       "see": [],
@@ -7618,7 +8012,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 74,
+        "line": 79,
         "column": 1
       }
     },
@@ -7629,7 +8023,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 94,
+        "line": 99,
         "column": 1
       }
     },
@@ -7640,7 +8034,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 101,
+        "line": 106,
         "column": 1
       }
     },
@@ -7651,7 +8045,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 131,
+        "line": 137,
         "column": 1
       }
     },
@@ -7662,7 +8056,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 145,
+        "line": 156,
         "column": 1
       }
     },
@@ -7673,7 +8067,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 153,
+        "line": 164,
         "column": 1
       }
     },
@@ -7684,7 +8078,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 174,
+        "line": 185,
         "column": 1
       }
     },
@@ -7695,7 +8089,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 183,
+        "line": 194,
         "column": 1
       }
     },
@@ -7706,7 +8100,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 187,
+        "line": 198,
         "column": 1
       }
     },
@@ -7717,7 +8111,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 191,
+        "line": 202,
         "column": 1
       }
     },
@@ -7728,7 +8122,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 196,
+        "line": 207,
         "column": 1
       }
     },
@@ -11305,6 +11699,16 @@
       },
       {
         "fromPath": "src/runtimeActionRegistry.ts",
+        "toPath": "src/features/componentEvents/isPayloadlessComponentEvent.ts",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromPath": "src/runtimeActionRegistry.ts",
+        "toPath": "src/features/componentEvents/omitUndefinedPayloadProperties.ts",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromPath": "src/runtimeActionRegistry.ts",
         "toPath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
@@ -11636,6 +12040,11 @@
       {
         "fromPath": "src/RuntimeRenderer.tsx",
         "toPath": "src/RuntimeRendererPlatform.native.ts",
+        "sourcePath": "src/RuntimeRenderer.tsx"
+      },
+      {
+        "fromPath": "src/RuntimeRenderer.tsx",
+        "toPath": "src/features/componentEvents/useRuntimeEventProps.ts",
         "sourcePath": "src/RuntimeRenderer.tsx"
       },
       {
@@ -12082,6 +12491,41 @@
         "fromPath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts",
         "toPath": "src/types/bindingMetadata.ts",
         "sourcePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"
+      },
+      {
+        "fromPath": "src/features/componentEvents/componentEventPayload.test.ts",
+        "toPath": "src/runtimeActionRegistry.ts",
+        "sourcePath": "src/features/componentEvents/componentEventPayload.test.ts"
+      },
+      {
+        "fromPath": "src/features/componentEvents/componentEventPayload.test.ts",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/features/componentEvents/componentEventPayload.test.ts"
+      },
+      {
+        "fromPath": "src/features/componentEvents/componentEventPayload.test.ts",
+        "toPath": "src/features/componentEvents/isPayloadlessComponentEvent.ts",
+        "sourcePath": "src/features/componentEvents/componentEventPayload.test.ts"
+      },
+      {
+        "fromPath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromPath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toPath": "src/runtimeStateAdapter.ts",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromPath": "src/features/componentEvents/useRuntimeEventProps.ts",
+        "toPath": "src/runtimeActionRegistry.ts",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.ts"
+      },
+      {
+        "fromPath": "src/features/componentEvents/useRuntimeEventProps.ts",
+        "toPath": "src/features/componentEvents/createRuntimeEventCallbackStore.ts",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.ts"
       },
       {
         "fromPath": "src/features/eventDispatch/createBindingOperation.ts",
@@ -12940,6 +13384,18 @@
         "fromSymbol": "src/runtimeActionRegistry.ts",
         "toSymbol": "resolveEventCapability",
         "callExpression": "args.resolveEventCapability",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "createComponentEventFromHandlerArgs",
+        "toSymbol": "isPayloadlessComponentEvent",
+        "callExpression": "isPayloadlessComponentEvent",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "createComponentEventFromHandlerArgs",
+        "toSymbol": "omitUndefinedPayloadProperties",
+        "callExpression": "omitUndefinedPayloadProperties",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
       {
@@ -15452,6 +15908,12 @@
       },
       {
         "fromSymbol": "RuntimeRenderer",
+        "toSymbol": "useRuntimeEventProps",
+        "callExpression": "useRuntimeEventProps",
+        "sourcePath": "src/RuntimeRenderer.tsx"
+      },
+      {
+        "fromSymbol": "RuntimeRenderer",
         "toSymbol": "getUnknownComponentDiagnostic",
         "callExpression": "getUnknownComponentDiagnostic",
         "sourcePath": "src/RuntimeRenderer.tsx"
@@ -15472,12 +15934,6 @@
         "fromSymbol": "src/RuntimeRenderer.tsx",
         "toSymbol": "createRuntimeRepeatBindingContext",
         "callExpression": "createRuntimeRepeatBindingContext",
-        "sourcePath": "src/RuntimeRenderer.tsx"
-      },
-      {
-        "fromSymbol": "RuntimeRenderer",
-        "toSymbol": "wrapRuntimeEventProps",
-        "callExpression": "wrapRuntimeEventProps",
         "sourcePath": "src/RuntimeRenderer.tsx"
       },
       {
@@ -17305,6 +17761,270 @@
         "sourcePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"
       },
       {
+        "fromSymbol": "createPayload",
+        "toSymbol": "createComponentEventFromHandlerArgs",
+        "callExpression": "createComponentEventFromHandlerArgs",
+        "sourcePath": "src/features/componentEvents/componentEventPayload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/componentEventPayload.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/componentEvents/componentEventPayload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/componentEventPayload.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/componentEvents/componentEventPayload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/componentEventPayload.test.ts",
+        "toSymbol": "createPayload",
+        "callExpression": "createPayload",
+        "sourcePath": "src/features/componentEvents/componentEventPayload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/componentEventPayload.test.ts",
+        "toSymbol": "dispatchRuntimeComponentEvent",
+        "callExpression": "dispatchRuntimeComponentEvent",
+        "sourcePath": "src/features/componentEvents/componentEventPayload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/componentEventPayload.test.ts",
+        "toSymbol": "createComponentEventFromHandlerArgs",
+        "callExpression": "createComponentEventFromHandlerArgs",
+        "sourcePath": "src/features/componentEvents/componentEventPayload.test.ts"
+      },
+      {
+        "fromSymbol": "isPayloadless",
+        "toSymbol": "isPayloadlessComponentEvent",
+        "callExpression": "isPayloadlessComponentEvent",
+        "sourcePath": "src/features/componentEvents/componentEventPayload.test.ts"
+      },
+      {
+        "fromSymbol": "isPayloadless",
+        "toSymbol": "meta",
+        "callExpression": "meta",
+        "sourcePath": "src/features/componentEvents/componentEventPayload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/componentEventPayload.test.ts",
+        "toSymbol": "isPayloadless",
+        "callExpression": "isPayloadless",
+        "sourcePath": "src/features/componentEvents/componentEventPayload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/componentEventPayload.test.ts",
+        "toSymbol": "binding",
+        "callExpression": "binding",
+        "sourcePath": "src/features/componentEvents/componentEventPayload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/componentEventPayload.test.ts",
+        "toSymbol": "isPayloadlessComponentEvent",
+        "callExpression": "isPayloadlessComponentEvent",
+        "sourcePath": "src/features/componentEvents/componentEventPayload.test.ts"
+      },
+      {
+        "fromSymbol": "press",
+        "toSymbol": "createComponentEventFromHandlerArgs",
+        "callExpression": "createComponentEventFromHandlerArgs",
+        "sourcePath": "src/features/componentEvents/componentEventPayload.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/componentEventPayload.test.ts",
+        "toSymbol": "press",
+        "callExpression": "press",
+        "sourcePath": "src/features/componentEvents/componentEventPayload.test.ts"
+      },
+      {
+        "fromSymbol": "bind",
+        "toSymbol": "createCallbackSlot",
+        "callExpression": "createCallbackSlot",
+        "sourcePath": "src/features/componentEvents/createRuntimeEventCallbackStore.ts"
+      },
+      {
+        "fromSymbol": "stable",
+        "toSymbol": "__type",
+        "callExpression": "(slot.current as Callback)",
+        "sourcePath": "src/features/componentEvents/createRuntimeEventCallbackStore.ts"
+      },
+      {
+        "fromSymbol": "omitUndefinedPayloadProperties",
+        "toSymbol": "normalizeObject",
+        "callExpression": "normalizeObject",
+        "sourcePath": "src/features/componentEvents/omitUndefinedPayloadProperties.ts"
+      },
+      {
+        "fromSymbol": "normalizeValue",
+        "toSymbol": "normalizeArray",
+        "callExpression": "normalizeArray",
+        "sourcePath": "src/features/componentEvents/omitUndefinedPayloadProperties.ts"
+      },
+      {
+        "fromSymbol": "normalizeValue",
+        "toSymbol": "isPlainObject",
+        "callExpression": "isPlainObject",
+        "sourcePath": "src/features/componentEvents/omitUndefinedPayloadProperties.ts"
+      },
+      {
+        "fromSymbol": "normalizeValue",
+        "toSymbol": "normalizeObject",
+        "callExpression": "normalizeObject",
+        "sourcePath": "src/features/componentEvents/omitUndefinedPayloadProperties.ts"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/omitUndefinedPayloadProperties.ts",
+        "toSymbol": "normalizeValue",
+        "callExpression": "normalizeValue",
+        "sourcePath": "src/features/componentEvents/omitUndefinedPayloadProperties.ts"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toSymbol": "createHarness",
+        "callExpression": "createHarness",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toSymbol": "mountAsync",
+        "callExpression": "mountAsync",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toSymbol": "render",
+        "callExpression": "harness.render",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toSymbol": "latest",
+        "callExpression": "harness.latest",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toSymbol": "settleAsync",
+        "callExpression": "settleAsync",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toSymbol": "stable",
+        "callExpression": "stable",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toSymbol": "render",
+        "callExpression": "render",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toSymbol": "createPickerHarness",
+        "callExpression": "createPickerHarness",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toSymbol": "createButtonHarness",
+        "callExpression": "createButtonHarness",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toSymbol": "onClick",
+        "callExpression": "(renderer.root.findByType('button').props as { onClick: () => void }).onClick",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "createPickerHarness",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toSymbol": "onValueChange",
+        "callExpression": "onValueChange",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toSymbol": "onPress",
+        "callExpression": "onPress",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "settleAsync",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toSymbol": "action",
+        "callExpression": "action",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "mountAsync",
+        "toSymbol": "settleAsync",
+        "callExpression": "settleAsync",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
+        "toSymbol": "create",
+        "callExpression": "create",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.ts",
+        "toSymbol": "createRuntimeEventCallbackStore",
+        "callExpression": "createRuntimeEventCallbackStore",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.ts"
+      },
+      {
+        "fromSymbol": "useRuntimeEventProps",
+        "toSymbol": "wrapRuntimeEventProps",
+        "callExpression": "wrapRuntimeEventProps",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.ts",
+        "toSymbol": "bind",
+        "callExpression": "owner.store.bind",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.ts"
+      },
+      {
+        "fromSymbol": "src/features/componentEvents/useRuntimeEventProps.ts",
+        "toSymbol": "commit",
+        "callExpression": "owner.store.commit",
+        "sourcePath": "src/features/componentEvents/useRuntimeEventProps.ts"
+      },
+      {
         "fromSymbol": "start",
         "toSymbol": "start",
         "callExpression": "lifecycle?.start",
@@ -18002,6 +18722,11 @@
       },
       {
         "fromSymbol": "RuntimeEventPropWrapArgs",
+        "toType": "UiComponentMeta",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "RuntimeEventPropWrapArgs",
         "toType": "UiNode",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
@@ -18018,6 +18743,11 @@
       {
         "fromSymbol": "createComponentEventFromHandlerArgs",
         "toType": "RuntimeEventPayload",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "createComponentEventFromHandlerArgs",
+        "toType": "UiComponentMeta",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
       {

@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.7.1
+
+### Patch Changes
+
+- fb39e1b: Keep bound component callbacks stable across rerenders of the same mounted component, omit `undefined` object properties from event payloads, and dispatch `{}` for events whose component metadata declares no payload fields.
+
 ## 6.7.0
 
 ### Minor Changes

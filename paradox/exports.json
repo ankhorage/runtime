@@ -572,7 +572,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 131,
+      "line": 137,
       "column": 1
     },
     "exportPaths": [
@@ -581,11 +581,11 @@
     "relatedSymbols": [],
     "signatures": [
       {
-        "label": "(args: { readonly eventName: string; readonly handlerArgs: readonly unknown[]; readonly node: UiNode; readonly capability?: Capability[\"id\"]; }) => ComponentEventDto<string, RuntimeEventPayload>",
+        "label": "(args: { readonly eventName: string; readonly handlerArgs: readonly unknown[]; readonly node: UiNode; readonly capability?: Capability[\"id\"]; readonly componentMeta?: UiComponentMeta; }) => ComponentEventDto<string, RuntimeEventPayload>",
         "parameters": [
           {
             "name": "args",
-            "type": "{ readonly eventName: string; readonly handlerArgs: readonly unknown[]; readonly node: UiNode; readonly capability?: Capability[\"id\"]; }",
+            "type": "{ readonly eventName: string; readonly handlerArgs: readonly unknown[]; readonly node: UiNode; readonly capability?: Capability[\"id\"]; readonly componentMeta?: UiComponentMeta; }",
             "required": true,
             "description": null
           }
@@ -682,7 +682,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 74,
+      "line": 79,
       "column": 1
     },
     "exportPaths": [
@@ -988,7 +988,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 94,
+      "line": 99,
       "column": 1
     },
     "exportPaths": [
@@ -1508,7 +1508,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 145,
+      "line": 156,
       "column": 1
     },
     "exportPaths": [
@@ -1940,7 +1940,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 33,
+      "line": 36,
       "column": 1
     },
     "exportPaths": [
@@ -1972,7 +1972,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 43,
+      "line": 46,
       "column": 1
     },
     "exportPaths": [
@@ -2023,7 +2023,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 37,
+      "line": 40,
       "column": 1
     },
     "exportPaths": [
@@ -2923,7 +2923,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 47,
+      "line": 50,
       "column": 1
     },
     "exportPaths": [
@@ -3092,7 +3092,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 28,
+      "line": 31,
       "column": 1
     },
     "exportPaths": [
@@ -3316,7 +3316,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 62,
+      "line": 65,
       "column": 1
     },
     "exportPaths": [
@@ -3328,6 +3328,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "componentMeta",
+        "kind": "property",
+        "type": "UiComponentMeta | undefined",
+        "required": false,
+        "description": "Published metadata of the node's component; explicitly payloadless events dispatch `{}`."
+      },
       {
         "name": "context",
         "kind": "property",
@@ -4602,7 +4609,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 101,
+      "line": 106,
       "column": 1
     },
     "exportPaths": [

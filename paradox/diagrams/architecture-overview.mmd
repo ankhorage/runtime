@@ -48,6 +48,25 @@ graph TD
   module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts["src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"]
   package__ankhorage_runtime -.-> module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts
   module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts --> module_src_types_bindingMetadata_ts
+  module_src_features_componentEvents_componentEventPayload_test_ts["src/features/componentEvents/componentEventPayload.test.ts"]
+  package__ankhorage_runtime -.-> module_src_features_componentEvents_componentEventPayload_test_ts
+  module_src_features_componentEvents_componentEventPayload_test_ts --> module_src_features_componentEvents_isPayloadlessComponentEvent_ts
+  module_src_features_componentEvents_componentEventPayload_test_ts --> module_src_runtimeActionRegistry_ts
+  module_src_features_componentEvents_componentEventPayload_test_ts --> module_src_runtimeBindings_ts
+  module_src_features_componentEvents_createRuntimeEventCallbackStore_ts["src/features/componentEvents/createRuntimeEventCallbackStore.ts"]
+  package__ankhorage_runtime -.-> module_src_features_componentEvents_createRuntimeEventCallbackStore_ts
+  module_src_features_componentEvents_isPayloadlessComponentEvent_ts["src/features/componentEvents/isPayloadlessComponentEvent.ts"]
+  package__ankhorage_runtime -.-> module_src_features_componentEvents_isPayloadlessComponentEvent_ts
+  module_src_features_componentEvents_omitUndefinedPayloadProperties_ts["src/features/componentEvents/omitUndefinedPayloadProperties.ts"]
+  package__ankhorage_runtime -.-> module_src_features_componentEvents_omitUndefinedPayloadProperties_ts
+  module_src_features_componentEvents_useRuntimeEventProps_test_tsx["src/features/componentEvents/useRuntimeEventProps.test.tsx"]
+  package__ankhorage_runtime -.-> module_src_features_componentEvents_useRuntimeEventProps_test_tsx
+  module_src_features_componentEvents_useRuntimeEventProps_test_tsx --> module_src_runtimeBindings_ts
+  module_src_features_componentEvents_useRuntimeEventProps_test_tsx --> module_src_runtimeStateAdapter_ts
+  module_src_features_componentEvents_useRuntimeEventProps_ts["src/features/componentEvents/useRuntimeEventProps.ts"]
+  package__ankhorage_runtime -.-> module_src_features_componentEvents_useRuntimeEventProps_ts
+  module_src_features_componentEvents_useRuntimeEventProps_ts --> module_src_features_componentEvents_createRuntimeEventCallbackStore_ts
+  module_src_features_componentEvents_useRuntimeEventProps_ts --> module_src_runtimeActionRegistry_ts
   module_src_features_eventDispatch_createBindingOperation_ts["src/features/eventDispatch/createBindingOperation.ts"]
   package__ankhorage_runtime -.-> module_src_features_eventDispatch_createBindingOperation_ts
   module_src_features_eventDispatch_createBindingOperation_ts --> module_src_runtimeEventOperationLifecycle_ts
@@ -155,6 +174,8 @@ graph TD
   module_src_runtimeActionRegistry_test_ts --> module_src_runtimeStateAdapter_ts
   module_src_runtimeActionRegistry_ts["src/runtimeActionRegistry.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeActionRegistry_ts
+  module_src_runtimeActionRegistry_ts --> module_src_features_componentEvents_isPayloadlessComponentEvent_ts
+  module_src_runtimeActionRegistry_ts --> module_src_features_componentEvents_omitUndefinedPayloadProperties_ts
   module_src_runtimeActionRegistry_ts --> module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts
   module_src_runtimeActionRegistry_ts --> module_src_features_writeSequences_createWriteSequences_ts
   module_src_runtimeActionRegistry_ts --> module_src_runtimeBindings_ts
@@ -285,6 +306,7 @@ graph TD
   module_src_RuntimeRenderer_test_ts --> module_src_runtimeRepeatEmptyState_ts
   module_src_RuntimeRenderer_tsx["src/RuntimeRenderer.tsx"]
   package__ankhorage_runtime -.-> module_src_RuntimeRenderer_tsx
+  module_src_RuntimeRenderer_tsx --> module_src_features_componentEvents_useRuntimeEventProps_ts
   module_src_RuntimeRenderer_tsx --> module_src_features_writeSequences_useDurableEventOperationState_ts
   module_src_RuntimeRenderer_tsx --> module_src_features_writeSequences_useWriteSequences_ts
   module_src_RuntimeRenderer_tsx --> module_src_ManifestContext_tsx
