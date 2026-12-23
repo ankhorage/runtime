@@ -96,21 +96,54 @@ it('treats only explicitly empty field declarations as payloadless', () => {
   const event = { eventType: 'control.press', label: 'Press' };
   const fields = [{ path: 'value', type: 'string' as const }];
 
+  const binding = (bindingFields: [] | typeof fields) => ({
+    events: { press: { payload: { eventType: 'control.press', fields: bindingFields } } },
+  });
+  const isPayloadless = (overrides: Partial<UiComponentMeta>) =>
+    isPayloadlessComponentEvent(meta(overrides), 'press');
+  const empty = { press: { ...event, payloadFields: [] } };
+
+  // Explicitly empty event declarations, with or without generated binding metadata.
+  expect(isPayloadless({ events: empty })).toBe(true);
+  expect(isPayloadless({ bindings: binding([]), events: empty })).toBe(true);
+  // Binding-only contracts.
+  expect(isPayloadless({ bindings: binding([]) })).toBe(true);
+  expect(isPayloadless({ bindings: binding(fields) })).toBe(false);
+  // Unspecified event fields, including a binding list defaulted to empty.
   expect(isPayloadlessComponentEvent(undefined, 'press')).toBe(false);
-  expect(isPayloadlessComponentEvent(meta({ events: { press: event } }), 'press')).toBe(false);
+  expect(isPayloadless({})).toBe(false);
+  expect(isPayloadless({ events: { press: event } })).toBe(false);
+  expect(isPayloadless({ bindings: binding([]), events: { press: event } })).toBe(false);
+  // Non-empty or conflicting declarations.
+  expect(isPayloadless({ events: { press: { ...event, payloadFields: fields } } })).toBe(false);
+  expect(isPayloadless({ bindings: binding(fields), events: empty })).toBe(false);
   expect(
-    isPayloadlessComponentEvent(
-      meta({ bindings: { events: { press: { payload: { eventType: 'x', fields: [] } } } } }),
-      'press',
-    ),
-  ).toBe(true);
-  expect(
-    isPayloadlessComponentEvent(
-      meta({
-        bindings: { events: { press: { payload: { eventType: 'x', fields } } } },
-        events: { press: { ...event, payloadFields: [] } },
-      }),
-      'press',
-    ),
+    isPayloadless({
+      bindings: binding([]),
+      events: { press: { ...event, payloadFields: fields } },
+    }),
   ).toBe(false);
+});
+
+it('dispatches {} only when the component event itself declares no payload fields', () => {
+  const press = (payloadFields?: []) =>
+    createComponentEventFromHandlerArgs({
+      componentMeta: {
+        allowedChildren: [],
+        bindings: {
+          events: { press: { payload: { eventType: 'control.press', fields: [] } } },
+        },
+        category: 'component',
+        directManifestNode: true,
+        events: { press: { eventType: 'control.press', label: 'Press', payloadFields } },
+        name: 'Control',
+        props: {},
+      },
+      eventName: 'press',
+      handlerArgs: [{ itemId: 'a' }],
+      node,
+    }).payload;
+
+  expect(press()).toStrictEqual({ itemId: 'a' });
+  expect(press([])).toStrictEqual({});
 });
