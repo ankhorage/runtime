@@ -4,11 +4,14 @@ import type {
   ComponentDataBindingRegistry,
   ComponentEventDto,
   DataSourceDiagnostic,
+  UiComponentMeta,
   UiNode,
 } from '@ankhorage/contracts';
 import type { Capability } from '@ankhorage/contracts/capability';
 import { isRecord } from '@ankhorage/utility/object';
 
+import { isPayloadlessComponentEvent } from './features/componentEvents/isPayloadlessComponentEvent.js';
+import { omitUndefinedPayloadProperties } from './features/componentEvents/omitUndefinedPayloadProperties.js';
 import { dispatchRuntimeEventBindingsAsync } from './features/eventDispatch/dispatchRuntimeEventBindingsAsync.js';
 import { createWriteSequences } from './features/writeSequences/createWriteSequences.js';
 import {
@@ -63,6 +66,8 @@ export interface RuntimeEventPropWrapArgs extends RuntimeActionResolutionScope {
   readonly disableActions: boolean;
   readonly node: UiNode;
   readonly props: Record<string, unknown>;
+  /*** Published metadata of the node's component; explicitly payloadless events dispatch `{}`. */
+  readonly componentMeta?: UiComponentMeta;
   readonly dataBindings?: ComponentDataBindingRegistry;
   readonly resolveEventCapability?: RuntimeEventCapabilityResolver;
   readonly dispatchComponentEvent: (
@@ -112,6 +117,7 @@ export function wrapRuntimeEventProps(args: RuntimeEventPropWrapArgs): Record<st
         dataBindings: args.dataBindings,
         event: createComponentEventFromHandlerArgs({
           capability: args.resolveEventCapability?.({ eventName, node: args.node }),
+          componentMeta: args.componentMeta,
           eventName,
           handlerArgs,
           node: args.node,
@@ -133,9 +139,14 @@ export function createComponentEventFromHandlerArgs(args: {
   readonly handlerArgs: readonly unknown[];
   readonly node: UiNode;
   readonly capability?: Capability['id'];
+  readonly componentMeta?: UiComponentMeta;
 }): ComponentEventDto<string, RuntimeEventPayload> {
   return {
-    payload: createPayloadForEvent(args.eventName, args.handlerArgs, args.capability),
+    payload: isPayloadlessComponentEvent(args.componentMeta, args.eventName)
+      ? {}
+      : omitUndefinedPayloadProperties(
+          createPayloadForEvent(args.eventName, args.handlerArgs, args.capability),
+        ),
     sourceNodeId: args.node.id,
     type: args.capability ?? args.eventName,
   };

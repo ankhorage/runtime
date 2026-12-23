@@ -13,6 +13,7 @@ import type {
   UiNode,
 } from '@ankhorage/contracts';
 
+import { useRuntimeEventProps } from './features/componentEvents/useRuntimeEventProps.js';
 import { useDurableEventOperationState } from './features/writeSequences/useDurableEventOperationState.js';
 import { useWriteSequences } from './features/writeSequences/useWriteSequences.js';
 import { useOptionalManifestContext } from './ManifestContext.js';
@@ -23,10 +24,9 @@ import {
   resolveRuntimeRegistry,
 } from './rendering.js';
 import { resolveRuntimeSlotProps } from './resolveRuntimeSlotProps.js';
-import {
-  type RuntimeComponentEventDispatchArgs,
-  type RuntimeEventCapabilityResolver,
-  wrapRuntimeEventProps,
+import type {
+  RuntimeComponentEventDispatchArgs,
+  RuntimeEventCapabilityResolver,
 } from './runtimeActionRegistry.js';
 import type {
   RuntimeBindingResultCache,
@@ -383,6 +383,19 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
     ? effectiveConfig.resolveNodeProps({ node, props: mediaResolvedProps })
     : mediaResolvedProps;
 
+  const propsWithEvents = useRuntimeEventProps({
+    component: Component,
+    componentMeta: effectiveConfig.componentMeta?.[node.type],
+    context: effectiveConfig.bindingContext,
+    dataBindings: effectiveConfig.dataBindings,
+    props: resolvedProps,
+    disableActions: effectiveConfig.disableActions === true,
+    dispatchComponentEvent: dispatchRuntimeEvent,
+    node,
+    resultSlots: effectiveConfig.resultSlots,
+    resolveEventCapability: effectiveConfig.resolveEventCapability,
+  });
+
   if (!Component) {
     const diagnostic = getUnknownComponentDiagnostic(node.type, effectiveRegistry);
     return (
@@ -451,17 +464,6 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
           <RuntimeRenderer node={child} registry={effectiveRegistry} />
         </RuntimeRendererConfigProvider>
       ));
-
-  const propsWithEvents = wrapRuntimeEventProps({
-    context: effectiveConfig.bindingContext,
-    dataBindings: effectiveConfig.dataBindings,
-    props: resolvedProps,
-    disableActions: effectiveConfig.disableActions === true,
-    dispatchComponentEvent: dispatchRuntimeEvent,
-    node,
-    resultSlots: effectiveConfig.resultSlots,
-    resolveEventCapability: effectiveConfig.resolveEventCapability,
-  });
 
   const slotProps = resolveRuntimeSlotProps({
     meta: effectiveConfig.componentMeta?.[node.type],
