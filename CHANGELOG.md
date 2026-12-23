@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.8.1
+
+### Patch Changes
+
+- 3a8019d: Update dependencies: `@ankhorage/contracts`.
+
 ## 6.8.0
 
 ### Minor Changes
