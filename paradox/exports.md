@@ -167,7 +167,7 @@ Keeps local state mutations while preferring the configured host executor for AP
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:97:1`
+Source: `src/RuntimeRendererConfig.tsx:100:1`
 
 ### Signatures
 
@@ -180,7 +180,7 @@ Source: `src/RuntimeRendererConfig.tsx:97:1`
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:82:1`
+Source: `src/RuntimeRendererConfig.tsx:85:1`
 
 ### Signatures
 
@@ -193,7 +193,7 @@ Source: `src/RuntimeRendererConfig.tsx:82:1`
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:244:1`
+Source: `src/runtimeActionRegistry.ts:131:1`
 
 Maps a platform callback invocation to the portable component event representation.
 
@@ -339,7 +339,7 @@ Tracks one active screen-loader request per effective dependency key.
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:93:1`
+Source: `src/runtimeActionRegistry.ts:94:1`
 
 Executes every matching event invocation through the canonical capability path.
 
@@ -431,15 +431,15 @@ Determines whether a dot-separated path is exposed by a capability output schema
 
 Kind: `value`
 Module: `src/ManifestContext.tsx`
-Source: `src/ManifestContext.tsx:14:14`
+Source: `src/ManifestContext.tsx:16:14`
 
 ## ManifestProvider
 
 Kind: `function`
 Module: `src/ManifestContext.tsx`
-Source: `src/ManifestContext.tsx:17:1`
+Source: `src/ManifestContext.tsx:21:1`
 
-Owns one configured state adapter for every Runtime screen in an application tree.
+Owns the state adapter and write sequences shared by every screen of one application tree.
 
 ### Signatures
 
@@ -451,7 +451,7 @@ Owns one configured state adapter for every Runtime screen in an application tre
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:115:1`
+Source: `src/RuntimeRendererConfig.tsx:118:1`
 
 ### Signatures
 
@@ -514,7 +514,7 @@ Resolves an invocation input map without executing a capability.
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:258:1`
+Source: `src/runtimeActionRegistry.ts:145:1`
 
 Resolves an authored expression-shaped payload for imperative consumers.
 
@@ -663,7 +663,7 @@ Returns the portable capability invocations authored on a screen.
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:35:1`
+Source: `src/runtimeActionRegistry.ts:33:1`
 
 ### Members
 
@@ -675,7 +675,7 @@ Source: `src/runtimeActionRegistry.ts:35:1`
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:45:1`
+Source: `src/runtimeActionRegistry.ts:43:1`
 
 ### Members
 
@@ -690,7 +690,7 @@ Source: `src/runtimeActionRegistry.ts:45:1`
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:39:1`
+Source: `src/runtimeActionRegistry.ts:37:1`
 
 ### Members
 
@@ -935,7 +935,7 @@ Source: `src/runtimeCapabilityExecutor.ts:12:1`
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:49:1`
+Source: `src/runtimeActionRegistry.ts:47:1`
 
 ### Members
 
@@ -954,6 +954,7 @@ Source: `src/runtimeActionRegistry.ts:49:1`
 | state | property | `Record<string, unknown> \| undefined` | no |  |
 | stateAdapter | property | `import("@ankhorage/contracts").StateAdapter \| undefined` | no |  |
 | writeResultSlot | property | `RuntimeBindingResultWriter \| undefined` | no |  |
+| writeSequences | property | `WriteSequences \| undefined` | no | Write sequences of the owning application instance; sequence bindings fail without them. |
 
 ## RuntimeContextCapabilityId
 
@@ -971,7 +972,7 @@ Source: `src/capabilities/resolveRuntimeContextCapability.ts:8:1`
 
 Kind: `unknown`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:30:1`
+Source: `src/runtimeActionRegistry.ts:28:1`
 
 ## RuntimeEventDiagnosticsReporter
 
@@ -1117,7 +1118,7 @@ Source: `node_modules/@ankhorage/contracts/dist/runtimeCallbacks.d.ts:6:1`
 
 Kind: `function`
 Module: `src/RuntimeRenderer.tsx`
-Source: `src/RuntimeRenderer.tsx:85:1`
+Source: `src/RuntimeRenderer.tsx:88:1`
 
 ### Signatures
 
@@ -1129,7 +1130,7 @@ Source: `src/RuntimeRenderer.tsx:85:1`
 
 Kind: `type`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:42:1`
+Source: `src/RuntimeRendererConfig.tsx:43:1`
 
 ### Members
 
@@ -1161,12 +1162,13 @@ must not provide credential resolution. |
 | stateAdapter | property | `StateAdapter \| undefined` | no |  |
 | wrapNode | property | `((args: RuntimeRendererWrapArgs) => React.ReactNode) \| undefined` | no |  |
 | writeResultSlot | property | `RuntimeBindingResultWriter \| undefined` | no |  |
+| writeSequences | property | `WriteSequences \| undefined` | no | Write sequences of the application instance, supplied by its provider or root renderer. |
 
 ## RuntimeRendererConfigProvider
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:165:1`
+Source: `src/RuntimeRendererConfig.tsx:169:1`
 
 ### Signatures
 
@@ -1178,7 +1180,7 @@ Source: `src/RuntimeRendererConfig.tsx:165:1`
 
 Kind: `type`
 Module: `src/RuntimeRenderer.tsx`
-Source: `src/RuntimeRenderer.tsx:63:1`
+Source: `src/RuntimeRenderer.tsx:66:1`
 
 ### Members
 
@@ -1208,7 +1210,7 @@ Source: `src/RuntimeRenderer.tsx:63:1`
 
 Kind: `type`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:36:1`
+Source: `src/RuntimeRendererConfig.tsx:37:1`
 
 ### Members
 
@@ -1256,7 +1258,7 @@ Source: `node_modules/@ankhorage/contracts/dist/runtimeCallbacks.d.ts:2:1`
 
 Kind: `function`
 Module: `src/RuntimeScreen.tsx`
-Source: `src/RuntimeScreen.tsx:20:1`
+Source: `src/RuntimeScreen.tsx:24:1`
 
 ### Signatures
 
@@ -1299,7 +1301,7 @@ Source: `src/runtimeScreenLoaders.ts:21:1`
 
 Kind: `type`
 Module: `src/RuntimeScreen.tsx`
-Source: `src/RuntimeScreen.tsx:13:1`
+Source: `src/RuntimeScreen.tsx:17:1`
 
 ### Members
 
@@ -1339,7 +1341,7 @@ Reads an optional host clipboard writer so components can report unavailable acc
 
 Kind: `function`
 Module: `src/ManifestContext.tsx`
-Source: `src/ManifestContext.tsx:39:1`
+Source: `src/ManifestContext.tsx:46:1`
 
 Returns the active application manifest from the owning Runtime provider.
 
@@ -1352,33 +1354,33 @@ Returns the active application manifest from the owning Runtime provider.
 
 Kind: `function`
 Module: `src/ManifestContext.tsx`
-Source: `src/ManifestContext.tsx:48:1`
+Source: `src/ManifestContext.tsx:55:1`
 
 Returns the active manifest scope, including its application-lifetime state adapter.
 
 ### Signatures
 
-- `() => ManifestContextValue`
-  - returns: `ManifestContextValue`
+- `() => ManifestContextValue & { readonly writeSequences?: WriteSequences; }`
+  - returns: `ManifestContextValue & { readonly writeSequences?: WriteSequences; }`
 
 ## useOptionalManifestContext
 
 Kind: `function`
 Module: `src/ManifestContext.tsx`
-Source: `src/ManifestContext.tsx:57:1`
+Source: `src/ManifestContext.tsx:64:1`
 
 Reads an enclosing manifest scope without requiring hosts to provide one.
 
 ### Signatures
 
-- `() => ManifestContextValue | null`
-  - returns: `ManifestContextValue | null`
+- `() => (ManifestContextValue & { readonly writeSequences?: WriteSequences; }) | null`
+  - returns: `(ManifestContextValue & { readonly writeSequences?: WriteSequences; }) | null`
 
 ## useRuntimeRendererConfig
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:179:1`
+Source: `src/RuntimeRendererConfig.tsx:183:1`
 
 ### Signatures
 
@@ -1403,7 +1405,7 @@ Runs screen capability invocations when their serialized request input changes.
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:214:1`
+Source: `src/runtimeActionRegistry.ts:101:1`
 
 Wraps component callbacks so manifest event bindings retain the original callback behavior.
 

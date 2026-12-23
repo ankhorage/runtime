@@ -48,10 +48,79 @@ graph TD
   module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts["src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"]
   package__ankhorage_runtime -.-> module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts
   module_src_features_bindingMetadata_projectBindingInputFieldMetadata_ts --> module_src_types_bindingMetadata_ts
+  module_src_features_eventDispatch_createBindingOperation_ts["src/features/eventDispatch/createBindingOperation.ts"]
+  package__ankhorage_runtime -.-> module_src_features_eventDispatch_createBindingOperation_ts
+  module_src_features_eventDispatch_createBindingOperation_ts --> module_src_runtimeEventOperationLifecycle_ts
+  module_src_features_eventDispatch_createBindingOperation_ts --> module_src_types_eventDispatch_ts
+  module_src_features_eventDispatch_createCommitFailureStep_ts["src/features/eventDispatch/createCommitFailureStep.ts"]
+  package__ankhorage_runtime -.-> module_src_features_eventDispatch_createCommitFailureStep_ts
+  module_src_features_eventDispatch_createCommitFailureStep_ts --> module_src_features_eventDispatch_createSliceDispatchArgs_ts
+  module_src_features_eventDispatch_createCommitFailureStep_ts --> module_src_types_eventDispatch_ts
+  module_src_features_eventDispatch_createSliceDispatchArgs_ts["src/features/eventDispatch/createSliceDispatchArgs.ts"]
+  package__ankhorage_runtime -.-> module_src_features_eventDispatch_createSliceDispatchArgs_ts
+  module_src_features_eventDispatch_createSliceDispatchArgs_ts --> module_src_types_eventDispatch_ts
+  module_src_features_eventDispatch_createUndispatchedDiagnostic_ts["src/features/eventDispatch/createUndispatchedDiagnostic.ts"]
+  package__ankhorage_runtime -.-> module_src_features_eventDispatch_createUndispatchedDiagnostic_ts
+  module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts["src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts"]
+  package__ankhorage_runtime -.-> module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts
+  module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --> module_src_features_eventDispatch_createSliceDispatchArgs_ts
+  module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --> module_src_features_eventDispatch_isDebouncedInvocation_ts
+  module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --> module_src_types_eventDispatch_ts
+  module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts["src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"]
+  package__ankhorage_runtime -.-> module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts
+  module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --> module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts
+  module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --> module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts
+  module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --> module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts
+  module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --> module_src_features_eventDispatch_isDebouncedInvocation_ts
+  module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --> module_src_features_writeSequences_resolveWriteSequenceIdentity_ts
+  module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --> module_src_types_eventDispatch_ts
+  module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --> module_src_types_writeSequences_ts
+  module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts["src/features/eventDispatch/dispatchSequenceWriteAsync.ts"]
+  package__ankhorage_runtime -.-> module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts
+  module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --> module_src_features_eventDispatch_createSliceDispatchArgs_ts
+  module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --> module_src_features_eventDispatch_failUndispatchedInvocation_ts
+  module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --> module_src_types_eventDispatch_ts
+  module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --> module_src_types_writeSequences_ts
+  module_src_features_eventDispatch_failUndispatchedInvocation_ts["src/features/eventDispatch/failUndispatchedInvocation.ts"]
+  package__ankhorage_runtime -.-> module_src_features_eventDispatch_failUndispatchedInvocation_ts
+  module_src_features_eventDispatch_failUndispatchedInvocation_ts --> module_src_features_eventDispatch_createUndispatchedDiagnostic_ts
+  module_src_features_eventDispatch_failUndispatchedInvocation_ts --> module_src_runtimeEventOperationLifecycle_ts
+  module_src_features_eventDispatch_failUndispatchedInvocation_ts --> module_src_types_eventDispatch_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts["src/features/eventDispatch/invokeRuntimeBindingAsync.ts"]
+  package__ankhorage_runtime -.-> module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --> module_src_features_eventDispatch_createBindingOperation_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --> module_src_features_eventDispatch_createCommitFailureStep_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --> module_src_features_eventDispatch_failUndispatchedInvocation_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --> module_src_runtimeBindings_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --> module_src_types_eventDispatch_ts
+  module_src_features_eventDispatch_isDebouncedInvocation_ts["src/features/eventDispatch/isDebouncedInvocation.ts"]
+  package__ankhorage_runtime -.-> module_src_features_eventDispatch_isDebouncedInvocation_ts
+  module_src_features_writeSequences_createWriteSequences_ts["src/features/writeSequences/createWriteSequences.ts"]
+  package__ankhorage_runtime -.-> module_src_features_writeSequences_createWriteSequences_ts
+  module_src_features_writeSequences_createWriteSequences_ts --> module_src_runtimeEventOperationLifecycle_ts
+  module_src_features_writeSequences_createWriteSequences_ts --> module_src_types_writeSequences_ts
+  module_src_features_writeSequences_resolveWriteSequenceIdentity_ts["src/features/writeSequences/resolveWriteSequenceIdentity.ts"]
+  package__ankhorage_runtime -.-> module_src_features_writeSequences_resolveWriteSequenceIdentity_ts
+  module_src_features_writeSequences_resolveWriteSequenceIdentity_ts --> module_src_runtimeBindings_ts
+  module_src_features_writeSequences_useDurableEventOperationState_ts["src/features/writeSequences/useDurableEventOperationState.ts"]
+  package__ankhorage_runtime -.-> module_src_features_writeSequences_useDurableEventOperationState_ts
+  module_src_features_writeSequences_useDurableEventOperationState_ts --> module_src_runtimeEventOperationLifecycle_ts
+  module_src_features_writeSequences_useDurableEventOperationState_ts --> module_src_types_writeSequences_ts
+  module_src_features_writeSequences_useWriteSequences_ts["src/features/writeSequences/useWriteSequences.ts"]
+  package__ankhorage_runtime -.-> module_src_features_writeSequences_useWriteSequences_ts
+  module_src_features_writeSequences_useWriteSequences_ts --> module_src_features_writeSequences_createWriteSequences_ts
+  module_src_features_writeSequences_useWriteSequences_ts --> module_src_types_writeSequences_ts
+  module_src_features_writeSequences_useWriteSequencesConfig_ts["src/features/writeSequences/useWriteSequencesConfig.ts"]
+  package__ankhorage_runtime -.-> module_src_features_writeSequences_useWriteSequencesConfig_ts
+  module_src_features_writeSequences_useWriteSequencesConfig_ts --> module_src_features_writeSequences_useWriteSequences_ts
+  module_src_features_writeSequences_useWriteSequencesConfig_ts --> module_src_RuntimeRendererConfig_tsx
+  module_src_features_writeSequences_useWriteSequencesConfig_ts --> module_src_types_writeSequences_ts
   module_src_index_ts["src/index.ts"]
   module_src_ManifestContext_tsx["src/ManifestContext.tsx"]
   package__ankhorage_runtime -.-> module_src_ManifestContext_tsx
+  module_src_ManifestContext_tsx --> module_src_features_writeSequences_createWriteSequences_ts
   module_src_ManifestContext_tsx --> module_src_runtimeStateAdapter_ts
+  module_src_ManifestContext_tsx --> module_src_types_writeSequences_ts
   module_src_react19Compatibility_test_tsx["src/react19Compatibility.test.tsx"]
   package__ankhorage_runtime -.-> module_src_react19Compatibility_test_tsx
   module_src_react19Compatibility_test_tsx --> module_src_ManifestContext_tsx
@@ -86,9 +155,12 @@ graph TD
   module_src_runtimeActionRegistry_test_ts --> module_src_runtimeStateAdapter_ts
   module_src_runtimeActionRegistry_ts["src/runtimeActionRegistry.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeActionRegistry_ts
+  module_src_runtimeActionRegistry_ts --> module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts
+  module_src_runtimeActionRegistry_ts --> module_src_features_writeSequences_createWriteSequences_ts
   module_src_runtimeActionRegistry_ts --> module_src_runtimeBindings_ts
   module_src_runtimeActionRegistry_ts --> module_src_runtimeEventOperationLifecycle_ts
   module_src_runtimeActionRegistry_ts --> module_src_runtimeInvocationScheduling_ts
+  module_src_runtimeActionRegistry_ts --> module_src_types_writeSequences_ts
   module_src_runtimeApiCapabilities_test_ts["src/runtimeApiCapabilities.test.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeApiCapabilities_test_ts
   module_src_runtimeApiCapabilities_test_ts --> module_src_runtimeApiCapabilities_ts
@@ -213,6 +285,9 @@ graph TD
   module_src_RuntimeRenderer_test_ts --> module_src_runtimeRepeatEmptyState_ts
   module_src_RuntimeRenderer_tsx["src/RuntimeRenderer.tsx"]
   package__ankhorage_runtime -.-> module_src_RuntimeRenderer_tsx
+  module_src_RuntimeRenderer_tsx --> module_src_features_writeSequences_useDurableEventOperationState_ts
+  module_src_RuntimeRenderer_tsx --> module_src_features_writeSequences_useWriteSequences_ts
+  module_src_RuntimeRenderer_tsx --> module_src_ManifestContext_tsx
   module_src_RuntimeRenderer_tsx --> module_src_registry_tsx
   module_src_RuntimeRenderer_tsx --> module_src_rendering_ts
   module_src_RuntimeRenderer_tsx --> module_src_resolveRuntimeSlotProps_tsx
@@ -239,6 +314,7 @@ graph TD
   module_src_RuntimeRendererConfig_tsx --> module_src_runtimeEventOperationLifecycle_ts
   module_src_RuntimeRendererConfig_tsx --> module_src_runtimeMedia_ts
   module_src_RuntimeRendererConfig_tsx --> module_src_types_runtimeFlow_ts
+  module_src_RuntimeRendererConfig_tsx --> module_src_types_writeSequences_ts
   module_src_RuntimeRendererPlatform_browser_ts["src/RuntimeRendererPlatform.browser.ts"]
   package__ankhorage_runtime -.-> module_src_RuntimeRendererPlatform_browser_ts
   module_src_RuntimeRendererPlatform_native_ts["src/RuntimeRendererPlatform.native.ts"]
@@ -264,6 +340,7 @@ graph TD
   module_src_RuntimeScreen_test_tsx --> module_src_types_runtimeFlow_ts
   module_src_RuntimeScreen_tsx["src/RuntimeScreen.tsx"]
   package__ankhorage_runtime -.-> module_src_RuntimeScreen_tsx
+  module_src_RuntimeScreen_tsx --> module_src_features_writeSequences_useWriteSequencesConfig_ts
   module_src_RuntimeScreen_tsx --> module_src_ManifestContext_tsx
   module_src_RuntimeScreen_tsx --> module_src_registry_tsx
   module_src_RuntimeScreen_tsx --> module_src_runtimeCapabilityExecutor_ts
@@ -300,12 +377,40 @@ graph TD
   package__ankhorage_runtime -.-> module_src_runtimeStructuredResultProjection_test_tsx
   module_src_runtimeStructuredResultProjection_test_tsx --> module_src_registry_tsx
   module_src_runtimeStructuredResultProjection_test_tsx --> module_src_runtimeBindings_ts
+  module_src_runtimeWriteSequenceCommits_test_ts["src/runtimeWriteSequenceCommits.test.ts"]
+  package__ankhorage_runtime -.-> module_src_runtimeWriteSequenceCommits_test_ts
+  module_src_runtimeWriteSequenceCommits_test_ts --> module_src_features_writeSequences_createWriteSequences_ts
+  module_src_runtimeWriteSequenceCommits_test_ts --> module_src_runtimeActionRegistry_ts
+  module_src_runtimeWriteSequenceCommits_test_ts --> module_src_runtimeBindings_ts
+  module_src_runtimeWriteSequenceCommits_test_ts --> module_src_runtimeStateAdapter_ts
+  module_src_runtimeWriteSequences_test_ts["src/runtimeWriteSequences.test.ts"]
+  package__ankhorage_runtime -.-> module_src_runtimeWriteSequences_test_ts
+  module_src_runtimeWriteSequences_test_ts --> module_src_features_writeSequences_createWriteSequences_ts
+  module_src_runtimeWriteSequences_test_ts --> module_src_runtimeActionRegistry_ts
+  module_src_runtimeWriteSequences_test_ts --> module_src_runtimeBindings_ts
+  module_src_runtimeWriteSequences_test_ts --> module_src_runtimeEventOperationLifecycle_ts
+  module_src_runtimeWriteSequences_test_ts --> module_src_runtimeInvocationScheduling_ts
+  module_src_runtimeWriteSequences_test_ts --> module_src_runtimeStateAdapter_ts
+  module_src_runtimeWriteSequencesRenderer_test_tsx["src/runtimeWriteSequencesRenderer.test.tsx"]
+  package__ankhorage_runtime -.-> module_src_runtimeWriteSequencesRenderer_test_tsx
+  module_src_runtimeWriteSequencesRenderer_test_tsx --> module_src_ManifestContext_tsx
+  module_src_runtimeWriteSequencesRenderer_test_tsx --> module_src_registry_tsx
+  module_src_runtimeWriteSequencesRenderer_test_tsx --> module_src_runtimeBindings_ts
+  module_src_runtimeWriteSequencesRenderer_test_tsx --> module_src_RuntimeRendererConfig_tsx
+  module_src_runtimeWriteSequencesRenderer_test_tsx --> module_src_RuntimeScreen_tsx
   module_src_types_bindingMetadata_ts["src/types/bindingMetadata.ts"]
   package__ankhorage_runtime -.-> module_src_types_bindingMetadata_ts
   module_src_types_clipboard_ts["src/types/clipboard.ts"]
   package__ankhorage_runtime -.-> module_src_types_clipboard_ts
+  module_src_types_eventDispatch_ts["src/types/eventDispatch.ts"]
+  package__ankhorage_runtime -.-> module_src_types_eventDispatch_ts
+  module_src_types_eventDispatch_ts --> module_src_runtimeActionRegistry_ts
+  module_src_types_eventDispatch_ts --> module_src_types_writeSequences_ts
   module_src_types_runtimeFlow_ts["src/types/runtimeFlow.ts"]
   package__ankhorage_runtime -.-> module_src_types_runtimeFlow_ts
+  module_src_types_writeSequences_ts["src/types/writeSequences.ts"]
+  package__ankhorage_runtime -.-> module_src_types_writeSequences_ts
+  module_src_types_writeSequences_ts --> module_src_runtimeEventOperationLifecycle_ts
   module_src_useClipboardWriter_ts["src/useClipboardWriter.ts"]
   package__ankhorage_runtime -.-> module_src_useClipboardWriter_ts
   module_src_useClipboardWriter_ts --> module_src_ClipboardWriterContext_tsx

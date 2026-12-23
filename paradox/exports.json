@@ -484,7 +484,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 97,
+      "line": 100,
       "column": 1
     },
     "exportPaths": [
@@ -528,7 +528,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 82,
+      "line": 85,
       "column": 1
     },
     "exportPaths": [
@@ -572,7 +572,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 244,
+      "line": 131,
       "column": 1
     },
     "exportPaths": [
@@ -988,7 +988,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 93,
+      "line": 94,
       "column": 1
     },
     "exportPaths": [
@@ -1266,7 +1266,7 @@
     "modulePath": "src/ManifestContext.tsx",
     "sourceLocation": {
       "filePath": "src/ManifestContext.tsx",
-      "line": 14,
+      "line": 16,
       "column": 14
     },
     "exportPaths": [
@@ -1280,7 +1280,7 @@
   {
     "name": "ManifestProvider",
     "title": null,
-    "description": "Owns one configured state adapter for every Runtime screen in an application tree.",
+    "description": "Owns the state adapter and write sequences shared by every screen of one application tree.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -1288,7 +1288,7 @@
     "modulePath": "src/ManifestContext.tsx",
     "sourceLocation": {
       "filePath": "src/ManifestContext.tsx",
-      "line": 17,
+      "line": 21,
       "column": 1
     },
     "exportPaths": [
@@ -1324,7 +1324,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 115,
+      "line": 118,
       "column": 1
     },
     "exportPaths": [
@@ -1508,7 +1508,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 258,
+      "line": 145,
       "column": 1
     },
     "exportPaths": [
@@ -1940,7 +1940,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 35,
+      "line": 33,
       "column": 1
     },
     "exportPaths": [
@@ -1972,7 +1972,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 45,
+      "line": 43,
       "column": 1
     },
     "exportPaths": [
@@ -2023,7 +2023,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 39,
+      "line": 37,
       "column": 1
     },
     "exportPaths": [
@@ -2923,7 +2923,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 49,
+      "line": 47,
       "column": 1
     },
     "exportPaths": [
@@ -3026,6 +3026,13 @@
         "type": "RuntimeBindingResultWriter | undefined",
         "required": false,
         "description": null
+      },
+      {
+        "name": "writeSequences",
+        "kind": "property",
+        "type": "WriteSequences | undefined",
+        "required": false,
+        "description": "Write sequences of the owning application instance; sequence bindings fail without them."
       }
     ],
     "structuredRows": []
@@ -3085,7 +3092,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 30,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -3584,7 +3591,7 @@
     "modulePath": "src/RuntimeRenderer.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRenderer.tsx",
-      "line": 85,
+      "line": 88,
       "column": 1
     },
     "exportPaths": [
@@ -3622,7 +3629,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 42,
+      "line": 43,
       "column": 1
     },
     "exportPaths": [
@@ -3794,6 +3801,13 @@
         "type": "RuntimeBindingResultWriter | undefined",
         "required": false,
         "description": null
+      },
+      {
+        "name": "writeSequences",
+        "kind": "property",
+        "type": "WriteSequences | undefined",
+        "required": false,
+        "description": "Write sequences of the application instance, supplied by its provider or root renderer."
       }
     ],
     "structuredRows": []
@@ -3809,7 +3823,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 165,
+      "line": 169,
       "column": 1
     },
     "exportPaths": [
@@ -3847,7 +3861,7 @@
     "modulePath": "src/RuntimeRenderer.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRenderer.tsx",
-      "line": 63,
+      "line": 66,
       "column": 1
     },
     "exportPaths": [
@@ -4008,7 +4022,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 36,
+      "line": 37,
       "column": 1
     },
     "exportPaths": [
@@ -4164,7 +4178,7 @@
     "modulePath": "src/RuntimeScreen.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeScreen.tsx",
-      "line": 20,
+      "line": 24,
       "column": 1
     },
     "exportPaths": [
@@ -4311,7 +4325,7 @@
     "modulePath": "src/RuntimeScreen.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeScreen.tsx",
-      "line": 13,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -4429,7 +4443,7 @@
     "modulePath": "src/ManifestContext.tsx",
     "sourceLocation": {
       "filePath": "src/ManifestContext.tsx",
-      "line": 39,
+      "line": 46,
       "column": 1
     },
     "exportPaths": [
@@ -4458,7 +4472,7 @@
     "modulePath": "src/ManifestContext.tsx",
     "sourceLocation": {
       "filePath": "src/ManifestContext.tsx",
-      "line": 48,
+      "line": 55,
       "column": 1
     },
     "exportPaths": [
@@ -4467,9 +4481,9 @@
     "relatedSymbols": [],
     "signatures": [
       {
-        "label": "() => ManifestContextValue",
+        "label": "() => ManifestContextValue & { readonly writeSequences?: WriteSequences; }",
         "parameters": [],
-        "returnType": "ManifestContextValue",
+        "returnType": "ManifestContextValue & { readonly writeSequences?: WriteSequences; }",
         "returnDescription": null
       }
     ],
@@ -4487,7 +4501,7 @@
     "modulePath": "src/ManifestContext.tsx",
     "sourceLocation": {
       "filePath": "src/ManifestContext.tsx",
-      "line": 57,
+      "line": 64,
       "column": 1
     },
     "exportPaths": [
@@ -4496,9 +4510,9 @@
     "relatedSymbols": [],
     "signatures": [
       {
-        "label": "() => ManifestContextValue | null",
+        "label": "() => (ManifestContextValue & { readonly writeSequences?: WriteSequences; }) | null",
         "parameters": [],
-        "returnType": "ManifestContextValue | null",
+        "returnType": "(ManifestContextValue & { readonly writeSequences?: WriteSequences; }) | null",
         "returnDescription": null
       }
     ],
@@ -4516,7 +4530,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 179,
+      "line": 183,
       "column": 1
     },
     "exportPaths": [
@@ -4588,7 +4602,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 214,
+      "line": 101,
       "column": 1
     },
     "exportPaths": [

@@ -15,20 +15,20 @@ Export paths: `src/index.ts`
 
 ## ManifestContext
 
-Source: `src/ManifestContext.tsx:14:14`
+Source: `src/ManifestContext.tsx:16:14`
 
 Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | children | `ReactNode` | no | — |  |
-| value | `import("../../../src/ManifestContext").ManifestContextValue \| null` | yes | — |  |
+| value | `(import("../../../src/ManifestContext").ManifestContextValue & { readonly writeSequences?: import("../../../src/types/writeSequences").WriteSequences; }) \| null` | yes | — |  |
 
 ## ManifestProvider
 
-Source: `src/ManifestContext.tsx:17:1`
+Source: `src/ManifestContext.tsx:21:1`
 
-Owns one configured state adapter for every Runtime screen in an application tree.
+Owns the state adapter and write sequences shared by every screen of one application tree.
 
 Export paths: `src/index.ts`
 
@@ -42,7 +42,7 @@ Export paths: `src/index.ts`
 
 ## RuntimeRenderer
 
-Source: `src/RuntimeRenderer.tsx:85:1`
+Source: `src/RuntimeRenderer.tsx:88:1`
 
 Export paths: `src/index.ts`
 
@@ -70,7 +70,7 @@ Export paths: `src/index.ts`
 
 ## RuntimeRendererConfigProvider
 
-Source: `src/RuntimeRendererConfig.tsx:165:1`
+Source: `src/RuntimeRendererConfig.tsx:169:1`
 
 Export paths: `src/index.ts`
 
@@ -82,7 +82,7 @@ Export paths: `src/index.ts`
 
 ## RuntimeScreen
 
-Source: `src/RuntimeScreen.tsx:20:1`
+Source: `src/RuntimeScreen.tsx:24:1`
 
 Export paths: `src/index.ts`
 

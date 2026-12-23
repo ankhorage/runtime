@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_createRuntimeActionRegistry as createRuntimeActionRegistry
+  participant participant_createWriteSequences as createWriteSequences
+  participant_createRuntimeActionRegistry->>participant_createWriteSequences: createWriteSequences()
+  participant_createWriteSequences-->>participant_createRuntimeActionRegistry: return

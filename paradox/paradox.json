@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v6.6.7",
+      "value": "v6.7.0",
       "color": "cb3837"
     },
     {
@@ -116,42 +116,42 @@
       "severity": "warning",
       "message": "Exported function RuntimeRenderer has no documentation description.",
       "sourcePath": "src/RuntimeRenderer.tsx",
-      "line": 85
+      "line": 88
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function composeRuntimeNodePropsResolver has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 97
+      "line": 100
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function composeRuntimeRendererWrapNode has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 82
+      "line": 85
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function mergeRuntimeRendererConfig has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 115
+      "line": 118
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function RuntimeRendererConfigProvider has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 165
+      "line": 169
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function useRuntimeRendererConfig has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 179
+      "line": 183
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -165,7 +165,7 @@
       "severity": "warning",
       "message": "Exported function RuntimeScreen has no documentation description.",
       "sourcePath": "src/RuntimeScreen.tsx",
-      "line": 20
+      "line": 24
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -362,6 +362,176 @@
       ]
     },
     {
+      "path": "src/features/eventDispatch/createBindingOperation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeEventOperationLifecycle.ts",
+        "src/types/eventDispatch.ts"
+      ],
+      "exports": [
+        "createBindingOperation"
+      ]
+    },
+    {
+      "path": "src/features/eventDispatch/createCommitFailureStep.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/eventDispatch/createSliceDispatchArgs.ts",
+        "src/types/eventDispatch.ts"
+      ],
+      "exports": [
+        "createCommitFailureStep"
+      ]
+    },
+    {
+      "path": "src/features/eventDispatch/createSliceDispatchArgs.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/eventDispatch.ts"
+      ],
+      "exports": [
+        "createSliceDispatchArgs"
+      ]
+    },
+    {
+      "path": "src/features/eventDispatch/createUndispatchedDiagnostic.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createUndispatchedDiagnostic"
+      ]
+    },
+    {
+      "path": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/eventDispatch/createSliceDispatchArgs.ts",
+        "src/features/eventDispatch/isDebouncedInvocation.ts",
+        "src/types/eventDispatch.ts"
+      ],
+      "exports": [
+        "dispatchDebouncedBindingsAsync"
+      ]
+    },
+    {
+      "path": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts",
+        "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
+        "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "src/features/eventDispatch/isDebouncedInvocation.ts",
+        "src/features/writeSequences/resolveWriteSequenceIdentity.ts",
+        "src/types/eventDispatch.ts",
+        "src/types/writeSequences.ts"
+      ],
+      "exports": [
+        "dispatchRuntimeEventBindingsAsync"
+      ]
+    },
+    {
+      "path": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/eventDispatch/createSliceDispatchArgs.ts",
+        "src/features/eventDispatch/failUndispatchedInvocation.ts",
+        "src/types/eventDispatch.ts",
+        "src/types/writeSequences.ts"
+      ],
+      "exports": [
+        "dispatchSequenceWriteAsync"
+      ]
+    },
+    {
+      "path": "src/features/eventDispatch/failUndispatchedInvocation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/eventDispatch/createUndispatchedDiagnostic.ts",
+        "src/runtimeEventOperationLifecycle.ts",
+        "src/types/eventDispatch.ts"
+      ],
+      "exports": [
+        "failUndispatchedInvocation"
+      ]
+    },
+    {
+      "path": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/eventDispatch/createBindingOperation.ts",
+        "src/features/eventDispatch/createCommitFailureStep.ts",
+        "src/features/eventDispatch/failUndispatchedInvocation.ts",
+        "src/runtimeBindings.ts",
+        "src/types/eventDispatch.ts"
+      ],
+      "exports": [
+        "invokeRuntimeBindingAsync"
+      ]
+    },
+    {
+      "path": "src/features/eventDispatch/isDebouncedInvocation.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isDebouncedInvocation"
+      ]
+    },
+    {
+      "path": "src/features/writeSequences/createWriteSequences.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeEventOperationLifecycle.ts",
+        "src/types/writeSequences.ts"
+      ],
+      "exports": [
+        "createWriteSequences"
+      ]
+    },
+    {
+      "path": "src/features/writeSequences/resolveWriteSequenceIdentity.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeBindings.ts"
+      ],
+      "exports": [
+        "resolveWriteSequenceIdentity"
+      ]
+    },
+    {
+      "path": "src/features/writeSequences/useDurableEventOperationState.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeEventOperationLifecycle.ts",
+        "src/types/writeSequences.ts"
+      ],
+      "exports": [
+        "useDurableEventOperationState"
+      ]
+    },
+    {
+      "path": "src/features/writeSequences/useWriteSequences.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/writeSequences/createWriteSequences.ts",
+        "src/types/writeSequences.ts"
+      ],
+      "exports": [
+        "useWriteSequences"
+      ]
+    },
+    {
+      "path": "src/features/writeSequences/useWriteSequencesConfig.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/writeSequences/useWriteSequences.ts",
+        "src/RuntimeRendererConfig.tsx",
+        "src/types/writeSequences.ts"
+      ],
+      "exports": [
+        "useWriteSequencesConfig"
+      ]
+    },
+    {
       "path": "src/index.ts",
       "isEntrypoint": true,
       "dependencies": [],
@@ -479,7 +649,9 @@
       "path": "src/ManifestContext.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/runtimeStateAdapter.ts"
+        "src/features/writeSequences/createWriteSequences.ts",
+        "src/runtimeStateAdapter.ts",
+        "src/types/writeSequences.ts"
       ],
       "exports": [
         "ManifestContext",
@@ -578,9 +750,12 @@
       "path": "src/runtimeActionRegistry.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "src/features/writeSequences/createWriteSequences.ts",
         "src/runtimeBindings.ts",
         "src/runtimeEventOperationLifecycle.ts",
-        "src/runtimeInvocationScheduling.ts"
+        "src/runtimeInvocationScheduling.ts",
+        "src/types/writeSequences.ts"
       ],
       "exports": [
         "createComponentEventFromHandlerArgs",
@@ -943,6 +1118,9 @@
       "path": "src/RuntimeRenderer.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/writeSequences/useDurableEventOperationState.ts",
+        "src/features/writeSequences/useWriteSequences.ts",
+        "src/ManifestContext.tsx",
         "src/registry.tsx",
         "src/rendering.ts",
         "src/resolveRuntimeSlotProps.tsx",
@@ -976,7 +1154,8 @@
         "src/runtimeBindings.ts",
         "src/runtimeEventOperationLifecycle.ts",
         "src/runtimeMedia.ts",
-        "src/types/runtimeFlow.ts"
+        "src/types/runtimeFlow.ts",
+        "src/types/writeSequences.ts"
       ],
       "exports": [
         "composeRuntimeNodePropsResolver",
@@ -1068,6 +1247,7 @@
       "path": "src/RuntimeScreen.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/writeSequences/useWriteSequencesConfig.ts",
         "src/ManifestContext.tsx",
         "src/registry.tsx",
         "src/runtimeCapabilityExecutor.ts",
@@ -1162,6 +1342,42 @@
       "exports": []
     },
     {
+      "path": "src/runtimeWriteSequenceCommits.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/writeSequences/createWriteSequences.ts",
+        "src/runtimeActionRegistry.ts",
+        "src/runtimeBindings.ts",
+        "src/runtimeStateAdapter.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/runtimeWriteSequences.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/writeSequences/createWriteSequences.ts",
+        "src/runtimeActionRegistry.ts",
+        "src/runtimeBindings.ts",
+        "src/runtimeEventOperationLifecycle.ts",
+        "src/runtimeInvocationScheduling.ts",
+        "src/runtimeStateAdapter.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/runtimeWriteSequencesRenderer.test.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/ManifestContext.tsx",
+        "src/registry.tsx",
+        "src/runtimeBindings.ts",
+        "src/RuntimeRendererConfig.tsx",
+        "src/RuntimeScreen.tsx"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/types/bindingMetadata.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1183,12 +1399,43 @@
       ]
     },
     {
+      "path": "src/types/eventDispatch.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeActionRegistry.ts",
+        "src/types/writeSequences.ts"
+      ],
+      "exports": [
+        "EventBinding",
+        "EventBindingStep",
+        "EventDispatch",
+        "RuntimeEventBindingsDispatchArgs",
+        "SequenceIdentities"
+      ]
+    },
+    {
       "path": "src/types/runtimeFlow.ts",
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
         "RuntimeFlowPort",
         "RuntimeFlowStartRequest"
+      ]
+    },
+    {
+      "path": "src/types/writeSequences.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeEventOperationLifecycle.ts"
+      ],
+      "exports": [
+        "WriteSequenceMember",
+        "WriteSequenceOutcome",
+        "WriteSequenceResults",
+        "WriteSequenceRun",
+        "WriteSequences",
+        "WriteSequenceSettlement",
+        "WriteStatus"
       ]
     },
     {
@@ -1763,7 +2010,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 97,
+        "line": 100,
         "column": 1
       },
       "exportPaths": [
@@ -1807,7 +2054,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 82,
+        "line": 85,
         "column": 1
       },
       "exportPaths": [
@@ -1851,7 +2098,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 244,
+        "line": 131,
         "column": 1
       },
       "exportPaths": [
@@ -2267,7 +2514,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 93,
+        "line": 94,
         "column": 1
       },
       "exportPaths": [
@@ -2545,7 +2792,7 @@
       "modulePath": "src/ManifestContext.tsx",
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 14,
+        "line": 16,
         "column": 14
       },
       "exportPaths": [
@@ -2559,7 +2806,7 @@
     {
       "name": "ManifestProvider",
       "title": null,
-      "description": "Owns one configured state adapter for every Runtime screen in an application tree.",
+      "description": "Owns the state adapter and write sequences shared by every screen of one application tree.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -2567,7 +2814,7 @@
       "modulePath": "src/ManifestContext.tsx",
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 17,
+        "line": 21,
         "column": 1
       },
       "exportPaths": [
@@ -2603,7 +2850,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 115,
+        "line": 118,
         "column": 1
       },
       "exportPaths": [
@@ -2787,7 +3034,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 258,
+        "line": 145,
         "column": 1
       },
       "exportPaths": [
@@ -3219,7 +3466,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 35,
+        "line": 33,
         "column": 1
       },
       "exportPaths": [
@@ -3251,7 +3498,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 45,
+        "line": 43,
         "column": 1
       },
       "exportPaths": [
@@ -3302,7 +3549,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 39,
+        "line": 37,
         "column": 1
       },
       "exportPaths": [
@@ -4202,7 +4449,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 49,
+        "line": 47,
         "column": 1
       },
       "exportPaths": [
@@ -4305,6 +4552,13 @@
           "type": "RuntimeBindingResultWriter | undefined",
           "required": false,
           "description": null
+        },
+        {
+          "name": "writeSequences",
+          "kind": "property",
+          "type": "WriteSequences | undefined",
+          "required": false,
+          "description": "Write sequences of the owning application instance; sequence bindings fail without them."
         }
       ],
       "structuredRows": []
@@ -4364,7 +4618,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 30,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -4863,7 +5117,7 @@
       "modulePath": "src/RuntimeRenderer.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRenderer.tsx",
-        "line": 85,
+        "line": 88,
         "column": 1
       },
       "exportPaths": [
@@ -4901,7 +5155,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 42,
+        "line": 43,
         "column": 1
       },
       "exportPaths": [
@@ -5073,6 +5327,13 @@
           "type": "RuntimeBindingResultWriter | undefined",
           "required": false,
           "description": null
+        },
+        {
+          "name": "writeSequences",
+          "kind": "property",
+          "type": "WriteSequences | undefined",
+          "required": false,
+          "description": "Write sequences of the application instance, supplied by its provider or root renderer."
         }
       ],
       "structuredRows": []
@@ -5088,7 +5349,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 165,
+        "line": 169,
         "column": 1
       },
       "exportPaths": [
@@ -5126,7 +5387,7 @@
       "modulePath": "src/RuntimeRenderer.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRenderer.tsx",
-        "line": 63,
+        "line": 66,
         "column": 1
       },
       "exportPaths": [
@@ -5287,7 +5548,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 36,
+        "line": 37,
         "column": 1
       },
       "exportPaths": [
@@ -5443,7 +5704,7 @@
       "modulePath": "src/RuntimeScreen.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.tsx",
-        "line": 20,
+        "line": 24,
         "column": 1
       },
       "exportPaths": [
@@ -5590,7 +5851,7 @@
       "modulePath": "src/RuntimeScreen.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.tsx",
-        "line": 13,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -5708,7 +5969,7 @@
       "modulePath": "src/ManifestContext.tsx",
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 39,
+        "line": 46,
         "column": 1
       },
       "exportPaths": [
@@ -5737,7 +5998,7 @@
       "modulePath": "src/ManifestContext.tsx",
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 48,
+        "line": 55,
         "column": 1
       },
       "exportPaths": [
@@ -5746,9 +6007,9 @@
       "relatedSymbols": [],
       "signatures": [
         {
-          "label": "() => ManifestContextValue",
+          "label": "() => ManifestContextValue & { readonly writeSequences?: WriteSequences; }",
           "parameters": [],
-          "returnType": "ManifestContextValue",
+          "returnType": "ManifestContextValue & { readonly writeSequences?: WriteSequences; }",
           "returnDescription": null
         }
       ],
@@ -5766,7 +6027,7 @@
       "modulePath": "src/ManifestContext.tsx",
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 57,
+        "line": 64,
         "column": 1
       },
       "exportPaths": [
@@ -5775,9 +6036,9 @@
       "relatedSymbols": [],
       "signatures": [
         {
-          "label": "() => ManifestContextValue | null",
+          "label": "() => (ManifestContextValue & { readonly writeSequences?: WriteSequences; }) | null",
           "parameters": [],
-          "returnType": "ManifestContextValue | null",
+          "returnType": "(ManifestContextValue & { readonly writeSequences?: WriteSequences; }) | null",
           "returnDescription": null
         }
       ],
@@ -5795,7 +6056,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 179,
+        "line": 183,
         "column": 1
       },
       "exportPaths": [
@@ -5867,7 +6128,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 214,
+        "line": 101,
         "column": 1
       },
       "exportPaths": [
@@ -5980,7 +6241,7 @@
       "modulePath": "src/ManifestContext.tsx",
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 14,
+        "line": 16,
         "column": 14
       },
       "exportPaths": [
@@ -5995,7 +6256,7 @@
         },
         {
           "name": "value",
-          "type": "import(\"../../../src/ManifestContext\").ManifestContextValue | null",
+          "type": "(import(\"../../../src/ManifestContext\").ManifestContextValue & { readonly writeSequences?: import(\"../../../src/types/writeSequences\").WriteSequences; }) | null",
           "required": true,
           "description": null
         }
@@ -6003,14 +6264,14 @@
     },
     {
       "name": "ManifestProvider",
-      "description": "Owns one configured state adapter for every Runtime screen in an application tree.",
+      "description": "Owns the state adapter and write sequences shared by every screen of one application tree.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/ManifestContext.tsx",
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 17,
+        "line": 21,
         "column": 1
       },
       "exportPaths": [
@@ -6058,7 +6319,7 @@
       "modulePath": "src/RuntimeRenderer.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRenderer.tsx",
-        "line": 85,
+        "line": 88,
         "column": 1
       },
       "exportPaths": [
@@ -6190,7 +6451,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 165,
+        "line": 169,
         "column": 1
       },
       "exportPaths": [
@@ -6226,7 +6487,7 @@
       "modulePath": "src/RuntimeScreen.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.tsx",
-        "line": 20,
+        "line": 24,
         "column": 1
       },
       "exportPaths": [
@@ -6768,13 +7029,376 @@
       }
     },
     {
+      "name": "createBindingOperation",
+      "description": "Claims the single-flight event operation for one invocation. A durable commit step, the sequence\nwrite or a local state update storing its outcome, neither occupies it nor is rejected by it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/createBindingOperation.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "start",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/createBindingOperation.ts",
+        "line": 28,
+        "column": 9
+      }
+    },
+    {
+      "name": "createCommitFailureStep",
+      "description": "Ends a member whose state step could not store a write's outcome. The failed step and the state\nsteps directly following it stay outstanding; other dependent actions are dropped.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/createCommitFailureStep.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSliceDispatchArgs",
+      "description": "Narrows a dispatch to part of the current event's bindings for later execution.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/createSliceDispatchArgs.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUndispatchedDiagnostic",
+      "description": "Describes an invocation withheld because its write sequence is unusable or has failed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/createUndispatchedDiagnostic.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "dispatchDebouncedBindingsAsync",
+      "description": "Schedules this binding and all following ones as one cancellable trailing debounce.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "dispatchRuntimeEventBindingsAsync",
+      "description": "Dispatches the bindings of one event and reports the outcome of a leading sequence write.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "createEventDispatch",
+      "description": "Collects the authored bindings and the identities they carry at the time the event fires.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSequenceIdentities",
+      "description": "Resolves both sequence identities of an invocation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "line": 47,
+        "column": 1
+      }
+    },
+    {
+      "name": "cancelDebouncedInvocations",
+      "description": "Cancels superseded debounced invocations of this event; sequence writes are never cancelled.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "line": 64,
+        "column": 1
+      }
+    },
+    {
+      "name": "dispatchFromAsync",
+      "description": "Dispatches bindings in authored order; a later commit failure outranks the leading write.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "dispatchBindingAsync",
+      "description": "Routes one binding to the debounce, the durable sequence or an immediate invocation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "line": 85,
+        "column": 1
+      }
+    },
+    {
+      "name": "dispatchSequenceWriteAsync",
+      "description": "Joins a write and its dependent actions to the shared sequence and waits for its outcome.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "findMemberEnd",
+      "description": "A member ends before the next sequence write and before a dependent action awaiting its own\nsequence, because either would wait for the member that contains it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "runMemberAsync",
+      "description": "Dispatches a due member against the current state and the results of earlier writes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
+        "line": 50,
+        "column": 1
+      }
+    },
+    {
+      "name": "failUndispatchedInvocation",
+      "description": "Fails an invocation that could not join its write sequence, observably for the event.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/failUndispatchedInvocation.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "invokeRuntimeBindingAsync",
+      "description": "Executes one binding now. A dependent invocation first waits for its write sequence, so that its\ncondition and input see the saved state and revision.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "settleAwaitedSequenceAsync",
+      "description": "Flushes and awaits the sequence of a dependent invocation and adopts its results.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "createInvocationContext",
+      "description": "Exposes the shared result slots of the event to binding resolution and execution.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "line": 68,
+        "column": 1
+      }
+    },
+    {
+      "name": "clearResultSlot",
+      "description": "Resets the declared result; a sequence write keeps it, as its input may read the last one.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "line": 86,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeClaimedAsync",
+      "description": "Claims the event operation and executes, cancelling both together with the debounce.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "line": 93,
+        "column": 1
+      }
+    },
+    {
+      "name": "cancel",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "line": 100,
+        "column": 9
+      }
+    },
+    {
+      "name": "createStep",
+      "description": "A failed sequence write or commit step blocks the dependent actions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "line": 139,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDebouncedInvocation",
+      "description": "Distinguishes the cancellable trailing debounce from a durable sequence member.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/isDebouncedInvocation.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "createWriteSequences",
+      "description": "Creates the durable-write sequences of one application instance. A provider or root renderer owns\nthem, so admitted and pending writes survive component unmounting and route changes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/writeSequences/createWriteSequences.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "scheduleMemberAsync",
+      "description": "Replaces the pending member of a sequence and restarts its delay.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/writeSequences/createWriteSequences.ts",
+        "line": 76,
+        "column": 1
+      }
+    },
+    {
+      "name": "advanceSequence",
+      "description": "Dispatches the due pending member, or reports the settled sequence to its waiters.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/writeSequences/createWriteSequences.ts",
+        "line": 118,
+        "column": 1
+      }
+    },
+    {
+      "name": "publishState",
+      "description": "Publishes the instance-wide save state: saving, otherwise the most recently settled write. A\nfailure stays with its sequence and does not hide a later save of another one.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/writeSequences/createWriteSequences.ts",
+        "line": 154,
+        "column": 1
+      }
+    },
+    {
+      "name": "runMemberAsync",
+      "description": "Runs one member after any outstanding commit steps, turning an unexpected rejection into an\nobservable failed write.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/writeSequences/createWriteSequences.ts",
+        "line": 176,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveWriteSequenceIdentity",
+      "description": "Resolves an authored sequence identity, which must be a non-empty string.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/writeSequences/resolveWriteSequenceIdentity.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "useDurableEventOperationState",
+      "description": "Resolves the bindable event operation of a root renderer. Saving and an unresolved save failure\noutrank foreground results, so later editor input cannot report unsaved changes as successful.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/writeSequences/useDurableEventOperationState.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "useWriteSequences",
+      "description": "Resolves the write sequences of the surrounding application instance: its manifest provider, then\nthe inherited renderer configuration, and otherwise sequences owned by the calling component.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/writeSequences/useWriteSequences.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "useWriteSequencesConfig",
+      "description": "Adds the application's write sequences to the configuration a screen hands to its renderer.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/writeSequences/useWriteSequencesConfig.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
       "name": "ManifestProvider",
-      "description": "Owns one configured state adapter for every Runtime screen in an application tree.",
+      "description": "Owns the state adapter and write sequences shared by every screen of one application tree.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 17,
+        "line": 21,
         "column": 1
       }
     },
@@ -6785,7 +7409,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 39,
+        "line": 46,
         "column": 1
       }
     },
@@ -6796,7 +7420,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 48,
+        "line": 55,
         "column": 1
       }
     },
@@ -6807,7 +7431,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/ManifestContext.tsx",
-        "line": 57,
+        "line": 64,
         "column": 1
       }
     },
@@ -7005,19 +7629,8 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 93,
+        "line": 94,
         "column": 1
-      }
-    },
-    {
-      "name": "cancelLifecycle",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/runtimeActionRegistry.ts",
-        "line": 163,
-        "column": 11
       }
     },
     {
@@ -7027,7 +7640,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 214,
+        "line": 101,
         "column": 1
       }
     },
@@ -7038,7 +7651,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 244,
+        "line": 131,
         "column": 1
       }
     },
@@ -7049,7 +7662,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 258,
+        "line": 145,
         "column": 1
       }
     },
@@ -7060,7 +7673,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 266,
+        "line": 153,
         "column": 1
       }
     },
@@ -7071,18 +7684,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 287,
-        "column": 1
-      }
-    },
-    {
-      "name": "inferLocalEventName",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/runtimeActionRegistry.ts",
-        "line": 296,
+        "line": 174,
         "column": 1
       }
     },
@@ -7093,7 +7695,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 300,
+        "line": 183,
         "column": 1
       }
     },
@@ -7104,7 +7706,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 304,
+        "line": 187,
         "column": 1
       }
     },
@@ -7115,7 +7717,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 308,
+        "line": 191,
         "column": 1
       }
     },
@@ -7126,7 +7728,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 313,
+        "line": 196,
         "column": 1
       }
     },
@@ -8908,7 +9510,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRenderer.tsx",
-        "line": 85,
+        "line": 88,
         "column": 1
       }
     },
@@ -8919,7 +9521,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 82,
+        "line": 85,
         "column": 1
       }
     },
@@ -8930,7 +9532,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 97,
+        "line": 100,
         "column": 1
       }
     },
@@ -8941,7 +9543,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 115,
+        "line": 118,
         "column": 1
       }
     },
@@ -8952,7 +9554,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 165,
+        "line": 169,
         "column": 1
       }
     },
@@ -8963,7 +9565,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 179,
+        "line": 183,
         "column": 1
       }
     },
@@ -8974,7 +9576,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 183,
+        "line": 187,
         "column": 1
       }
     },
@@ -9227,7 +9829,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.tsx",
-        "line": 20,
+        "line": 24,
         "column": 1
       }
     },
@@ -9672,6 +10274,171 @@
       }
     },
     {
+      "name": "store",
+      "description": "Authors a state step storing one field of the saved draft.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeWriteSequenceCommits.test.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "createEditor",
+      "description": "Creates an editor whose API succeeds and whose state writes can be rejected.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeWriteSequenceCommits.test.ts",
+        "line": 101,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeCapability",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeWriteSequenceCommits.test.ts",
+        "line": 109,
+        "column": 9
+      }
+    },
+    {
+      "name": "createDraftApi",
+      "description": "Applies state writes and records API calls, optionally leaving them open for the test.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeWriteSequences.test.ts",
+        "line": 236,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeCapability",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeWriteSequences.test.ts",
+        "line": 241,
+        "column": 9
+      }
+    },
+    {
+      "name": "result",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeWriteSequences.test.ts",
+        "line": 252,
+        "column": 11
+      }
+    },
+    {
+      "name": "createEditorEvents",
+      "description": "Authors the editor events sharing one write sequence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeWriteSequences.test.ts",
+        "line": 263,
+        "column": 1
+      }
+    },
+    {
+      "name": "whenRevision",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeWriteSequences.test.ts",
+        "line": 269,
+        "column": 9
+      }
+    },
+    {
+      "name": "createEditor",
+      "description": "Creates an editor whose state and API writes are controlled by the test.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeWriteSequences.test.ts",
+        "line": 297,
+        "column": 1
+      }
+    },
+    {
+      "name": "sleep",
+      "description": "Lets debounce delays and queued dispatches progress.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeWriteSequences.test.ts",
+        "line": 344,
+        "column": 1
+      }
+    },
+    {
+      "name": "Editor",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "line": 47,
+        "column": 7
+      }
+    },
+    {
+      "name": "executeCapability",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "line": 53,
+        "column": 11
+      }
+    },
+    {
+      "name": "editors",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "line": 73,
+        "column": 11
+      }
+    },
+    {
+      "name": "labels",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "line": 74,
+        "column": 11
+      }
+    },
+    {
+      "name": "sleep",
+      "description": "Lets debounce delays and queued dispatches progress.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
       "name": "useClipboardWriter",
       "description": "Reads an optional host clipboard writer so components can report unavailable access without a local fallback.",
       "see": [],
@@ -10027,7 +10794,7 @@
       "name": "ManifestProvider",
       "sourcePath": "src/ManifestContext.tsx",
       "symbolName": "ManifestProvider",
-      "description": "Owns one configured state adapter for every Runtime screen in an application tree.",
+      "description": "Owns the state adapter and write sequences shared by every screen of one application tree.",
       "isReadme": false
     },
     {
@@ -10448,7 +11215,17 @@
       },
       {
         "fromPath": "src/ManifestContext.tsx",
+        "toPath": "src/features/writeSequences/createWriteSequences.ts",
+        "sourcePath": "src/ManifestContext.tsx"
+      },
+      {
+        "fromPath": "src/ManifestContext.tsx",
         "toPath": "src/runtimeStateAdapter.ts",
+        "sourcePath": "src/ManifestContext.tsx"
+      },
+      {
+        "fromPath": "src/ManifestContext.tsx",
+        "toPath": "src/types/writeSequences.ts",
         "sourcePath": "src/ManifestContext.tsx"
       },
       {
@@ -10528,6 +11305,16 @@
       },
       {
         "fromPath": "src/runtimeActionRegistry.ts",
+        "toPath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromPath": "src/runtimeActionRegistry.ts",
+        "toPath": "src/features/writeSequences/createWriteSequences.ts",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromPath": "src/runtimeActionRegistry.ts",
         "toPath": "src/runtimeBindings.ts",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
@@ -10539,6 +11326,11 @@
       {
         "fromPath": "src/runtimeActionRegistry.ts",
         "toPath": "src/runtimeInvocationScheduling.ts",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromPath": "src/runtimeActionRegistry.ts",
+        "toPath": "src/types/writeSequences.ts",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
       {
@@ -10848,6 +11640,21 @@
       },
       {
         "fromPath": "src/RuntimeRenderer.tsx",
+        "toPath": "src/features/writeSequences/useDurableEventOperationState.ts",
+        "sourcePath": "src/RuntimeRenderer.tsx"
+      },
+      {
+        "fromPath": "src/RuntimeRenderer.tsx",
+        "toPath": "src/features/writeSequences/useWriteSequences.ts",
+        "sourcePath": "src/RuntimeRenderer.tsx"
+      },
+      {
+        "fromPath": "src/RuntimeRenderer.tsx",
+        "toPath": "src/ManifestContext.tsx",
+        "sourcePath": "src/RuntimeRenderer.tsx"
+      },
+      {
+        "fromPath": "src/RuntimeRenderer.tsx",
         "toPath": "src/registry.tsx",
         "sourcePath": "src/RuntimeRenderer.tsx"
       },
@@ -10962,6 +11769,11 @@
         "sourcePath": "src/RuntimeRendererConfig.tsx"
       },
       {
+        "fromPath": "src/RuntimeRendererConfig.tsx",
+        "toPath": "src/types/writeSequences.ts",
+        "sourcePath": "src/RuntimeRendererConfig.tsx"
+      },
+      {
         "fromPath": "src/runtimeRendererPortalConfig.test.tsx",
         "toPath": "src/registry.tsx",
         "sourcePath": "src/runtimeRendererPortalConfig.test.tsx"
@@ -11005,6 +11817,11 @@
         "fromPath": "src/RuntimeScreen.test.tsx",
         "toPath": "src/types/runtimeFlow.ts",
         "sourcePath": "src/RuntimeScreen.test.tsx"
+      },
+      {
+        "fromPath": "src/RuntimeScreen.tsx",
+        "toPath": "src/features/writeSequences/useWriteSequencesConfig.ts",
+        "sourcePath": "src/RuntimeScreen.tsx"
       },
       {
         "fromPath": "src/RuntimeScreen.tsx",
@@ -11107,6 +11924,81 @@
         "sourcePath": "src/runtimeStructuredResultProjection.test.tsx"
       },
       {
+        "fromPath": "src/runtimeWriteSequenceCommits.test.ts",
+        "toPath": "src/features/writeSequences/createWriteSequences.ts",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeWriteSequenceCommits.test.ts",
+        "toPath": "src/runtimeActionRegistry.ts",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeWriteSequenceCommits.test.ts",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeWriteSequenceCommits.test.ts",
+        "toPath": "src/runtimeStateAdapter.ts",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeWriteSequences.test.ts",
+        "toPath": "src/features/writeSequences/createWriteSequences.ts",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeWriteSequences.test.ts",
+        "toPath": "src/runtimeActionRegistry.ts",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeWriteSequences.test.ts",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeWriteSequences.test.ts",
+        "toPath": "src/runtimeEventOperationLifecycle.ts",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeWriteSequences.test.ts",
+        "toPath": "src/runtimeInvocationScheduling.ts",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeWriteSequences.test.ts",
+        "toPath": "src/runtimeStateAdapter.ts",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "toPath": "src/ManifestContext.tsx",
+        "sourcePath": "src/runtimeWriteSequencesRenderer.test.tsx"
+      },
+      {
+        "fromPath": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "toPath": "src/registry.tsx",
+        "sourcePath": "src/runtimeWriteSequencesRenderer.test.tsx"
+      },
+      {
+        "fromPath": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/runtimeWriteSequencesRenderer.test.tsx"
+      },
+      {
+        "fromPath": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "toPath": "src/RuntimeRendererConfig.tsx",
+        "sourcePath": "src/runtimeWriteSequencesRenderer.test.tsx"
+      },
+      {
+        "fromPath": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "toPath": "src/RuntimeScreen.tsx",
+        "sourcePath": "src/runtimeWriteSequencesRenderer.test.tsx"
+      },
+      {
         "fromPath": "src/useClipboardWriter.ts",
         "toPath": "src/ClipboardWriterContext.tsx",
         "sourcePath": "src/useClipboardWriter.ts"
@@ -11157,6 +12049,21 @@
         "sourcePath": "src/capabilities/resolveRuntimeContextCapability.ts"
       },
       {
+        "fromPath": "src/types/eventDispatch.ts",
+        "toPath": "src/runtimeActionRegistry.ts",
+        "sourcePath": "src/types/eventDispatch.ts"
+      },
+      {
+        "fromPath": "src/types/eventDispatch.ts",
+        "toPath": "src/types/writeSequences.ts",
+        "sourcePath": "src/types/eventDispatch.ts"
+      },
+      {
+        "fromPath": "src/types/writeSequences.ts",
+        "toPath": "src/runtimeEventOperationLifecycle.ts",
+        "sourcePath": "src/types/writeSequences.ts"
+      },
+      {
         "fromPath": "src/features/bindingMetadata/bindingMetadata.test.ts",
         "toPath": "src/bindings.ts",
         "sourcePath": "src/features/bindingMetadata/bindingMetadata.test.ts"
@@ -11175,6 +12082,191 @@
         "fromPath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts",
         "toPath": "src/types/bindingMetadata.ts",
         "sourcePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/createBindingOperation.ts",
+        "toPath": "src/runtimeEventOperationLifecycle.ts",
+        "sourcePath": "src/features/eventDispatch/createBindingOperation.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/createBindingOperation.ts",
+        "toPath": "src/types/eventDispatch.ts",
+        "sourcePath": "src/features/eventDispatch/createBindingOperation.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/createCommitFailureStep.ts",
+        "toPath": "src/types/eventDispatch.ts",
+        "sourcePath": "src/features/eventDispatch/createCommitFailureStep.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/createCommitFailureStep.ts",
+        "toPath": "src/features/eventDispatch/createSliceDispatchArgs.ts",
+        "sourcePath": "src/features/eventDispatch/createCommitFailureStep.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/createSliceDispatchArgs.ts",
+        "toPath": "src/types/eventDispatch.ts",
+        "sourcePath": "src/features/eventDispatch/createSliceDispatchArgs.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts",
+        "toPath": "src/types/eventDispatch.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts",
+        "toPath": "src/features/eventDispatch/createSliceDispatchArgs.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts",
+        "toPath": "src/features/eventDispatch/isDebouncedInvocation.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "toPath": "src/types/eventDispatch.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "toPath": "src/types/writeSequences.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "toPath": "src/features/writeSequences/resolveWriteSequenceIdentity.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "toPath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "toPath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "toPath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "toPath": "src/features/eventDispatch/isDebouncedInvocation.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
+        "toPath": "src/types/eventDispatch.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
+        "toPath": "src/types/writeSequences.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
+        "toPath": "src/features/eventDispatch/createSliceDispatchArgs.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
+        "toPath": "src/features/eventDispatch/failUndispatchedInvocation.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/failUndispatchedInvocation.ts",
+        "toPath": "src/runtimeEventOperationLifecycle.ts",
+        "sourcePath": "src/features/eventDispatch/failUndispatchedInvocation.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/failUndispatchedInvocation.ts",
+        "toPath": "src/types/eventDispatch.ts",
+        "sourcePath": "src/features/eventDispatch/failUndispatchedInvocation.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/failUndispatchedInvocation.ts",
+        "toPath": "src/features/eventDispatch/createUndispatchedDiagnostic.ts",
+        "sourcePath": "src/features/eventDispatch/failUndispatchedInvocation.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "toPath": "src/types/eventDispatch.ts",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "toPath": "src/features/eventDispatch/createBindingOperation.ts",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "toPath": "src/features/eventDispatch/createCommitFailureStep.ts",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "toPath": "src/features/eventDispatch/failUndispatchedInvocation.ts",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromPath": "src/features/writeSequences/createWriteSequences.ts",
+        "toPath": "src/runtimeEventOperationLifecycle.ts",
+        "sourcePath": "src/features/writeSequences/createWriteSequences.ts"
+      },
+      {
+        "fromPath": "src/features/writeSequences/createWriteSequences.ts",
+        "toPath": "src/types/writeSequences.ts",
+        "sourcePath": "src/features/writeSequences/createWriteSequences.ts"
+      },
+      {
+        "fromPath": "src/features/writeSequences/resolveWriteSequenceIdentity.ts",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/features/writeSequences/resolveWriteSequenceIdentity.ts"
+      },
+      {
+        "fromPath": "src/features/writeSequences/useDurableEventOperationState.ts",
+        "toPath": "src/runtimeEventOperationLifecycle.ts",
+        "sourcePath": "src/features/writeSequences/useDurableEventOperationState.ts"
+      },
+      {
+        "fromPath": "src/features/writeSequences/useDurableEventOperationState.ts",
+        "toPath": "src/types/writeSequences.ts",
+        "sourcePath": "src/features/writeSequences/useDurableEventOperationState.ts"
+      },
+      {
+        "fromPath": "src/features/writeSequences/useWriteSequences.ts",
+        "toPath": "src/types/writeSequences.ts",
+        "sourcePath": "src/features/writeSequences/useWriteSequences.ts"
+      },
+      {
+        "fromPath": "src/features/writeSequences/useWriteSequences.ts",
+        "toPath": "src/features/writeSequences/createWriteSequences.ts",
+        "sourcePath": "src/features/writeSequences/useWriteSequences.ts"
+      },
+      {
+        "fromPath": "src/features/writeSequences/useWriteSequencesConfig.ts",
+        "toPath": "src/RuntimeRendererConfig.tsx",
+        "sourcePath": "src/features/writeSequences/useWriteSequencesConfig.ts"
+      },
+      {
+        "fromPath": "src/features/writeSequences/useWriteSequencesConfig.ts",
+        "toPath": "src/types/writeSequences.ts",
+        "sourcePath": "src/features/writeSequences/useWriteSequencesConfig.ts"
+      },
+      {
+        "fromPath": "src/features/writeSequences/useWriteSequencesConfig.ts",
+        "toPath": "src/features/writeSequences/useWriteSequences.ts",
+        "sourcePath": "src/features/writeSequences/useWriteSequencesConfig.ts"
       }
     ],
     "calls": [
@@ -11797,6 +12889,12 @@
         "sourcePath": "src/runtimeActionRegistry.test.ts"
       },
       {
+        "fromSymbol": "createRuntimeActionRegistry",
+        "toSymbol": "createWriteSequences",
+        "callExpression": "createWriteSequences",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
         "fromSymbol": "dispatchComponentEvent",
         "toSymbol": "dispatchRuntimeComponentEvent",
         "callExpression": "dispatchRuntimeComponentEvent",
@@ -11804,86 +12902,8 @@
       },
       {
         "fromSymbol": "dispatchRuntimeComponentEvent",
-        "toSymbol": "inferLocalEventName",
-        "callExpression": "inferLocalEventName",
-        "sourcePath": "src/runtimeActionRegistry.ts"
-      },
-      {
-        "fromSymbol": "dispatchRuntimeComponentEvent",
-        "toSymbol": "cancel",
-        "callExpression": "args.invocationSchedulingContext.cancel",
-        "sourcePath": "src/runtimeActionRegistry.ts"
-      },
-      {
-        "fromSymbol": "dispatchRuntimeComponentEvent",
-        "toSymbol": "scheduleAsync",
-        "callExpression": "args.invocationSchedulingContext.scheduleAsync",
-        "sourcePath": "src/runtimeActionRegistry.ts"
-      },
-      {
-        "fromSymbol": "runAsync",
-        "toSymbol": "dispatchRuntimeComponentEvent",
-        "callExpression": "dispatchRuntimeComponentEvent",
-        "sourcePath": "src/runtimeActionRegistry.ts"
-      },
-      {
-        "fromSymbol": "writeResultSlot",
-        "toSymbol": "writeResultSlot",
-        "callExpression": "args.writeResultSlot",
-        "sourcePath": "src/runtimeActionRegistry.ts"
-      },
-      {
-        "fromSymbol": "dispatchRuntimeComponentEvent",
-        "toSymbol": "matchesRuntimeBindingCondition",
-        "callExpression": "matchesRuntimeBindingCondition",
-        "sourcePath": "src/runtimeActionRegistry.ts"
-      },
-      {
-        "fromSymbol": "dispatchRuntimeComponentEvent",
-        "toSymbol": "writeResultSlot",
-        "callExpression": "context.writeResultSlot",
-        "sourcePath": "src/runtimeActionRegistry.ts"
-      },
-      {
-        "fromSymbol": "dispatchRuntimeComponentEvent",
-        "toSymbol": "start",
-        "callExpression": "args.eventOperationLifecycle?.start",
-        "sourcePath": "src/runtimeActionRegistry.ts"
-      },
-      {
-        "fromSymbol": "cancelLifecycle",
-        "toSymbol": "cancel",
-        "callExpression": "args.eventOperationLifecycle?.cancel",
-        "sourcePath": "src/runtimeActionRegistry.ts"
-      },
-      {
-        "fromSymbol": "dispatchRuntimeComponentEvent",
-        "toSymbol": "cancelLifecycle",
-        "callExpression": "cancelLifecycle",
-        "sourcePath": "src/runtimeActionRegistry.ts"
-      },
-      {
-        "fromSymbol": "dispatchRuntimeComponentEvent",
-        "toSymbol": "executeRuntimeBindingInvocation",
-        "callExpression": "executeRuntimeBindingInvocation",
-        "sourcePath": "src/runtimeActionRegistry.ts"
-      },
-      {
-        "fromSymbol": "dispatchRuntimeComponentEvent",
-        "toSymbol": "succeed",
-        "callExpression": "args.eventOperationLifecycle?.succeed",
-        "sourcePath": "src/runtimeActionRegistry.ts"
-      },
-      {
-        "fromSymbol": "dispatchRuntimeComponentEvent",
-        "toSymbol": "fail",
-        "callExpression": "args.eventOperationLifecycle?.fail",
-        "sourcePath": "src/runtimeActionRegistry.ts"
-      },
-      {
-        "fromSymbol": "dispatchRuntimeComponentEvent",
-        "toSymbol": "resolveRuntimeEventOperationErrorMessage",
-        "callExpression": "resolveRuntimeEventOperationErrorMessage",
+        "toSymbol": "dispatchRuntimeEventBindingsAsync",
+        "callExpression": "dispatchRuntimeEventBindingsAsync",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
       {
@@ -14311,6 +15331,24 @@
         "sourcePath": "src/RuntimeRenderer.tsx"
       },
       {
+        "fromSymbol": "RuntimeRenderer",
+        "toSymbol": "useOptionalManifestContext",
+        "callExpression": "useOptionalManifestContext",
+        "sourcePath": "src/RuntimeRenderer.tsx"
+      },
+      {
+        "fromSymbol": "RuntimeRenderer",
+        "toSymbol": "useWriteSequences",
+        "callExpression": "useWriteSequences",
+        "sourcePath": "src/RuntimeRenderer.tsx"
+      },
+      {
+        "fromSymbol": "RuntimeRenderer",
+        "toSymbol": "useDurableEventOperationState",
+        "callExpression": "useDurableEventOperationState",
+        "sourcePath": "src/RuntimeRenderer.tsx"
+      },
+      {
         "fromSymbol": "src/RuntimeRenderer.tsx",
         "toSymbol": "mergeRuntimeRendererConfig",
         "callExpression": "mergeRuntimeRendererConfig",
@@ -14746,6 +15784,12 @@
         "fromSymbol": "src/RuntimeScreen.tsx",
         "toSymbol": "createRuntimeMemoryStateAdapter",
         "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "src/RuntimeScreen.tsx"
+      },
+      {
+        "fromSymbol": "RuntimeScreen",
+        "toSymbol": "useWriteSequencesConfig",
+        "callExpression": "useWriteSequencesConfig",
         "sourcePath": "src/RuntimeScreen.tsx"
       },
       {
@@ -15373,6 +16417,360 @@
         "sourcePath": "src/runtimeStructuredResultProjection.test.tsx"
       },
       {
+        "fromSymbol": "src/runtimeWriteSequenceCommits.test.ts",
+        "toSymbol": "store",
+        "callExpression": "store",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequenceCommits.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequenceCommits.test.ts",
+        "toSymbol": "createEditor",
+        "callExpression": "createEditor",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequenceCommits.test.ts",
+        "toSymbol": "fire",
+        "callExpression": "editor.fire",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequenceCommits.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequenceCommits.test.ts",
+        "toSymbol": "getState",
+        "callExpression": "editor.writeSequences.getState",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequenceCommits.test.ts",
+        "toSymbol": "settleAsync",
+        "callExpression": "editor.writeSequences.settleAsync",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequenceCommits.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequenceCommits.test.ts",
+        "toSymbol": "waitForCalls",
+        "callExpression": "editor.waitForCalls",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequenceCommits.test.ts",
+        "toSymbol": "read",
+        "callExpression": "editor.read",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequenceCommits.test.ts",
+        "toSymbol": "write",
+        "callExpression": "editor.write",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromSymbol": "createEditor",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromSymbol": "createEditor",
+        "toSymbol": "createWriteSequences",
+        "callExpression": "createWriteSequences",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromSymbol": "fire",
+        "toSymbol": "dispatchRuntimeComponentEvent",
+        "callExpression": "dispatchRuntimeComponentEvent",
+        "sourcePath": "src/runtimeWriteSequenceCommits.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "createEditor",
+        "callExpression": "createEditor",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "fire",
+        "callExpression": "editor.fire",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "set",
+        "callExpression": "editor.set",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "waitForCalls",
+        "callExpression": "editor.waitForCalls",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "sleep",
+        "callExpression": "sleep",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "settle",
+        "callExpression": "editor.settle",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "capabilities",
+        "callExpression": "editor.capabilities",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "operation",
+        "callExpression": "editor.operation",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "dispose",
+        "callExpression": "editor.scheduling.dispose",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "fire",
+        "callExpression": "first.fire",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "fire",
+        "callExpression": "second.fire",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "waitForCalls",
+        "callExpression": "first.waitForCalls",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "waitForCalls",
+        "callExpression": "second.waitForCalls",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "settle",
+        "callExpression": "first.settle",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "settle",
+        "callExpression": "second.settle",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "capabilities",
+        "callExpression": "second.capabilities",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "getState",
+        "callExpression": "first.writeSequences.getState",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "getState",
+        "callExpression": "second.writeSequences.getState",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "getState",
+        "callExpression": "editor.writeSequences.getState",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequences.test.ts",
+        "toSymbol": "result",
+        "callExpression": "result",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "executeCapability",
+        "toSymbol": "result",
+        "callExpression": "result",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "createEditorEvents",
+        "toSymbol": "whenRevision",
+        "callExpression": "whenRevision",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "createEditor",
+        "toSymbol": "createRuntimeMemoryStateAdapter",
+        "callExpression": "createRuntimeMemoryStateAdapter",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "createEditor",
+        "toSymbol": "createDraftApi",
+        "callExpression": "createDraftApi",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "createEditor",
+        "toSymbol": "createRuntimeEventOperationLifecycle",
+        "callExpression": "createRuntimeEventOperationLifecycle",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "createEditor",
+        "toSymbol": "createRuntimeInvocationSchedulingContext",
+        "callExpression": "createRuntimeInvocationSchedulingContext",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "createEditor",
+        "toSymbol": "createEditorEvents",
+        "callExpression": "createEditorEvents",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "createEditor",
+        "toSymbol": "createWriteSequences",
+        "callExpression": "createWriteSequences",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "fire",
+        "toSymbol": "dispatchRuntimeComponentEvent",
+        "callExpression": "dispatchRuntimeComponentEvent",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "waitForCalls",
+        "toSymbol": "sleep",
+        "callExpression": "sleep",
+        "sourcePath": "src/runtimeWriteSequences.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "toSymbol": "createComponentRegistry",
+        "callExpression": "createComponentRegistry",
+        "sourcePath": "src/runtimeWriteSequencesRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/runtimeWriteSequencesRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/runtimeWriteSequencesRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/runtimeWriteSequencesRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeWriteSequencesRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "labels",
+        "toSymbol": "editors",
+        "callExpression": "editors",
+        "sourcePath": "src/runtimeWriteSequencesRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "toSymbol": "editors",
+        "callExpression": "editors",
+        "sourcePath": "src/runtimeWriteSequencesRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "toSymbol": "onPress",
+        "callExpression": "(node.props as EditorProps).onPress",
+        "sourcePath": "src/runtimeWriteSequencesRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "toSymbol": "sleep",
+        "callExpression": "sleep",
+        "sourcePath": "src/runtimeWriteSequencesRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/runtimeWriteSequencesRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeWriteSequencesRenderer.test.tsx",
+        "toSymbol": "labels",
+        "callExpression": "labels",
+        "sourcePath": "src/runtimeWriteSequencesRenderer.test.tsx"
+      },
+      {
         "fromSymbol": "useClipboardWriter",
         "toSymbol": "use",
         "callExpression": "use",
@@ -15905,6 +17303,450 @@
         "toSymbol": "resolveSchema",
         "callExpression": "resolveSchema",
         "sourcePath": "src/features/bindingMetadata/projectBindingInputFieldMetadata.ts"
+      },
+      {
+        "fromSymbol": "start",
+        "toSymbol": "start",
+        "callExpression": "lifecycle?.start",
+        "sourcePath": "src/features/eventDispatch/createBindingOperation.ts"
+      },
+      {
+        "fromSymbol": "createBindingOperation",
+        "toSymbol": "start",
+        "callExpression": "start",
+        "sourcePath": "src/features/eventDispatch/createBindingOperation.ts"
+      },
+      {
+        "fromSymbol": "cancel",
+        "toSymbol": "cancel",
+        "callExpression": "lifecycle?.cancel",
+        "sourcePath": "src/features/eventDispatch/createBindingOperation.ts"
+      },
+      {
+        "fromSymbol": "settle",
+        "toSymbol": "start",
+        "callExpression": "start",
+        "sourcePath": "src/features/eventDispatch/createBindingOperation.ts"
+      },
+      {
+        "fromSymbol": "settle",
+        "toSymbol": "succeed",
+        "callExpression": "lifecycle?.succeed",
+        "sourcePath": "src/features/eventDispatch/createBindingOperation.ts"
+      },
+      {
+        "fromSymbol": "settle",
+        "toSymbol": "fail",
+        "callExpression": "lifecycle?.fail",
+        "sourcePath": "src/features/eventDispatch/createBindingOperation.ts"
+      },
+      {
+        "fromSymbol": "settle",
+        "toSymbol": "resolveRuntimeEventOperationErrorMessage",
+        "callExpression": "resolveRuntimeEventOperationErrorMessage",
+        "sourcePath": "src/features/eventDispatch/createBindingOperation.ts"
+      },
+      {
+        "fromSymbol": "createCommitFailureStep",
+        "toSymbol": "createSliceDispatchArgs",
+        "callExpression": "createSliceDispatchArgs",
+        "sourcePath": "src/features/eventDispatch/createCommitFailureStep.ts"
+      },
+      {
+        "fromSymbol": "recommitAsync",
+        "toSymbol": "dispatchAsync",
+        "callExpression": "dispatch.dispatchAsync",
+        "sourcePath": "src/features/eventDispatch/createCommitFailureStep.ts"
+      },
+      {
+        "fromSymbol": "dispatchDebouncedBindingsAsync",
+        "toSymbol": "scheduleAsync",
+        "callExpression": "args.invocationSchedulingContext?.scheduleAsync",
+        "sourcePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts",
+        "toSymbol": "isDebouncedInvocation",
+        "callExpression": "isDebouncedInvocation",
+        "sourcePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "runAsync",
+        "toSymbol": "dispatchAsync",
+        "callExpression": "dispatch.dispatchAsync",
+        "sourcePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "runAsync",
+        "toSymbol": "createSliceDispatchArgs",
+        "callExpression": "createSliceDispatchArgs",
+        "sourcePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchRuntimeEventBindingsAsync",
+        "toSymbol": "createEventDispatch",
+        "callExpression": "createEventDispatch",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchRuntimeEventBindingsAsync",
+        "toSymbol": "cancelDebouncedInvocations",
+        "callExpression": "cancelDebouncedInvocations",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchRuntimeEventBindingsAsync",
+        "toSymbol": "dispatchFromAsync",
+        "callExpression": "dispatchFromAsync",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "toSymbol": "resolveSequenceIdentities",
+        "callExpression": "resolveSequenceIdentities",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveSequenceIdentities",
+        "toSymbol": "resolveWriteSequenceIdentity",
+        "callExpression": "resolveWriteSequenceIdentity",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "cancelDebouncedInvocations",
+        "toSymbol": "isDebouncedInvocation",
+        "callExpression": "isDebouncedInvocation",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "cancelDebouncedInvocations",
+        "toSymbol": "cancel",
+        "callExpression": "args.invocationSchedulingContext?.cancel",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchFromAsync",
+        "toSymbol": "dispatchBindingAsync",
+        "callExpression": "dispatchBindingAsync",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchFromAsync",
+        "toSymbol": "dispatchFromAsync",
+        "callExpression": "dispatchFromAsync",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchBindingAsync",
+        "toSymbol": "dispatchSequenceWriteAsync",
+        "callExpression": "dispatchSequenceWriteAsync",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchBindingAsync",
+        "toSymbol": "isDebouncedInvocation",
+        "callExpression": "isDebouncedInvocation",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchBindingAsync",
+        "toSymbol": "dispatchDebouncedBindingsAsync",
+        "callExpression": "dispatchDebouncedBindingsAsync",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchBindingAsync",
+        "toSymbol": "invokeRuntimeBindingAsync",
+        "callExpression": "invokeRuntimeBindingAsync",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchSequenceWriteAsync",
+        "toSymbol": "failUndispatchedInvocation",
+        "callExpression": "failUndispatchedInvocation",
+        "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchSequenceWriteAsync",
+        "toSymbol": "findMemberEnd",
+        "callExpression": "findMemberEnd",
+        "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchSequenceWriteAsync",
+        "toSymbol": "scheduleAsync",
+        "callExpression": "writeSequences.scheduleAsync",
+        "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "runAsync",
+        "toSymbol": "runMemberAsync",
+        "callExpression": "runMemberAsync",
+        "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "runMemberAsync",
+        "toSymbol": "dispatchAsync",
+        "callExpression": "dispatch.dispatchAsync",
+        "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "runMemberAsync",
+        "toSymbol": "createSliceDispatchArgs",
+        "callExpression": "createSliceDispatchArgs",
+        "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "writeResultSlot",
+        "toSymbol": "writeResultSlot",
+        "callExpression": "args.writeResultSlot",
+        "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "failUndispatchedInvocation",
+        "toSymbol": "createUndispatchedDiagnostic",
+        "callExpression": "createUndispatchedDiagnostic",
+        "sourcePath": "src/features/eventDispatch/failUndispatchedInvocation.ts"
+      },
+      {
+        "fromSymbol": "failUndispatchedInvocation",
+        "toSymbol": "start",
+        "callExpression": "lifecycle?.start",
+        "sourcePath": "src/features/eventDispatch/failUndispatchedInvocation.ts"
+      },
+      {
+        "fromSymbol": "failUndispatchedInvocation",
+        "toSymbol": "fail",
+        "callExpression": "lifecycle?.fail",
+        "sourcePath": "src/features/eventDispatch/failUndispatchedInvocation.ts"
+      },
+      {
+        "fromSymbol": "failUndispatchedInvocation",
+        "toSymbol": "resolveRuntimeEventOperationErrorMessage",
+        "callExpression": "resolveRuntimeEventOperationErrorMessage",
+        "sourcePath": "src/features/eventDispatch/failUndispatchedInvocation.ts"
+      },
+      {
+        "fromSymbol": "invokeRuntimeBindingAsync",
+        "toSymbol": "settleAwaitedSequenceAsync",
+        "callExpression": "settleAwaitedSequenceAsync",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "invokeRuntimeBindingAsync",
+        "toSymbol": "failUndispatchedInvocation",
+        "callExpression": "failUndispatchedInvocation",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "invokeRuntimeBindingAsync",
+        "toSymbol": "createCommitFailureStep",
+        "callExpression": "createCommitFailureStep",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "invokeRuntimeBindingAsync",
+        "toSymbol": "createInvocationContext",
+        "callExpression": "createInvocationContext",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "invokeRuntimeBindingAsync",
+        "toSymbol": "matchesRuntimeBindingCondition",
+        "callExpression": "matchesRuntimeBindingCondition",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "invokeRuntimeBindingAsync",
+        "toSymbol": "clearResultSlot",
+        "callExpression": "clearResultSlot",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "invokeRuntimeBindingAsync",
+        "toSymbol": "executeClaimedAsync",
+        "callExpression": "executeClaimedAsync",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "settleAwaitedSequenceAsync",
+        "toSymbol": "settleAsync",
+        "callExpression": "args.writeSequences?.settleAsync",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "writeResultSlot",
+        "toSymbol": "writeResultSlot",
+        "callExpression": "args.writeResultSlot",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "clearResultSlot",
+        "toSymbol": "writeResultSlot",
+        "callExpression": "context.writeResultSlot",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "executeClaimedAsync",
+        "toSymbol": "createBindingOperation",
+        "callExpression": "createBindingOperation",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "cancel",
+        "toSymbol": "cancel",
+        "callExpression": "operation.cancel",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "executeClaimedAsync",
+        "toSymbol": "cancel",
+        "callExpression": "cancel",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "executeClaimedAsync",
+        "toSymbol": "executeRuntimeBindingInvocation",
+        "callExpression": "executeRuntimeBindingInvocation",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "executeClaimedAsync",
+        "toSymbol": "settle",
+        "callExpression": "operation.settle",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "executeClaimedAsync",
+        "toSymbol": "createStep",
+        "callExpression": "createStep",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "executeClaimedAsync",
+        "toSymbol": "createCommitFailureStep",
+        "callExpression": "createCommitFailureStep",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "createStep",
+        "toSymbol": "createCommitFailureStep",
+        "callExpression": "createCommitFailureStep",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "scheduleAsync",
+        "toSymbol": "scheduleMemberAsync",
+        "callExpression": "scheduleMemberAsync",
+        "sourcePath": "src/features/writeSequences/createWriteSequences.ts"
+      },
+      {
+        "fromSymbol": "src/features/writeSequences/createWriteSequences.ts",
+        "toSymbol": "advanceSequence",
+        "callExpression": "advanceSequence",
+        "sourcePath": "src/features/writeSequences/createWriteSequences.ts"
+      },
+      {
+        "fromSymbol": "scheduleMemberAsync",
+        "toSymbol": "cancelDelay",
+        "callExpression": "sequence.pending?.cancelDelay",
+        "sourcePath": "src/features/writeSequences/createWriteSequences.ts"
+      },
+      {
+        "fromSymbol": "scheduleMemberAsync",
+        "toSymbol": "complete",
+        "callExpression": "sequence.pending?.complete",
+        "sourcePath": "src/features/writeSequences/createWriteSequences.ts"
+      },
+      {
+        "fromSymbol": "src/features/writeSequences/createWriteSequences.ts",
+        "toSymbol": "createDebouncedTask",
+        "callExpression": "createDebouncedTask",
+        "sourcePath": "src/features/writeSequences/createWriteSequences.ts"
+      },
+      {
+        "fromSymbol": "src/features/writeSequences/createWriteSequences.ts",
+        "toSymbol": "publishState",
+        "callExpression": "publishState",
+        "sourcePath": "src/features/writeSequences/createWriteSequences.ts"
+      },
+      {
+        "fromSymbol": "advanceSequence",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/writeSequences/createWriteSequences.ts"
+      },
+      {
+        "fromSymbol": "advanceSequence",
+        "toSymbol": "cancelDelay",
+        "callExpression": "pending.cancelDelay",
+        "sourcePath": "src/features/writeSequences/createWriteSequences.ts"
+      },
+      {
+        "fromSymbol": "advanceSequence",
+        "toSymbol": "runMemberAsync",
+        "callExpression": "runMemberAsync",
+        "sourcePath": "src/features/writeSequences/createWriteSequences.ts"
+      },
+      {
+        "fromSymbol": "src/features/writeSequences/createWriteSequences.ts",
+        "toSymbol": "complete",
+        "callExpression": "pending.complete",
+        "sourcePath": "src/features/writeSequences/createWriteSequences.ts"
+      },
+      {
+        "fromSymbol": "publishState",
+        "toSymbol": "resolveRuntimeEventOperationErrorMessage",
+        "callExpression": "resolveRuntimeEventOperationErrorMessage",
+        "sourcePath": "src/features/writeSequences/createWriteSequences.ts"
+      },
+      {
+        "fromSymbol": "publishState",
+        "toSymbol": "listener",
+        "callExpression": "listener",
+        "sourcePath": "src/features/writeSequences/createWriteSequences.ts"
+      },
+      {
+        "fromSymbol": "runMemberAsync",
+        "toSymbol": "recommitAsync",
+        "callExpression": "sequence.recommitAsync",
+        "sourcePath": "src/features/writeSequences/createWriteSequences.ts"
+      },
+      {
+        "fromSymbol": "runMemberAsync",
+        "toSymbol": "runAsync",
+        "callExpression": "member.runAsync",
+        "sourcePath": "src/features/writeSequences/createWriteSequences.ts"
+      },
+      {
+        "fromSymbol": "resolveWriteSequenceIdentity",
+        "toSymbol": "resolveRuntimeBindingExpressionSync",
+        "callExpression": "resolveRuntimeBindingExpressionSync",
+        "sourcePath": "src/features/writeSequences/resolveWriteSequenceIdentity.ts"
+      },
+      {
+        "fromSymbol": "src/features/writeSequences/useDurableEventOperationState.ts",
+        "toSymbol": "subscribe",
+        "callExpression": "writeSequences.subscribe",
+        "sourcePath": "src/features/writeSequences/useDurableEventOperationState.ts"
+      },
+      {
+        "fromSymbol": "src/features/writeSequences/useDurableEventOperationState.ts",
+        "toSymbol": "getState",
+        "callExpression": "writeSequences.getState",
+        "sourcePath": "src/features/writeSequences/useDurableEventOperationState.ts"
+      },
+      {
+        "fromSymbol": "src/features/writeSequences/useDurableEventOperationState.ts",
+        "toSymbol": "onSaved",
+        "callExpression": "onSaved",
+        "sourcePath": "src/features/writeSequences/useDurableEventOperationState.ts"
+      },
+      {
+        "fromSymbol": "useWriteSequencesConfig",
+        "toSymbol": "useWriteSequences",
+        "callExpression": "useWriteSequences",
+        "sourcePath": "src/features/writeSequences/useWriteSequencesConfig.ts"
       }
     ],
     "typeReferences": [
@@ -16009,8 +17851,18 @@
         "sourcePath": "src/ManifestContext.tsx"
       },
       {
+        "fromSymbol": "useManifestContext",
+        "toType": "WriteSequences",
+        "sourcePath": "src/ManifestContext.tsx"
+      },
+      {
         "fromSymbol": "useOptionalManifestContext",
         "toType": "ManifestContextValue",
+        "sourcePath": "src/ManifestContext.tsx"
+      },
+      {
+        "fromSymbol": "useOptionalManifestContext",
+        "toType": "WriteSequences",
         "sourcePath": "src/ManifestContext.tsx"
       },
       {
@@ -16116,6 +17968,11 @@
       {
         "fromSymbol": "RuntimeComponentEventDispatchArgs",
         "toType": "UiNode",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "RuntimeComponentEventDispatchArgs",
+        "toType": "WriteSequences",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
       {
@@ -16994,6 +18851,11 @@
         "sourcePath": "src/RuntimeRendererConfig.tsx"
       },
       {
+        "fromSymbol": "RuntimeRendererConfig",
+        "toType": "WriteSequences",
+        "sourcePath": "src/RuntimeRendererConfig.tsx"
+      },
+      {
         "fromSymbol": "RuntimeRendererConfigProvider",
         "toType": "React",
         "sourcePath": "src/RuntimeRendererConfig.tsx"
@@ -17379,7 +19241,7 @@
       {
         "fromComponent": "ManifestProvider",
         "toComponent": "ManifestContext",
-        "jsxElement": "<ManifestContext value={{ manifest, activeScreenId, onScreenChange, stateAdapter }}>",
+        "jsxElement": "<ManifestContext\n      value={{ manifest, activeScreenId, onScreenChange, stateAdapter, writeSequences }}\n    >",
         "sourcePath": "src/ManifestContext.tsx"
       },
       {
@@ -17468,8 +19330,14 @@
       },
       {
         "fromComponent": "RuntimeScreen",
+        "toComponent": "RuntimeRendererConfigProvider",
+        "jsxElement": "<RuntimeRendererConfigProvider replace value={screenConfig}>",
+        "sourcePath": "src/RuntimeScreen.tsx"
+      },
+      {
+        "fromComponent": "RuntimeScreen",
         "toComponent": "RuntimeRenderer",
-        "jsxElement": "<RuntimeRenderer\n      isRoot\n      dataBindings={manifest.dataBindings}\n      executeCapability={executeCapability}\n      key={`${screen.id}:${screenOperationLoaders.renderVersion}`}\n      mediaAssets={manifest.media?.assets}\n      node={screen.root}\n      registry={registry}\n      resultLifecycle={screenOperationLoaders.resultLifecycle}\n      resultSlots={screenOperationLoaders.resultSlots}\n      stateAdapter={stateAdapter}\n    />",
+        "jsxElement": "<RuntimeRenderer\n        isRoot\n        dataBindings={manifest.dataBindings}\n        executeCapability={executeCapability}\n        key={`${screen.id}:${screenOperationLoaders.renderVersion}`}\n        mediaAssets={manifest.media?.assets}\n        node={screen.root}\n        registry={registry}\n        resultLifecycle={screenOperationLoaders.resultLifecycle}\n        resultSlots={screenOperationLoaders.resultSlots}\n        stateAdapter={stateAdapter}\n      />",
         "sourcePath": "src/RuntimeScreen.tsx"
       }
     ]
