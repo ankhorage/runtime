@@ -21,7 +21,6 @@ import type {
 export function createWriteSequences(): WriteSequences {
   const registry: Registry = {
     listeners: new Set(),
-    saved: false,
     sequences: new Map(),
     state: IDLE_RUNTIME_EVENT_OPERATION_STATE,
   };
@@ -61,14 +60,16 @@ interface Sequence {
   running: boolean;
   waiters: ((settlement: WriteSequenceSettlement) => void)[];
   pending?: PendingMember;
+  /** Outstanding commit steps of a saved write; no further write may run before they succeed. */
+  recommitAsync?: WriteSequenceRun['recommitAsync'];
 }
 
 interface Registry {
   readonly listeners: Set<() => void>;
-  /** Whether any write of this instance has been saved. */
-  saved: boolean;
   readonly sequences: Map<string, Sequence>;
   state: RuntimeEventOperationState;
+  /** The most recently settled write of any sequence. */
+  outcome?: { readonly failed: boolean; readonly operation: WriteSequenceMember['operation'] };
 }
 
 /*** Replaces the pending member of a sequence and restarts its delay. */
@@ -133,42 +134,56 @@ function advanceSequence(registry: Registry, identity: string, sequence: Sequenc
   pending.cancelDelay();
   sequence.pending = undefined;
   sequence.running = true;
-  void runMemberAsync(pending, sequence.results).then((run) => {
+  void runMemberAsync(pending, sequence).then((run) => {
     sequence.running = false;
-    if (run.status !== 'skipped') sequence.failed = run.status === 'failed';
-    if (run.status === 'succeeded') registry.saved = true;
+    sequence.recommitAsync = run.recommitAsync;
+    if (run.status !== 'skipped') {
+      sequence.failed = run.status === 'failed';
+      registry.outcome = { failed: sequence.failed, operation: sequence.operation };
+    }
     pending.complete(run);
     advanceSequence(registry, identity, sequence);
     publishState(registry, sequence.operation);
   });
 }
 
-/*** Publishes the instance-wide save state: saving, then an unresolved failure, then saved. */
+/***
+ * Publishes the instance-wide save state: saving, otherwise the most recently settled write. A
+ * failure stays with its sequence and does not hide a later save of another one.
+ */
 function publishState(registry: Registry, latest: WriteSequenceMember['operation']): void {
-  const sequences = [...registry.sequences.values()];
-  const active = sequences.find(({ pending, running }) => running || pending !== undefined);
-  const failed = sequences.find((sequence) => sequence.failed);
+  const active = [...registry.sequences.values()].some(
+    ({ pending, running }) => running || pending !== undefined,
+  );
+  const { outcome } = registry;
 
-  if (active !== undefined) {
+  if (active) {
     registry.state = { ...latest, errorMessage: '', loading: true, status: 'loading' };
-  } else if (failed !== undefined) {
-    const errorMessage = resolveRuntimeEventOperationErrorMessage([]);
-    registry.state = { ...failed.operation, errorMessage, loading: false, status: 'error' };
+  } else if (outcome === undefined) {
+    registry.state = IDLE_RUNTIME_EVENT_OPERATION_STATE;
   } else {
-    registry.state = registry.saved
-      ? { ...latest, errorMessage: '', loading: false, status: 'success' }
-      : IDLE_RUNTIME_EVENT_OPERATION_STATE;
+    const errorMessage = outcome.failed ? resolveRuntimeEventOperationErrorMessage([]) : '';
+    const status = outcome.failed ? 'error' : 'success';
+    registry.state = { ...outcome.operation, errorMessage, loading: false, status };
   }
   for (const listener of registry.listeners) listener();
 }
 
-/*** Runs one member, turning an unexpected rejection into an observable failed write. */
+/***
+ * Runs one member after any outstanding commit steps, turning an unexpected rejection into an
+ * observable failed write.
+ */
 async function runMemberAsync(
   member: PendingMember,
-  results: WriteSequenceResults,
+  sequence: Sequence,
 ): Promise<WriteSequenceRun> {
   try {
-    return await member.runAsync(results);
+    const recommit = await sequence.recommitAsync?.();
+    if (recommit?.status === 'failed') {
+      return { ...recommit, recommitAsync: recommit.recommitAsync ?? sequence.recommitAsync };
+    }
+    sequence.recommitAsync = undefined;
+    return await member.runAsync(sequence.results);
   } catch {
     return {
       diagnostics: [
@@ -178,6 +193,7 @@ async function runMemberAsync(
           severity: 'error',
         },
       ],
+      recommitAsync: sequence.recommitAsync,
       status: 'failed',
     };
   }

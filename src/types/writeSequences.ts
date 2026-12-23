@@ -8,6 +8,11 @@ export type WriteStatus = 'failed' | 'skipped' | 'succeeded';
 export interface WriteSequenceRun {
   readonly diagnostics: readonly DataSourceDiagnostic[];
   readonly status: WriteStatus;
+  /**
+   * Set when storing a write's outcome failed: applies the outstanding state steps. The sequence
+   * must run it successfully before it writes again.
+   */
+  readonly recommitAsync?: () => Promise<WriteSequenceRun>;
 }
 
 /** A replaced member never ran; its dependent actions belong to the newer member. */

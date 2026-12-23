@@ -6,7 +6,7 @@ import type {
   RuntimeEventBindingsDispatchArgs,
   SequenceIdentities,
 } from '../../types/eventDispatch.js';
-import type { WriteSequenceRun, WriteStatus } from '../../types/writeSequences.js';
+import type { WriteSequenceRun } from '../../types/writeSequences.js';
 import { resolveWriteSequenceIdentity } from '../writeSequences/resolveWriteSequenceIdentity.js';
 
 import { dispatchDebouncedBindingsAsync } from './dispatchDebouncedBindingsAsync.js';
@@ -20,8 +20,8 @@ export async function dispatchRuntimeEventBindingsAsync(
 ): Promise<WriteSequenceRun> {
   const dispatch = createEventDispatch(args);
   cancelDebouncedInvocations(dispatch);
-  const status = await dispatchFromAsync(dispatch, 0);
-  return { diagnostics: dispatch.diagnostics, status };
+  const result = await dispatchFromAsync(dispatch, 0);
+  return { ...result, diagnostics: dispatch.diagnostics };
 }
 
 /*** Collects the authored bindings and the identities they carry at the time the event fires. */
@@ -69,12 +69,16 @@ function cancelDebouncedInvocations({ args, bindings, eventName }: EventDispatch
   }
 }
 
-/*** Dispatches bindings in authored order and keeps the status of the leading write. */
-async function dispatchFromAsync(dispatch: EventDispatch, index: number): Promise<WriteStatus> {
-  if (index >= dispatch.bindings.length) return 'skipped';
-  const step = await dispatchBindingAsync(dispatch, index);
-  const rest = step.next === undefined ? 'skipped' : await dispatchFromAsync(dispatch, step.next);
-  return step.status ?? rest;
+/*** Dispatches bindings in authored order; a later commit failure outranks the leading write. */
+async function dispatchFromAsync(
+  dispatch: EventDispatch,
+  index: number,
+): Promise<Pick<WriteSequenceRun, 'recommitAsync' | 'status'>> {
+  if (index >= dispatch.bindings.length) return { status: 'skipped' };
+  const { next, recommitAsync, status } = await dispatchBindingAsync(dispatch, index);
+  const rest = next === undefined ? undefined : await dispatchFromAsync(dispatch, next);
+  if (rest !== undefined && (rest.status === 'failed' || status === undefined)) return rest;
+  return { recommitAsync, status: status ?? 'skipped' };
 }
 
 /*** Routes one binding to the debounce, the durable sequence or an immediate invocation. */

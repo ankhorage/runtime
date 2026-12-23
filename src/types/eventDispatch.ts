@@ -21,6 +21,8 @@ export interface SequenceIdentities {
 }
 
 export interface RuntimeEventBindingsDispatchArgs extends RuntimeComponentEventDispatchArgs {
+  /** Set while re-applying commit steps, so that no binding counts as the durable write. */
+  readonly recommit?: boolean;
   /** Identities aligned with the dispatched bindings. */
   readonly sequenceIdentities?: readonly SequenceIdentities[];
   /** Set while dispatching a sequence member, whose first binding is the durable write. */
@@ -41,5 +43,6 @@ export interface EventDispatch {
 /** Where dispatch continues after one binding; no `next` index ends the event. */
 export interface EventBindingStep {
   readonly next?: number;
+  readonly recommitAsync?: WriteSequenceRun['recommitAsync'];
   readonly status?: WriteStatus;
 }

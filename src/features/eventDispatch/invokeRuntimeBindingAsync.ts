@@ -8,6 +8,7 @@ import {
 import type { EventBinding, EventBindingStep, EventDispatch } from '../../types/eventDispatch.js';
 
 import { createBindingOperation } from './createBindingOperation.js';
+import { createCommitFailureStep } from './createCommitFailureStep.js';
 import { failUndispatchedInvocation } from './failUndispatchedInvocation.js';
 
 interface Invocation {
@@ -15,6 +16,7 @@ interface Invocation {
   readonly context: RuntimeBindingResolutionContext;
   readonly dispatch: EventDispatch;
   readonly index: number;
+  readonly isCommitStep: boolean;
   readonly isSequenceWrite: boolean;
 }
 
@@ -28,20 +30,23 @@ export async function invokeRuntimeBindingAsync(
 ): Promise<EventBindingStep> {
   const binding = dispatch.bindings.at(index);
   if (binding === undefined) return {};
+  const { recommit, sequenceMember } = dispatch.args;
+  const isSequenceWrite = sequenceMember === true && recommit !== true && index === 0;
+  const isCommitStep =
+    sequenceMember === true && !isSequenceWrite && binding.target.capability.startsWith('state.');
   if (binding.target.awaitSequence !== undefined) {
     const saved = await settleAwaitedSequenceAsync(dispatch, index);
     if (dispatch.args.signal?.aborted) return {};
     if (!saved) {
       failUndispatchedInvocation(dispatch, binding.target.capability);
-      return {};
+      return isCommitStep ? createCommitFailureStep(dispatch, index) : {};
     }
   }
 
   const context = createInvocationContext(dispatch);
   if (!matchesRuntimeBindingCondition(binding.when, context)) return { next: index + 1 };
 
-  const isSequenceWrite = dispatch.args.sequenceMember === true && index === 0;
-  const invocation = { binding, context, dispatch, index, isSequenceWrite };
+  const invocation = { binding, context, dispatch, index, isCommitStep, isSequenceWrite };
   clearResultSlot(invocation);
   return executeClaimedAsync(invocation);
 }
@@ -123,14 +128,17 @@ async function executeClaimedAsync(invocation: Invocation): Promise<EventBinding
       severity: 'error',
     });
     operation.settle(false);
+    if (invocation.isCommitStep) return createCommitFailureStep(dispatch, invocation.index);
     return isSequenceWrite ? { status: 'failed' } : {};
   } finally {
     signal?.removeEventListener('abort', cancel);
   }
 }
 
-/*** A failed sequence write blocks the dependent actions. */
-function createStep({ index, isSequenceWrite }: Invocation, succeeded: boolean): EventBindingStep {
+/*** A failed sequence write or commit step blocks the dependent actions. */
+function createStep(invocation: Invocation, succeeded: boolean): EventBindingStep {
+  const { dispatch, index, isCommitStep, isSequenceWrite } = invocation;
+  if (isCommitStep && !succeeded) return createCommitFailureStep(dispatch, index);
   if (!isSequenceWrite) return { next: index + 1 };
   return succeeded ? { next: index + 1, status: 'succeeded' } : { status: 'failed' };
 }
