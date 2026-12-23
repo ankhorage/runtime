@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.8.7
+
+### Patch Changes
+
+- 19c6b7a: Update dependencies: `@ankhorage/contracts`.
+
 ## 6.8.6
 
 ### Patch Changes
