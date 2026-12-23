@@ -2,7 +2,9 @@ import React, { createContext, use } from 'react';
 
 import type { AppManifest, StateAdapter } from '@ankhorage/contracts';
 
+import { createWriteSequences } from './features/writeSequences/createWriteSequences.js';
 import { createRuntimeMemoryStateAdapter } from './runtimeStateAdapter.js';
+import type { WriteSequences } from './types/writeSequences.js';
 
 export interface ManifestContextValue {
   manifest: AppManifest;
@@ -11,9 +13,11 @@ export interface ManifestContextValue {
   onScreenChange?: (screenId: string) => void;
 }
 
-export const ManifestContext = createContext<ManifestContextValue | null>(null);
+export const ManifestContext = createContext<
+  (ManifestContextValue & { readonly writeSequences?: WriteSequences }) | null
+>(null);
 
-/*** Owns one configured state adapter for every Runtime screen in an application tree. */
+/*** Owns the state adapter and write sequences shared by every screen of one application tree. */
 export function ManifestProvider(props: ManifestContextValue & { children: React.ReactNode }) {
   const {
     manifest,
@@ -27,9 +31,12 @@ export function ManifestProvider(props: ManifestContextValue & { children: React
     [manifest.state?.provider],
   );
   const stateAdapter = injectedStateAdapter ?? fallbackStateAdapter;
+  const [writeSequences] = React.useState(createWriteSequences);
 
   return (
-    <ManifestContext value={{ manifest, activeScreenId, onScreenChange, stateAdapter }}>
+    <ManifestContext
+      value={{ manifest, activeScreenId, onScreenChange, stateAdapter, writeSequences }}
+    >
       {children}
     </ManifestContext>
   );

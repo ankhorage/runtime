@@ -27,6 +27,7 @@ import type {
 } from './runtimeEventOperationLifecycle.js';
 import type { RuntimeMediaAssetResolver } from './runtimeMedia.js';
 import type { RuntimeFlowPort } from './types/runtimeFlow.js';
+import type { WriteSequences } from './types/writeSequences.js';
 
 export type {
   RuntimeNodePropsResolver,
@@ -69,6 +70,8 @@ export interface RuntimeRendererConfig {
   resultSlots?: RuntimeBindingResultCache;
   stateAdapter?: StateAdapter;
   writeResultSlot?: RuntimeBindingResultWriter;
+  /*** Write sequences of the application instance, supplied by its provider or root renderer. */
+  writeSequences?: WriteSequences;
   onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void;
   wrapNode?: (args: RuntimeRendererWrapArgs) => React.ReactNode;
 }
@@ -151,6 +154,7 @@ export function mergeRuntimeRendererConfig(
     resultSlots,
     resultLifecycle: localConfig?.resultLifecycle ?? inheritedConfig?.resultLifecycle,
     writeResultSlot: localConfig?.writeResultSlot ?? inheritedConfig?.writeResultSlot,
+    writeSequences: localConfig?.writeSequences ?? inheritedConfig?.writeSequences,
     executeCapability: localConfig?.executeCapability ?? inheritedConfig?.executeCapability,
     flowPort: localConfig?.flowPort ?? inheritedConfig?.flowPort,
     resolveEventCapability:

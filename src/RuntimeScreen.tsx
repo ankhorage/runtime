@@ -2,11 +2,15 @@ import React from 'react';
 
 import type { AppManifest, ScreenSpec, StateAdapter } from '@ankhorage/contracts';
 
+import { useWriteSequencesConfig } from './features/writeSequences/useWriteSequencesConfig.js';
 import { useOptionalManifestContext } from './ManifestContext.js';
 import type { ComponentRegistry } from './registry.js';
 import { composeRuntimeCapabilityExecutor } from './runtimeCapabilityExecutor.js';
 import { RuntimeRenderer } from './RuntimeRenderer.js';
-import { useRuntimeRendererConfig } from './RuntimeRendererConfig.js';
+import {
+  RuntimeRendererConfigProvider,
+  useRuntimeRendererConfig,
+} from './RuntimeRendererConfig.js';
 import { useRuntimeScreenOperationLoaders } from './runtimeScreenLoaders.js';
 import { createRuntimeMemoryStateAdapter } from './runtimeStateAdapter.js';
 
@@ -27,6 +31,8 @@ export function RuntimeScreen(props: RuntimeScreenProps) {
   );
   const stateAdapter =
     injectedStateAdapter ?? manifestContext?.stateAdapter ?? fallbackStateAdapter;
+  // Resolved above the keyed renderer, so writes and their status outlive screen reloads.
+  const screenConfig = useWriteSequencesConfig(runtimeConfig, manifestContext?.writeSequences);
   const executeCapability = React.useMemo(
     () =>
       composeRuntimeCapabilityExecutor({
@@ -47,17 +53,19 @@ export function RuntimeScreen(props: RuntimeScreenProps) {
   });
 
   return (
-    <RuntimeRenderer
-      isRoot
-      dataBindings={manifest.dataBindings}
-      executeCapability={executeCapability}
-      key={`${screen.id}:${screenOperationLoaders.renderVersion}`}
-      mediaAssets={manifest.media?.assets}
-      node={screen.root}
-      registry={registry}
-      resultLifecycle={screenOperationLoaders.resultLifecycle}
-      resultSlots={screenOperationLoaders.resultSlots}
-      stateAdapter={stateAdapter}
-    />
+    <RuntimeRendererConfigProvider replace value={screenConfig}>
+      <RuntimeRenderer
+        isRoot
+        dataBindings={manifest.dataBindings}
+        executeCapability={executeCapability}
+        key={`${screen.id}:${screenOperationLoaders.renderVersion}`}
+        mediaAssets={manifest.media?.assets}
+        node={screen.root}
+        registry={registry}
+        resultLifecycle={screenOperationLoaders.resultLifecycle}
+        resultSlots={screenOperationLoaders.resultSlots}
+        stateAdapter={stateAdapter}
+      />
+    </RuntimeRendererConfigProvider>
   );
 }
