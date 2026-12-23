@@ -9,6 +9,8 @@ export interface RuntimeEventOperationState {
   readonly loading: boolean;
   readonly status: RuntimeEventOperationStatus;
   readonly capability?: Capability['id'];
+  /** Declared validation error code of the failed operation; absent for every other state. */
+  readonly errorCode?: string;
   readonly nodeId?: string;
 }
 
@@ -18,7 +20,7 @@ export interface RuntimeEventOperationInvocation {
 
 export interface RuntimeEventOperationLifecycle {
   cancel(invocation: RuntimeEventOperationInvocation): void;
-  fail(invocation: RuntimeEventOperationInvocation, message: string): void;
+  fail(invocation: RuntimeEventOperationInvocation, message: string, errorCode?: string): void;
   start(args: {
     readonly capability: Capability['id'];
     readonly nodeId: string;
@@ -50,6 +52,7 @@ export function createRuntimeEventOperationLifecycle(
     invocation: RuntimeEventOperationInvocation,
     status: Extract<RuntimeEventOperationStatus, 'error' | 'success'>,
     errorMessage: string,
+    errorCode?: string,
   ) => {
     if (activeInvocationId !== invocation.id) return;
 
@@ -57,6 +60,7 @@ export function createRuntimeEventOperationLifecycle(
       status,
       loading: false,
       errorMessage,
+      ...(errorCode === undefined ? {} : { errorCode }),
       nodeId: activeNodeId,
       capability: activeCapability,
     });
@@ -86,8 +90,8 @@ export function createRuntimeEventOperationLifecycle(
     succeed(invocation) {
       finish(invocation, 'success', '');
     },
-    fail(invocation, message) {
-      finish(invocation, 'error', message);
+    fail(invocation, message, errorCode) {
+      finish(invocation, 'error', message, errorCode);
     },
   };
 }

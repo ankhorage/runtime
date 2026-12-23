@@ -1,6 +1,7 @@
 import React, { createContext, use } from 'react';
 
 import type {
+  ApiDefinitionRegistry,
   BindingValue,
   ComponentDataBindingRegistry,
   DataSourceDiagnostic,
@@ -41,6 +42,8 @@ export interface RuntimeRendererWrapArgs {
 }
 
 export interface RuntimeRendererConfig {
+  /*** Declared API operations whose `validationError` codes event feedback may expose. */
+  apis?: ApiDefinitionRegistry;
   bindingContext?: Record<string, unknown>;
   capabilityValues?: Readonly<Record<string, BindingValue | undefined>>;
   /*** Published component metadata; its declared slots decide which authored UI slots render. */
@@ -134,6 +137,7 @@ export function mergeRuntimeRendererConfig(
   const resultSlots = mergeRecordConfig(inheritedConfig?.resultSlots, localConfig?.resultSlots);
 
   return {
+    apis: localConfig?.apis ?? inheritedConfig?.apis,
     disableActions:
       localConfig?.disableActions === true || inheritedConfig?.disableActions === true,
     registry: localConfig?.registry ?? inheritedConfig?.registry,

@@ -155,6 +155,7 @@ export const CAPABILITIES = [
           status: { type: 'string', enum: ['idle', 'loading', 'success', 'error'] },
           loading: { type: 'boolean' },
           errorMessage: { type: 'string' },
+          errorCode: { type: 'string' },
           nodeId: { type: 'string' },
           capability: { type: 'string' },
         },

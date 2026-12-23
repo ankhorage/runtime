@@ -1,4 +1,5 @@
 import type {
+  ApiDefinitionRegistry,
   BindingExpression,
   BindingValue,
   ComponentDataBindingRegistry,
@@ -50,6 +51,8 @@ export interface RuntimeActionResolutionArgs extends RuntimeActionResolutionScop
 export interface RuntimeComponentEventDispatchArgs extends RuntimeActionResolutionScope {
   readonly event: ComponentEventDto<string, object>;
   readonly node: UiNode;
+  /** Declared API operations; only their `validationError` codes become bindable. */
+  readonly apis?: ApiDefinitionRegistry;
   readonly dataBindings?: ComponentDataBindingRegistry;
   readonly eventName?: string;
   readonly eventOperationLifecycle?: RuntimeEventOperationLifecycle;
@@ -79,6 +82,7 @@ export interface RuntimeEventPropWrapArgs extends RuntimeActionResolutionScope {
 export function createRuntimeActionRegistry(
   options: Pick<
     RuntimeComponentEventDispatchArgs,
+    | 'apis'
     | 'dataBindings'
     | 'eventOperationLifecycle'
     | 'executeCapability'

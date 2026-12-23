@@ -115,8 +115,8 @@ async function executeClaimedAsync(invocation: Invocation): Promise<EventBinding
       cancel();
       return {};
     }
-    operation.settle(result?.ok === true);
-    return createStep(invocation, result?.ok === true);
+    const errorCode = operation.settle(result?.ok === true);
+    return createStep(invocation, result?.ok === true, errorCode);
   } catch {
     if (signal?.aborted) {
       cancel();
@@ -127,18 +127,22 @@ async function executeClaimedAsync(invocation: Invocation): Promise<EventBinding
       message: `Capability '${capability}' could not be completed. Please try again.`,
       severity: 'error',
     });
-    operation.settle(false);
+    const errorCode = operation.settle(false);
     if (invocation.isCommitStep) return createCommitFailureStep(dispatch, invocation.index);
-    return isSequenceWrite ? { status: 'failed' } : {};
+    return isSequenceWrite ? { errorCode, status: 'failed' } : {};
   } finally {
     signal?.removeEventListener('abort', cancel);
   }
 }
 
 /*** A failed sequence write or commit step blocks the dependent actions. */
-function createStep(invocation: Invocation, succeeded: boolean): EventBindingStep {
+function createStep(
+  invocation: Invocation,
+  succeeded: boolean,
+  errorCode: string | undefined,
+): EventBindingStep {
   const { dispatch, index, isCommitStep, isSequenceWrite } = invocation;
   if (isCommitStep && !succeeded) return createCommitFailureStep(dispatch, index);
   if (!isSequenceWrite) return { next: index + 1 };
-  return succeeded ? { next: index + 1, status: 'succeeded' } : { status: 'failed' };
+  return succeeded ? { next: index + 1, status: 'succeeded' } : { errorCode, status: 'failed' };
 }

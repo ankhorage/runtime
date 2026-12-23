@@ -6,11 +6,14 @@ import {
 } from '../../runtimeEventOperationLifecycle.js';
 import type { EventDispatch } from '../../types/eventDispatch.js';
 
+import { resolveEventOperationErrorCode } from './resolveEventOperationErrorCode.js';
+
 interface BindingOperation {
   /*** Whether another running operation forbids dispatching this invocation. */
   readonly rejected: boolean;
   cancel(): void;
-  settle(succeeded: boolean): void;
+  /*** Reports the outcome and returns the public failure code of this invocation, if any. */
+  settle(succeeded: boolean): string | undefined;
 }
 
 /***
@@ -27,6 +30,7 @@ export function createBindingOperation(
   const lifecycle = args.eventOperationLifecycle;
   const start = () => lifecycle?.start({ capability, nodeId: args.node.id });
   const claimed: RuntimeEventOperationInvocation | undefined = isCommitStep ? undefined : start();
+  const firstOwnDiagnostic = diagnostics.length;
 
   return {
     rejected: !isCommitStep && lifecycle !== undefined && claimed === undefined,
@@ -34,10 +38,18 @@ export function createBindingOperation(
       if (claimed !== undefined) lifecycle?.cancel(claimed);
     },
     settle(succeeded) {
+      const own = diagnostics.slice(firstOwnDiagnostic);
+      const errorCode = succeeded
+        ? undefined
+        : resolveEventOperationErrorCode(args.apis, capability, own);
       const operation = isCommitStep ? start() : claimed;
-      if (operation === undefined) return;
+      if (operation === undefined) return errorCode;
       if (succeeded) lifecycle?.succeed(operation);
-      else lifecycle?.fail(operation, resolveRuntimeEventOperationErrorMessage(diagnostics));
+      else {
+        const message = resolveRuntimeEventOperationErrorMessage(diagnostics);
+        lifecycle?.fail(operation, message, errorCode);
+      }
+      return errorCode;
     },
   };
 }

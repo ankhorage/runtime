@@ -2,6 +2,7 @@ import React from 'react';
 
 import type { AppManifest, ScreenSpec, StateAdapter } from '@ankhorage/contracts';
 
+import { resolveManifestApis } from './features/apiCapabilities/resolveManifestApis.js';
 import { useWriteSequencesConfig } from './features/writeSequences/useWriteSequencesConfig.js';
 import { useOptionalManifestContext } from './ManifestContext.js';
 import type { ComponentRegistry } from './registry.js';
@@ -33,6 +34,8 @@ export function RuntimeScreen(props: RuntimeScreenProps) {
     injectedStateAdapter ?? manifestContext?.stateAdapter ?? fallbackStateAdapter;
   // Resolved above the keyed renderer, so writes and their status outlive screen reloads.
   const screenConfig = useWriteSequencesConfig(runtimeConfig, manifestContext?.writeSequences);
+  const apis = resolveManifestApis(manifest);
+  const rendererConfig = React.useMemo(() => ({ ...screenConfig, apis }), [apis, screenConfig]);
   const executeCapability = React.useMemo(
     () =>
       composeRuntimeCapabilityExecutor({
@@ -53,7 +56,7 @@ export function RuntimeScreen(props: RuntimeScreenProps) {
   });
 
   return (
-    <RuntimeRendererConfigProvider replace value={screenConfig}>
+    <RuntimeRendererConfigProvider replace value={rendererConfig}>
       <RuntimeRenderer
         isRoot
         dataBindings={manifest.dataBindings}
