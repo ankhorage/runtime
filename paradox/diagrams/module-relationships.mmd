@@ -11,6 +11,8 @@ graph LR
   module_src_ClipboardWriterProvider_tsx["src/ClipboardWriterProvider.tsx"]
   module_src_componentRegistry_ts["src/componentRegistry.ts"]
   module_src_executeRuntimeFlowCapabilityAsync_ts["src/executeRuntimeFlowCapabilityAsync.ts"]
+  module_src_features_apiCapabilities_resolveApiCapabilityTarget_ts["src/features/apiCapabilities/resolveApiCapabilityTarget.ts"]
+  module_src_features_apiCapabilities_resolveManifestApis_ts["src/features/apiCapabilities/resolveManifestApis.ts"]
   module_src_features_bindingMetadata_bindingMetadata_test_ts["src/features/bindingMetadata/bindingMetadata.test.ts"]
   module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts["src/features/bindingMetadata/collectBindingCapabilityOptions.ts"]
   module_src_features_bindingMetadata_findBindingCapabilityOption_ts["src/features/bindingMetadata/findBindingCapabilityOption.ts"]
@@ -31,6 +33,7 @@ graph LR
   module_src_features_eventDispatch_failUndispatchedInvocation_ts["src/features/eventDispatch/failUndispatchedInvocation.ts"]
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts["src/features/eventDispatch/invokeRuntimeBindingAsync.ts"]
   module_src_features_eventDispatch_isDebouncedInvocation_ts["src/features/eventDispatch/isDebouncedInvocation.ts"]
+  module_src_features_eventDispatch_resolveEventOperationErrorCode_ts["src/features/eventDispatch/resolveEventOperationErrorCode.ts"]
   module_src_features_writeSequences_createWriteSequences_ts["src/features/writeSequences/createWriteSequences.ts"]
   module_src_features_writeSequences_resolveWriteSequenceIdentity_ts["src/features/writeSequences/resolveWriteSequenceIdentity.ts"]
   module_src_features_writeSequences_useDurableEventOperationState_ts["src/features/writeSequences/useDurableEventOperationState.ts"]
@@ -63,6 +66,8 @@ graph LR
   module_src_runtimeCapabilityExecutor_ts["src/runtimeCapabilityExecutor.ts"]
   module_src_runtimeDynamicStateBindings_test_tsx["src/runtimeDynamicStateBindings.test.tsx"]
   module_src_runtimeEventExecution_ts["src/runtimeEventExecution.ts"]
+  module_src_runtimeEventOperationErrorCode_test_ts["src/runtimeEventOperationErrorCode.test.ts"]
+  module_src_runtimeEventOperationErrorCodeRenderer_test_tsx["src/runtimeEventOperationErrorCodeRenderer.test.tsx"]
   module_src_runtimeEventOperationLifecycle_ts["src/runtimeEventOperationLifecycle.ts"]
   module_src_runtimeFlowCapabilities_test_ts["src/runtimeFlowCapabilities.test.ts"]
   module_src_runtimeFlowSafety_test_ts["src/runtimeFlowSafety.test.ts"]
@@ -136,6 +141,7 @@ graph LR
   module_src_features_componentEvents_useRuntimeEventProps_test_tsx --> module_src_runtimeStateAdapter_ts
   module_src_features_componentEvents_useRuntimeEventProps_ts --> module_src_features_componentEvents_createRuntimeEventCallbackStore_ts
   module_src_features_componentEvents_useRuntimeEventProps_ts --> module_src_runtimeActionRegistry_ts
+  module_src_features_eventDispatch_createBindingOperation_ts --> module_src_features_eventDispatch_resolveEventOperationErrorCode_ts
   module_src_features_eventDispatch_createBindingOperation_ts --> module_src_runtimeEventOperationLifecycle_ts
   module_src_features_eventDispatch_createBindingOperation_ts --> module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_createCommitFailureStep_ts --> module_src_features_eventDispatch_createSliceDispatchArgs_ts
@@ -163,6 +169,7 @@ graph LR
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --> module_src_features_eventDispatch_failUndispatchedInvocation_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --> module_src_runtimeBindings_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --> module_src_types_eventDispatch_ts
+  module_src_features_eventDispatch_resolveEventOperationErrorCode_ts --> module_src_features_apiCapabilities_resolveApiCapabilityTarget_ts
   module_src_features_writeSequences_createWriteSequences_ts --> module_src_runtimeEventOperationLifecycle_ts
   module_src_features_writeSequences_createWriteSequences_ts --> module_src_types_writeSequences_ts
   module_src_features_writeSequences_resolveWriteSequenceIdentity_ts --> module_src_runtimeBindings_ts
@@ -199,6 +206,7 @@ graph LR
   module_src_runtimeActionRegistry_ts --> module_src_runtimeInvocationScheduling_ts
   module_src_runtimeActionRegistry_ts --> module_src_types_writeSequences_ts
   module_src_runtimeApiCapabilities_test_ts --> module_src_runtimeApiCapabilities_ts
+  module_src_runtimeApiCapabilities_ts --> module_src_features_apiCapabilities_resolveApiCapabilityTarget_ts
   module_src_runtimeApiCapabilities_ts --> module_src_runtimeBindings_ts
   module_src_runtimeAuthoringOverlay_test_ts --> module_src_runtimeAuthoringOverlay_ts
   module_src_runtimeAuthoringOverlay_test_ts --> module_src_RuntimeRendererConfig_tsx
@@ -226,6 +234,13 @@ graph LR
   module_src_runtimeDynamicStateBindings_test_tsx --> module_src_registry_tsx
   module_src_runtimeDynamicStateBindings_test_tsx --> module_src_runtimeStateAdapter_ts
   module_src_runtimeEventExecution_ts --> module_src_runtimeActionRegistry_ts
+  module_src_runtimeEventOperationErrorCode_test_ts --> module_src_features_writeSequences_createWriteSequences_ts
+  module_src_runtimeEventOperationErrorCode_test_ts --> module_src_runtimeActionRegistry_ts
+  module_src_runtimeEventOperationErrorCode_test_ts --> module_src_runtimeBindings_ts
+  module_src_runtimeEventOperationErrorCode_test_ts --> module_src_runtimeEventOperationLifecycle_ts
+  module_src_runtimeEventOperationErrorCode_test_ts --> module_src_runtimeStateAdapter_ts
+  module_src_runtimeEventOperationErrorCodeRenderer_test_tsx --> module_src_registry_tsx
+  module_src_runtimeEventOperationErrorCodeRenderer_test_tsx --> module_src_RuntimeRendererConfig_tsx
   module_src_runtimeFlowCapabilities_test_ts --> module_src_runtimeActionRegistry_ts
   module_src_runtimeFlowCapabilities_test_ts --> module_src_runtimeCapabilityExecutor_ts
   module_src_runtimeFlowCapabilities_test_ts --> module_src_runtimeEventOperationLifecycle_ts
@@ -258,6 +273,7 @@ graph LR
   module_src_runtimeNumberBindings_test_ts --> module_src_runtimeNodeProps_ts
   module_src_runtimeNumberBindings_test_ts --> module_src_runtimeStateAdapter_ts
   module_src_RuntimeRenderer_test_ts --> module_src_runtimeRepeatEmptyState_ts
+  module_src_RuntimeRenderer_tsx --> module_src_features_apiCapabilities_resolveManifestApis_ts
   module_src_RuntimeRenderer_tsx --> module_src_features_componentEvents_useRuntimeEventProps_ts
   module_src_RuntimeRenderer_tsx --> module_src_features_writeSequences_useDurableEventOperationState_ts
   module_src_RuntimeRenderer_tsx --> module_src_features_writeSequences_useWriteSequences_ts
@@ -296,6 +312,7 @@ graph LR
   module_src_RuntimeScreen_test_tsx --> module_src_runtimeBindings_ts
   module_src_RuntimeScreen_test_tsx --> module_src_RuntimeRendererConfig_tsx
   module_src_RuntimeScreen_test_tsx --> module_src_types_runtimeFlow_ts
+  module_src_RuntimeScreen_tsx --> module_src_features_apiCapabilities_resolveManifestApis_ts
   module_src_RuntimeScreen_tsx --> module_src_features_writeSequences_useWriteSequencesConfig_ts
   module_src_RuntimeScreen_tsx --> module_src_ManifestContext_tsx
   module_src_RuntimeScreen_tsx --> module_src_registry_tsx

@@ -484,7 +484,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 100,
+      "line": 103,
       "column": 1
     },
     "exportPaths": [
@@ -528,7 +528,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 85,
+      "line": 88,
       "column": 1
     },
     "exportPaths": [
@@ -572,7 +572,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 137,
+      "line": 141,
       "column": 1
     },
     "exportPaths": [
@@ -682,7 +682,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 79,
+      "line": 82,
       "column": 1
     },
     "exportPaths": [
@@ -694,11 +694,11 @@
     ],
     "signatures": [
       {
-        "label": "(options?: Pick<RuntimeComponentEventDispatchArgs, \"stateAdapter\" | \"dataBindings\" | \"eventOperationLifecycle\" | \"executeCapability\" | \"resultSlots\" | \"writeResultSlot\">) => RuntimeActionRegistry",
+        "label": "(options?: Pick<RuntimeComponentEventDispatchArgs, \"stateAdapter\" | \"apis\" | \"dataBindings\" | \"eventOperationLifecycle\" | \"executeCapability\" | \"resultSlots\" | \"writeResultSlot\">) => RuntimeActionRegistry",
         "parameters": [
           {
             "name": "options",
-            "type": "Pick<RuntimeComponentEventDispatchArgs, \"stateAdapter\" | \"dataBindings\" | \"eventOperationLifecycle\" | \"executeCapability\" | \"resultSlots\" | \"writeResultSlot\">",
+            "type": "Pick<RuntimeComponentEventDispatchArgs, \"stateAdapter\" | \"apis\" | \"dataBindings\" | \"eventOperationLifecycle\" | \"executeCapability\" | \"resultSlots\" | \"writeResultSlot\">",
             "required": false,
             "description": null
           }
@@ -721,7 +721,7 @@
     "modulePath": "src/runtimeApiCapabilities.ts",
     "sourceLocation": {
       "filePath": "src/runtimeApiCapabilities.ts",
-      "line": 39,
+      "line": 40,
       "column": 1
     },
     "exportPaths": [
@@ -799,7 +799,7 @@
     "modulePath": "src/runtimeEventOperationLifecycle.ts",
     "sourceLocation": {
       "filePath": "src/runtimeEventOperationLifecycle.ts",
-      "line": 102,
+      "line": 106,
       "column": 1
     },
     "exportPaths": [
@@ -843,7 +843,7 @@
     "modulePath": "src/runtimeEventOperationLifecycle.ts",
     "sourceLocation": {
       "filePath": "src/runtimeEventOperationLifecycle.ts",
-      "line": 41,
+      "line": 43,
       "column": 1
     },
     "exportPaths": [
@@ -988,7 +988,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 99,
+      "line": 103,
       "column": 1
     },
     "exportPaths": [
@@ -1208,7 +1208,7 @@
     "modulePath": "src/runtimeEventOperationLifecycle.ts",
     "sourceLocation": {
       "filePath": "src/runtimeEventOperationLifecycle.ts",
-      "line": 29,
+      "line": 31,
       "column": 14
     },
     "exportPaths": [
@@ -1324,7 +1324,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 118,
+      "line": 121,
       "column": 1
     },
     "exportPaths": [
@@ -1508,7 +1508,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 156,
+      "line": 160,
       "column": 1
     },
     "exportPaths": [
@@ -1868,7 +1868,7 @@
     "modulePath": "src/runtimeEventOperationLifecycle.ts",
     "sourceLocation": {
       "filePath": "src/runtimeEventOperationLifecycle.ts",
-      "line": 118,
+      "line": 122,
       "column": 1
     },
     "exportPaths": [
@@ -1940,7 +1940,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 36,
+      "line": 37,
       "column": 1
     },
     "exportPaths": [
@@ -1972,7 +1972,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 46,
+      "line": 47,
       "column": 1
     },
     "exportPaths": [
@@ -2023,7 +2023,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 40,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -2067,7 +2067,7 @@
     "modulePath": "src/runtimeApiCapabilities.ts",
     "sourceLocation": {
       "filePath": "src/runtimeApiCapabilities.ts",
-      "line": 16,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -2120,7 +2120,7 @@
     "modulePath": "src/runtimeApiCapabilities.ts",
     "sourceLocation": {
       "filePath": "src/runtimeApiCapabilities.ts",
-      "line": 34,
+      "line": 35,
       "column": 1
     },
     "exportPaths": [
@@ -2142,7 +2142,7 @@
     "modulePath": "src/runtimeApiCapabilities.ts",
     "sourceLocation": {
       "filePath": "src/runtimeApiCapabilities.ts",
-      "line": 26,
+      "line": 27,
       "column": 1
     },
     "exportPaths": [
@@ -2923,7 +2923,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 50,
+      "line": 51,
       "column": 1
     },
     "exportPaths": [
@@ -2936,6 +2936,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "apis",
+        "kind": "property",
+        "type": "ApiDefinitionRegistry | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "context",
         "kind": "property",
@@ -3092,7 +3099,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 31,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -3151,7 +3158,7 @@
     "modulePath": "src/runtimeEventOperationLifecycle.ts",
     "sourceLocation": {
       "filePath": "src/runtimeEventOperationLifecycle.ts",
-      "line": 15,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -3181,7 +3188,7 @@
     "modulePath": "src/runtimeEventOperationLifecycle.ts",
     "sourceLocation": {
       "filePath": "src/runtimeEventOperationLifecycle.ts",
-      "line": 19,
+      "line": 21,
       "column": 1
     },
     "exportPaths": [
@@ -3202,7 +3209,7 @@
       {
         "name": "fail",
         "kind": "method",
-        "type": "(invocation: RuntimeEventOperationInvocation, message: string) => void",
+        "type": "(invocation: RuntimeEventOperationInvocation, message: string, errorCode?: string) => void",
         "required": true,
         "description": null
       },
@@ -3249,6 +3256,13 @@
         "name": "capability",
         "kind": "property",
         "type": "`${string}.${string}` | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "errorCode",
+        "kind": "property",
+        "type": "string | undefined",
         "required": false,
         "description": null
       },
@@ -3316,7 +3330,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 65,
+      "line": 68,
       "column": 1
     },
     "exportPaths": [
@@ -3598,7 +3612,7 @@
     "modulePath": "src/RuntimeRenderer.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRenderer.tsx",
-      "line": 88,
+      "line": 89,
       "column": 1
     },
     "exportPaths": [
@@ -3636,7 +3650,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 43,
+      "line": 44,
       "column": 1
     },
     "exportPaths": [
@@ -3655,6 +3669,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "apis",
+        "kind": "property",
+        "type": "ApiDefinitionRegistry | undefined",
+        "required": false,
+        "description": "Declared API operations whose `validationError` codes event feedback may expose."
+      },
       {
         "name": "bindingContext",
         "kind": "property",
@@ -3830,7 +3851,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 169,
+      "line": 173,
       "column": 1
     },
     "exportPaths": [
@@ -3868,7 +3889,7 @@
     "modulePath": "src/RuntimeRenderer.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRenderer.tsx",
-      "line": 66,
+      "line": 67,
       "column": 1
     },
     "exportPaths": [
@@ -4029,7 +4050,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 37,
+      "line": 38,
       "column": 1
     },
     "exportPaths": [
@@ -4185,7 +4206,7 @@
     "modulePath": "src/RuntimeScreen.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeScreen.tsx",
-      "line": 24,
+      "line": 25,
       "column": 1
     },
     "exportPaths": [
@@ -4332,7 +4353,7 @@
     "modulePath": "src/RuntimeScreen.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeScreen.tsx",
-      "line": 17,
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
@@ -4537,7 +4558,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 183,
+      "line": 187,
       "column": 1
     },
     "exportPaths": [
@@ -4609,7 +4630,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 106,
+      "line": 110,
       "column": 1
     },
     "exportPaths": [

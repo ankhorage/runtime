@@ -36,6 +36,10 @@ graph TD
   package__ankhorage_runtime -.-> module_src_executeRuntimeFlowCapabilityAsync_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --> module_src_runtimeBindings_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --> module_src_types_runtimeFlow_ts
+  module_src_features_apiCapabilities_resolveApiCapabilityTarget_ts["src/features/apiCapabilities/resolveApiCapabilityTarget.ts"]
+  package__ankhorage_runtime -.-> module_src_features_apiCapabilities_resolveApiCapabilityTarget_ts
+  module_src_features_apiCapabilities_resolveManifestApis_ts["src/features/apiCapabilities/resolveManifestApis.ts"]
+  package__ankhorage_runtime -.-> module_src_features_apiCapabilities_resolveManifestApis_ts
   module_src_features_bindingMetadata_bindingMetadata_test_ts["src/features/bindingMetadata/bindingMetadata.test.ts"]
   package__ankhorage_runtime -.-> module_src_features_bindingMetadata_bindingMetadata_test_ts
   module_src_features_bindingMetadata_bindingMetadata_test_ts --> module_src_bindings_ts
@@ -69,6 +73,7 @@ graph TD
   module_src_features_componentEvents_useRuntimeEventProps_ts --> module_src_runtimeActionRegistry_ts
   module_src_features_eventDispatch_createBindingOperation_ts["src/features/eventDispatch/createBindingOperation.ts"]
   package__ankhorage_runtime -.-> module_src_features_eventDispatch_createBindingOperation_ts
+  module_src_features_eventDispatch_createBindingOperation_ts --> module_src_features_eventDispatch_resolveEventOperationErrorCode_ts
   module_src_features_eventDispatch_createBindingOperation_ts --> module_src_runtimeEventOperationLifecycle_ts
   module_src_features_eventDispatch_createBindingOperation_ts --> module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_createCommitFailureStep_ts["src/features/eventDispatch/createCommitFailureStep.ts"]
@@ -114,6 +119,9 @@ graph TD
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --> module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_isDebouncedInvocation_ts["src/features/eventDispatch/isDebouncedInvocation.ts"]
   package__ankhorage_runtime -.-> module_src_features_eventDispatch_isDebouncedInvocation_ts
+  module_src_features_eventDispatch_resolveEventOperationErrorCode_ts["src/features/eventDispatch/resolveEventOperationErrorCode.ts"]
+  package__ankhorage_runtime -.-> module_src_features_eventDispatch_resolveEventOperationErrorCode_ts
+  module_src_features_eventDispatch_resolveEventOperationErrorCode_ts --> module_src_features_apiCapabilities_resolveApiCapabilityTarget_ts
   module_src_features_writeSequences_createWriteSequences_ts["src/features/writeSequences/createWriteSequences.ts"]
   package__ankhorage_runtime -.-> module_src_features_writeSequences_createWriteSequences_ts
   module_src_features_writeSequences_createWriteSequences_ts --> module_src_runtimeEventOperationLifecycle_ts
@@ -187,6 +195,7 @@ graph TD
   module_src_runtimeApiCapabilities_test_ts --> module_src_runtimeApiCapabilities_ts
   module_src_runtimeApiCapabilities_ts["src/runtimeApiCapabilities.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeApiCapabilities_ts
+  module_src_runtimeApiCapabilities_ts --> module_src_features_apiCapabilities_resolveApiCapabilityTarget_ts
   module_src_runtimeApiCapabilities_ts --> module_src_runtimeBindings_ts
   module_src_runtimeAuthoringOverlay_test_ts["src/runtimeAuthoringOverlay.test.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeAuthoringOverlay_test_ts
@@ -240,6 +249,17 @@ graph TD
   module_src_runtimeEventExecution_ts["src/runtimeEventExecution.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeEventExecution_ts
   module_src_runtimeEventExecution_ts --> module_src_runtimeActionRegistry_ts
+  module_src_runtimeEventOperationErrorCode_test_ts["src/runtimeEventOperationErrorCode.test.ts"]
+  package__ankhorage_runtime -.-> module_src_runtimeEventOperationErrorCode_test_ts
+  module_src_runtimeEventOperationErrorCode_test_ts --> module_src_features_writeSequences_createWriteSequences_ts
+  module_src_runtimeEventOperationErrorCode_test_ts --> module_src_runtimeActionRegistry_ts
+  module_src_runtimeEventOperationErrorCode_test_ts --> module_src_runtimeBindings_ts
+  module_src_runtimeEventOperationErrorCode_test_ts --> module_src_runtimeEventOperationLifecycle_ts
+  module_src_runtimeEventOperationErrorCode_test_ts --> module_src_runtimeStateAdapter_ts
+  module_src_runtimeEventOperationErrorCodeRenderer_test_tsx["src/runtimeEventOperationErrorCodeRenderer.test.tsx"]
+  package__ankhorage_runtime -.-> module_src_runtimeEventOperationErrorCodeRenderer_test_tsx
+  module_src_runtimeEventOperationErrorCodeRenderer_test_tsx --> module_src_registry_tsx
+  module_src_runtimeEventOperationErrorCodeRenderer_test_tsx --> module_src_RuntimeRendererConfig_tsx
   module_src_runtimeEventOperationLifecycle_ts["src/runtimeEventOperationLifecycle.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeEventOperationLifecycle_ts
   module_src_runtimeFlowCapabilities_test_ts["src/runtimeFlowCapabilities.test.ts"]
@@ -306,6 +326,7 @@ graph TD
   module_src_RuntimeRenderer_test_ts --> module_src_runtimeRepeatEmptyState_ts
   module_src_RuntimeRenderer_tsx["src/RuntimeRenderer.tsx"]
   package__ankhorage_runtime -.-> module_src_RuntimeRenderer_tsx
+  module_src_RuntimeRenderer_tsx --> module_src_features_apiCapabilities_resolveManifestApis_ts
   module_src_RuntimeRenderer_tsx --> module_src_features_componentEvents_useRuntimeEventProps_ts
   module_src_RuntimeRenderer_tsx --> module_src_features_writeSequences_useDurableEventOperationState_ts
   module_src_RuntimeRenderer_tsx --> module_src_features_writeSequences_useWriteSequences_ts
@@ -362,6 +383,7 @@ graph TD
   module_src_RuntimeScreen_test_tsx --> module_src_types_runtimeFlow_ts
   module_src_RuntimeScreen_tsx["src/RuntimeScreen.tsx"]
   package__ankhorage_runtime -.-> module_src_RuntimeScreen_tsx
+  module_src_RuntimeScreen_tsx --> module_src_features_apiCapabilities_resolveManifestApis_ts
   module_src_RuntimeScreen_tsx --> module_src_features_writeSequences_useWriteSequencesConfig_ts
   module_src_RuntimeScreen_tsx --> module_src_ManifestContext_tsx
   module_src_RuntimeScreen_tsx --> module_src_registry_tsx
