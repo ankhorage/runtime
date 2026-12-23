@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/runtime",
-  "version": "6.6.4",
+  "version": "6.6.6",
   "description": "Platform-neutral runtime renderer, contracts, and helpers for Ankhorage generated apps.",
   "keywords": [
     "adapters",
@@ -403,8 +403,8 @@
   },
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^29.26.0",
-    "@ankhorage/data-sources": "^2.6.11",
+    "@ankhorage/contracts": "^29.26.1",
+    "@ankhorage/data-sources": "^2.6.12",
     "@ankhorage/flow": "^0.12.0",
     "@ankhorage/utility": "^1.14.0"
   },
