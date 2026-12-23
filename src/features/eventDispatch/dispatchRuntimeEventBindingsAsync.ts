@@ -73,12 +73,12 @@ function cancelDebouncedInvocations({ args, bindings, eventName }: EventDispatch
 async function dispatchFromAsync(
   dispatch: EventDispatch,
   index: number,
-): Promise<Pick<WriteSequenceRun, 'recommitAsync' | 'status'>> {
+): Promise<Pick<WriteSequenceRun, 'errorCode' | 'recommitAsync' | 'status'>> {
   if (index >= dispatch.bindings.length) return { status: 'skipped' };
-  const { next, recommitAsync, status } = await dispatchBindingAsync(dispatch, index);
+  const { errorCode, next, recommitAsync, status } = await dispatchBindingAsync(dispatch, index);
   const rest = next === undefined ? undefined : await dispatchFromAsync(dispatch, next);
   if (rest !== undefined && (rest.status === 'failed' || status === undefined)) return rest;
-  return { recommitAsync, status: status ?? 'skipped' };
+  return { errorCode, recommitAsync, status: status ?? 'skipped' };
 }
 
 /*** Routes one binding to the debounce, the durable sequence or an immediate invocation. */

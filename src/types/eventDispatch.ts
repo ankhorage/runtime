@@ -42,6 +42,8 @@ export interface EventDispatch {
 
 /** Where dispatch continues after one binding; no `next` index ends the event. */
 export interface EventBindingStep {
+  /** Public failure code of a failed sequence write. */
+  readonly errorCode?: string;
   readonly next?: number;
   readonly recommitAsync?: WriteSequenceRun['recommitAsync'];
   readonly status?: WriteStatus;

@@ -69,7 +69,11 @@ interface Registry {
   readonly sequences: Map<string, Sequence>;
   state: RuntimeEventOperationState;
   /** The most recently settled write of any sequence. */
-  outcome?: { readonly failed: boolean; readonly operation: WriteSequenceMember['operation'] };
+  outcome?: {
+    readonly failed: boolean;
+    readonly operation: WriteSequenceMember['operation'];
+    readonly errorCode?: string;
+  };
 }
 
 /*** Replaces the pending member of a sequence and restarts its delay. */
@@ -139,7 +143,11 @@ function advanceSequence(registry: Registry, identity: string, sequence: Sequenc
     sequence.recommitAsync = run.recommitAsync;
     if (run.status !== 'skipped') {
       sequence.failed = run.status === 'failed';
-      registry.outcome = { failed: sequence.failed, operation: sequence.operation };
+      registry.outcome = {
+        errorCode: run.errorCode,
+        failed: sequence.failed,
+        operation: sequence.operation,
+      };
     }
     pending.complete(run);
     advanceSequence(registry, identity, sequence);
@@ -164,7 +172,9 @@ function publishState(registry: Registry, latest: WriteSequenceMember['operation
   } else {
     const errorMessage = outcome.failed ? resolveRuntimeEventOperationErrorMessage([]) : '';
     const status = outcome.failed ? 'error' : 'success';
-    registry.state = { ...outcome.operation, errorMessage, loading: false, status };
+    const { errorCode, operation } = outcome;
+    const code = errorCode === undefined ? {} : { errorCode };
+    registry.state = { ...operation, ...code, errorMessage, loading: false, status };
   }
   for (const listener of registry.listeners) listener();
 }

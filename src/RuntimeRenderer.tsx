@@ -13,6 +13,7 @@ import type {
   UiNode,
 } from '@ankhorage/contracts';
 
+import { resolveManifestApis } from './features/apiCapabilities/resolveManifestApis.js';
 import { useRuntimeEventProps } from './features/componentEvents/useRuntimeEventProps.js';
 import { useDurableEventOperationState } from './features/writeSequences/useDurableEventOperationState.js';
 import { useWriteSequences } from './features/writeSequences/useWriteSequences.js';
@@ -165,8 +166,10 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
     }),
     [inheritedResultSlots, localResultSlots, resultSlots],
   );
+  const apis = inheritedConfig.apis ?? resolveManifestApis(manifestContext?.manifest);
   const explicitConfig = React.useMemo(
     () => ({
+      apis,
       bindingContext: effectiveBindingContext,
       capabilityValues,
       componentMeta,
@@ -192,6 +195,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
       eventOperationState,
     }),
     [
+      apis,
       effectiveBindingContext,
       capabilityValues,
       componentMeta,
@@ -234,6 +238,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
     async (eventArgs: RuntimeComponentEventDispatchArgs) => {
       await dispatchRuntimeComponentEventWithReporting({
         ...eventArgs,
+        apis: eventArgs.apis ?? effectiveConfig.apis,
         dataBindings: eventArgs.dataBindings ?? effectiveConfig.dataBindings,
         executeCapability: eventArgs.executeCapability ?? effectiveConfig.executeCapability,
         onDiagnostics: effectiveConfig.onDiagnostics,

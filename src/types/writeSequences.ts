@@ -8,6 +8,8 @@ export type WriteStatus = 'failed' | 'skipped' | 'succeeded';
 export interface WriteSequenceRun {
   readonly diagnostics: readonly DataSourceDiagnostic[];
   readonly status: WriteStatus;
+  /** Public failure code of the durable write; absent when it did not report a declared one. */
+  readonly errorCode?: string;
   /**
    * Set when storing a write's outcome failed: applies the outstanding state steps. The sequence
    * must run it successfully before it writes again.

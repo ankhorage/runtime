@@ -361,6 +361,9 @@
               "errorMessage": {
                 "type": "string"
               },
+              "errorCode": {
+                "type": "string"
+              },
               "nodeId": {
                 "type": "string"
               },
