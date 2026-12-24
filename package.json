@@ -23,7 +23,7 @@
   },
   "type": "module",
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "packageManager": "bun@1.4.5",
   "publishConfig": {
