@@ -2,4 +2,4 @@
 '@ankhorage/runtime': patch
 ---
 
-Update dependencies: `@ankhorage/contracts`.
+Update dependencies: `@ankhorage/contracts`, `@ankhorage/devtools`.
