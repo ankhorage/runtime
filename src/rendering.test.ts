@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+
 import React from 'react';
 
 import type { ComponentRegistry } from './registry';

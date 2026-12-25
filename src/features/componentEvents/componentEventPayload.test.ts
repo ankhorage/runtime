@@ -96,7 +96,7 @@ it('treats only explicitly empty field declarations as payloadless', () => {
   const event = { eventType: 'control.press', label: 'Press' };
   const fields = [{ path: 'value', type: 'string' as const }];
 
-  const binding = (bindingFields: [] | typeof fields) => ({
+  const binding = (bindingFields: typeof fields) => ({
     events: { press: { payload: { eventType: 'control.press', fields: bindingFields } } },
   });
   const isPayloadless = (overrides: Partial<UiComponentMeta>) =>

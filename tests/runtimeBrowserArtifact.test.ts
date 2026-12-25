@@ -1,9 +1,8 @@
+import { describe, expect, it } from 'bun:test';
 import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-
-import { describe, expect, it } from 'bun:test';
 
 function listJavaScriptArtifactPaths(directoryPath: string): string[] {
   return readdirSync(directoryPath, { withFileTypes: true }).flatMap((entry) => {
