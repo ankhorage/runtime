@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.8.10
+
+### Patch Changes
+
+- f56ad08: Update dependencies: `@ankhorage/contracts`, `@ankhorage/devtools`.
+
 ## 6.8.9
 
 ### Patch Changes

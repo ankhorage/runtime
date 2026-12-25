@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v6.8.9",
+      "value": "v6.8.10",
       "color": "cb3837"
     },
     {
@@ -36,14 +36,14 @@
     {
       "id": "eslint",
       "label": "eslint",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "prettier",
       "label": "prettier",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "build",
@@ -6753,7 +6753,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/ClipboardWriterProvider.test.tsx",
-        "line": 8,
+        "line": 9,
         "column": 1
       }
     },
@@ -7358,7 +7358,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
-        "line": 103,
+        "line": 104,
         "column": 9
       }
     },
@@ -7369,7 +7369,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
-        "line": 107,
+        "line": 108,
         "column": 9
       }
     },
@@ -7380,7 +7380,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
-        "line": 108,
+        "line": 109,
         "column": 9
       }
     },
@@ -7391,7 +7391,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
-        "line": 163,
+        "line": 164,
         "column": 1
       }
     },
@@ -7402,7 +7402,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
-        "line": 167,
+        "line": 168,
         "column": 9
       }
     },
@@ -7413,7 +7413,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
-        "line": 180,
+        "line": 181,
         "column": 13
       }
     },
@@ -7424,7 +7424,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
-        "line": 207,
+        "line": 208,
         "column": 1
       }
     },
@@ -7435,7 +7435,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
-        "line": 210,
+        "line": 211,
         "column": 9
       }
     },
@@ -7446,7 +7446,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
-        "line": 260,
+        "line": 261,
         "column": 1
       }
     },
@@ -7457,7 +7457,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
-        "line": 263,
+        "line": 264,
         "column": 9
       }
     },
@@ -7468,7 +7468,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
-        "line": 266,
+        "line": 267,
         "column": 9
       }
     },
@@ -7479,7 +7479,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
-        "line": 267,
+        "line": 268,
         "column": 9
       }
     },
@@ -7490,7 +7490,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
-        "line": 307,
+        "line": 308,
         "column": 1
       }
     },
@@ -7501,7 +7501,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/componentEvents/useRuntimeEventProps.test.tsx",
-        "line": 315,
+        "line": 316,
         "column": 1
       }
     },
@@ -7941,7 +7941,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/react19Compatibility.test.tsx",
-        "line": 44,
+        "line": 45,
         "column": 1
       }
     },
@@ -7952,7 +7952,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/react19Compatibility.test.tsx",
-        "line": 49,
+        "line": 50,
         "column": 1
       }
     },
@@ -7963,7 +7963,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/react19Compatibility.test.tsx",
-        "line": 54,
+        "line": 55,
         "column": 1
       }
     },
@@ -7974,7 +7974,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/registry.test.ts",
-        "line": 6,
+        "line": 7,
         "column": 1
       }
     },
@@ -7985,7 +7985,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/registry.test.ts",
-        "line": 10,
+        "line": 11,
         "column": 1
       }
     },
@@ -7996,7 +7996,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/rendering.test.ts",
-        "line": 21,
+        "line": 22,
         "column": 7
       }
     },
@@ -8007,7 +8007,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/rendering.test.ts",
-        "line": 24,
+        "line": 25,
         "column": 7
       }
     },
@@ -8018,7 +8018,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/rendering.test.ts",
-        "line": 27,
+        "line": 28,
         "column": 7
       }
     },
@@ -8029,7 +8029,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/rendering.test.ts",
-        "line": 47,
+        "line": 48,
         "column": 11
       }
     },
@@ -9360,7 +9360,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 22,
+        "line": 23,
         "column": 7
       }
     },
@@ -9371,7 +9371,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 25,
+        "line": 26,
         "column": 7
       }
     },
@@ -9382,7 +9382,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 28,
+        "line": 29,
         "column": 7
       }
     },
@@ -9393,7 +9393,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 184,
+        "line": 185,
         "column": 1
       }
     },
@@ -9404,7 +9404,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 196,
+        "line": 197,
         "column": 1
       }
     },
@@ -9415,7 +9415,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 205,
+        "line": 206,
         "column": 1
       }
     },
@@ -9426,7 +9426,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 217,
+        "line": 218,
         "column": 1
       }
     },
@@ -9437,7 +9437,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 232,
+        "line": 233,
         "column": 1
       }
     },
@@ -9448,7 +9448,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 236,
+        "line": 237,
         "column": 1
       }
     },
@@ -9459,7 +9459,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 243,
+        "line": 244,
         "column": 1
       }
     },
@@ -9470,7 +9470,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeDynamicStateBindings.test.tsx",
-        "line": 285,
+        "line": 286,
         "column": 1
       }
     },
@@ -9569,7 +9569,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeEventOperationErrorCodeRenderer.test.tsx",
-        "line": 51,
+        "line": 52,
         "column": 7
       }
     },
@@ -9580,7 +9580,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeEventOperationErrorCodeRenderer.test.tsx",
-        "line": 56,
+        "line": 57,
         "column": 11
       }
     },
@@ -9591,7 +9591,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeEventOperationErrorCodeRenderer.test.tsx",
-        "line": 72,
+        "line": 73,
         "column": 11
       }
     },
@@ -9668,7 +9668,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeHostApiExecution.test.tsx",
-        "line": 29,
+        "line": 30,
         "column": 7
       }
     },
@@ -10064,7 +10064,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimePackageIsolation.test.ts",
-        "line": 17,
+        "line": 16,
         "column": 1
       }
     },
@@ -10075,7 +10075,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimePackageIsolation.test.ts",
-        "line": 32,
+        "line": 31,
         "column": 1
       }
     },
@@ -10163,7 +10163,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 30,
+        "line": 31,
         "column": 7
       }
     },
@@ -10174,7 +10174,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 35,
+        "line": 36,
         "column": 7
       }
     },
@@ -10185,7 +10185,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 39,
+        "line": 40,
         "column": 7
       }
     },
@@ -10196,7 +10196,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 43,
+        "line": 44,
         "column": 7
       }
     },
@@ -10207,7 +10207,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 58,
+        "line": 59,
         "column": 7
       }
     },
@@ -10218,7 +10218,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 130,
+        "line": 131,
         "column": 1
       }
     },
@@ -10229,7 +10229,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 143,
+        "line": 144,
         "column": 1
       }
     },
@@ -10240,7 +10240,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 156,
+        "line": 157,
         "column": 1
       }
     },
@@ -10251,7 +10251,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 180,
+        "line": 181,
         "column": 1
       }
     },
@@ -10262,7 +10262,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 189,
+        "line": 190,
         "column": 1
       }
     },
@@ -10273,7 +10273,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 195,
+        "line": 196,
         "column": 1
       }
     },
@@ -10284,7 +10284,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeRendererPortalConfig.test.tsx",
-        "line": 199,
+        "line": 200,
         "column": 1
       }
     },
@@ -10383,7 +10383,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.test.tsx",
-        "line": 34,
+        "line": 35,
         "column": 7
       }
     },
@@ -10394,7 +10394,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.test.tsx",
-        "line": 194,
+        "line": 195,
         "column": 9
       }
     },
@@ -10526,7 +10526,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeSlots.test.tsx",
-        "line": 25,
+        "line": 26,
         "column": 7
       }
     },
@@ -10537,7 +10537,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeSlots.test.tsx",
-        "line": 41,
+        "line": 42,
         "column": 7
       }
     },
@@ -10548,7 +10548,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeSlots.test.tsx",
-        "line": 45,
+        "line": 46,
         "column": 7
       }
     },
@@ -10559,7 +10559,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeSlots.test.tsx",
-        "line": 95,
+        "line": 96,
         "column": 7
       }
     },
@@ -10570,7 +10570,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeSlots.test.tsx",
-        "line": 132,
+        "line": 133,
         "column": 9
       }
     },
@@ -10735,7 +10735,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStateReactivity.test.tsx",
-        "line": 26,
+        "line": 27,
         "column": 7
       }
     },
@@ -10746,7 +10746,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStateReactivity.test.tsx",
-        "line": 30,
+        "line": 31,
         "column": 7
       }
     },
@@ -10757,7 +10757,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStateReactivity.test.tsx",
-        "line": 34,
+        "line": 35,
         "column": 7
       }
     },
@@ -10768,7 +10768,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStateReactivity.test.tsx",
-        "line": 52,
+        "line": 53,
         "column": 1
       }
     },
@@ -10779,7 +10779,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStructuredResultProjection.test.tsx",
-        "line": 29,
+        "line": 30,
         "column": 7
       }
     },
@@ -10790,7 +10790,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStructuredResultProjection.test.tsx",
-        "line": 34,
+        "line": 35,
         "column": 7
       }
     },
@@ -10801,7 +10801,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStructuredResultProjection.test.tsx",
-        "line": 120,
+        "line": 121,
         "column": 1
       }
     },
@@ -10812,7 +10812,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStructuredResultProjection.test.tsx",
-        "line": 124,
+        "line": 125,
         "column": 9
       }
     },
@@ -10823,7 +10823,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStructuredResultProjection.test.tsx",
-        "line": 148,
+        "line": 149,
         "column": 1
       }
     },
@@ -10834,7 +10834,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStructuredResultProjection.test.tsx",
-        "line": 155,
+        "line": 156,
         "column": 1
       }
     },
@@ -10845,7 +10845,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeStructuredResultProjection.test.tsx",
-        "line": 167,
+        "line": 168,
         "column": 1
       }
     },
@@ -10966,7 +10966,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeWriteSequencesRenderer.test.tsx",
-        "line": 47,
+        "line": 48,
         "column": 7
       }
     },
@@ -10977,7 +10977,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeWriteSequencesRenderer.test.tsx",
-        "line": 53,
+        "line": 54,
         "column": 11
       }
     },
@@ -10988,7 +10988,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeWriteSequencesRenderer.test.tsx",
-        "line": 73,
+        "line": 74,
         "column": 11
       }
     },
@@ -10999,7 +10999,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeWriteSequencesRenderer.test.tsx",
-        "line": 74,
+        "line": 75,
         "column": 11
       }
     },
@@ -11010,7 +11010,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeWriteSequencesRenderer.test.tsx",
-        "line": 100,
+        "line": 101,
         "column": 1
       }
     },
