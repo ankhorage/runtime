@@ -1,8 +1,7 @@
+import { describe, expect, it } from 'bun:test';
 import { readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-
-import { describe, expect, it } from 'bun:test';
 
 /*** Verifies the packed server API entrypoint stays separate from the React Native renderer graph. */
 async function packRuntimeArtifactAsync(): Promise<{

@@ -8,6 +8,7 @@ export default createKnipConfig({
     'src/RuntimeRendererPlatform.browser.ts',
     'tests/reactNativeWebCompatibility.fixture.tsx',
   ],
+  ignoreBinaries: ['ankh'],
   ignoreFiles: [
     '.prettierrc.js',
     'eslint.config.mjs',

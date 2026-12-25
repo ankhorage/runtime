@@ -1,9 +1,8 @@
+import { describe, expect, it } from 'bun:test';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-
-import { describe, expect, it } from 'bun:test';
 
 interface ReactNativeWebFixtureModule {
   readonly renderReactNativeWebRuntimeFixture: () => string;
