@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.8.16
+
+### Patch Changes
+
+- b015476: Update dependencies: `@ankhorage/capability`.
+
 ## 6.8.15
 
 ### Patch Changes
