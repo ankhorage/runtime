@@ -27,6 +27,7 @@ import type {
   RuntimeEventOperationState,
 } from './runtimeEventOperationLifecycle.js';
 import type { RuntimeMediaAssetResolver } from './runtimeMedia.js';
+import type { RuntimeOperationInvalidationSource } from './types/operationInvalidation.js';
 import type { RuntimeFlowPort } from './types/runtimeFlow.js';
 import type { WriteSequences } from './types/writeSequences.js';
 
@@ -65,6 +66,13 @@ export interface RuntimeRendererConfig {
   executeCapability?: RuntimeCapabilityExecutor;
   flowPort?: RuntimeFlowPort;
   mediaAssets?: MediaAssetRegistry;
+  /*** Lets the trusted host make a mounted `RuntimeScreen` re-read its affected loaders.
+   *
+   * Invalidations carry capability identifiers only, so results are still read through
+   * `executeCapability`. The host scopes the source to its caller and keeps its identity stable.
+   * A host that also supplies `writeResultSlot` owns replacement of the slots it writes.
+   */
+  operationInvalidationSource?: RuntimeOperationInvalidationSource;
   registry?: ComponentRegistry;
   resolveEventCapability?: RuntimeEventCapabilityResolver;
   resolveMediaAsset?: RuntimeMediaAssetResolver;
@@ -159,10 +167,7 @@ export function mergeRuntimeRendererConfig(
     resultLifecycle: localConfig?.resultLifecycle ?? inheritedConfig?.resultLifecycle,
     writeResultSlot: localConfig?.writeResultSlot ?? inheritedConfig?.writeResultSlot,
     writeSequences: localConfig?.writeSequences ?? inheritedConfig?.writeSequences,
-    executeCapability: localConfig?.executeCapability ?? inheritedConfig?.executeCapability,
-    flowPort: localConfig?.flowPort ?? inheritedConfig?.flowPort,
-    resolveEventCapability:
-      localConfig?.resolveEventCapability ?? inheritedConfig?.resolveEventCapability,
+    ...mergeHostPortConfig(localConfig, inheritedConfig),
     onDiagnostics: localConfig?.onDiagnostics ?? inheritedConfig?.onDiagnostics,
     eventOperationLifecycle:
       localConfig?.eventOperationLifecycle ?? inheritedConfig?.eventOperationLifecycle,
@@ -186,6 +191,24 @@ export function RuntimeRendererConfigProvider(props: {
 
 export function useRuntimeRendererConfig(): RuntimeRendererConfig {
   return use(RuntimeRendererConfigContext);
+}
+
+/*** Selects the trusted host ports, preferring the local provider over the inherited one. */
+function mergeHostPortConfig(
+  localConfig: RuntimeRendererConfig | undefined,
+  inheritedConfig: RuntimeRendererConfig | undefined,
+): Pick<
+  RuntimeRendererConfig,
+  'executeCapability' | 'flowPort' | 'operationInvalidationSource' | 'resolveEventCapability'
+> {
+  return {
+    executeCapability: localConfig?.executeCapability ?? inheritedConfig?.executeCapability,
+    flowPort: localConfig?.flowPort ?? inheritedConfig?.flowPort,
+    operationInvalidationSource:
+      localConfig?.operationInvalidationSource ?? inheritedConfig?.operationInvalidationSource,
+    resolveEventCapability:
+      localConfig?.resolveEventCapability ?? inheritedConfig?.resolveEventCapability,
+  };
 }
 
 function mergeRecordConfig<TValue>(

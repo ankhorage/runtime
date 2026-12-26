@@ -9,6 +9,7 @@ import type { ComponentRegistry } from './registry.js';
 import { composeRuntimeCapabilityExecutor } from './runtimeCapabilityExecutor.js';
 import { RuntimeRenderer } from './RuntimeRenderer.js';
 import {
+  type RuntimeRendererConfig,
   RuntimeRendererConfigProvider,
   useRuntimeRendererConfig,
 } from './RuntimeRendererConfig.js';
@@ -34,8 +35,6 @@ export function RuntimeScreen(props: RuntimeScreenProps) {
     injectedStateAdapter ?? manifestContext?.stateAdapter ?? fallbackStateAdapter;
   // Resolved above the keyed renderer, so writes and their status outlive screen reloads.
   const screenConfig = useWriteSequencesConfig(runtimeConfig, manifestContext?.writeSequences);
-  const apis = resolveManifestApis(manifest);
-  const rendererConfig = React.useMemo(() => ({ ...screenConfig, apis }), [apis, screenConfig]);
   const executeCapability = React.useMemo(
     () =>
       composeRuntimeCapabilityExecutor({
@@ -49,11 +48,14 @@ export function RuntimeScreen(props: RuntimeScreenProps) {
     bindingContext: runtimeConfig.bindingContext,
     capabilityValues: runtimeConfig.capabilityValues,
     executeCapability,
+    invalidationSource: runtimeConfig.operationInvalidationSource,
     resultSlots: runtimeConfig.resultSlots,
     onDiagnostics: runtimeConfig.onDiagnostics,
     screen,
     stateAdapter,
   });
+  const { writeResultSlot } = screenOperationLoaders;
+  const rendererConfig = useScreenRendererConfig(screenConfig, manifest, writeResultSlot);
 
   return (
     <RuntimeRendererConfigProvider replace value={rendererConfig}>
@@ -70,5 +72,19 @@ export function RuntimeScreen(props: RuntimeScreenProps) {
         stateAdapter={stateAdapter}
       />
     </RuntimeRendererConfigProvider>
+  );
+}
+
+/*** Adds the screen's APIs and, unless the host owns result slots, its replaceable slot writer. */
+function useScreenRendererConfig(
+  screenConfig: RuntimeRendererConfig,
+  manifest: AppManifest,
+  screenWriteResultSlot: RuntimeRendererConfig['writeResultSlot'],
+): RuntimeRendererConfig {
+  const apis = resolveManifestApis(manifest);
+  const writeResultSlot = screenConfig.writeResultSlot ?? screenWriteResultSlot;
+  return React.useMemo(
+    () => ({ ...screenConfig, apis, writeResultSlot }),
+    [apis, screenConfig, writeResultSlot],
   );
 }

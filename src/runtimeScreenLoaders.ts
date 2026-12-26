@@ -8,6 +8,8 @@ import type {
   ScreenSpec,
 } from '@ankhorage/contracts';
 
+import { useOperationInvalidationSubscription } from './features/operationInvalidation/useOperationInvalidationSubscription.js';
+import { useSupersedableResultWrites } from './features/operationInvalidation/useSupersedableResultWrites.js';
 import {
   executeRuntimeBindingInvocation,
   resolveBindingInputMapSync,
@@ -17,6 +19,7 @@ import {
   type RuntimeBindingResultWriter,
   type RuntimeCapabilityExecutor,
 } from './runtimeBindings.js';
+import type { RuntimeOperationInvalidationSource } from './types/operationInvalidation.js';
 
 export interface RuntimeScreenOperationLoaderState {
   readonly dependencyKey: string;
@@ -36,6 +39,7 @@ export interface RuntimeScreenOperationLoaderExecutionResult {
 interface RuntimeScreenOperationLoaderRequestLifecycle {
   invalidate(): void;
   isCurrent(args: { readonly dependencyKey: string; readonly requestId: number }): boolean;
+  refresh(dependencyKey: string): number | undefined;
   start(dependencyKey: string): number | undefined;
 }
 
@@ -51,6 +55,11 @@ export function createRuntimeScreenOperationLoaderRequestLifecycle(): RuntimeScr
     start(nextDependencyKey) {
       if (nextDependencyKey === dependencyKey) return undefined;
       dependencyKey = nextDependencyKey;
+      requestId += 1;
+      return requestId;
+    },
+    refresh(activeDependencyKey) {
+      if (activeDependencyKey !== dependencyKey) return undefined;
       requestId += 1;
       return requestId;
     },
@@ -169,16 +178,23 @@ export async function executeRuntimeScreenOperationLoaders(args: {
   };
 }
 
-/*** Runs screen capability invocations when their serialized request input changes. */
+/*** Runs screen capability invocations when their serialized request input changes.
+ *
+ * A trusted `invalidationSource` additionally re-runs them for the mounted screen when it names a
+ * loaded capability. That refresh keeps current results visible until the new read completes and
+ * does not advance `renderVersion`. `writeResultSlot` is returned only with a source, so that event
+ * results can be replaced by the next authoritative read.
+ */
 export function useRuntimeScreenOperationLoaders(args: {
   readonly screen: ScreenSpec;
   readonly bindingContext?: Record<string, unknown>;
   readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>;
   readonly executeCapability?: RuntimeCapabilityExecutor;
+  readonly invalidationSource?: RuntimeOperationInvalidationSource;
   readonly resultSlots?: RuntimeBindingResultCache;
   readonly stateAdapter?: RuntimeBindingResolutionContext['stateAdapter'];
   readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void;
-}): RuntimeScreenOperationLoaderState {
+}): RuntimeScreenOperationLoaderState & { readonly writeResultSlot?: RuntimeBindingResultWriter } {
   const { onDiagnostics } = args;
   const loaders = React.useMemo(() => resolveScreenOperationLoaders(args.screen), [args.screen]);
   const dependencyKey = React.useMemo(
@@ -204,14 +220,41 @@ export function useRuntimeScreenOperationLoaders(args: {
     createPendingRuntimeScreenOperationLoaderState({ dependencyKey, loaders }),
   );
   const requestLifecycle = React.useRef(createRuntimeScreenOperationLoaderRequestLifecycle());
+  const writes = useSupersedableResultWrites(dependencyKey);
+  const { mark, reset, supersede } = writes;
+  const executionArgs = {
+    bindingContext: args.bindingContext,
+    capabilityValues: args.capabilityValues,
+    executeCapability: args.executeCapability,
+    loaders,
+    resultSlots: args.resultSlots,
+    screen: args.screen,
+    stateAdapter: args.stateAdapter,
+  };
+  const latest = React.useRef({ dependencyKey, executionArgs });
+  React.useLayoutEffect(() => {
+    latest.current = { dependencyKey, executionArgs };
+  });
+  const publishResult = React.useCallback(
+    (requestKey: string, result: RuntimeScreenOperationLoaderExecutionResult) => {
+      setState((current) => ({
+        ...result,
+        renderVersion:
+          current.dependencyKey === requestKey ? current.renderVersion : current.renderVersion + 1,
+      }));
+    },
+    [],
+  );
 
   React.useEffect(() => {
     if (loaders.length === 0) {
       requestLifecycle.current.invalidate();
+      reset();
       return;
     }
     const requestId = requestLifecycle.current.start(dependencyKey);
     if (requestId === undefined) return;
+    reset();
     void executeRuntimeScreenOperationLoaders({
       bindingContext: args.bindingContext,
       capabilityValues: args.capabilityValues,
@@ -221,15 +264,8 @@ export function useRuntimeScreenOperationLoaders(args: {
       screen: args.screen,
       stateAdapter: args.stateAdapter,
     }).then((result) => {
-      if (requestLifecycle.current.isCurrent({ dependencyKey, requestId })) {
-        setState((current) => ({
-          ...result,
-          renderVersion:
-            current.dependencyKey === dependencyKey
-              ? current.renderVersion
-              : current.renderVersion + 1,
-        }));
-      }
+      if (requestLifecycle.current.isCurrent({ dependencyKey, requestId }))
+        publishResult(dependencyKey, result);
     });
   }, [
     args.bindingContext,
@@ -240,7 +276,39 @@ export function useRuntimeScreenOperationLoaders(args: {
     args.stateAdapter,
     dependencyKey,
     loaders,
+    publishResult,
+    reset,
   ]);
+
+  const refresh = React.useCallback(() => {
+    const request = latest.current;
+    const requestKey = request.dependencyKey;
+    const requestId = requestLifecycle.current.refresh(requestKey);
+    if (requestId === undefined) return;
+    const writeMark = mark();
+    void executeRuntimeScreenOperationLoaders(request.executionArgs).then((result) => {
+      if (!requestLifecycle.current.isCurrent({ dependencyKey: requestKey, requestId })) return;
+      supersede(
+        request.executionArgs.loaders.flatMap((loader) => loader.result ?? []),
+        writeMark,
+      );
+      // A refresh stays on the mounted screen even when unrendered state changed its inputs.
+      publishResult(requestKey, { ...result, dependencyKey: requestKey });
+    });
+  }, [mark, publishResult, supersede]);
+  const loadedCapabilities = React.useMemo(
+    () =>
+      loaders.flatMap((loader) => [
+        loader.capability,
+        ...(loader.enrich === undefined ? [] : [loader.enrich.item.capability]),
+      ]),
+    [loaders],
+  );
+  useOperationInvalidationSubscription({
+    capabilities: loadedCapabilities,
+    onInvalidated: refresh,
+    source: args.invalidationSource,
+  });
 
   React.useEffect(
     () => () => {
@@ -253,13 +321,23 @@ export function useRuntimeScreenOperationLoaders(args: {
     if (state.diagnostics.length > 0) onDiagnostics?.(state.diagnostics);
   }, [onDiagnostics, state.diagnostics]);
 
-  return state.dependencyKey === dependencyKey
-    ? state
-    : createPendingRuntimeScreenOperationLoaderState({
-        dependencyKey,
-        loaders,
-        previousState: state,
-      });
+  const currentState =
+    state.dependencyKey === dependencyKey
+      ? state
+      : createPendingRuntimeScreenOperationLoaderState({
+          dependencyKey,
+          loaders,
+          previousState: state,
+        });
+
+  const writtenResultSlots = React.useMemo(
+    () => ({ ...currentState.resultSlots, ...writes.slots }),
+    [currentState.resultSlots, writes.slots],
+  );
+
+  return args.invalidationSource === undefined || loaders.length === 0
+    ? currentState
+    : { ...currentState, resultSlots: writtenResultSlots, writeResultSlot: writes.write };
 }
 
 function stableSerialize(value: unknown): string {
