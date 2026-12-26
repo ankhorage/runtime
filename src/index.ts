@@ -134,6 +134,10 @@ export type {
   BindingResponsePathOption,
 } from './types/bindingMetadata.js';
 export type { ClipboardWriter, ClipboardWriteResult } from './types/clipboard.js';
+export type {
+  RuntimeOperationInvalidation,
+  RuntimeOperationInvalidationSource,
+} from './types/operationInvalidation.js';
 export type { RuntimeFlowPort, RuntimeFlowStartRequest } from './types/runtimeFlow.js';
 export { useClipboardWriter } from './useClipboardWriter.js';
 export { writeClipboardTextAsync } from './writeClipboardTextAsync.js';
