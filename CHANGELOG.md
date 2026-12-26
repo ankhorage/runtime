@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.9.4
+
+### Patch Changes
+
+- 2eeb52b: Keep screen-local action result slots available without an operation invalidation source.
+
 ## 6.9.3
 
 ### Patch Changes

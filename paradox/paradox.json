@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v6.9.3",
+      "value": "v6.9.4",
       "color": "cb3837"
     },
     {
@@ -6331,7 +6331,7 @@
     {
       "name": "useRuntimeScreenOperationLoaders",
       "title": null,
-      "description": "Runs screen capability invocations when their serialized request input changes.\n\nA trusted `invalidationSource` additionally re-runs them for the mounted screen when it names a\nloaded capability. That refresh keeps current results visible until the new read completes and\ndoes not advance `renderVersion`. `writeResultSlot` is returned only with a source, so that event\nresults can be replaced by the next authoritative read.",
+      "description": "Runs screen capability invocations when their serialized request input changes.\n\nA trusted `invalidationSource` additionally re-runs them for the mounted screen when it names a\nloaded capability. That refresh keeps current results visible until the new read completes and\ndoes not advance `renderVersion`. The screen-local writer remains available independently, so\nordinary event results stay bound even when the host has no invalidation subscription.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -10226,7 +10226,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeOperationInvalidation.test.tsx",
-        "line": 88,
+        "line": 102,
         "column": 1
       }
     },
@@ -10237,7 +10237,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeOperationInvalidation.test.tsx",
-        "line": 99,
+        "line": 113,
         "column": 1
       }
     },
@@ -10248,7 +10248,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeOperationInvalidation.test.tsx",
-        "line": 110,
+        "line": 124,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderScreenWithoutInvalidationAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeOperationInvalidation.test.tsx",
+        "line": 172,
         "column": 1
       }
     },
@@ -10627,13 +10638,24 @@
       }
     },
     {
+      "name": "Probe",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeScreenLoaders.test.ts",
+        "line": 58,
+        "column": 3
+      }
+    },
+    {
       "name": "createMediaEnrichmentExecutor",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.test.ts",
-        "line": 101,
+        "line": 155,
         "column": 1
       }
     },
@@ -10644,7 +10666,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.test.ts",
-        "line": 109,
+        "line": 163,
         "column": 1
       }
     },
@@ -10716,7 +10738,7 @@
     },
     {
       "name": "useRuntimeScreenOperationLoaders",
-      "description": "Runs screen capability invocations when their serialized request input changes.\n\nA trusted `invalidationSource` additionally re-runs them for the mounted screen when it names a\nloaded capability. That refresh keeps current results visible until the new read completes and\ndoes not advance `renderVersion`. `writeResultSlot` is returned only with a source, so that event\nresults can be replaced by the next authoritative read.",
+      "description": "Runs screen capability invocations when their serialized request input changes.\n\nA trusted `invalidationSource` additionally re-runs them for the mounted screen when it names a\nloaded capability. That refresh keeps current results visible until the new read completes and\ndoes not advance `renderVersion`. The screen-local writer remains available independently, so\nordinary event results stay bound even when the host has no invalidation subscription.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -10732,7 +10754,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 343,
+        "line": 341,
         "column": 1
       }
     },
@@ -11779,7 +11801,7 @@
       "name": "useRuntimeScreenOperationLoaders",
       "sourcePath": "src/runtimeScreenLoaders.ts",
       "symbolName": "useRuntimeScreenOperationLoaders",
-      "description": "Runs screen capability invocations when their serialized request input changes.\n\nA trusted `invalidationSource` additionally re-runs them for the mounted screen when it names a\nloaded capability. That refresh keeps current results visible until the new read completes and\ndoes not advance `renderVersion`. `writeResultSlot` is returned only with a source, so that event\nresults can be replaced by the next authoritative read.",
+      "description": "Runs screen capability invocations when their serialized request input changes.\n\nA trusted `invalidationSource` additionally re-runs them for the mounted screen when it names a\nloaded capability. That refresh keeps current results visible until the new read completes and\ndoes not advance `renderVersion`. The screen-local writer remains available independently, so\nordinary event results stay bound even when the host has no invalidation subscription.",
       "isReadme": false
     },
     {
@@ -16403,6 +16425,24 @@
         "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
       },
       {
+        "fromSymbol": "src/runtimeOperationInvalidation.test.tsx",
+        "toSymbol": "renderScreenWithoutInvalidationAsync",
+        "callExpression": "renderScreenWithoutInvalidationAsync",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeOperationInvalidation.test.tsx",
+        "toSymbol": "pressAsync",
+        "callExpression": "harness.pressAsync",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeOperationInvalidation.test.tsx",
+        "toSymbol": "rejectAsync",
+        "callExpression": "harness.rejectAsync",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
         "fromSymbol": "renderScreenAsync",
         "toSymbol": "createInvalidationSource",
         "callExpression": "createInvalidationSource",
@@ -16446,6 +16486,36 @@
       },
       {
         "fromSymbol": "unmountAsync",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "renderScreenWithoutInvalidationAsync",
+        "toSymbol": "createProbe",
+        "callExpression": "createProbe",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "renderScreenWithoutInvalidationAsync",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "pressAsync",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeOperationInvalidation.test.tsx",
+        "toSymbol": "press",
+        "callExpression": "observed.press",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "rejectAsync",
         "toSymbol": "act",
         "callExpression": "act",
         "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
@@ -17084,6 +17154,30 @@
         "fromSymbol": "src/runtimeScreenLoaders.test.ts",
         "toSymbol": "invalidate",
         "callExpression": "lifecycle.invalidate",
+        "sourcePath": "src/runtimeScreenLoaders.test.ts"
+      },
+      {
+        "fromSymbol": "Probe",
+        "toSymbol": "useRuntimeScreenOperationLoaders",
+        "callExpression": "useRuntimeScreenOperationLoaders",
+        "sourcePath": "src/runtimeScreenLoaders.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeScreenLoaders.test.ts",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeScreenLoaders.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeScreenLoaders.test.ts",
+        "toSymbol": "create",
+        "callExpression": "create",
+        "sourcePath": "src/runtimeScreenLoaders.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeScreenLoaders.test.ts",
+        "toSymbol": "writeResultSlot",
+        "callExpression": "writeResultSlot",
         "sourcePath": "src/runtimeScreenLoaders.test.ts"
       },
       {

@@ -1434,8 +1434,8 @@ Runs screen capability invocations when their serialized request input changes.
 
 A trusted `invalidationSource` additionally re-runs them for the mounted screen when it names a
 loaded capability. That refresh keeps current results visible until the new read completes and
-does not advance `renderVersion`. `writeResultSlot` is returned only with a source, so that event
-results can be replaced by the next authoritative read.
+does not advance `renderVersion`. The screen-local writer remains available independently, so
+ordinary event results stay bound even when the host has no invalidation subscription.
 
 ### Signatures
 
