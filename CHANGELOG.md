@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.9.1
+
+### Patch Changes
+
+- febe5bf: Update dependencies: `@ankhorage/utility`.
+
 ## 6.9.0
 
 ### Minor Changes
