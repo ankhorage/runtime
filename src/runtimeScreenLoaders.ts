@@ -182,8 +182,8 @@ export async function executeRuntimeScreenOperationLoaders(args: {
  *
  * A trusted `invalidationSource` additionally re-runs them for the mounted screen when it names a
  * loaded capability. That refresh keeps current results visible until the new read completes and
- * does not advance `renderVersion`. `writeResultSlot` is returned only with a source, so that event
- * results can be replaced by the next authoritative read.
+ * does not advance `renderVersion`. The screen-local writer remains available independently, so
+ * ordinary event results stay bound even when the host has no invalidation subscription.
  */
 export function useRuntimeScreenOperationLoaders(args: {
   readonly screen: ScreenSpec;
@@ -335,9 +335,7 @@ export function useRuntimeScreenOperationLoaders(args: {
     [currentState.resultSlots, writes.slots],
   );
 
-  return args.invalidationSource === undefined || loaders.length === 0
-    ? currentState
-    : { ...currentState, resultSlots: writtenResultSlots, writeResultSlot: writes.write };
+  return { ...currentState, resultSlots: writtenResultSlots, writeResultSlot: writes.write };
 }
 
 function stableSerialize(value: unknown): string {

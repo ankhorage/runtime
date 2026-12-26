@@ -85,6 +85,20 @@ it('replaces an event-written slot with the next authoritative read', async () =
   await harness.unmountAsync();
 });
 
+it('renders action results without an invalidation subscription and clears them before a failed action', async () => {
+  const harness = await renderScreenWithoutInvalidationAsync();
+  await harness.resolveAsync('loaded');
+
+  await harness.pressAsync();
+  await harness.resolveAsync('written');
+  expect(harness.observed.value).toBe('written');
+
+  await harness.pressAsync();
+  await harness.rejectAsync();
+  expect(harness.observed.value).toBeUndefined();
+  await harness.unmountAsync();
+});
+
 function createInvalidationSource() {
   const listeners = new Set<(invalidation: RuntimeOperationInvalidation) => void>();
   const source: RuntimeOperationInvalidationSource = {
@@ -137,6 +151,56 @@ async function renderScreenAsync() {
     async invalidateAsync(capability: string) {
       await act(async () => {
         for (const listener of listeners) listener({ capabilities: [capability] });
+        await Promise.resolve();
+      });
+    },
+    async resolveAsync(data: string) {
+      await act(async () => {
+        pending.shift()?.({ data, ok: true });
+        await Promise.resolve();
+      });
+    },
+    async unmountAsync() {
+      await act(async () => {
+        mounted.unmount();
+        await Promise.resolve();
+      });
+    },
+  };
+}
+
+async function renderScreenWithoutInvalidationAsync() {
+  const observed: Observed = { mounts: 0 };
+  const pending: ((result: RuntimeCapabilityExecutionResult) => void)[] = [];
+  const registry: ComponentRegistry = { Probe: createProbe(observed) };
+  const config = {
+    dataBindings,
+    executeCapability: () =>
+      new Promise<RuntimeCapabilityExecutionResult>((resolve) => pending.push(resolve)),
+  };
+  let renderer: ReturnType<typeof create> | undefined;
+  await act(async () => {
+    renderer = create(
+      <RuntimeRendererConfigProvider value={config}>
+        <RuntimeScreen manifest={manifest} registry={registry} screen={screen} />
+      </RuntimeRendererConfigProvider>,
+    );
+    await Promise.resolve();
+  });
+  const mounted = renderer;
+  if (mounted === undefined) throw new Error('Expected mounted RuntimeScreen.');
+
+  return {
+    observed,
+    async pressAsync() {
+      await act(async () => {
+        observed.press?.();
+        await Promise.resolve();
+      });
+    },
+    async rejectAsync() {
+      await act(async () => {
+        pending.shift()?.({ diagnostics: [], ok: false });
         await Promise.resolve();
       });
     },
