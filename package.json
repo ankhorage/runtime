@@ -409,7 +409,7 @@
     "@ankhorage/capability": "^0.2.4",
     "@ankhorage/contracts": "^31.2.0",
     "@ankhorage/data-sources": "^2.6.22",
-    "@ankhorage/flow": "^0.12.1",
+    "@ankhorage/flow": "^0.12.2",
     "@ankhorage/utility": "^1.14.0"
   },
   "peerDependencies": {
