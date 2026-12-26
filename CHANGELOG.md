@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.8.20
+
+### Patch Changes
+
+- b7d65c1: Update dependencies: `@ankhorage/contracts`, `@ankhorage/data-sources`.
+
 ## 6.8.19
 
 ### Patch Changes
