@@ -75,6 +75,7 @@ it('delegates only declared operation identity and binding input to a trusted ho
     apiId: 'zefix',
     endpointId: 'company',
     input: { name: 'Acquisition' },
+    operation: ZEFIX_APIS.zefix.endpoints.company.operations['company.search'],
     operationId: 'company.search',
   });
   expect(fetch).not.toHaveBeenCalled();

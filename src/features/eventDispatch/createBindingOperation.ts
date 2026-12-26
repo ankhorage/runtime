@@ -1,5 +1,6 @@
 import type { Capability } from '@ankhorage/contracts/capability';
 
+import type { RuntimeOperationFailureDetail } from '../../runtimeBindings.js';
 import {
   resolveRuntimeEventOperationErrorMessage,
   type RuntimeEventOperationInvocation,
@@ -13,7 +14,7 @@ interface BindingOperation {
   readonly rejected: boolean;
   cancel(): void;
   /*** Reports the outcome and returns the public failure code of this invocation, if any. */
-  settle(succeeded: boolean): string | undefined;
+  settle(succeeded: boolean, failureDetail?: RuntimeOperationFailureDetail): string | undefined;
 }
 
 /***
@@ -37,7 +38,7 @@ export function createBindingOperation(
     cancel() {
       if (claimed !== undefined) lifecycle?.cancel(claimed);
     },
-    settle(succeeded) {
+    settle(succeeded, failureDetail) {
       const own = diagnostics.slice(firstOwnDiagnostic);
       const errorCode = succeeded
         ? undefined
@@ -47,7 +48,7 @@ export function createBindingOperation(
       if (succeeded) lifecycle?.succeed(operation);
       else {
         const message = resolveRuntimeEventOperationErrorMessage(diagnostics);
-        lifecycle?.fail(operation, message, errorCode);
+        lifecycle?.fail(operation, message, errorCode, failureDetail);
       }
       return errorCode;
     },

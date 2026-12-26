@@ -4,6 +4,8 @@ import {
   executeRuntimeBindingInvocation,
   matchesRuntimeBindingCondition,
   type RuntimeBindingResolutionContext,
+  type RuntimeCapabilityExecutionResult,
+  type RuntimeOperationFailureDetail,
 } from '../../runtimeBindings.js';
 import type { EventBinding, EventBindingStep, EventDispatch } from '../../types/eventDispatch.js';
 
@@ -115,7 +117,7 @@ async function executeClaimedAsync(invocation: Invocation): Promise<EventBinding
       cancel();
       return {};
     }
-    const errorCode = operation.settle(result?.ok === true);
+    const errorCode = operation.settle(result?.ok === true, getFailureDetail(result));
     return createStep(invocation, result?.ok === true, errorCode);
   } catch {
     if (signal?.aborted) {
@@ -133,6 +135,13 @@ async function executeClaimedAsync(invocation: Invocation): Promise<EventBinding
   } finally {
     signal?.removeEventListener('abort', cancel);
   }
+}
+
+/*** Returns a detail only from the explicit failure branch of an execution result. */
+function getFailureDetail(
+  result: RuntimeCapabilityExecutionResult | undefined,
+): RuntimeOperationFailureDetail | undefined {
+  return result?.ok === false ? result.failureDetail : undefined;
 }
 
 /*** A failed sequence write or commit step blocks the dependent actions. */

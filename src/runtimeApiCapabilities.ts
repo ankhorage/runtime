@@ -1,6 +1,7 @@
 import type {
   ApiDefinitionRegistry,
   BindingValue,
+  DataOperationConfig,
   DataSourceDiagnostic,
 } from '@ankhorage/contracts';
 import type { EndpointTestCredentialResolver, EndpointTestFetch } from '@ankhorage/data-sources';
@@ -28,10 +29,17 @@ export interface RuntimeApiOperationTransportInput {
   readonly apiId: string;
   readonly endpointId: string;
   readonly input: Readonly<Record<string, BindingValue>>;
+  /** The invoked manifest operation, for safe declared failure-detail projection. */
+  readonly operation: DataOperationConfig;
   readonly operationId: string;
 }
 
-/*** A host-owned external-operation boundary that accepts identity and validated binding input only. */
+/***
+ * A host-owned external-operation boundary that accepts identity, declaration and validated input.
+ *
+ * On a parsed non-success response, the transport may pass its exact status, body and `operation`
+ * to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok: false` result.
+ */
 export type RuntimeApiOperationTransport = (
   input: RuntimeApiOperationTransportInput,
 ) => Promise<RuntimeCapabilityExecutionResult>;
@@ -59,6 +67,7 @@ async function executeRuntimeApiCapabilityAsync(
         apiId: target.api.id,
         endpointId: target.endpointId,
         input: values ?? {},
+        operation: target.operation,
         operationId: target.operationId,
       });
     } catch {

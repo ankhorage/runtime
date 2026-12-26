@@ -32,13 +32,29 @@ export interface RuntimeCapabilityExecutionArgs {
   readonly signal?: AbortSignal;
 }
 
-export type RuntimeCapabilityExecutionResult =
+/** Public, sanitized detail values that a declared API failure may expose to a binding. */
+export type RuntimeOperationFailureDetail = Readonly<
+  Record<string, number | readonly number[] | string>
+>;
+
+/** A failed capability result may carry only a caller-safe, declared failure detail. */
+export interface RuntimeCapabilityFailureResult<
+  TFailureDetail extends RuntimeOperationFailureDetail = RuntimeOperationFailureDetail,
+> {
+  readonly diagnostics: readonly DataSourceDiagnostic[];
+  readonly ok: false;
+  readonly failureDetail?: TFailureDetail;
+}
+
+export type RuntimeCapabilityExecutionResult<
+  TFailureDetail extends RuntimeOperationFailureDetail = RuntimeOperationFailureDetail,
+> =
+  | RuntimeCapabilityFailureResult<TFailureDetail>
   | {
       readonly data: BindingValue;
       readonly ok: true;
       readonly diagnostics?: readonly DataSourceDiagnostic[];
-    }
-  | { readonly diagnostics: readonly DataSourceDiagnostic[]; readonly ok: false };
+    };
 
 export type RuntimeCapabilityExecutor = (
   args: RuntimeCapabilityExecutionArgs,

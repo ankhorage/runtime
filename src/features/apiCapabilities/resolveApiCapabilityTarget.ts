@@ -1,4 +1,4 @@
-import type { ApiDefinitionRegistry } from '@ankhorage/contracts';
+import type { ApiDefinitionRegistry, DataOperationConfig } from '@ankhorage/contracts';
 
 /*** Resolves an `api.<apiId>.<operationId>` capability to its declared API operation. */
 export function resolveApiCapabilityTarget(
@@ -9,6 +9,7 @@ export function resolveApiCapabilityTarget(
   | {
       readonly api: ApiDefinitionRegistry[string];
       readonly endpointId: string;
+      readonly operation: DataOperationConfig;
       readonly operationId: string;
     } {
   if (!capability.startsWith('api.')) return undefined;
@@ -22,5 +23,8 @@ export function resolveApiCapabilityTarget(
   const endpoint = Object.values(api.endpoints).find((candidate) =>
     Object.hasOwn(candidate.operations, operationId),
   );
-  return endpoint === undefined ? undefined : { api, endpointId: endpoint.id, operationId };
+  if (endpoint === undefined) return undefined;
+  const operation = Object.entries(endpoint.operations).find(([id]) => id === operationId)?.[1];
+  if (operation === undefined) return undefined;
+  return { api, endpointId: endpoint.id, operation, operationId };
 }
