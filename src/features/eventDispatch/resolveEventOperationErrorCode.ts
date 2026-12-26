@@ -5,8 +5,8 @@ import { resolveApiCapabilityTarget } from '../apiCapabilities/resolveApiCapabil
 
 /***
  * Returns the failure code of one invocation that may be bound publicly: an error diagnostic code
- * that exactly equals a `validationError` code declared by the invoked API operation. Every other
- * diagnostic code, and every message, stays private to diagnostics.
+ * that exactly equals a `validationError` or `conflictError` code declared by the invoked API
+ * operation. Every other diagnostic code, and every message, stays private to diagnostics.
  */
 export function resolveEventOperationErrorCode(
   apis: ApiDefinitionRegistry | undefined,
@@ -15,10 +15,13 @@ export function resolveEventOperationErrorCode(
 ): string | undefined {
   const target = apis === undefined ? undefined : resolveApiCapabilityTarget(capability, apis);
   if (target === undefined) return undefined;
-  const codes = Object.values(target.api.endpoints).find(({ id }) => id === target.endpointId)
-    ?.operations[target.operationId]?.validationError?.codes;
+  const operation = Object.values(target.api.endpoints).find(({ id }) => id === target.endpointId)
+    ?.operations[target.operationId];
+  const codes = [
+    ...(operation?.validationError?.codes ?? []),
+    ...(operation?.conflictError?.codes ?? []),
+  ];
 
-  return diagnostics.find(
-    ({ code, severity }) => severity === 'error' && codes?.includes(code) === true,
-  )?.code;
+  return diagnostics.find(({ code, severity }) => severity === 'error' && codes.includes(code))
+    ?.code;
 }

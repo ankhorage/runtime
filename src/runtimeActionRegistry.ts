@@ -51,7 +51,7 @@ export interface RuntimeActionResolutionArgs extends RuntimeActionResolutionScop
 export interface RuntimeComponentEventDispatchArgs extends RuntimeActionResolutionScope {
   readonly event: ComponentEventDto<string, object>;
   readonly node: UiNode;
-  /** Declared API operations; only their `validationError` codes become bindable. */
+  /** Declared API operations; only their `validationError` and `conflictError` codes become bindable. */
   readonly apis?: ApiDefinitionRegistry;
   readonly dataBindings?: ComponentDataBindingRegistry;
   readonly eventName?: string;
