@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v6.8.21",
+      "value": "v6.9.0",
       "color": "cb3837"
     },
     {
@@ -123,35 +123,35 @@
       "severity": "warning",
       "message": "Exported function composeRuntimeNodePropsResolver has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 103
+      "line": 111
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function composeRuntimeRendererWrapNode has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 88
+      "line": 96
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function mergeRuntimeRendererConfig has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 121
+      "line": 129
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function RuntimeRendererConfigProvider has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 173
+      "line": 178
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function useRuntimeRendererConfig has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 187
+      "line": 192
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -165,7 +165,7 @@
       "severity": "warning",
       "message": "Exported function RuntimeScreen has no documentation description.",
       "sourcePath": "src/RuntimeScreen.tsx",
-      "line": 25
+      "line": 26
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -558,6 +558,26 @@
       ]
     },
     {
+      "path": "src/features/operationInvalidation/useOperationInvalidationSubscription.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/operationInvalidation.ts"
+      ],
+      "exports": [
+        "useOperationInvalidationSubscription"
+      ]
+    },
+    {
+      "path": "src/features/operationInvalidation/useSupersedableResultWrites.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeBindings.ts"
+      ],
+      "exports": [
+        "useSupersedableResultWrites"
+      ]
+    },
+    {
       "path": "src/features/writeSequences/createWriteSequences.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -703,6 +723,8 @@
         "RuntimeMediaAssetResolverArgs",
         "RuntimeMemoryStateAdapterOptions",
         "RuntimeNodePropsResolver",
+        "RuntimeOperationInvalidation",
+        "RuntimeOperationInvalidationSource",
         "RuntimeRenderer",
         "RuntimeRendererConfig",
         "RuntimeRendererConfigProvider",
@@ -1206,6 +1228,17 @@
       "exports": []
     },
     {
+      "path": "src/runtimeOperationInvalidation.test.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/registry.tsx",
+        "src/runtimeBindings.ts",
+        "src/RuntimeRendererConfig.tsx",
+        "src/types/operationInvalidation.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/runtimePackageIsolation.test.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1261,6 +1294,7 @@
         "src/runtimeBindings.ts",
         "src/runtimeEventOperationLifecycle.ts",
         "src/runtimeMedia.ts",
+        "src/types/operationInvalidation.ts",
         "src/types/runtimeFlow.ts",
         "src/types/writeSequences.ts"
       ],
@@ -1382,7 +1416,10 @@
       "path": "src/runtimeScreenLoaders.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/runtimeBindings.ts"
+        "src/features/operationInvalidation/useOperationInvalidationSubscription.ts",
+        "src/features/operationInvalidation/useSupersedableResultWrites.ts",
+        "src/runtimeBindings.ts",
+        "src/types/operationInvalidation.ts"
       ],
       "exports": [
         "createPendingRuntimeScreenOperationLoaderState",
@@ -1519,6 +1556,15 @@
         "EventDispatch",
         "RuntimeEventBindingsDispatchArgs",
         "SequenceIdentities"
+      ]
+    },
+    {
+      "path": "src/types/operationInvalidation.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "RuntimeOperationInvalidation",
+        "RuntimeOperationInvalidationSource"
       ]
     },
     {
@@ -2118,7 +2164,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 103,
+        "line": 111,
         "column": 1
       },
       "exportPaths": [
@@ -2162,7 +2208,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 88,
+        "line": 96,
         "column": 1
       },
       "exportPaths": [
@@ -2278,7 +2324,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 95,
+        "line": 104,
         "column": 1
       },
       "exportPaths": [
@@ -2554,7 +2600,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 71,
+        "line": 80,
         "column": 1
       },
       "exportPaths": [
@@ -2593,7 +2639,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 43,
+        "line": 47,
         "column": 1
       },
       "exportPaths": [
@@ -2757,7 +2803,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 114,
+        "line": 123,
         "column": 1
       },
       "exportPaths": [
@@ -2958,7 +3004,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 121,
+        "line": 129,
         "column": 1
       },
       "exportPaths": [
@@ -3538,7 +3584,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 64,
+        "line": 73,
         "column": 1
       },
       "exportPaths": [
@@ -5236,6 +5282,68 @@
       "structuredRows": []
     },
     {
+      "name": "RuntimeOperationInvalidation",
+      "title": null,
+      "description": "Names the declared capabilities whose previously read results are no longer authoritative.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/operationInvalidation.ts",
+      "sourceLocation": {
+        "filePath": "src/types/operationInvalidation.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "capabilities",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "RuntimeOperationInvalidationSource",
+      "title": null,
+      "description": "Trusted host boundary that announces stale operation results, already scoped to its caller.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/operationInvalidation.ts",
+      "sourceLocation": {
+        "filePath": "src/types/operationInvalidation.ts",
+        "line": 7,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "RuntimeOperationInvalidation"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "subscribe",
+          "kind": "property",
+          "type": "(listener: (invalidation: RuntimeOperationInvalidation) => void) => () => void",
+          "required": true,
+          "description": "Registers a listener and returns the function that removes it."
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "RuntimeRenderer",
       "title": null,
       "description": null,
@@ -5284,7 +5392,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 44,
+        "line": 45,
         "column": 1
       },
       "exportPaths": [
@@ -5299,6 +5407,7 @@
         "RuntimeFlowPort",
         "RuntimeMediaAssetResolver",
         "RuntimeNodePropsResolver",
+        "RuntimeOperationInvalidationSource",
         "RuntimeRendererWrapArgs"
       ],
       "signatures": [],
@@ -5402,6 +5511,13 @@
           "description": null
         },
         {
+          "name": "operationInvalidationSource",
+          "kind": "property",
+          "type": "RuntimeOperationInvalidationSource | undefined",
+          "required": false,
+          "description": "Lets the trusted host make a mounted `RuntimeScreen` re-read its affected loaders.\n\nInvalidations carry capability identifiers only, so results are still read through\n`executeCapability`. The host scopes the source to its caller and keeps its identity stable.\nA host that also supplies `writeResultSlot` owns replacement of the slots it writes."
+        },
+        {
           "name": "registry",
           "kind": "property",
           "type": "Readonly<Record<string, React.ElementType<any, keyof React.JSX.IntrinsicElements>>> | undefined",
@@ -5485,7 +5601,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 173,
+        "line": 178,
         "column": 1
       },
       "exportPaths": [
@@ -5684,7 +5800,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 38,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -5840,7 +5956,7 @@
       "modulePath": "src/RuntimeScreen.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.tsx",
-        "line": 25,
+        "line": 26,
         "column": 1
       },
       "exportPaths": [
@@ -5878,7 +5994,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 29,
+        "line": 32,
         "column": 1
       },
       "exportPaths": [
@@ -5929,7 +6045,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 21,
+        "line": 24,
         "column": 1
       },
       "exportPaths": [
@@ -5987,7 +6103,7 @@
       "modulePath": "src/RuntimeScreen.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.tsx",
-        "line": 18,
+        "line": 19,
         "column": 1
       },
       "exportPaths": [
@@ -6192,7 +6308,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 187,
+        "line": 192,
         "column": 1
       },
       "exportPaths": [
@@ -6215,7 +6331,7 @@
     {
       "name": "useRuntimeScreenOperationLoaders",
       "title": null,
-      "description": "Runs screen capability invocations when their serialized request input changes.",
+      "description": "Runs screen capability invocations when their serialized request input changes.\n\nA trusted `invalidationSource` additionally re-runs them for the mounted screen when it names a\nloaded capability. That refresh keeps current results visible until the new read completes and\ndoes not advance `renderVersion`. `writeResultSlot` is returned only with a source, so that event\nresults can be replaced by the next authoritative read.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -6223,7 +6339,7 @@
       "modulePath": "src/runtimeScreenLoaders.ts",
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 173,
+        "line": 188,
         "column": 1
       },
       "exportPaths": [
@@ -6232,21 +6348,23 @@
       "relatedSymbols": [
         "RuntimeBindingResolutionContext",
         "RuntimeBindingResultCache",
+        "RuntimeBindingResultWriter",
         "RuntimeCapabilityExecutor",
+        "RuntimeOperationInvalidationSource",
         "RuntimeScreenOperationLoaderState"
       ],
       "signatures": [
         {
-          "label": "(args: { readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; }) => RuntimeScreenOperationLoaderState",
+          "label": "(args: { readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly invalidationSource?: RuntimeOperationInvalidationSource; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; }) => RuntimeScreenOperationLoaderState & { readonly writeResultSlot?: RuntimeBindingResultWriter; }",
           "parameters": [
             {
               "name": "args",
-              "type": "{ readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; }",
+              "type": "{ readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly invalidationSource?: RuntimeOperationInvalidationSource; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; }",
               "required": true,
               "description": null
             }
           ],
-          "returnType": "RuntimeScreenOperationLoaderState",
+          "returnType": "RuntimeScreenOperationLoaderState & { readonly writeResultSlot?: RuntimeBindingResultWriter; }",
           "returnDescription": null
         }
       ],
@@ -6587,7 +6705,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 173,
+        "line": 178,
         "column": 1
       },
       "exportPaths": [
@@ -6623,7 +6741,7 @@
       "modulePath": "src/RuntimeScreen.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.tsx",
-        "line": 25,
+        "line": 26,
         "column": 1
       },
       "exportPaths": [
@@ -7788,6 +7906,50 @@
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/resolveEventOperationErrorCode.ts",
         "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "useOperationInvalidationSubscription",
+      "description": "Listens for invalidations that name at least one capability the mounted screen loads.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/operationInvalidation/useOperationInvalidationSubscription.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "useSupersedableResultWrites",
+      "description": "Holds event-written result slots so that a later authoritative read can replace them.\n\nWrites belong to one loader request key; a writer retained from an earlier key is ignored.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/operationInvalidation/useSupersedableResultWrites.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "omitSupersededWrites",
+      "description": "Removes writes to the given slots that happened no later than the mark.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/operationInvalidation/useSupersedableResultWrites.ts",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "readWrittenSlots",
+      "description": "Projects the writes that belong to the active request key into result slot values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/operationInvalidation/useSupersedableResultWrites.ts",
+        "line": 81,
         "column": 1
       }
     },
@@ -10058,6 +10220,39 @@
       }
     },
     {
+      "name": "createInvalidationSource",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeOperationInvalidation.test.tsx",
+        "line": 88,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProbe",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeOperationInvalidation.test.tsx",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderScreenAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeOperationInvalidation.test.tsx",
+        "line": 110,
+        "column": 1
+      }
+    },
+    {
       "name": "listSourceFiles",
       "description": null,
       "see": [],
@@ -10097,7 +10292,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 88,
+        "line": 96,
         "column": 1
       }
     },
@@ -10108,7 +10303,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 103,
+        "line": 111,
         "column": 1
       }
     },
@@ -10119,7 +10314,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 121,
+        "line": 129,
         "column": 1
       }
     },
@@ -10130,7 +10325,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 173,
+        "line": 178,
         "column": 1
       }
     },
@@ -10141,7 +10336,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 187,
+        "line": 192,
+        "column": 1
+      }
+    },
+    {
+      "name": "mergeHostPortConfig",
+      "description": "Selects the trusted host ports, preferring the local provider over the inherited one.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/RuntimeRendererConfig.tsx",
+        "line": 197,
         "column": 1
       }
     },
@@ -10152,7 +10358,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 191,
+        "line": 214,
         "column": 1
       }
     },
@@ -10405,7 +10611,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.tsx",
-        "line": 25,
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "useScreenRendererConfig",
+      "description": "Adds the screen's APIs and, unless the host owns result slots, its replaceable slot writer.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/RuntimeScreen.tsx",
+        "line": 79,
         "column": 1
       }
     },
@@ -10438,7 +10655,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 43,
+        "line": 47,
         "column": 1
       }
     },
@@ -10449,7 +10666,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 64,
+        "line": 73,
         "column": 1
       }
     },
@@ -10460,7 +10677,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 71,
+        "line": 80,
         "column": 1
       }
     },
@@ -10471,7 +10688,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 95,
+        "line": 104,
         "column": 1
       }
     },
@@ -10482,7 +10699,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 114,
+        "line": 123,
         "column": 1
       }
     },
@@ -10493,18 +10710,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 126,
+        "line": 135,
         "column": 9
       }
     },
     {
       "name": "useRuntimeScreenOperationLoaders",
-      "description": "Runs screen capability invocations when their serialized request input changes.",
+      "description": "Runs screen capability invocations when their serialized request input changes.\n\nA trusted `invalidationSource` additionally re-runs them for the mounted screen when it names a\nloaded capability. That refresh keeps current results visible until the new read completes and\ndoes not advance `renderVersion`. `writeResultSlot` is returned only with a source, so that event\nresults can be replaced by the next authoritative read.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 173,
+        "line": 188,
         "column": 1
       }
     },
@@ -10515,7 +10732,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeScreenLoaders.ts",
-        "line": 265,
+        "line": 343,
         "column": 1
       }
     },
@@ -11562,7 +11779,7 @@
       "name": "useRuntimeScreenOperationLoaders",
       "sourcePath": "src/runtimeScreenLoaders.ts",
       "symbolName": "useRuntimeScreenOperationLoaders",
-      "description": "Runs screen capability invocations when their serialized request input changes.",
+      "description": "Runs screen capability invocations when their serialized request input changes.\n\nA trusted `invalidationSource` additionally re-runs them for the mounted screen when it names a\nloaded capability. That refresh keeps current results visible until the new read completes and\ndoes not advance `renderVersion`. `writeResultSlot` is returned only with a source, so that event\nresults can be replaced by the next authoritative read.",
       "isReadme": false
     },
     {
@@ -11772,6 +11989,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/types/clipboard.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/operationInvalidation.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -12255,6 +12477,26 @@
         "sourcePath": "src/runtimeNumberBindings.test.ts"
       },
       {
+        "fromPath": "src/runtimeOperationInvalidation.test.tsx",
+        "toPath": "src/registry.tsx",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromPath": "src/runtimeOperationInvalidation.test.tsx",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromPath": "src/runtimeOperationInvalidation.test.tsx",
+        "toPath": "src/RuntimeRendererConfig.tsx",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromPath": "src/runtimeOperationInvalidation.test.tsx",
+        "toPath": "src/types/operationInvalidation.ts",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
         "fromPath": "src/RuntimeRenderer.test.ts",
         "toPath": "src/runtimeRepeatEmptyState.ts",
         "sourcePath": "src/RuntimeRenderer.test.ts"
@@ -12401,6 +12643,11 @@
       },
       {
         "fromPath": "src/RuntimeRendererConfig.tsx",
+        "toPath": "src/types/operationInvalidation.ts",
+        "sourcePath": "src/RuntimeRendererConfig.tsx"
+      },
+      {
+        "fromPath": "src/RuntimeRendererConfig.tsx",
         "toPath": "src/types/runtimeFlow.ts",
         "sourcePath": "src/RuntimeRendererConfig.tsx"
       },
@@ -12511,7 +12758,22 @@
       },
       {
         "fromPath": "src/runtimeScreenLoaders.ts",
+        "toPath": "src/features/operationInvalidation/useOperationInvalidationSubscription.ts",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromPath": "src/runtimeScreenLoaders.ts",
+        "toPath": "src/features/operationInvalidation/useSupersedableResultWrites.ts",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromPath": "src/runtimeScreenLoaders.ts",
         "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromPath": "src/runtimeScreenLoaders.ts",
+        "toPath": "src/types/operationInvalidation.ts",
         "sourcePath": "src/runtimeScreenLoaders.ts"
       },
       {
@@ -12903,6 +13165,16 @@
         "fromPath": "src/features/eventDispatch/resolveEventOperationErrorCode.ts",
         "toPath": "src/features/apiCapabilities/resolveApiCapabilityTarget.ts",
         "sourcePath": "src/features/eventDispatch/resolveEventOperationErrorCode.ts"
+      },
+      {
+        "fromPath": "src/features/operationInvalidation/useOperationInvalidationSubscription.ts",
+        "toPath": "src/types/operationInvalidation.ts",
+        "sourcePath": "src/features/operationInvalidation/useOperationInvalidationSubscription.ts"
+      },
+      {
+        "fromPath": "src/features/operationInvalidation/useSupersedableResultWrites.ts",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/features/operationInvalidation/useSupersedableResultWrites.ts"
       },
       {
         "fromPath": "src/features/writeSequences/createWriteSequences.ts",
@@ -16065,6 +16337,120 @@
         "sourcePath": "src/runtimeNumberBindings.test.ts"
       },
       {
+        "fromSymbol": "src/runtimeOperationInvalidation.test.tsx",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeOperationInvalidation.test.tsx",
+        "toSymbol": "renderScreenAsync",
+        "callExpression": "renderScreenAsync",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeOperationInvalidation.test.tsx",
+        "toSymbol": "resolveAsync",
+        "callExpression": "harness.resolveAsync",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeOperationInvalidation.test.tsx",
+        "toSymbol": "invalidateAsync",
+        "callExpression": "harness.invalidateAsync",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeOperationInvalidation.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeOperationInvalidation.test.tsx",
+        "toSymbol": "unmountAsync",
+        "callExpression": "harness.unmountAsync",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeOperationInvalidation.test.tsx",
+        "toSymbol": "listenerCount",
+        "callExpression": "harness.listenerCount",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeOperationInvalidation.test.tsx",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeOperationInvalidation.test.tsx",
+        "toSymbol": "fresh",
+        "callExpression": "fresh",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeOperationInvalidation.test.tsx",
+        "toSymbol": "stale",
+        "callExpression": "stale",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeOperationInvalidation.test.tsx",
+        "toSymbol": "press",
+        "callExpression": "harness.observed.press",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "renderScreenAsync",
+        "toSymbol": "createInvalidationSource",
+        "callExpression": "createInvalidationSource",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "renderScreenAsync",
+        "toSymbol": "createProbe",
+        "callExpression": "createProbe",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "renderScreenAsync",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeOperationInvalidation.test.tsx",
+        "toSymbol": "create",
+        "callExpression": "create",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "invalidateAsync",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeOperationInvalidation.test.tsx",
+        "toSymbol": "listener",
+        "callExpression": "listener",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "resolveAsync",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
+        "fromSymbol": "unmountAsync",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeOperationInvalidation.test.tsx"
+      },
+      {
         "fromSymbol": "listSourceFiles",
         "toSymbol": "readdirSync",
         "callExpression": "readdirSync",
@@ -16389,6 +16775,12 @@
         "sourcePath": "src/RuntimeRendererConfig.tsx"
       },
       {
+        "fromSymbol": "mergeRuntimeRendererConfig",
+        "toSymbol": "mergeHostPortConfig",
+        "callExpression": "mergeHostPortConfig",
+        "sourcePath": "src/RuntimeRendererConfig.tsx"
+      },
+      {
         "fromSymbol": "RuntimeRendererConfigProvider",
         "toSymbol": "use",
         "callExpression": "use",
@@ -16635,12 +17027,6 @@
         "sourcePath": "src/RuntimeScreen.tsx"
       },
       {
-        "fromSymbol": "RuntimeScreen",
-        "toSymbol": "resolveManifestApis",
-        "callExpression": "resolveManifestApis",
-        "sourcePath": "src/RuntimeScreen.tsx"
-      },
-      {
         "fromSymbol": "src/RuntimeScreen.tsx",
         "toSymbol": "composeRuntimeCapabilityExecutor",
         "callExpression": "composeRuntimeCapabilityExecutor",
@@ -16650,6 +17036,18 @@
         "fromSymbol": "RuntimeScreen",
         "toSymbol": "useRuntimeScreenOperationLoaders",
         "callExpression": "useRuntimeScreenOperationLoaders",
+        "sourcePath": "src/RuntimeScreen.tsx"
+      },
+      {
+        "fromSymbol": "RuntimeScreen",
+        "toSymbol": "useScreenRendererConfig",
+        "callExpression": "useScreenRendererConfig",
+        "sourcePath": "src/RuntimeScreen.tsx"
+      },
+      {
+        "fromSymbol": "useScreenRendererConfig",
+        "toSymbol": "resolveManifestApis",
+        "callExpression": "resolveManifestApis",
         "sourcePath": "src/RuntimeScreen.tsx"
       },
       {
@@ -16773,9 +17171,27 @@
         "sourcePath": "src/runtimeScreenLoaders.ts"
       },
       {
+        "fromSymbol": "useRuntimeScreenOperationLoaders",
+        "toSymbol": "useSupersedableResultWrites",
+        "callExpression": "useSupersedableResultWrites",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeScreenLoaders.ts",
+        "toSymbol": "setState",
+        "callExpression": "setState",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
         "fromSymbol": "src/runtimeScreenLoaders.ts",
         "toSymbol": "invalidate",
         "callExpression": "requestLifecycle.current.invalidate",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeScreenLoaders.ts",
+        "toSymbol": "reset",
+        "callExpression": "reset",
         "sourcePath": "src/runtimeScreenLoaders.ts"
       },
       {
@@ -16798,8 +17214,32 @@
       },
       {
         "fromSymbol": "src/runtimeScreenLoaders.ts",
-        "toSymbol": "setState",
-        "callExpression": "setState",
+        "toSymbol": "publishResult",
+        "callExpression": "publishResult",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeScreenLoaders.ts",
+        "toSymbol": "refresh",
+        "callExpression": "requestLifecycle.current.refresh",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeScreenLoaders.ts",
+        "toSymbol": "mark",
+        "callExpression": "mark",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeScreenLoaders.ts",
+        "toSymbol": "supersede",
+        "callExpression": "supersede",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "useRuntimeScreenOperationLoaders",
+        "toSymbol": "useOperationInvalidationSubscription",
+        "callExpression": "useOperationInvalidationSubscription",
         "sourcePath": "src/runtimeScreenLoaders.ts"
       },
       {
@@ -18759,6 +19199,36 @@
         "sourcePath": "src/features/eventDispatch/resolveEventOperationErrorCode.ts"
       },
       {
+        "fromSymbol": "src/features/operationInvalidation/useOperationInvalidationSubscription.ts",
+        "toSymbol": "subscribe",
+        "callExpression": "source.subscribe",
+        "sourcePath": "src/features/operationInvalidation/useOperationInvalidationSubscription.ts"
+      },
+      {
+        "fromSymbol": "src/features/operationInvalidation/useOperationInvalidationSubscription.ts",
+        "toSymbol": "onInvalidated",
+        "callExpression": "onInvalidated",
+        "sourcePath": "src/features/operationInvalidation/useOperationInvalidationSubscription.ts"
+      },
+      {
+        "fromSymbol": "src/features/operationInvalidation/useSupersedableResultWrites.ts",
+        "toSymbol": "setWrites",
+        "callExpression": "setWrites",
+        "sourcePath": "src/features/operationInvalidation/useSupersedableResultWrites.ts"
+      },
+      {
+        "fromSymbol": "src/features/operationInvalidation/useSupersedableResultWrites.ts",
+        "toSymbol": "omitSupersededWrites",
+        "callExpression": "omitSupersededWrites",
+        "sourcePath": "src/features/operationInvalidation/useSupersedableResultWrites.ts"
+      },
+      {
+        "fromSymbol": "src/features/operationInvalidation/useSupersedableResultWrites.ts",
+        "toSymbol": "readWrittenSlots",
+        "callExpression": "readWrittenSlots",
+        "sourcePath": "src/features/operationInvalidation/useSupersedableResultWrites.ts"
+      },
+      {
         "fromSymbol": "scheduleAsync",
         "toSymbol": "scheduleMemberAsync",
         "callExpression": "scheduleMemberAsync",
@@ -19976,6 +20446,11 @@
       },
       {
         "fromSymbol": "RuntimeRendererConfig",
+        "toType": "RuntimeOperationInvalidationSource",
+        "sourcePath": "src/RuntimeRendererConfig.tsx"
+      },
+      {
+        "fromSymbol": "RuntimeRendererConfig",
         "toType": "RuntimeRendererWrapArgs",
         "sourcePath": "src/RuntimeRendererConfig.tsx"
       },
@@ -20251,7 +20726,17 @@
       },
       {
         "fromSymbol": "useRuntimeScreenOperationLoaders",
+        "toType": "RuntimeBindingResultWriter",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "useRuntimeScreenOperationLoaders",
         "toType": "RuntimeCapabilityExecutor",
+        "sourcePath": "src/runtimeScreenLoaders.ts"
+      },
+      {
+        "fromSymbol": "useRuntimeScreenOperationLoaders",
+        "toType": "RuntimeOperationInvalidationSource",
         "sourcePath": "src/runtimeScreenLoaders.ts"
       },
       {
@@ -20338,6 +20823,11 @@
         "fromSymbol": "ClipboardWriter",
         "toType": "ClipboardWriteResult",
         "sourcePath": "src/types/clipboard.ts"
+      },
+      {
+        "fromSymbol": "RuntimeOperationInvalidationSource",
+        "toType": "RuntimeOperationInvalidation",
+        "sourcePath": "src/types/operationInvalidation.ts"
       },
       {
         "fromSymbol": "RuntimeFlowPort",

@@ -484,7 +484,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 103,
+      "line": 111,
       "column": 1
     },
     "exportPaths": [
@@ -528,7 +528,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 88,
+      "line": 96,
       "column": 1
     },
     "exportPaths": [
@@ -644,7 +644,7 @@
     "modulePath": "src/runtimeScreenLoaders.ts",
     "sourceLocation": {
       "filePath": "src/runtimeScreenLoaders.ts",
-      "line": 95,
+      "line": 104,
       "column": 1
     },
     "exportPaths": [
@@ -920,7 +920,7 @@
     "modulePath": "src/runtimeScreenLoaders.ts",
     "sourceLocation": {
       "filePath": "src/runtimeScreenLoaders.ts",
-      "line": 71,
+      "line": 80,
       "column": 1
     },
     "exportPaths": [
@@ -959,7 +959,7 @@
     "modulePath": "src/runtimeScreenLoaders.ts",
     "sourceLocation": {
       "filePath": "src/runtimeScreenLoaders.ts",
-      "line": 43,
+      "line": 47,
       "column": 1
     },
     "exportPaths": [
@@ -1123,7 +1123,7 @@
     "modulePath": "src/runtimeScreenLoaders.ts",
     "sourceLocation": {
       "filePath": "src/runtimeScreenLoaders.ts",
-      "line": 114,
+      "line": 123,
       "column": 1
     },
     "exportPaths": [
@@ -1324,7 +1324,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 121,
+      "line": 129,
       "column": 1
     },
     "exportPaths": [
@@ -1904,7 +1904,7 @@
     "modulePath": "src/runtimeScreenLoaders.ts",
     "sourceLocation": {
       "filePath": "src/runtimeScreenLoaders.ts",
-      "line": 64,
+      "line": 73,
       "column": 1
     },
     "exportPaths": [
@@ -3602,6 +3602,68 @@
     "structuredRows": []
   },
   {
+    "name": "RuntimeOperationInvalidation",
+    "title": null,
+    "description": "Names the declared capabilities whose previously read results are no longer authoritative.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/operationInvalidation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/operationInvalidation.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "capabilities",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "RuntimeOperationInvalidationSource",
+    "title": null,
+    "description": "Trusted host boundary that announces stale operation results, already scoped to its caller.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/operationInvalidation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/operationInvalidation.ts",
+      "line": 7,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "RuntimeOperationInvalidation"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "subscribe",
+        "kind": "property",
+        "type": "(listener: (invalidation: RuntimeOperationInvalidation) => void) => () => void",
+        "required": true,
+        "description": "Registers a listener and returns the function that removes it."
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "RuntimeRenderer",
     "title": null,
     "description": null,
@@ -3650,7 +3712,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 44,
+      "line": 45,
       "column": 1
     },
     "exportPaths": [
@@ -3665,6 +3727,7 @@
       "RuntimeFlowPort",
       "RuntimeMediaAssetResolver",
       "RuntimeNodePropsResolver",
+      "RuntimeOperationInvalidationSource",
       "RuntimeRendererWrapArgs"
     ],
     "signatures": [],
@@ -3768,6 +3831,13 @@
         "description": null
       },
       {
+        "name": "operationInvalidationSource",
+        "kind": "property",
+        "type": "RuntimeOperationInvalidationSource | undefined",
+        "required": false,
+        "description": "Lets the trusted host make a mounted `RuntimeScreen` re-read its affected loaders.\n\nInvalidations carry capability identifiers only, so results are still read through\n`executeCapability`. The host scopes the source to its caller and keeps its identity stable.\nA host that also supplies `writeResultSlot` owns replacement of the slots it writes."
+      },
+      {
         "name": "registry",
         "kind": "property",
         "type": "Readonly<Record<string, React.ElementType<any, keyof React.JSX.IntrinsicElements>>> | undefined",
@@ -3851,7 +3921,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 173,
+      "line": 178,
       "column": 1
     },
     "exportPaths": [
@@ -4050,7 +4120,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 38,
+      "line": 39,
       "column": 1
     },
     "exportPaths": [
@@ -4206,7 +4276,7 @@
     "modulePath": "src/RuntimeScreen.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeScreen.tsx",
-      "line": 25,
+      "line": 26,
       "column": 1
     },
     "exportPaths": [
@@ -4244,7 +4314,7 @@
     "modulePath": "src/runtimeScreenLoaders.ts",
     "sourceLocation": {
       "filePath": "src/runtimeScreenLoaders.ts",
-      "line": 29,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -4295,7 +4365,7 @@
     "modulePath": "src/runtimeScreenLoaders.ts",
     "sourceLocation": {
       "filePath": "src/runtimeScreenLoaders.ts",
-      "line": 21,
+      "line": 24,
       "column": 1
     },
     "exportPaths": [
@@ -4353,7 +4423,7 @@
     "modulePath": "src/RuntimeScreen.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeScreen.tsx",
-      "line": 18,
+      "line": 19,
       "column": 1
     },
     "exportPaths": [
@@ -4558,7 +4628,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 187,
+      "line": 192,
       "column": 1
     },
     "exportPaths": [
@@ -4581,7 +4651,7 @@
   {
     "name": "useRuntimeScreenOperationLoaders",
     "title": null,
-    "description": "Runs screen capability invocations when their serialized request input changes.",
+    "description": "Runs screen capability invocations when their serialized request input changes.\n\nA trusted `invalidationSource` additionally re-runs them for the mounted screen when it names a\nloaded capability. That refresh keeps current results visible until the new read completes and\ndoes not advance `renderVersion`. `writeResultSlot` is returned only with a source, so that event\nresults can be replaced by the next authoritative read.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -4589,7 +4659,7 @@
     "modulePath": "src/runtimeScreenLoaders.ts",
     "sourceLocation": {
       "filePath": "src/runtimeScreenLoaders.ts",
-      "line": 173,
+      "line": 188,
       "column": 1
     },
     "exportPaths": [
@@ -4598,21 +4668,23 @@
     "relatedSymbols": [
       "RuntimeBindingResolutionContext",
       "RuntimeBindingResultCache",
+      "RuntimeBindingResultWriter",
       "RuntimeCapabilityExecutor",
+      "RuntimeOperationInvalidationSource",
       "RuntimeScreenOperationLoaderState"
     ],
     "signatures": [
       {
-        "label": "(args: { readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; }) => RuntimeScreenOperationLoaderState",
+        "label": "(args: { readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly invalidationSource?: RuntimeOperationInvalidationSource; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; }) => RuntimeScreenOperationLoaderState & { readonly writeResultSlot?: RuntimeBindingResultWriter; }",
         "parameters": [
           {
             "name": "args",
-            "type": "{ readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; }",
+            "type": "{ readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly invalidationSource?: RuntimeOperationInvalidationSource; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext[\"stateAdapter\"]; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; }",
             "required": true,
             "description": null
           }
         ],
-        "returnType": "RuntimeScreenOperationLoaderState",
+        "returnType": "RuntimeScreenOperationLoaderState & { readonly writeResultSlot?: RuntimeBindingResultWriter; }",
         "returnDescription": null
       }
     ],

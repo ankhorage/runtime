@@ -167,7 +167,7 @@ Keeps local state mutations while preferring the configured host executor for AP
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:103:1`
+Source: `src/RuntimeRendererConfig.tsx:111:1`
 
 ### Signatures
 
@@ -180,7 +180,7 @@ Source: `src/RuntimeRendererConfig.tsx:103:1`
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:88:1`
+Source: `src/RuntimeRendererConfig.tsx:96:1`
 
 ### Signatures
 
@@ -219,7 +219,7 @@ Source: `src/componentRegistry.ts:5:1`
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:95:1`
+Source: `src/runtimeScreenLoaders.ts:104:1`
 
 Constructs a pending state for capability-backed screen loaders.
 
@@ -312,7 +312,7 @@ Source: `src/runtimeStateAdapter.ts:29:1`
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:71:1`
+Source: `src/runtimeScreenLoaders.ts:80:1`
 
 Creates a deterministic loader request key from resolved inputs and declared result slots.
 
@@ -326,7 +326,7 @@ Creates a deterministic loader request key from resolved inputs and declared res
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:43:1`
+Source: `src/runtimeScreenLoaders.ts:47:1`
 
 Tracks one active screen-loader request per effective dependency key.
 
@@ -382,7 +382,7 @@ Invokes one capability, enriches its successful collection result, and records i
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:114:1`
+Source: `src/runtimeScreenLoaders.ts:123:1`
 
 Executes screen loaders through the same invocation and result-slot machinery as events.
 
@@ -451,7 +451,7 @@ Owns the state adapter and write sequences shared by every screen of one applica
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:121:1`
+Source: `src/RuntimeRendererConfig.tsx:129:1`
 
 ### Signatures
 
@@ -649,7 +649,7 @@ Returns the credential-safe error copy exposed through the public renderer conte
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:64:1`
+Source: `src/runtimeScreenLoaders.ts:73:1`
 
 Returns the portable capability invocations authored on a screen.
 
@@ -1117,6 +1117,34 @@ Kind: `unknown`
 Module: `node_modules/@ankhorage/contracts/dist/runtimeCallbacks.d.ts`
 Source: `node_modules/@ankhorage/contracts/dist/runtimeCallbacks.d.ts:6:1`
 
+## RuntimeOperationInvalidation
+
+Kind: `type`
+Module: `src/types/operationInvalidation.ts`
+Source: `src/types/operationInvalidation.ts:2:1`
+
+Names the declared capabilities whose previously read results are no longer authoritative.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| capabilities | property | `readonly string[]` | yes |  |
+
+## RuntimeOperationInvalidationSource
+
+Kind: `type`
+Module: `src/types/operationInvalidation.ts`
+Source: `src/types/operationInvalidation.ts:7:1`
+
+Trusted host boundary that announces stale operation results, already scoped to its caller.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| subscribe | property | `(listener: (invalidation: RuntimeOperationInvalidation) => void) => () => void` | yes | Registers a listener and returns the function that removes it. |
+
 ## RuntimeRenderer
 
 Kind: `function`
@@ -1133,7 +1161,7 @@ Source: `src/RuntimeRenderer.tsx:89:1`
 
 Kind: `type`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:44:1`
+Source: `src/RuntimeRendererConfig.tsx:45:1`
 
 ### Members
 
@@ -1157,6 +1185,11 @@ must not provide credential resolution. |
 | flowPort | property | `RuntimeFlowPort \| undefined` | no |  |
 | mediaAssets | property | `MediaAssetRegistry \| undefined` | no |  |
 | onDiagnostics | property | `((diagnostics: readonly DataSourceDiagnostic[]) => void) \| undefined` | no |  |
+| operationInvalidationSource | property | `RuntimeOperationInvalidationSource \| undefined` | no | Lets the trusted host make a mounted `RuntimeScreen` re-read its affected loaders.
+
+Invalidations carry capability identifiers only, so results are still read through
+`executeCapability`. The host scopes the source to its caller and keeps its identity stable.
+A host that also supplies `writeResultSlot` owns replacement of the slots it writes. |
 | registry | property | `Readonly<Record<string, React.ElementType<any, keyof React.JSX.IntrinsicElements>>> \| undefined` | no |  |
 | resolveEventCapability | property | `RuntimeEventCapabilityResolver \| undefined` | no |  |
 | resolveMediaAsset | property | `RuntimeMediaAssetResolver \| undefined` | no |  |
@@ -1172,7 +1205,7 @@ must not provide credential resolution. |
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:173:1`
+Source: `src/RuntimeRendererConfig.tsx:178:1`
 
 ### Signatures
 
@@ -1214,7 +1247,7 @@ Source: `src/RuntimeRenderer.tsx:67:1`
 
 Kind: `type`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:38:1`
+Source: `src/RuntimeRendererConfig.tsx:39:1`
 
 ### Members
 
@@ -1262,7 +1295,7 @@ Source: `node_modules/@ankhorage/contracts/dist/runtimeCallbacks.d.ts:2:1`
 
 Kind: `function`
 Module: `src/RuntimeScreen.tsx`
-Source: `src/RuntimeScreen.tsx:25:1`
+Source: `src/RuntimeScreen.tsx:26:1`
 
 ### Signatures
 
@@ -1274,7 +1307,7 @@ Source: `src/RuntimeScreen.tsx:25:1`
 
 Kind: `type`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:29:1`
+Source: `src/runtimeScreenLoaders.ts:32:1`
 
 ### Members
 
@@ -1289,7 +1322,7 @@ Source: `src/runtimeScreenLoaders.ts:29:1`
 
 Kind: `type`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:21:1`
+Source: `src/runtimeScreenLoaders.ts:24:1`
 
 ### Members
 
@@ -1305,7 +1338,7 @@ Source: `src/runtimeScreenLoaders.ts:21:1`
 
 Kind: `type`
 Module: `src/RuntimeScreen.tsx`
-Source: `src/RuntimeScreen.tsx:18:1`
+Source: `src/RuntimeScreen.tsx:19:1`
 
 ### Members
 
@@ -1384,7 +1417,7 @@ Reads an enclosing manifest scope without requiring hosts to provide one.
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:187:1`
+Source: `src/RuntimeRendererConfig.tsx:192:1`
 
 ### Signatures
 
@@ -1395,15 +1428,20 @@ Source: `src/RuntimeRendererConfig.tsx:187:1`
 
 Kind: `function`
 Module: `src/runtimeScreenLoaders.ts`
-Source: `src/runtimeScreenLoaders.ts:173:1`
+Source: `src/runtimeScreenLoaders.ts:188:1`
 
 Runs screen capability invocations when their serialized request input changes.
 
+A trusted `invalidationSource` additionally re-runs them for the mounted screen when it names a
+loaded capability. That refresh keeps current results visible until the new read completes and
+does not advance `renderVersion`. `writeResultSlot` is returned only with a source, so that event
+results can be replaced by the next authoritative read.
+
 ### Signatures
 
-- `(args: { readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext["stateAdapter"]; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; }) => RuntimeScreenOperationLoaderState`
-  - args: `{ readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext["stateAdapter"]; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; }`
-  - returns: `RuntimeScreenOperationLoaderState`
+- `(args: { readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly invalidationSource?: RuntimeOperationInvalidationSource; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext["stateAdapter"]; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; }) => RuntimeScreenOperationLoaderState & { readonly writeResultSlot?: RuntimeBindingResultWriter; }`
+  - args: `{ readonly screen: ScreenSpec; readonly bindingContext?: Record<string, unknown>; readonly capabilityValues?: Readonly<Record<string, BindingValue | undefined>>; readonly executeCapability?: RuntimeCapabilityExecutor; readonly invalidationSource?: RuntimeOperationInvalidationSource; readonly resultSlots?: RuntimeBindingResultCache; readonly stateAdapter?: RuntimeBindingResolutionContext["stateAdapter"]; readonly onDiagnostics?: (diagnostics: readonly DataSourceDiagnostic[]) => void; }`
+  - returns: `RuntimeScreenOperationLoaderState & { readonly writeResultSlot?: RuntimeBindingResultWriter; }`
 
 ## wrapRuntimeEventProps
 

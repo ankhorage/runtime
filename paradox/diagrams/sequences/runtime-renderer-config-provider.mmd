@@ -1,6 +1,7 @@
 sequenceDiagram
   participant participant_composeRuntimeNodePropsResolver as composeRuntimeNodePropsResolver
   participant participant_composeRuntimeRendererWrapNode as composeRuntimeRendererWrapNode
+  participant participant_mergeHostPortConfig as mergeHostPortConfig
   participant participant_mergeRecordConfig as mergeRecordConfig
   participant participant_mergeRuntimeRendererConfig as mergeRuntimeRendererConfig
   participant participant_RuntimeRendererConfigProvider as RuntimeRendererConfigProvider
@@ -14,4 +15,6 @@ sequenceDiagram
   participant_composeRuntimeRendererWrapNode-->>participant_mergeRuntimeRendererConfig: return
   participant_mergeRuntimeRendererConfig->>participant_composeRuntimeNodePropsResolver: composeRuntimeNodePropsResolver()
   participant_composeRuntimeNodePropsResolver-->>participant_mergeRuntimeRendererConfig: return
+  participant_mergeRuntimeRendererConfig->>participant_mergeHostPortConfig: mergeHostPortConfig()
+  participant_mergeHostPortConfig-->>participant_mergeRuntimeRendererConfig: return
   participant_mergeRuntimeRendererConfig-->>participant_RuntimeRendererConfigProvider: return

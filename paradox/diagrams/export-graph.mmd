@@ -34,6 +34,8 @@ graph LR
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts["src/features/eventDispatch/invokeRuntimeBindingAsync.ts"]
   module_src_features_eventDispatch_isDebouncedInvocation_ts["src/features/eventDispatch/isDebouncedInvocation.ts"]
   module_src_features_eventDispatch_resolveEventOperationErrorCode_ts["src/features/eventDispatch/resolveEventOperationErrorCode.ts"]
+  module_src_features_operationInvalidation_useOperationInvalidationSubscription_ts["src/features/operationInvalidation/useOperationInvalidationSubscription.ts"]
+  module_src_features_operationInvalidation_useSupersedableResultWrites_ts["src/features/operationInvalidation/useSupersedableResultWrites.ts"]
   module_src_features_writeSequences_createWriteSequences_ts["src/features/writeSequences/createWriteSequences.ts"]
   module_src_features_writeSequences_resolveWriteSequenceIdentity_ts["src/features/writeSequences/resolveWriteSequenceIdentity.ts"]
   module_src_features_writeSequences_useDurableEventOperationState_ts["src/features/writeSequences/useDurableEventOperationState.ts"]
@@ -82,6 +84,7 @@ graph LR
   module_src_runtimeMediaConfig_test_ts["src/runtimeMediaConfig.test.ts"]
   module_src_runtimeNodeProps_ts["src/runtimeNodeProps.ts"]
   module_src_runtimeNumberBindings_test_ts["src/runtimeNumberBindings.test.ts"]
+  module_src_runtimeOperationInvalidation_test_tsx["src/runtimeOperationInvalidation.test.tsx"]
   module_src_runtimePackageIsolation_test_ts["src/runtimePackageIsolation.test.ts"]
   module_src_RuntimeRenderer_test_ts["src/RuntimeRenderer.test.ts"]
   module_src_RuntimeRenderer_tsx["src/RuntimeRenderer.tsx"]
@@ -108,6 +111,7 @@ graph LR
   module_src_types_bindingMetadata_ts["src/types/bindingMetadata.ts"]
   module_src_types_clipboard_ts["src/types/clipboard.ts"]
   module_src_types_eventDispatch_ts["src/types/eventDispatch.ts"]
+  module_src_types_operationInvalidation_ts["src/types/operationInvalidation.ts"]
   module_src_types_runtimeFlow_ts["src/types/runtimeFlow.ts"]
   module_src_types_writeSequences_ts["src/types/writeSequences.ts"]
   module_src_useClipboardWriter_ts["src/useClipboardWriter.ts"]
@@ -367,6 +371,11 @@ graph LR
   module_src_runtimeStateAdapter_ts --> export_RuntimeMemoryStateAdapterOptions
   export_RuntimeNodePropsResolver["RuntimeNodePropsResolver"]
   module_node_modules__ankhorage_contracts_dist_runtimeCallbacks_d_ts --> export_RuntimeNodePropsResolver
+  export_RuntimeOperationInvalidation["RuntimeOperationInvalidation"]
+  module_src_types_operationInvalidation_ts --> export_RuntimeOperationInvalidation
+  export_RuntimeOperationInvalidationSource["RuntimeOperationInvalidationSource"]
+  module_src_types_operationInvalidation_ts --> export_RuntimeOperationInvalidationSource
+  export_RuntimeOperationInvalidationSource -.-> export_RuntimeOperationInvalidation
   export_RuntimeRenderer["RuntimeRenderer"]
   module_src_RuntimeRenderer_tsx --> export_RuntimeRenderer
   export_RuntimeRenderer -.-> export_RuntimeRendererProps
@@ -380,6 +389,7 @@ graph LR
   export_RuntimeRendererConfig -.-> export_RuntimeFlowPort
   export_RuntimeRendererConfig -.-> export_RuntimeMediaAssetResolver
   export_RuntimeRendererConfig -.-> export_RuntimeNodePropsResolver
+  export_RuntimeRendererConfig -.-> export_RuntimeOperationInvalidationSource
   export_RuntimeRendererConfig -.-> export_RuntimeRendererWrapArgs
   export_RuntimeRendererConfigProvider["RuntimeRendererConfigProvider"]
   module_src_RuntimeRendererConfig_tsx --> export_RuntimeRendererConfigProvider
@@ -426,7 +436,9 @@ graph LR
   module_src_runtimeScreenLoaders_ts --> export_useRuntimeScreenOperationLoaders
   export_useRuntimeScreenOperationLoaders -.-> export_RuntimeBindingResolutionContext
   export_useRuntimeScreenOperationLoaders -.-> export_RuntimeBindingResultCache
+  export_useRuntimeScreenOperationLoaders -.-> export_RuntimeBindingResultWriter
   export_useRuntimeScreenOperationLoaders -.-> export_RuntimeCapabilityExecutor
+  export_useRuntimeScreenOperationLoaders -.-> export_RuntimeOperationInvalidationSource
   export_useRuntimeScreenOperationLoaders -.-> export_RuntimeScreenOperationLoaderState
   export_wrapRuntimeEventProps["wrapRuntimeEventProps"]
   module_src_runtimeActionRegistry_ts --> export_wrapRuntimeEventProps
