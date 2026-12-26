@@ -1,5 +1,8 @@
 import { expect, it } from 'bun:test';
 
+import React from 'react';
+import { act, create } from 'react-test-renderer';
+
 import type { ScreenDataLoaderDefinition, ScreenSpec, UiNode } from '@ankhorage/contracts';
 import { isRecord } from '@ankhorage/utility/object';
 
@@ -7,8 +10,11 @@ import {
   createRuntimeScreenLoaderRequestKey,
   createRuntimeScreenOperationLoaderRequestLifecycle,
   executeRuntimeScreenOperationLoaders,
+  useRuntimeScreenOperationLoaders,
 } from './runtimeScreenLoaders';
 import { createRuntimeMemoryStateAdapter } from './runtimeStateAdapter';
+
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 it('executes loaders once per dependency key and rejects stale completions', () => {
   const lifecycle = createRuntimeScreenOperationLoaderRequestLifecycle();
@@ -34,6 +40,54 @@ it('executes loaders once per dependency key and rejects stale completions', () 
   expect(lifecycle.isCurrent({ dependencyKey: 'changed', requestId: changedRequestId ?? 0 })).toBe(
     false,
   );
+});
+
+it('provides screen-local result slots without an invalidation source and clears them on selection changes', async () => {
+  let state: ReturnType<typeof useRuntimeScreenOperationLoaders> | undefined;
+  const actionsScreen = {
+    id: 'actions',
+    name: 'Actions',
+    root: { id: 'root', type: 'View' },
+  } satisfies ScreenSpec;
+  const selectedScreen = {
+    id: 'selected-actions',
+    name: 'Selected actions',
+    root: { id: 'root', type: 'View' },
+  } satisfies ScreenSpec;
+
+  function Probe({ screen }: { readonly screen: ScreenSpec }) {
+    state = useRuntimeScreenOperationLoaders({ screen });
+    return null;
+  }
+
+  let renderer: ReturnType<typeof create> | undefined;
+  await act(async () => {
+    renderer = create(React.createElement(Probe, { screen: actionsScreen }));
+    await Promise.resolve();
+  });
+
+  const writeResultSlot = state?.writeResultSlot;
+  expect(writeResultSlot).toBeDefined();
+  if (writeResultSlot === undefined) throw new Error('Expected a screen-local result writer.');
+
+  await act(async () => {
+    writeResultSlot('submission', 'first');
+    await Promise.resolve();
+  });
+  expect(state?.resultSlots.submission).toBe('first');
+
+  await act(async () => {
+    renderer?.update(React.createElement(Probe, { screen: selectedScreen }));
+    await Promise.resolve();
+  });
+  expect(state?.resultSlots.submission).toBeUndefined();
+
+  await act(async () => {
+    writeResultSlot('submission', 'stale');
+    await Promise.resolve();
+  });
+  expect(state?.resultSlots.submission).toBeUndefined();
+  await act(() => renderer?.unmount());
 });
 
 it('includes canonical capability and state values resolved for loader input in the dependency key', () => {
