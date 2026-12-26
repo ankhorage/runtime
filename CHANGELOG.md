@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.8.18
+
+### Patch Changes
+
+- 9bc7609: Update dependencies: `@ankhorage/flow`.
+
 ## 6.8.17
 
 ### Patch Changes
