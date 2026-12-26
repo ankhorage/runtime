@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v6.9.4",
+      "value": "v6.9.5",
       "color": "cb3837"
     },
     {
@@ -7900,7 +7900,7 @@
     },
     {
       "name": "resolveEventOperationErrorCode",
-      "description": "Returns the failure code of one invocation that may be bound publicly: an error diagnostic code\nthat exactly equals a `validationError` code declared by the invoked API operation. Every other\ndiagnostic code, and every message, stays private to diagnostics.",
+      "description": "Returns the failure code of one invocation that may be bound publicly: an error diagnostic code\nthat exactly equals a `validationError` or `conflictError` code declared by the invoked API\noperation. Every other diagnostic code, and every message, stays private to diagnostics.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -9676,7 +9676,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeEventOperationErrorCode.test.ts",
-        "line": 98,
+        "line": 112,
         "column": 1
       }
     },
@@ -9687,7 +9687,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeEventOperationErrorCode.test.ts",
-        "line": 99,
+        "line": 113,
         "column": 9
       }
     },
@@ -9698,7 +9698,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeEventOperationErrorCode.test.ts",
-        "line": 126,
+        "line": 149,
         "column": 1
       }
     },
@@ -9709,7 +9709,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeEventOperationErrorCode.test.ts",
-        "line": 127,
+        "line": 150,
         "column": 9
       }
     },
@@ -9720,7 +9720,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeEventOperationErrorCode.test.ts",
-        "line": 172,
+        "line": 195,
         "column": 1
       }
     },

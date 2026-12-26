@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.9.5
+
+### Patch Changes
+
+- eabbb0d: Expose declared API conflict error codes through `runtime.eventOperation`.
+
 ## 6.9.4
 
 ### Patch Changes
