@@ -31,10 +31,24 @@ describe('runtime.eventOperation error code', () => {
     expect(JSON.stringify(editor.operation())).not.toContain('private server detail');
   });
 
+  test('exposes a declared conflict code and keeps the generic message', async () => {
+    const editor = createEditor();
+
+    await editor.fire('publish', failure('already_published'));
+
+    expect(editor.operation()).toMatchObject({
+      errorCode: 'already_published',
+      errorMessage: GENERIC_MESSAGE,
+      status: 'error',
+    });
+    expect(JSON.stringify(editor.operation())).not.toContain('private server detail');
+  });
+
   test.each([
     ['an undeclared code', 'publish', 'quota_exceeded'],
     ['a transport category', 'publish', 'adapter-error'],
     ['a code declared by another operation', 'update', 'past_local_time'],
+    ['a conflict code declared by another operation', 'update', 'already_published'],
     ['an operation without declaration', 'remove', 'past_local_time'],
     ['a capability outside the API namespace', 'custom', 'past_local_time'],
   ])('withholds %s', async (_name, event, code) => {
@@ -55,10 +69,10 @@ describe('runtime.eventOperation error code', () => {
     expect(editor.operation()).not.toHaveProperty('errorCode');
   });
 
-  test('drops the code with the next operation and after its success', async () => {
+  test('drops a conflict code with the next operation and after its success', async () => {
     const editor = createEditor();
 
-    await editor.fire('publish', failure('past_local_time'));
+    await editor.fire('publish', failure('already_published'));
     await editor.fire('publish', { ok: true, data: {} });
 
     expect(editor.states.slice(-2).map(({ status }) => status)).toEqual(['loading', 'success']);
@@ -94,13 +108,22 @@ describe('runtime.eventOperation error code of write sequences', () => {
   });
 });
 
-/** Declares one API whose operations allow different validation error codes. */
+/** Declares one API whose operations allow different validation and conflict error codes. */
 function createApis(): ApiDefinitionRegistry {
-  const operation = (id: string, codes?: readonly string[]) => ({
+  const operation = (
+    id: string,
+    validationCodes?: readonly string[],
+    conflictCodes?: readonly string[],
+  ) => ({
     id,
     intent: 'update' as const,
     protocol: 'rest' as const,
-    ...(codes === undefined ? {} : { validationError: { codePath: 'error.code', codes } }),
+    ...(validationCodes === undefined
+      ? {}
+      : { validationError: { codePath: 'error.code', codes: validationCodes } }),
+    ...(conflictCodes === undefined
+      ? {}
+      : { conflictError: { codePath: 'error.code', codes: conflictCodes } }),
   });
   return {
     posts: {
@@ -110,9 +133,9 @@ function createApis(): ApiDefinitionRegistry {
           id: 'posts',
           kind: 'rest',
           operations: {
-            publish: operation('publish', ['past_local_time']),
+            publish: operation('publish', ['past_local_time'], ['already_published']),
             remove: operation('remove'),
-            update: operation('update', ['stale_revision']),
+            update: operation('update', ['stale_revision'], ['stale_conflict']),
           },
         },
       },
