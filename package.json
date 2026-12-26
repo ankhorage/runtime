@@ -410,7 +410,7 @@
     "@ankhorage/contracts": "^31.3.0",
     "@ankhorage/data-sources": "^2.12.1",
     "@ankhorage/flow": "^0.12.3",
-    "@ankhorage/utility": "^1.14.0"
+    "@ankhorage/utility": "^1.15.0"
   },
   "peerDependencies": {
     "react": ">=19.2.0 <20",
