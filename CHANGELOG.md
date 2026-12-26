@@ -1,5 +1,12 @@
 # @ankhorage/runtime
 
+## 6.8.19
+
+### Patch Changes
+
+- 2d80a1b: Update dependencies: `@ankhorage/data-sources`.
+- 7abcf23: Update dependencies: `@ankhorage/flow`.
+
 ## 6.8.18
 
 ### Patch Changes
