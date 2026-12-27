@@ -7,6 +7,7 @@ export {
   resolveRuntimeContextCapability,
 } from './capabilities/resolveRuntimeContextCapability.js';
 export { ClipboardWriterProvider } from './ClipboardWriterProvider.js';
+export { projectRuntimeOperationFailureDetail } from './features/apiCapabilities/projectRuntimeOperationFailureDetail.js';
 export { collectBindingCapabilityOptions } from './features/bindingMetadata/collectBindingCapabilityOptions.js';
 export { findBindingCapabilityOption } from './features/bindingMetadata/findBindingCapabilityOption.js';
 export { projectBindingInputFieldMetadata } from './features/bindingMetadata/projectBindingInputFieldMetadata.js';
@@ -59,6 +60,8 @@ export type {
   RuntimeCapabilityExecutionArgs,
   RuntimeCapabilityExecutionResult,
   RuntimeCapabilityExecutor,
+  RuntimeCapabilityFailureResult,
+  RuntimeOperationFailureDetail,
 } from './runtimeBindings.js';
 export {
   applyRuntimeBindingDataPath,

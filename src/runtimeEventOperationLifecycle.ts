@@ -2,6 +2,8 @@ import type { DataSourceDiagnostic } from '@ankhorage/contracts';
 import type { Capability } from '@ankhorage/contracts/capability';
 import { isRecord } from '@ankhorage/utility/object';
 
+import type { RuntimeOperationFailureDetail } from './runtimeBindings.js';
+
 export type RuntimeEventOperationStatus = 'error' | 'idle' | 'loading' | 'success';
 
 export interface RuntimeEventOperationState {
@@ -9,8 +11,10 @@ export interface RuntimeEventOperationState {
   readonly loading: boolean;
   readonly status: RuntimeEventOperationStatus;
   readonly capability?: Capability['id'];
-  /** Declared validation error code of the failed operation; absent for every other state. */
+  /** Declared API error code of the failed operation; absent for every other state. */
   readonly errorCode?: string;
+  /** Declared, typed failure values of the failed operation; absent for every other state. */
+  readonly failureDetail?: RuntimeOperationFailureDetail;
   readonly nodeId?: string;
 }
 
@@ -20,7 +24,12 @@ export interface RuntimeEventOperationInvocation {
 
 export interface RuntimeEventOperationLifecycle {
   cancel(invocation: RuntimeEventOperationInvocation): void;
-  fail(invocation: RuntimeEventOperationInvocation, message: string, errorCode?: string): void;
+  fail(
+    invocation: RuntimeEventOperationInvocation,
+    message: string,
+    errorCode?: string,
+    failureDetail?: RuntimeOperationFailureDetail,
+  ): void;
   start(args: {
     readonly capability: Capability['id'];
     readonly nodeId: string;
@@ -47,41 +56,25 @@ export function createRuntimeEventOperationLifecycle(
   let activeInvocationId: number | undefined;
   let activeCapability: Capability['id'] | undefined;
   let activeNodeId: string | undefined;
-
-  const finish = (
-    invocation: RuntimeEventOperationInvocation,
-    status: Extract<RuntimeEventOperationStatus, 'error' | 'success'>,
-    errorMessage: string,
-    errorCode?: string,
-  ) => {
-    if (activeInvocationId !== invocation.id) return;
-
-    onStateChange({
-      status,
-      loading: false,
-      errorMessage,
-      ...(errorCode === undefined ? {} : { errorCode }),
-      nodeId: activeNodeId,
-      capability: activeCapability,
-    });
-    activeInvocationId = undefined;
-  };
-
+  const finish = createRuntimeEventOperationFinish({
+    clearActiveInvocation: () => {
+      activeInvocationId = undefined;
+    },
+    getActive: () => ({ activeCapability, activeInvocationId, activeNodeId }),
+    onStateChange,
+  });
   return {
     start({ capability, nodeId }) {
       if (activeInvocationId !== undefined) return undefined;
-
       nextInvocationId += 1;
       activeInvocationId = nextInvocationId;
       activeNodeId = nodeId;
       activeCapability = capability;
       onStateChange({ status: 'loading', loading: true, errorMessage: '', nodeId, capability });
-
       return { id: activeInvocationId };
     },
     cancel(invocation) {
       if (activeInvocationId !== invocation.id) return;
-
       activeInvocationId = undefined;
       activeCapability = undefined;
       activeNodeId = undefined;
@@ -90,9 +83,62 @@ export function createRuntimeEventOperationLifecycle(
     succeed(invocation) {
       finish(invocation, 'success', '');
     },
-    fail(invocation, message, errorCode) {
-      finish(invocation, 'error', message, errorCode);
+    fail(invocation, message, errorCode, failureDetail) {
+      finish(invocation, 'error', message, errorCode, failureDetail);
     },
+  };
+}
+
+/*** Creates the completion boundary that ignores stale invocations before emitting their state. */
+function createRuntimeEventOperationFinish(args: {
+  readonly clearActiveInvocation: () => void;
+  readonly getActive: () => {
+    readonly activeCapability: Capability['id'] | undefined;
+    readonly activeInvocationId: number | undefined;
+    readonly activeNodeId: string | undefined;
+  };
+  readonly onStateChange: (state: RuntimeEventOperationState) => void;
+}) {
+  return (
+    invocation: RuntimeEventOperationInvocation,
+    status: Extract<RuntimeEventOperationStatus, 'error' | 'success'>,
+    errorMessage: string,
+    errorCode?: string,
+    failureDetail?: RuntimeOperationFailureDetail,
+  ) => {
+    const active = args.getActive();
+    if (active.activeInvocationId !== invocation.id) return;
+    args.onStateChange(
+      createRuntimeEventOperationState({
+        activeCapability: active.activeCapability,
+        activeNodeId: active.activeNodeId,
+        errorCode,
+        errorMessage,
+        failureDetail,
+        status,
+      }),
+    );
+    args.clearActiveInvocation();
+  };
+}
+
+/*** Creates one completed lifecycle snapshot without retaining omitted failure information. */
+function createRuntimeEventOperationState(args: {
+  readonly activeCapability: Capability['id'] | undefined;
+  readonly activeNodeId: string | undefined;
+  readonly errorCode: string | undefined;
+  readonly errorMessage: string;
+  readonly failureDetail: RuntimeOperationFailureDetail | undefined;
+  readonly status: Extract<RuntimeEventOperationStatus, 'error' | 'success'>;
+}): RuntimeEventOperationState {
+  return {
+    status: args.status,
+    loading: false,
+    errorMessage: args.errorMessage,
+    ...(args.errorCode === undefined ? {} : { errorCode: args.errorCode }),
+    ...(args.failureDetail === undefined ? {} : { failureDetail: args.failureDetail }),
+    nodeId: args.activeNodeId,
+    capability: args.activeCapability,
   };
 }
 

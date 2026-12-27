@@ -156,6 +156,16 @@ export const CAPABILITIES = [
           loading: { type: 'boolean' },
           errorMessage: { type: 'string' },
           errorCode: { type: 'string' },
+          failureDetail: {
+            type: 'object',
+            additionalProperties: {
+              anyOf: [
+                { type: 'integer' },
+                { type: 'array', items: { type: 'integer' } },
+                { type: 'string' },
+              ],
+            },
+          },
           nodeId: { type: 'string' },
           capability: { type: 'string' },
         },
