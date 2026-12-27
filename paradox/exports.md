@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:541:1`
+Source: `src/runtimeBindings.ts:557:1`
 
 Applies a dotted path to a serializable binding value.
 
@@ -247,7 +247,7 @@ Creates a registry that dispatches every authored event through one capability e
 
 Kind: `function`
 Module: `src/runtimeApiCapabilities.ts`
-Source: `src/runtimeApiCapabilities.ts:40:1`
+Source: `src/runtimeApiCapabilities.ts:48:1`
 
 Creates the canonical API capability adapter over Runtime's existing data-operation executor.
 
@@ -275,7 +275,7 @@ Creates the renderer configuration that connects a host authoring overlay withou
 
 Kind: `function`
 Module: `src/runtimeEventOperationLifecycle.ts`
-Source: `src/runtimeEventOperationLifecycle.ts:106:1`
+Source: `src/runtimeEventOperationLifecycle.ts:152:1`
 
 ### Signatures
 
@@ -288,7 +288,7 @@ Source: `src/runtimeEventOperationLifecycle.ts:106:1`
 
 Kind: `function`
 Module: `src/runtimeEventOperationLifecycle.ts`
-Source: `src/runtimeEventOperationLifecycle.ts:43:1`
+Source: `src/runtimeEventOperationLifecycle.ts:52:1`
 
 ### Signatures
 
@@ -365,18 +365,18 @@ Source: `src/runtimeEventExecution.ts:13:1`
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:393:1`
+Source: `src/runtimeBindings.ts:409:1`
 
 Invokes one capability, enriches its successful collection result, and records its declared slot.
 
 ### Signatures
 
-- `(invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick<RuntimeCapabilityExecutionArgs, "event" | "node" | "signal">, diagnostics?: DataSourceDiagnostic[]) => Promise<RuntimeCapabilityExecutionResult | undefined>`
+- `(invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick<RuntimeCapabilityExecutionArgs, "event" | "node" | "signal">, diagnostics?: DataSourceDiagnostic[]) => Promise<RuntimeCapabilityExecutionResult<Readonly<Record<string, string | number | readonly number[]>>> | undefined>`
   - args: `Pick<RuntimeCapabilityExecutionArgs, "event" | "node" | "signal">` (optional)
   - context: `RuntimeBindingResolutionContext`
   - diagnostics: `DataSourceDiagnostic[]` (optional)
   - invocation: `BindingInvocation`
-  - returns: `Promise<RuntimeCapabilityExecutionResult | undefined>`
+  - returns: `Promise<RuntimeCapabilityExecutionResult<Readonly<Record<string, string | number | readonly number[]>>> | undefined>`
 
 ## executeRuntimeScreenOperationLoaders
 
@@ -411,7 +411,7 @@ Find a selected capability option without coupling the lookup to any host-owned 
 
 Kind: `value`
 Module: `src/runtimeEventOperationLifecycle.ts`
-Source: `src/runtimeEventOperationLifecycle.ts:31:14`
+Source: `src/runtimeEventOperationLifecycle.ts:40:14`
 
 ## isRuntimeContextCapabilityOutputPath
 
@@ -478,11 +478,29 @@ projection context.
   - args: `{ readonly apis: ApiDefinitionRegistry; readonly option: BindingCapabilityOption; readonly project: (context: BindingInputFieldMetadataProjectionContext) => TMetadata; }`
   - returns: `readonly BindingInputFieldMetadataProjection<TMetadata>[]`
 
+## projectRuntimeOperationFailureDetail
+
+Kind: `function`
+Module: `src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts`
+Source: `src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:13:1`
+
+Projects only declared, typed details from an exact API failure response.
+
+A host transport supplies the invoked operation, response status and parsed body. The returned
+value belongs only on a failed Runtime capability result; it never contains the body, a server
+message or an undeclared field.
+
+### Signatures
+
+- `(args: { readonly body: unknown; readonly operation: DataOperationConfig; readonly status: number; }) => Readonly<Record<string, string | number | readonly number[]>> | undefined`
+  - args: `{ readonly body: unknown; readonly operation: DataOperationConfig; readonly status: number; }`
+  - returns: `Readonly<Record<string, string | number | readonly number[]>> | undefined`
+
 ## resolveBindingInputMap
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:373:1`
+Source: `src/runtimeBindings.ts:389:1`
 
 Resolves an invocation input map recursively.
 
@@ -498,7 +516,7 @@ Resolves an invocation input map recursively.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:384:1`
+Source: `src/runtimeBindings.ts:400:1`
 
 Resolves an invocation input map without executing a capability.
 
@@ -529,7 +547,7 @@ Resolves an authored expression-shaped payload for imperative consumers.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:106:1`
+Source: `src/runtimeBindings.ts:122:1`
 
 Resolves one recursive Contracts expression, executing a capability only when needed.
 
@@ -545,7 +563,7 @@ Resolves one recursive Contracts expression, executing a capability only when ne
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:158:1`
+Source: `src/runtimeBindings.ts:174:1`
 
 Resolves one expression without side effects for synchronous rendering.
 
@@ -561,7 +579,7 @@ Resolves one expression without side effects for synchronous rendering.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:83:1`
+Source: `src/runtimeBindings.ts:99:1`
 
 Resolves property bindings using only already materialized capability values.
 
@@ -575,7 +593,7 @@ Resolves property bindings using only already materialized capability values.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:70:1`
+Source: `src/runtimeBindings.ts:86:1`
 
 Resolves every property binding through the canonical expression boundary.
 
@@ -589,7 +607,7 @@ Resolves every property binding through the canonical expression boundary.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:217:1`
+Source: `src/runtimeBindings.ts:233:1`
 
 Resolves a property binding expression.
 
@@ -605,7 +623,7 @@ Resolves a property binding expression.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:253:1`
+Source: `src/runtimeBindings.ts:269:1`
 
 Resolves a property binding expression without executing a capability.
 
@@ -635,7 +653,7 @@ Materializes a Runtime-owned context capability for the active renderer scope.
 
 Kind: `function`
 Module: `src/runtimeEventOperationLifecycle.ts`
-Source: `src/runtimeEventOperationLifecycle.ts:122:1`
+Source: `src/runtimeEventOperationLifecycle.ts:168:1`
 
 Returns the credential-safe error copy exposed through the public renderer context.
 
@@ -704,7 +722,7 @@ Source: `src/runtimeActionRegistry.ts:41:1`
 
 Kind: `type`
 Module: `src/runtimeApiCapabilities.ts`
-Source: `src/runtimeApiCapabilities.ts:17:1`
+Source: `src/runtimeApiCapabilities.ts:18:1`
 
 ### Members
 
@@ -719,15 +737,18 @@ Source: `src/runtimeApiCapabilities.ts:17:1`
 
 Kind: `unknown`
 Module: `src/runtimeApiCapabilities.ts`
-Source: `src/runtimeApiCapabilities.ts:35:1`
+Source: `src/runtimeApiCapabilities.ts:43:1`
 
-A host-owned external-operation boundary that accepts identity and validated binding input only.
+A host-owned external-operation boundary that accepts identity, declaration and validated input.
+
+On a parsed non-success response, the transport may pass its exact status, body and `operation`
+to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok: false` result.
 
 ## RuntimeApiOperationTransportInput
 
 Kind: `type`
 Module: `src/runtimeApiCapabilities.ts`
-Source: `src/runtimeApiCapabilities.ts:27:1`
+Source: `src/runtimeApiCapabilities.ts:28:1`
 
 The only client-to-host data required to execute a declared external API operation.
 
@@ -738,6 +759,7 @@ The only client-to-host data required to execute a declared external API operati
 | apiId | property | `string` | yes |  |
 | endpointId | property | `string` | yes |  |
 | input | property | `Readonly<Record<string, import("@ankhorage/contracts").SerializableValue>>` | yes |  |
+| operation | property | `DataOperationConfig` | yes |  |
 | operationId | property | `string` | yes |  |
 
 ## RuntimeAuthoringBounds
@@ -819,7 +841,7 @@ Source: `src/runtimeAuthoringOverlay.ts:23:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:59:1`
+Source: `src/runtimeBindings.ts:75:1`
 
 ### Members
 
@@ -841,7 +863,7 @@ Source: `src/runtimeBindings.ts:59:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:47:1`
+Source: `src/runtimeBindings.ts:63:1`
 
 ### Members
 
@@ -861,7 +883,7 @@ Source: `src/runtimeBindings.ts:47:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:64:1`
+Source: `src/runtimeBindings.ts:80:1`
 
 ### Members
 
@@ -908,13 +930,13 @@ Source: `src/runtimeBindings.ts:27:1`
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:35:1`
+Source: `src/runtimeBindings.ts:49:1`
 
 ## RuntimeCapabilityExecutor
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:43:1`
+Source: `src/runtimeBindings.ts:59:1`
 
 ## RuntimeCapabilityExecutorComposition
 
@@ -930,6 +952,20 @@ Source: `src/runtimeCapabilityExecutor.ts:12:1`
 | capabilityExecutor | property | `RuntimeCapabilityExecutor \| undefined` | no |  |
 | flowPort | property | `RuntimeFlowPort \| undefined` | no |  |
 | stateAdapter | property | `StateAdapter \| undefined` | no |  |
+
+## RuntimeCapabilityFailureResult
+
+Kind: `type`
+Module: `src/runtimeBindings.ts`
+Source: `src/runtimeBindings.ts:41:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| diagnostics | property | `readonly DataSourceDiagnostic[]` | yes |  |
+| failureDetail | property | `TFailureDetail \| undefined` | no |  |
+| ok | property | `false` | yes |  |
 
 ## RuntimeComponentEventDispatchArgs
 
@@ -992,7 +1028,7 @@ Source: `src/runtimeEventExecution.ts:8:1`
 
 Kind: `type`
 Module: `src/runtimeEventOperationLifecycle.ts`
-Source: `src/runtimeEventOperationLifecycle.ts:17:1`
+Source: `src/runtimeEventOperationLifecycle.ts:21:1`
 
 ### Members
 
@@ -1004,14 +1040,14 @@ Source: `src/runtimeEventOperationLifecycle.ts:17:1`
 
 Kind: `type`
 Module: `src/runtimeEventOperationLifecycle.ts`
-Source: `src/runtimeEventOperationLifecycle.ts:21:1`
+Source: `src/runtimeEventOperationLifecycle.ts:25:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | cancel | method | `(invocation: RuntimeEventOperationInvocation) => void` | yes |  |
-| fail | method | `(invocation: RuntimeEventOperationInvocation, message: string, errorCode?: string) => void` | yes |  |
+| fail | method | `(invocation: RuntimeEventOperationInvocation, message: string, errorCode?: string, failureDetail?: RuntimeOperationFailureDetail) => void` | yes |  |
 | start | method | `(args: { readonly capability: Capability["id"]; readonly nodeId: string; }) => RuntimeEventOperationInvocation \| undefined` | yes |  |
 | succeed | method | `(invocation: RuntimeEventOperationInvocation) => void` | yes |  |
 
@@ -1019,7 +1055,7 @@ Source: `src/runtimeEventOperationLifecycle.ts:21:1`
 
 Kind: `type`
 Module: `src/runtimeEventOperationLifecycle.ts`
-Source: `src/runtimeEventOperationLifecycle.ts:7:1`
+Source: `src/runtimeEventOperationLifecycle.ts:9:1`
 
 ### Members
 
@@ -1028,6 +1064,7 @@ Source: `src/runtimeEventOperationLifecycle.ts:7:1`
 | capability | property | ``${string}.${string}` \| undefined` | no |  |
 | errorCode | property | `string \| undefined` | no |  |
 | errorMessage | property | `string` | yes |  |
+| failureDetail | property | `Readonly<Record<string, string \| number \| readonly number[]>> \| undefined` | no |  |
 | loading | property | `boolean` | yes |  |
 | nodeId | property | `string \| undefined` | no |  |
 | status | property | `RuntimeEventOperationStatus` | yes |  |
@@ -1036,7 +1073,7 @@ Source: `src/runtimeEventOperationLifecycle.ts:7:1`
 
 Kind: `unknown`
 Module: `src/runtimeEventOperationLifecycle.ts`
-Source: `src/runtimeEventOperationLifecycle.ts:5:1`
+Source: `src/runtimeEventOperationLifecycle.ts:7:1`
 
 ## RuntimeEventPropWrapArgs
 
@@ -1116,6 +1153,12 @@ Source: `src/runtimeStateAdapter.ts:25:1`
 Kind: `unknown`
 Module: `node_modules/@ankhorage/contracts/dist/runtimeCallbacks.d.ts`
 Source: `node_modules/@ankhorage/contracts/dist/runtimeCallbacks.d.ts:6:1`
+
+## RuntimeOperationFailureDetail
+
+Kind: `unknown`
+Module: `src/runtimeBindings.ts`
+Source: `src/runtimeBindings.ts:36:1`
 
 ## RuntimeOperationInvalidation
 

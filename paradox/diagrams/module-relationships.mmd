@@ -11,6 +11,7 @@ graph LR
   module_src_ClipboardWriterProvider_tsx["src/ClipboardWriterProvider.tsx"]
   module_src_componentRegistry_ts["src/componentRegistry.ts"]
   module_src_executeRuntimeFlowCapabilityAsync_ts["src/executeRuntimeFlowCapabilityAsync.ts"]
+  module_src_features_apiCapabilities_projectRuntimeOperationFailureDetail_ts["src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts"]
   module_src_features_apiCapabilities_resolveApiCapabilityTarget_ts["src/features/apiCapabilities/resolveApiCapabilityTarget.ts"]
   module_src_features_apiCapabilities_resolveManifestApis_ts["src/features/apiCapabilities/resolveManifestApis.ts"]
   module_src_features_bindingMetadata_bindingMetadata_test_ts["src/features/bindingMetadata/bindingMetadata.test.ts"]
@@ -84,6 +85,7 @@ graph LR
   module_src_runtimeMediaConfig_test_ts["src/runtimeMediaConfig.test.ts"]
   module_src_runtimeNodeProps_ts["src/runtimeNodeProps.ts"]
   module_src_runtimeNumberBindings_test_ts["src/runtimeNumberBindings.test.ts"]
+  module_src_runtimeOperationFailureDetail_test_ts["src/runtimeOperationFailureDetail.test.ts"]
   module_src_runtimeOperationInvalidation_test_tsx["src/runtimeOperationInvalidation.test.tsx"]
   module_src_runtimePackageIsolation_test_ts["src/runtimePackageIsolation.test.ts"]
   module_src_RuntimeRenderer_test_ts["src/RuntimeRenderer.test.ts"]
@@ -134,6 +136,7 @@ graph LR
   module_src_ClipboardWriterProvider_tsx --> module_src_types_clipboard_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --> module_src_runtimeBindings_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --> module_src_types_runtimeFlow_ts
+  module_src_features_apiCapabilities_projectRuntimeOperationFailureDetail_ts --> module_src_runtimeBindings_ts
   module_src_features_bindingMetadata_bindingMetadata_test_ts --> module_src_bindings_ts
   module_src_features_bindingMetadata_collectBindingCapabilityOptions_ts --> module_src_types_bindingMetadata_ts
   module_src_features_bindingMetadata_findBindingCapabilityOption_ts --> module_src_types_bindingMetadata_ts
@@ -146,6 +149,7 @@ graph LR
   module_src_features_componentEvents_useRuntimeEventProps_ts --> module_src_features_componentEvents_createRuntimeEventCallbackStore_ts
   module_src_features_componentEvents_useRuntimeEventProps_ts --> module_src_runtimeActionRegistry_ts
   module_src_features_eventDispatch_createBindingOperation_ts --> module_src_features_eventDispatch_resolveEventOperationErrorCode_ts
+  module_src_features_eventDispatch_createBindingOperation_ts --> module_src_runtimeBindings_ts
   module_src_features_eventDispatch_createBindingOperation_ts --> module_src_runtimeEventOperationLifecycle_ts
   module_src_features_eventDispatch_createBindingOperation_ts --> module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_createCommitFailureStep_ts --> module_src_features_eventDispatch_createSliceDispatchArgs_ts
@@ -247,6 +251,7 @@ graph LR
   module_src_runtimeEventOperationErrorCode_test_ts --> module_src_runtimeStateAdapter_ts
   module_src_runtimeEventOperationErrorCodeRenderer_test_tsx --> module_src_registry_tsx
   module_src_runtimeEventOperationErrorCodeRenderer_test_tsx --> module_src_RuntimeRendererConfig_tsx
+  module_src_runtimeEventOperationLifecycle_ts --> module_src_runtimeBindings_ts
   module_src_runtimeFlowCapabilities_test_ts --> module_src_runtimeActionRegistry_ts
   module_src_runtimeFlowCapabilities_test_ts --> module_src_runtimeCapabilityExecutor_ts
   module_src_runtimeFlowCapabilities_test_ts --> module_src_runtimeEventOperationLifecycle_ts
@@ -278,6 +283,10 @@ graph LR
   module_src_runtimeNumberBindings_test_ts --> module_src_runtimeCapabilityExecutor_ts
   module_src_runtimeNumberBindings_test_ts --> module_src_runtimeNodeProps_ts
   module_src_runtimeNumberBindings_test_ts --> module_src_runtimeStateAdapter_ts
+  module_src_runtimeOperationFailureDetail_test_ts --> module_src_features_apiCapabilities_projectRuntimeOperationFailureDetail_ts
+  module_src_runtimeOperationFailureDetail_test_ts --> module_src_runtimeActionRegistry_ts
+  module_src_runtimeOperationFailureDetail_test_ts --> module_src_runtimeBindings_ts
+  module_src_runtimeOperationFailureDetail_test_ts --> module_src_runtimeEventOperationLifecycle_ts
   module_src_runtimeOperationInvalidation_test_tsx --> module_src_registry_tsx
   module_src_runtimeOperationInvalidation_test_tsx --> module_src_runtimeBindings_ts
   module_src_runtimeOperationInvalidation_test_tsx --> module_src_RuntimeRendererConfig_tsx

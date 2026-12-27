@@ -11,6 +11,7 @@ graph LR
   module_src_ClipboardWriterProvider_tsx["src/ClipboardWriterProvider.tsx"]
   module_src_componentRegistry_ts["src/componentRegistry.ts"]
   module_src_executeRuntimeFlowCapabilityAsync_ts["src/executeRuntimeFlowCapabilityAsync.ts"]
+  module_src_features_apiCapabilities_projectRuntimeOperationFailureDetail_ts["src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts"]
   module_src_features_apiCapabilities_resolveApiCapabilityTarget_ts["src/features/apiCapabilities/resolveApiCapabilityTarget.ts"]
   module_src_features_apiCapabilities_resolveManifestApis_ts["src/features/apiCapabilities/resolveManifestApis.ts"]
   module_src_features_bindingMetadata_bindingMetadata_test_ts["src/features/bindingMetadata/bindingMetadata.test.ts"]
@@ -84,6 +85,7 @@ graph LR
   module_src_runtimeMediaConfig_test_ts["src/runtimeMediaConfig.test.ts"]
   module_src_runtimeNodeProps_ts["src/runtimeNodeProps.ts"]
   module_src_runtimeNumberBindings_test_ts["src/runtimeNumberBindings.test.ts"]
+  module_src_runtimeOperationFailureDetail_test_ts["src/runtimeOperationFailureDetail.test.ts"]
   module_src_runtimeOperationInvalidation_test_tsx["src/runtimeOperationInvalidation.test.tsx"]
   module_src_runtimePackageIsolation_test_ts["src/runtimePackageIsolation.test.ts"]
   module_src_RuntimeRenderer_test_ts["src/RuntimeRenderer.test.ts"]
@@ -235,6 +237,8 @@ graph LR
   export_projectBindingInputFieldMetadata -.-> export_BindingCapabilityOption
   export_projectBindingInputFieldMetadata -.-> export_BindingInputFieldMetadataProjection
   export_projectBindingInputFieldMetadata -.-> export_BindingInputFieldMetadataProjectionContext
+  export_projectRuntimeOperationFailureDetail["projectRuntimeOperationFailureDetail"]
+  module_src_features_apiCapabilities_projectRuntimeOperationFailureDetail_ts --> export_projectRuntimeOperationFailureDetail
   export_resolveBindingInputMap["resolveBindingInputMap"]
   module_src_runtimeBindings_ts --> export_resolveBindingInputMap
   export_resolveBindingInputMap -.-> export_RuntimeBindingResolutionContext
@@ -331,6 +335,8 @@ graph LR
   module_src_runtimeCapabilityExecutor_ts --> export_RuntimeCapabilityExecutorComposition
   export_RuntimeCapabilityExecutorComposition -.-> export_RuntimeCapabilityExecutor
   export_RuntimeCapabilityExecutorComposition -.-> export_RuntimeFlowPort
+  export_RuntimeCapabilityFailureResult["RuntimeCapabilityFailureResult"]
+  module_src_runtimeBindings_ts --> export_RuntimeCapabilityFailureResult
   export_RuntimeComponentEventDispatchArgs["RuntimeComponentEventDispatchArgs"]
   module_src_runtimeActionRegistry_ts --> export_RuntimeComponentEventDispatchArgs
   export_RuntimeComponentEventDispatchArgs -.-> export_RuntimeBindingResultWriter
@@ -349,6 +355,7 @@ graph LR
   export_RuntimeEventOperationLifecycle["RuntimeEventOperationLifecycle"]
   module_src_runtimeEventOperationLifecycle_ts --> export_RuntimeEventOperationLifecycle
   export_RuntimeEventOperationLifecycle -.-> export_RuntimeEventOperationInvocation
+  export_RuntimeEventOperationLifecycle -.-> export_RuntimeOperationFailureDetail
   export_RuntimeEventOperationState["RuntimeEventOperationState"]
   module_src_runtimeEventOperationLifecycle_ts --> export_RuntimeEventOperationState
   export_RuntimeEventOperationState -.-> export_RuntimeEventOperationStatus
@@ -371,6 +378,8 @@ graph LR
   module_src_runtimeStateAdapter_ts --> export_RuntimeMemoryStateAdapterOptions
   export_RuntimeNodePropsResolver["RuntimeNodePropsResolver"]
   module_node_modules__ankhorage_contracts_dist_runtimeCallbacks_d_ts --> export_RuntimeNodePropsResolver
+  export_RuntimeOperationFailureDetail["RuntimeOperationFailureDetail"]
+  module_src_runtimeBindings_ts --> export_RuntimeOperationFailureDetail
   export_RuntimeOperationInvalidation["RuntimeOperationInvalidation"]
   module_src_types_operationInvalidation_ts --> export_RuntimeOperationInvalidation
   export_RuntimeOperationInvalidationSource["RuntimeOperationInvalidationSource"]

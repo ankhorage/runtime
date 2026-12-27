@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_createRuntimeEventOperationFinish as createRuntimeEventOperationFinish
+  participant participant_createRuntimeEventOperationLifecycle as createRuntimeEventOperationLifecycle
+  participant_createRuntimeEventOperationLifecycle->>participant_createRuntimeEventOperationFinish: createRuntimeEventOperationFinish()
+  participant_createRuntimeEventOperationFinish-->>participant_createRuntimeEventOperationLifecycle: return

@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.10.0
+
+### Minor Changes
+
+- b1b0666: Expose declared API operation failure details through the Runtime event-operation binding context.
+
 ## 6.9.5
 
 ### Patch Changes

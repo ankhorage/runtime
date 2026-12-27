@@ -36,6 +36,9 @@ graph TD
   package__ankhorage_runtime -.-> module_src_executeRuntimeFlowCapabilityAsync_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --> module_src_runtimeBindings_ts
   module_src_executeRuntimeFlowCapabilityAsync_ts --> module_src_types_runtimeFlow_ts
+  module_src_features_apiCapabilities_projectRuntimeOperationFailureDetail_ts["src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts"]
+  package__ankhorage_runtime -.-> module_src_features_apiCapabilities_projectRuntimeOperationFailureDetail_ts
+  module_src_features_apiCapabilities_projectRuntimeOperationFailureDetail_ts --> module_src_runtimeBindings_ts
   module_src_features_apiCapabilities_resolveApiCapabilityTarget_ts["src/features/apiCapabilities/resolveApiCapabilityTarget.ts"]
   package__ankhorage_runtime -.-> module_src_features_apiCapabilities_resolveApiCapabilityTarget_ts
   module_src_features_apiCapabilities_resolveManifestApis_ts["src/features/apiCapabilities/resolveManifestApis.ts"]
@@ -74,6 +77,7 @@ graph TD
   module_src_features_eventDispatch_createBindingOperation_ts["src/features/eventDispatch/createBindingOperation.ts"]
   package__ankhorage_runtime -.-> module_src_features_eventDispatch_createBindingOperation_ts
   module_src_features_eventDispatch_createBindingOperation_ts --> module_src_features_eventDispatch_resolveEventOperationErrorCode_ts
+  module_src_features_eventDispatch_createBindingOperation_ts --> module_src_runtimeBindings_ts
   module_src_features_eventDispatch_createBindingOperation_ts --> module_src_runtimeEventOperationLifecycle_ts
   module_src_features_eventDispatch_createBindingOperation_ts --> module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_createCommitFailureStep_ts["src/features/eventDispatch/createCommitFailureStep.ts"]
@@ -268,6 +272,7 @@ graph TD
   module_src_runtimeEventOperationErrorCodeRenderer_test_tsx --> module_src_RuntimeRendererConfig_tsx
   module_src_runtimeEventOperationLifecycle_ts["src/runtimeEventOperationLifecycle.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeEventOperationLifecycle_ts
+  module_src_runtimeEventOperationLifecycle_ts --> module_src_runtimeBindings_ts
   module_src_runtimeFlowCapabilities_test_ts["src/runtimeFlowCapabilities.test.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeFlowCapabilities_test_ts
   module_src_runtimeFlowCapabilities_test_ts --> module_src_runtimeActionRegistry_ts
@@ -325,6 +330,12 @@ graph TD
   module_src_runtimeNumberBindings_test_ts --> module_src_runtimeCapabilityExecutor_ts
   module_src_runtimeNumberBindings_test_ts --> module_src_runtimeNodeProps_ts
   module_src_runtimeNumberBindings_test_ts --> module_src_runtimeStateAdapter_ts
+  module_src_runtimeOperationFailureDetail_test_ts["src/runtimeOperationFailureDetail.test.ts"]
+  package__ankhorage_runtime -.-> module_src_runtimeOperationFailureDetail_test_ts
+  module_src_runtimeOperationFailureDetail_test_ts --> module_src_features_apiCapabilities_projectRuntimeOperationFailureDetail_ts
+  module_src_runtimeOperationFailureDetail_test_ts --> module_src_runtimeActionRegistry_ts
+  module_src_runtimeOperationFailureDetail_test_ts --> module_src_runtimeBindings_ts
+  module_src_runtimeOperationFailureDetail_test_ts --> module_src_runtimeEventOperationLifecycle_ts
   module_src_runtimeOperationInvalidation_test_tsx["src/runtimeOperationInvalidation.test.tsx"]
   package__ankhorage_runtime -.-> module_src_runtimeOperationInvalidation_test_tsx
   module_src_runtimeOperationInvalidation_test_tsx --> module_src_registry_tsx

@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_projectRuntimeOperationFailureDetail as projectRuntimeOperationFailureDetail
+  participant participant_readDataPath as readDataPath
+  participant_projectRuntimeOperationFailureDetail->>participant_readDataPath: readDataPath()
+  participant_readDataPath-->>participant_projectRuntimeOperationFailureDetail: return
