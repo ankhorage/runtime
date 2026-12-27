@@ -365,7 +365,23 @@
                 "type": "string"
               },
               "failureDetail": {
-                "type": "object"
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
               },
               "nodeId": {
                 "type": "string"
