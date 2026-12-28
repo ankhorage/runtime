@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.11.2
+
+### Patch Changes
+
+- e516dac: Update dependencies: `@ankhorage/data-sources`.
+
 ## 6.11.1
 
 ### Patch Changes
