@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.12.0
+
+### Minor Changes
+
+- 69fce36: Add opt-in nested collection enrichment destinations while preserving source records and legacy item result keys.
+
 ## 6.11.4
 
 ### Patch Changes

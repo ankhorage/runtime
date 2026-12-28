@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:557:1`
+Source: `src/runtimeBindings.ts:584:1`
 
 Applies a dotted path to a serializable binding value.
 
