@@ -500,9 +500,10 @@ async function enrichRuntimeBindingInvocationItemAsync(args: {
       args.executionArgs,
       args.diagnostics,
     );
-    return result?.ok && isRuntimeBindingRecord(args.item)
+    if (!result?.ok || !isRuntimeBindingRecord(args.item)) return args.item;
+    return args.enrichment.targetPath === undefined
       ? { ...args.item, [args.enrichment.item.result ?? '']: result.data }
-      : args.item;
+      : addRuntimeBindingRecordDataPath(args.item, args.enrichment.targetPath, result.data);
   } catch {
     if (args.executionArgs.signal?.aborted) return args.item;
     args.diagnostics.push({
@@ -512,6 +513,32 @@ async function enrichRuntimeBindingInvocationItemAsync(args: {
     });
     return args.item;
   }
+}
+
+/*** Adds a value at a safe nested record path only when every parent record already exists. */
+function addRuntimeBindingRecordDataPath(
+  value: Readonly<Record<string, BindingValue>>,
+  path: string,
+  replacement: BindingValue,
+): BindingValue {
+  const [head, ...tail] = path.split('.');
+  if (head === undefined || !isSafeRuntimeBindingTargetPathSegment(head)) return value;
+  if (tail.length === 0) return { ...value, [head]: replacement };
+
+  const current = value[head];
+  if (current === undefined || !isRuntimeBindingRecord(current)) return value;
+  const nested = addRuntimeBindingRecordDataPath(current, tail.join('.'), replacement);
+  return nested === current ? value : { ...value, [head]: nested };
+}
+
+/*** Accepts non-empty object keys that cannot address JavaScript prototype properties. */
+function isSafeRuntimeBindingTargetPathSegment(segment: string): boolean {
+  return (
+    segment.length > 0 &&
+    segment !== '__proto__' &&
+    segment !== 'constructor' &&
+    segment !== 'prototype'
+  );
 }
 
 /*** Replaces an existing dotted data path without creating or removing parent values. */
