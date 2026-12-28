@@ -1,5 +1,6 @@
 import type {
   BindingCondition,
+  BindingEventCollectionInvocation,
   BindingInvocation,
   BindingValue,
   DataSourceDiagnostic,
@@ -10,7 +11,7 @@ import type { RuntimeComponentEventDispatchArgs } from '../runtimeActionRegistry
 import type { WriteSequenceRun, WriteStatus } from './writeSequences.js';
 
 export interface EventBinding {
-  readonly target: BindingInvocation;
+  readonly target: BindingEventCollectionInvocation | BindingInvocation;
   readonly when?: BindingCondition;
 }
 

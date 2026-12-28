@@ -1,6 +1,5 @@
-import type { BindingInvocation } from '@ankhorage/contracts';
-
 import type {
+  EventBinding,
   EventBindingStep,
   EventDispatch,
   RuntimeEventBindingsDispatchArgs,
@@ -12,6 +11,7 @@ import { resolveWriteSequenceIdentity } from '../writeSequences/resolveWriteSequ
 import { dispatchDebouncedBindingsAsync } from './dispatchDebouncedBindingsAsync.js';
 import { dispatchSequenceWriteAsync } from './dispatchSequenceWriteAsync.js';
 import { invokeRuntimeBindingAsync } from './invokeRuntimeBindingAsync.js';
+import { isCollectionInvocation } from './isCollectionInvocation.js';
 import { isDebouncedInvocation } from './isDebouncedInvocation.js';
 
 /*** Dispatches the bindings of one event and reports the outcome of a leading sequence write. */
@@ -45,9 +45,10 @@ function createEventDispatch(args: RuntimeEventBindingsDispatchArgs): EventDispa
 
 /*** Resolves both sequence identities of an invocation. */
 function resolveSequenceIdentities(
-  invocation: BindingInvocation,
+  invocation: EventBinding['target'],
   args: RuntimeEventBindingsDispatchArgs,
 ): SequenceIdentities {
+  if (isCollectionInvocation(invocation)) return {};
   const context = {
     context: args.context,
     event: args.event,
@@ -63,7 +64,7 @@ function resolveSequenceIdentities(
 /*** Cancels superseded debounced invocations of this event; sequence writes are never cancelled. */
 function cancelDebouncedInvocations({ args, bindings, eventName }: EventDispatch): void {
   for (const [index, { target }] of bindings.entries()) {
-    if (isDebouncedInvocation(target)) {
+    if (!isCollectionInvocation(target) && isDebouncedInvocation(target)) {
       args.invocationSchedulingContext?.cancel(`${args.node.id}:${eventName}:${index}`);
     }
   }
@@ -84,6 +85,8 @@ async function dispatchFromAsync(
 /*** Routes one binding to the debounce, the durable sequence or an immediate invocation. */
 function dispatchBindingAsync(dispatch: EventDispatch, index: number): Promise<EventBindingStep> {
   const target = dispatch.bindings.at(index)?.target;
+  if (target !== undefined && isCollectionInvocation(target))
+    return invokeRuntimeBindingAsync(dispatch, index);
   if (target?.schedule?.sequence !== undefined) return dispatchSequenceWriteAsync(dispatch, index);
   return target !== undefined &&
     isDebouncedInvocation(target) &&

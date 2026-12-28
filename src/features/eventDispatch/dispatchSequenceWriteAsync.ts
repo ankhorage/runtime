@@ -5,6 +5,7 @@ import type { WriteSequenceResults, WriteSequenceRun } from '../../types/writeSe
 
 import { createSliceDispatchArgs } from './createSliceDispatchArgs.js';
 import { failUndispatchedInvocation } from './failUndispatchedInvocation.js';
+import { isCollectionInvocation } from './isCollectionInvocation.js';
 
 /*** Joins a write and its dependent actions to the shared sequence and waits for its outcome. */
 export async function dispatchSequenceWriteAsync(
@@ -14,9 +15,10 @@ export async function dispatchSequenceWriteAsync(
   const { args, bindings, diagnostics, identities } = dispatch;
   const { writeSequences } = args;
   const target = bindings.at(index)?.target;
+  if (target === undefined || isCollectionInvocation(target)) return {};
   const identity = identities.at(index)?.written;
-  if (target?.schedule === undefined || identity === undefined || writeSequences === undefined) {
-    if (target !== undefined) failUndispatchedInvocation(dispatch, target.capability);
+  if (target.schedule === undefined || identity === undefined || writeSequences === undefined) {
+    failUndispatchedInvocation(dispatch, target.capability);
     return {};
   }
 
@@ -40,6 +42,7 @@ function findMemberEnd({ bindings, identities }: EventDispatch, writeIndex: numb
   const end = bindings.findIndex(
     ({ target }, index) =>
       index > writeIndex &&
+      !isCollectionInvocation(target) &&
       (target.schedule?.sequence !== undefined ||
         (target.awaitSequence !== undefined && identities.at(index)?.awaited === identity)),
   );
@@ -55,7 +58,8 @@ function runMemberAsync(
 ): Promise<WriteSequenceRun> {
   const { args, bindings, resultSlots } = dispatch;
   const member = bindings.slice(start, end).map(({ target, when }, offset) => ({
-    target: offset === 0 ? { ...target, schedule: undefined } : target,
+    target:
+      offset === 0 && !isCollectionInvocation(target) ? { ...target, schedule: undefined } : target,
     when,
   }));
   return dispatch.dispatchAsync({
