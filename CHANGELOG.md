@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.11.3
+
+### Patch Changes
+
+- bd215d5: Update dependencies: `@ankhorage/contracts`.
+
 ## 6.11.2
 
 ### Patch Changes
