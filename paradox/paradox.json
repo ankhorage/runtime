@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v6.10.3",
+      "value": "v6.11.0",
       "color": "cb3837"
     },
     {
@@ -462,6 +462,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/eventDispatch/createSliceDispatchArgs.ts",
+        "src/features/eventDispatch/isCollectionInvocation.ts",
         "src/types/eventDispatch.ts"
       ],
       "exports": [
@@ -491,6 +492,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/eventDispatch/createSliceDispatchArgs.ts",
+        "src/features/eventDispatch/isCollectionInvocation.ts",
         "src/features/eventDispatch/isDebouncedInvocation.ts",
         "src/types/eventDispatch.ts"
       ],
@@ -505,6 +507,7 @@
         "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts",
         "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
         "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "src/features/eventDispatch/isCollectionInvocation.ts",
         "src/features/eventDispatch/isDebouncedInvocation.ts",
         "src/features/writeSequences/resolveWriteSequenceIdentity.ts",
         "src/types/eventDispatch.ts",
@@ -520,11 +523,22 @@
       "dependencies": [
         "src/features/eventDispatch/createSliceDispatchArgs.ts",
         "src/features/eventDispatch/failUndispatchedInvocation.ts",
+        "src/features/eventDispatch/isCollectionInvocation.ts",
         "src/types/eventDispatch.ts",
         "src/types/writeSequences.ts"
       ],
       "exports": [
         "dispatchSequenceWriteAsync"
+      ]
+    },
+    {
+      "path": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeBindings.ts"
+      ],
+      "exports": [
+        "executeRuntimeBindingCollectionInvocationAsync"
       ]
     },
     {
@@ -545,12 +559,23 @@
       "dependencies": [
         "src/features/eventDispatch/createBindingOperation.ts",
         "src/features/eventDispatch/createCommitFailureStep.ts",
+        "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
         "src/features/eventDispatch/failUndispatchedInvocation.ts",
+        "src/features/eventDispatch/isCollectionInvocation.ts",
+        "src/features/eventDispatch/resolveEventOperationErrorCode.ts",
         "src/runtimeBindings.ts",
         "src/types/eventDispatch.ts"
       ],
       "exports": [
         "invokeRuntimeBindingAsync"
+      ]
+    },
+    {
+      "path": "src/features/eventDispatch/isCollectionInvocation.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isCollectionInvocation"
       ]
     },
     {
@@ -1048,6 +1073,15 @@
         "composeRuntimeCapabilityExecutor",
         "RuntimeCapabilityExecutorComposition"
       ]
+    },
+    {
+      "path": "src/runtimeCollectionWrite.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeActionRegistry.ts",
+        "src/runtimeEventOperationLifecycle.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/runtimeDynamicStateBindings.test.tsx",
@@ -7878,7 +7912,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/createCommitFailureStep.ts",
-        "line": 9,
+        "line": 10,
         "column": 1
       }
     },
@@ -7911,7 +7945,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts",
-        "line": 7,
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "getDebounceDelay",
+      "description": "Reads the delay only from an ordinary debounced invocation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts",
+        "line": 37,
         "column": 1
       }
     },
@@ -7955,7 +8000,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
-        "line": 64,
+        "line": 65,
         "column": 1
       }
     },
@@ -7966,7 +8011,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
-        "line": 73,
+        "line": 74,
         "column": 1
       }
     },
@@ -7977,7 +8022,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
-        "line": 85,
+        "line": 86,
         "column": 1
       }
     },
@@ -7988,7 +8033,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
-        "line": 10,
+        "line": 11,
         "column": 1
       }
     },
@@ -7999,7 +8044,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
-        "line": 38,
+        "line": 40,
         "column": 1
       }
     },
@@ -8010,7 +8055,106 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
-        "line": 50,
+        "line": 53,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeRuntimeBindingCollectionInvocationAsync",
+      "description": "Executes one collection write in authored order and retains only contract-safe item outcomes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeCollectionItemsAsync",
+      "description": "Runs each selected item once and records cancelled or lost responses without guessing success.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
+        "line": 44,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeCollectionItemAsync",
+      "description": "Executes one item through the ordinary capability boundary with an item-relative binding context.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "createMissingExecutorOutcome",
+      "description": "Reports the known local failure when the Runtime has no capability execution boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
+        "line": 122,
+        "column": 1
+      }
+    },
+    {
+      "name": "createErrorDetail",
+      "description": "Projects only the declared public code and detail values into an item failure result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
+        "line": 136,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUnattemptedOutcomes",
+      "description": "Marks the undispatched tail after cancellation or an outcome whose completion cannot be known.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
+        "line": 146,
+        "column": 1
+      }
+    },
+    {
+      "name": "createInvalidSourceResult",
+      "description": "Builds the declared invalid or missing-source aggregate without invoking an item capability.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
+        "line": 156,
+        "column": 1
+      }
+    },
+    {
+      "name": "createResolvedResult",
+      "description": "Classifies an ordered resolved collection without turning partial or unknown work into success.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
+        "line": 163,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSuccessfulOutcome",
+      "description": "Narrows one aggregate outcome to the confirmed-success branch.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
+        "line": 184,
         "column": 1
       }
     },
@@ -8032,51 +8176,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 29,
+        "line": 36,
         "column": 1
       }
     },
     {
-      "name": "settleAwaitedSequenceAsync",
-      "description": "Flushes and awaits the sequence of a dependent invocation and adopts its results.",
+      "name": "invokeCollectionAsync",
+      "description": "Executes one event collection-write target through its dedicated aggregate-result contract.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 57,
-        "column": 1
-      }
-    },
-    {
-      "name": "createInvocationContext",
-      "description": "Exposes the shared result slots of the event to binding resolution and execution.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 70,
-        "column": 1
-      }
-    },
-    {
-      "name": "clearResultSlot",
-      "description": "Resets the declared result; a sequence write keeps it, as its input may read the last one.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 88,
-        "column": 1
-      }
-    },
-    {
-      "name": "executeClaimedAsync",
-      "description": "Claims the event operation and executes, cancelling both together with the debounce.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 95,
+        "line": 74,
         "column": 1
       }
     },
@@ -8087,7 +8198,95 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 102,
+        "line": 87,
+        "column": 9
+      }
+    },
+    {
+      "name": "createCollectionResultSlotValue",
+      "description": "Converts the serializable published aggregate to the Runtime binding-value representation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "line": 127,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCollectionOutcomeSlotValue",
+      "description": "Converts one published outcome to the recursively serializable binding-value representation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "line": 138,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCollectionErrorSlotValue",
+      "description": "Converts the contract's safe error projection without exposing an untyped provider response.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "line": 161,
+        "column": 1
+      }
+    },
+    {
+      "name": "settleAwaitedSequenceAsync",
+      "description": "Flushes and awaits the sequence of a dependent invocation and adopts its results.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "line": 178,
+        "column": 1
+      }
+    },
+    {
+      "name": "createInvocationContext",
+      "description": "Exposes the shared result slots of the event to binding resolution and execution.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "line": 191,
+        "column": 1
+      }
+    },
+    {
+      "name": "clearResultSlot",
+      "description": "Resets the declared result; a sequence write keeps it, as its input may read the last one.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "line": 209,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeClaimedAsync",
+      "description": "Claims the event operation and executes, cancelling both together with the debounce.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "line": 216,
+        "column": 1
+      }
+    },
+    {
+      "name": "cancel",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "line": 223,
         "column": 9
       }
     },
@@ -8098,7 +8297,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 141,
+        "line": 262,
         "column": 1
       }
     },
@@ -8109,7 +8308,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 148,
+        "line": 269,
+        "column": 1
+      }
+    },
+    {
+      "name": "isCollectionInvocation",
+      "description": "Identifies the published aggregate collection-write event target.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/isCollectionInvocation.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -9738,6 +9948,61 @@
       "sourceLocation": {
         "filePath": "src/runtimeCapabilityExecutor.ts",
         "line": 325,
+        "column": 1
+      }
+    },
+    {
+      "name": "dispatch",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeCollectionWrite.test.ts",
+        "line": 67,
+        "column": 9
+      }
+    },
+    {
+      "name": "collectionBindings",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeCollectionWrite.test.ts",
+        "line": 173,
+        "column": 1
+      }
+    },
+    {
+      "name": "createPartialExecutor",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeCollectionWrite.test.ts",
+        "line": 202,
+        "column": 1
+      }
+    },
+    {
+      "name": "isItemInput",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeCollectionWrite.test.ts",
+        "line": 220,
+        "column": 1
+      }
+    },
+    {
+      "name": "itemId",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeCollectionWrite.test.ts",
+        "line": 224,
         "column": 1
       }
     },
@@ -12593,6 +12858,16 @@
         "sourcePath": "src/runtimeCapabilityExecutor.ts"
       },
       {
+        "fromPath": "src/runtimeCollectionWrite.test.ts",
+        "toPath": "src/runtimeActionRegistry.ts",
+        "sourcePath": "src/runtimeCollectionWrite.test.ts"
+      },
+      {
+        "fromPath": "src/runtimeCollectionWrite.test.ts",
+        "toPath": "src/runtimeEventOperationLifecycle.ts",
+        "sourcePath": "src/runtimeCollectionWrite.test.ts"
+      },
+      {
         "fromPath": "src/runtimeDynamicStateBindings.test.tsx",
         "toPath": "src/registry.tsx",
         "sourcePath": "src/runtimeDynamicStateBindings.test.tsx"
@@ -13403,6 +13678,11 @@
         "sourcePath": "src/features/eventDispatch/createCommitFailureStep.ts"
       },
       {
+        "fromPath": "src/features/eventDispatch/createCommitFailureStep.ts",
+        "toPath": "src/features/eventDispatch/isCollectionInvocation.ts",
+        "sourcePath": "src/features/eventDispatch/createCommitFailureStep.ts"
+      },
+      {
         "fromPath": "src/features/eventDispatch/createSliceDispatchArgs.ts",
         "toPath": "src/types/eventDispatch.ts",
         "sourcePath": "src/features/eventDispatch/createSliceDispatchArgs.ts"
@@ -13415,6 +13695,11 @@
       {
         "fromPath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts",
         "toPath": "src/features/eventDispatch/createSliceDispatchArgs.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts",
+        "toPath": "src/features/eventDispatch/isCollectionInvocation.ts",
         "sourcePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts"
       },
       {
@@ -13454,6 +13739,11 @@
       },
       {
         "fromPath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "toPath": "src/features/eventDispatch/isCollectionInvocation.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
         "toPath": "src/features/eventDispatch/isDebouncedInvocation.ts",
         "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
       },
@@ -13476,6 +13766,16 @@
         "fromPath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
         "toPath": "src/features/eventDispatch/failUndispatchedInvocation.ts",
         "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
+        "toPath": "src/features/eventDispatch/isCollectionInvocation.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
       },
       {
         "fromPath": "src/features/eventDispatch/failUndispatchedInvocation.ts",
@@ -13514,7 +13814,22 @@
       },
       {
         "fromPath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "toPath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
         "toPath": "src/features/eventDispatch/failUndispatchedInvocation.ts",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "toPath": "src/features/eventDispatch/isCollectionInvocation.ts",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "toPath": "src/features/eventDispatch/resolveEventOperationErrorCode.ts",
         "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
       },
       {
@@ -15713,6 +16028,78 @@
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/runtimeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeCollectionWrite.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/runtimeCollectionWrite.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeCollectionWrite.test.ts",
+        "toSymbol": "dispatchRuntimeComponentEvent",
+        "callExpression": "dispatchRuntimeComponentEvent",
+        "sourcePath": "src/runtimeCollectionWrite.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeCollectionWrite.test.ts",
+        "toSymbol": "collectionBindings",
+        "callExpression": "collectionBindings",
+        "sourcePath": "src/runtimeCollectionWrite.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeCollectionWrite.test.ts",
+        "toSymbol": "createPartialExecutor",
+        "callExpression": "createPartialExecutor",
+        "sourcePath": "src/runtimeCollectionWrite.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeCollectionWrite.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/runtimeCollectionWrite.test.ts"
+      },
+      {
+        "fromSymbol": "dispatch",
+        "toSymbol": "dispatchRuntimeComponentEvent",
+        "callExpression": "dispatchRuntimeComponentEvent",
+        "sourcePath": "src/runtimeCollectionWrite.test.ts"
+      },
+      {
+        "fromSymbol": "dispatch",
+        "toSymbol": "collectionBindings",
+        "callExpression": "collectionBindings",
+        "sourcePath": "src/runtimeCollectionWrite.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeCollectionWrite.test.ts",
+        "toSymbol": "dispatch",
+        "callExpression": "dispatch",
+        "sourcePath": "src/runtimeCollectionWrite.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeCollectionWrite.test.ts",
+        "toSymbol": "createRuntimeEventOperationLifecycle",
+        "callExpression": "createRuntimeEventOperationLifecycle",
+        "sourcePath": "src/runtimeCollectionWrite.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeCollectionWrite.test.ts",
+        "toSymbol": "isItemInput",
+        "callExpression": "isItemInput",
+        "sourcePath": "src/runtimeCollectionWrite.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeCollectionWrite.test.ts",
+        "toSymbol": "itemId",
+        "callExpression": "itemId",
+        "sourcePath": "src/runtimeCollectionWrite.test.ts"
+      },
+      {
+        "fromSymbol": "isItemInput",
+        "toSymbol": "itemId",
+        "callExpression": "itemId",
+        "sourcePath": "src/runtimeCollectionWrite.test.ts"
       },
       {
         "fromSymbol": "src/runtimeDynamicStateBindings.test.tsx",
@@ -19465,6 +19852,12 @@
         "sourcePath": "src/features/eventDispatch/createBindingOperation.ts"
       },
       {
+        "fromSymbol": "src/features/eventDispatch/createCommitFailureStep.ts",
+        "toSymbol": "isCollectionInvocation",
+        "callExpression": "isCollectionInvocation",
+        "sourcePath": "src/features/eventDispatch/createCommitFailureStep.ts"
+      },
+      {
         "fromSymbol": "createCommitFailureStep",
         "toSymbol": "createSliceDispatchArgs",
         "callExpression": "createSliceDispatchArgs",
@@ -19483,6 +19876,18 @@
         "sourcePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts"
       },
       {
+        "fromSymbol": "dispatchDebouncedBindingsAsync",
+        "toSymbol": "getDebounceDelay",
+        "callExpression": "getDebounceDelay",
+        "sourcePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts",
+        "toSymbol": "isCollectionInvocation",
+        "callExpression": "isCollectionInvocation",
+        "sourcePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts"
+      },
+      {
         "fromSymbol": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts",
         "toSymbol": "isDebouncedInvocation",
         "callExpression": "isDebouncedInvocation",
@@ -19498,6 +19903,12 @@
         "fromSymbol": "runAsync",
         "toSymbol": "createSliceDispatchArgs",
         "callExpression": "createSliceDispatchArgs",
+        "sourcePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "getDebounceDelay",
+        "toSymbol": "isCollectionInvocation",
+        "callExpression": "isCollectionInvocation",
         "sourcePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts"
       },
       {
@@ -19526,8 +19937,20 @@
       },
       {
         "fromSymbol": "resolveSequenceIdentities",
+        "toSymbol": "isCollectionInvocation",
+        "callExpression": "isCollectionInvocation",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveSequenceIdentities",
         "toSymbol": "resolveWriteSequenceIdentity",
         "callExpression": "resolveWriteSequenceIdentity",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "cancelDebouncedInvocations",
+        "toSymbol": "isCollectionInvocation",
+        "callExpression": "isCollectionInvocation",
         "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
       },
       {
@@ -19556,6 +19979,18 @@
       },
       {
         "fromSymbol": "dispatchBindingAsync",
+        "toSymbol": "isCollectionInvocation",
+        "callExpression": "isCollectionInvocation",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchBindingAsync",
+        "toSymbol": "invokeRuntimeBindingAsync",
+        "callExpression": "invokeRuntimeBindingAsync",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchBindingAsync",
         "toSymbol": "dispatchSequenceWriteAsync",
         "callExpression": "dispatchSequenceWriteAsync",
         "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
@@ -19573,10 +20008,10 @@
         "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
       },
       {
-        "fromSymbol": "dispatchBindingAsync",
-        "toSymbol": "invokeRuntimeBindingAsync",
-        "callExpression": "invokeRuntimeBindingAsync",
-        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+        "fromSymbol": "dispatchSequenceWriteAsync",
+        "toSymbol": "isCollectionInvocation",
+        "callExpression": "isCollectionInvocation",
+        "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
       },
       {
         "fromSymbol": "dispatchSequenceWriteAsync",
@@ -19603,6 +20038,12 @@
         "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
       },
       {
+        "fromSymbol": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
+        "toSymbol": "isCollectionInvocation",
+        "callExpression": "isCollectionInvocation",
+        "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
+      },
+      {
         "fromSymbol": "runMemberAsync",
         "toSymbol": "dispatchAsync",
         "callExpression": "dispatch.dispatchAsync",
@@ -19619,6 +20060,72 @@
         "toSymbol": "writeResultSlot",
         "callExpression": "args.writeResultSlot",
         "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "executeRuntimeBindingCollectionInvocationAsync",
+        "toSymbol": "resolveRuntimeBindingExpression",
+        "callExpression": "resolveRuntimeBindingExpression",
+        "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
+      },
+      {
+        "fromSymbol": "executeRuntimeBindingCollectionInvocationAsync",
+        "toSymbol": "createInvalidSourceResult",
+        "callExpression": "createInvalidSourceResult",
+        "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
+      },
+      {
+        "fromSymbol": "executeRuntimeBindingCollectionInvocationAsync",
+        "toSymbol": "executeCollectionItemsAsync",
+        "callExpression": "executeCollectionItemsAsync",
+        "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
+      },
+      {
+        "fromSymbol": "executeCollectionItemsAsync",
+        "toSymbol": "createUnattemptedOutcomes",
+        "callExpression": "createUnattemptedOutcomes",
+        "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
+      },
+      {
+        "fromSymbol": "executeCollectionItemsAsync",
+        "toSymbol": "executeCollectionItemAsync",
+        "callExpression": "executeCollectionItemAsync",
+        "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
+      },
+      {
+        "fromSymbol": "executeCollectionItemsAsync",
+        "toSymbol": "createResolvedResult",
+        "callExpression": "createResolvedResult",
+        "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
+      },
+      {
+        "fromSymbol": "executeCollectionItemAsync",
+        "toSymbol": "createMissingExecutorOutcome",
+        "callExpression": "createMissingExecutorOutcome",
+        "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
+      },
+      {
+        "fromSymbol": "executeCollectionItemAsync",
+        "toSymbol": "resolveBindingInputMap",
+        "callExpression": "resolveBindingInputMap",
+        "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
+      },
+      {
+        "fromSymbol": "executeCollectionItemAsync",
+        "toSymbol": "executeCapability",
+        "callExpression": "args.context.executeCapability",
+        "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
+      },
+      {
+        "fromSymbol": "executeCollectionItemAsync",
+        "toSymbol": "createErrorDetail",
+        "callExpression": "createErrorDetail",
+        "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
+      },
+      {
+        "fromSymbol": "executeCollectionItemAsync",
+        "toSymbol": "resolveFailureCode",
+        "callExpression": "args.resolveFailureCode",
+        "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
       },
       {
         "fromSymbol": "failUndispatchedInvocation",
@@ -19643,6 +20150,18 @@
         "toSymbol": "resolveRuntimeEventOperationErrorMessage",
         "callExpression": "resolveRuntimeEventOperationErrorMessage",
         "sourcePath": "src/features/eventDispatch/failUndispatchedInvocation.ts"
+      },
+      {
+        "fromSymbol": "invokeRuntimeBindingAsync",
+        "toSymbol": "isCollectionInvocation",
+        "callExpression": "isCollectionInvocation",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "invokeRuntimeBindingAsync",
+        "toSymbol": "invokeCollectionAsync",
+        "callExpression": "invokeCollectionAsync",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
       },
       {
         "fromSymbol": "invokeRuntimeBindingAsync",
@@ -19687,6 +20206,72 @@
         "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
       },
       {
+        "fromSymbol": "invokeCollectionAsync",
+        "toSymbol": "createInvocationContext",
+        "callExpression": "createInvocationContext",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "invokeCollectionAsync",
+        "toSymbol": "matchesRuntimeBindingCondition",
+        "callExpression": "matchesRuntimeBindingCondition",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "invokeCollectionAsync",
+        "toSymbol": "writeResultSlot",
+        "callExpression": "context.writeResultSlot",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "invokeCollectionAsync",
+        "toSymbol": "createBindingOperation",
+        "callExpression": "createBindingOperation",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "cancel",
+        "toSymbol": "cancel",
+        "callExpression": "operation.cancel",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "invokeCollectionAsync",
+        "toSymbol": "executeRuntimeBindingCollectionInvocationAsync",
+        "callExpression": "executeRuntimeBindingCollectionInvocationAsync",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveFailureCode",
+        "toSymbol": "resolveEventOperationErrorCode",
+        "callExpression": "resolveEventOperationErrorCode",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "invokeCollectionAsync",
+        "toSymbol": "cancel",
+        "callExpression": "cancel",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "invokeCollectionAsync",
+        "toSymbol": "createCollectionResultSlotValue",
+        "callExpression": "createCollectionResultSlotValue",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "invokeCollectionAsync",
+        "toSymbol": "settle",
+        "callExpression": "operation.settle",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "createCollectionOutcomeSlotValue",
+        "toSymbol": "createCollectionErrorSlotValue",
+        "callExpression": "createCollectionErrorSlotValue",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
         "fromSymbol": "settleAwaitedSequenceAsync",
         "toSymbol": "settleAsync",
         "callExpression": "args.writeSequences?.settleAsync",
@@ -19708,12 +20293,6 @@
         "fromSymbol": "executeClaimedAsync",
         "toSymbol": "createBindingOperation",
         "callExpression": "createBindingOperation",
-        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
-      },
-      {
-        "fromSymbol": "cancel",
-        "toSymbol": "cancel",
-        "callExpression": "operation.cancel",
         "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
       },
       {

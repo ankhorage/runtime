@@ -240,7 +240,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts">
       src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts
-      <small>1 function</small>
+      <small>2 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts">
@@ -253,6 +253,11 @@
       <small>3 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts">
+      src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts
+      <small>9 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/eventDispatch/failUndispatchedInvocation.ts">
       src/features/eventDispatch/failUndispatchedInvocation.ts
       <small>1 function</small>
@@ -260,7 +265,12 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/eventDispatch/invokeRuntimeBindingAsync.ts">
       src/features/eventDispatch/invokeRuntimeBindingAsync.ts
-      <small>8 functions</small>
+      <small>13 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/eventDispatch/isCollectionInvocation.ts">
+      src/features/eventDispatch/isCollectionInvocation.ts
+      <small>1 function</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/eventDispatch/isDebouncedInvocation.ts">
@@ -401,6 +411,11 @@
     <button class="nav-button" type="button" data-target="src/runtimeCapabilityExecutor.ts">
       src/runtimeCapabilityExecutor.ts
       <small>22 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/runtimeCollectionWrite.test.ts">
+      src/runtimeCollectionWrite.test.ts
+      <small>5 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/runtimeDynamicStateBindings.test.tsx">
@@ -614,7 +629,7 @@
       <div class="summary">
         <div><strong>112</strong><span class="muted">public exports</span></div>
         <div><strong>6</strong><span class="muted">components</span></div>
-        <div><strong>127</strong><span class="muted">modules</span></div>
+        <div><strong>130</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -825,10 +840,10 @@ inject it at the runtime boundary.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/eventDispatch/resolveEventOperationErrorCode.ts</code>, <code>src/runtimeBindings.ts</code>, <code>src/runtimeEventOperationLifecycle.ts</code>, <code>src/types/eventDispatch.ts</code></p>
     <p><strong>Exports:</strong> <code>createBindingOperation</code></p>
-  </article><article class="item" data-search="src/features/eventDispatch/createCommitFailureStep.ts src/features/eventDispatch/createSliceDispatchArgs.ts src/types/eventDispatch.ts createCommitFailureStep">
+  </article><article class="item" data-search="src/features/eventDispatch/createCommitFailureStep.ts src/features/eventDispatch/createSliceDispatchArgs.ts src/features/eventDispatch/isCollectionInvocation.ts src/types/eventDispatch.ts createCommitFailureStep">
     <h3>src/features/eventDispatch/createCommitFailureStep.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/eventDispatch/createSliceDispatchArgs.ts</code>, <code>src/types/eventDispatch.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/eventDispatch/createSliceDispatchArgs.ts</code>, <code>src/features/eventDispatch/isCollectionInvocation.ts</code>, <code>src/types/eventDispatch.ts</code></p>
     <p><strong>Exports:</strong> <code>createCommitFailureStep</code></p>
   </article><article class="item" data-search="src/features/eventDispatch/createSliceDispatchArgs.ts src/types/eventDispatch.ts createSliceDispatchArgs">
     <h3>src/features/eventDispatch/createSliceDispatchArgs.ts</h3>
@@ -840,31 +855,41 @@ inject it at the runtime boundary.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>createUndispatchedDiagnostic</code></p>
-  </article><article class="item" data-search="src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts src/features/eventDispatch/createSliceDispatchArgs.ts src/features/eventDispatch/isDebouncedInvocation.ts src/types/eventDispatch.ts dispatchDebouncedBindingsAsync">
+  </article><article class="item" data-search="src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts src/features/eventDispatch/createSliceDispatchArgs.ts src/features/eventDispatch/isCollectionInvocation.ts src/features/eventDispatch/isDebouncedInvocation.ts src/types/eventDispatch.ts dispatchDebouncedBindingsAsync">
     <h3>src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/eventDispatch/createSliceDispatchArgs.ts</code>, <code>src/features/eventDispatch/isDebouncedInvocation.ts</code>, <code>src/types/eventDispatch.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/eventDispatch/createSliceDispatchArgs.ts</code>, <code>src/features/eventDispatch/isCollectionInvocation.ts</code>, <code>src/features/eventDispatch/isDebouncedInvocation.ts</code>, <code>src/types/eventDispatch.ts</code></p>
     <p><strong>Exports:</strong> <code>dispatchDebouncedBindingsAsync</code></p>
-  </article><article class="item" data-search="src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts src/features/eventDispatch/dispatchSequenceWriteAsync.ts src/features/eventDispatch/invokeRuntimeBindingAsync.ts src/features/eventDispatch/isDebouncedInvocation.ts src/features/writeSequences/resolveWriteSequenceIdentity.ts src/types/eventDispatch.ts src/types/writeSequences.ts dispatchRuntimeEventBindingsAsync">
+  </article><article class="item" data-search="src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts src/features/eventDispatch/dispatchSequenceWriteAsync.ts src/features/eventDispatch/invokeRuntimeBindingAsync.ts src/features/eventDispatch/isCollectionInvocation.ts src/features/eventDispatch/isDebouncedInvocation.ts src/features/writeSequences/resolveWriteSequenceIdentity.ts src/types/eventDispatch.ts src/types/writeSequences.ts dispatchRuntimeEventBindingsAsync">
     <h3>src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts</code>, <code>src/features/eventDispatch/dispatchSequenceWriteAsync.ts</code>, <code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts</code>, <code>src/features/eventDispatch/isDebouncedInvocation.ts</code>, <code>src/features/writeSequences/resolveWriteSequenceIdentity.ts</code>, <code>src/types/eventDispatch.ts</code>, <code>src/types/writeSequences.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts</code>, <code>src/features/eventDispatch/dispatchSequenceWriteAsync.ts</code>, <code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts</code>, <code>src/features/eventDispatch/isCollectionInvocation.ts</code>, <code>src/features/eventDispatch/isDebouncedInvocation.ts</code>, <code>src/features/writeSequences/resolveWriteSequenceIdentity.ts</code>, <code>src/types/eventDispatch.ts</code>, <code>src/types/writeSequences.ts</code></p>
     <p><strong>Exports:</strong> <code>dispatchRuntimeEventBindingsAsync</code></p>
-  </article><article class="item" data-search="src/features/eventDispatch/dispatchSequenceWriteAsync.ts src/features/eventDispatch/createSliceDispatchArgs.ts src/features/eventDispatch/failUndispatchedInvocation.ts src/types/eventDispatch.ts src/types/writeSequences.ts dispatchSequenceWriteAsync">
+  </article><article class="item" data-search="src/features/eventDispatch/dispatchSequenceWriteAsync.ts src/features/eventDispatch/createSliceDispatchArgs.ts src/features/eventDispatch/failUndispatchedInvocation.ts src/features/eventDispatch/isCollectionInvocation.ts src/types/eventDispatch.ts src/types/writeSequences.ts dispatchSequenceWriteAsync">
     <h3>src/features/eventDispatch/dispatchSequenceWriteAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/eventDispatch/createSliceDispatchArgs.ts</code>, <code>src/features/eventDispatch/failUndispatchedInvocation.ts</code>, <code>src/types/eventDispatch.ts</code>, <code>src/types/writeSequences.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/eventDispatch/createSliceDispatchArgs.ts</code>, <code>src/features/eventDispatch/failUndispatchedInvocation.ts</code>, <code>src/features/eventDispatch/isCollectionInvocation.ts</code>, <code>src/types/eventDispatch.ts</code>, <code>src/types/writeSequences.ts</code></p>
     <p><strong>Exports:</strong> <code>dispatchSequenceWriteAsync</code></p>
+  </article><article class="item" data-search="src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts src/runtimeBindings.ts executeRuntimeBindingCollectionInvocationAsync">
+    <h3>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/runtimeBindings.ts</code></p>
+    <p><strong>Exports:</strong> <code>executeRuntimeBindingCollectionInvocationAsync</code></p>
   </article><article class="item" data-search="src/features/eventDispatch/failUndispatchedInvocation.ts src/features/eventDispatch/createUndispatchedDiagnostic.ts src/runtimeEventOperationLifecycle.ts src/types/eventDispatch.ts failUndispatchedInvocation">
     <h3>src/features/eventDispatch/failUndispatchedInvocation.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/eventDispatch/createUndispatchedDiagnostic.ts</code>, <code>src/runtimeEventOperationLifecycle.ts</code>, <code>src/types/eventDispatch.ts</code></p>
     <p><strong>Exports:</strong> <code>failUndispatchedInvocation</code></p>
-  </article><article class="item" data-search="src/features/eventDispatch/invokeRuntimeBindingAsync.ts src/features/eventDispatch/createBindingOperation.ts src/features/eventDispatch/createCommitFailureStep.ts src/features/eventDispatch/failUndispatchedInvocation.ts src/runtimeBindings.ts src/types/eventDispatch.ts invokeRuntimeBindingAsync">
+  </article><article class="item" data-search="src/features/eventDispatch/invokeRuntimeBindingAsync.ts src/features/eventDispatch/createBindingOperation.ts src/features/eventDispatch/createCommitFailureStep.ts src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts src/features/eventDispatch/failUndispatchedInvocation.ts src/features/eventDispatch/isCollectionInvocation.ts src/features/eventDispatch/resolveEventOperationErrorCode.ts src/runtimeBindings.ts src/types/eventDispatch.ts invokeRuntimeBindingAsync">
     <h3>src/features/eventDispatch/invokeRuntimeBindingAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/eventDispatch/createBindingOperation.ts</code>, <code>src/features/eventDispatch/createCommitFailureStep.ts</code>, <code>src/features/eventDispatch/failUndispatchedInvocation.ts</code>, <code>src/runtimeBindings.ts</code>, <code>src/types/eventDispatch.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/eventDispatch/createBindingOperation.ts</code>, <code>src/features/eventDispatch/createCommitFailureStep.ts</code>, <code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts</code>, <code>src/features/eventDispatch/failUndispatchedInvocation.ts</code>, <code>src/features/eventDispatch/isCollectionInvocation.ts</code>, <code>src/features/eventDispatch/resolveEventOperationErrorCode.ts</code>, <code>src/runtimeBindings.ts</code>, <code>src/types/eventDispatch.ts</code></p>
     <p><strong>Exports:</strong> <code>invokeRuntimeBindingAsync</code></p>
+  </article><article class="item" data-search="src/features/eventDispatch/isCollectionInvocation.ts isCollectionInvocation">
+    <h3>src/features/eventDispatch/isCollectionInvocation.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>isCollectionInvocation</code></p>
   </article><article class="item" data-search="src/features/eventDispatch/isDebouncedInvocation.ts isDebouncedInvocation">
     <h3>src/features/eventDispatch/isDebouncedInvocation.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1035,6 +1060,11 @@ inject it at the runtime boundary.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/executeRuntimeFlowCapabilityAsync.ts</code>, <code>src/runtimeBindings.ts</code>, <code>src/types/runtimeFlow.ts</code></p>
     <p><strong>Exports:</strong> <code>composeRuntimeCapabilityExecutor</code>, <code>RuntimeCapabilityExecutorComposition</code></p>
+  </article><article class="item" data-search="src/runtimeCollectionWrite.test.ts src/runtimeActionRegistry.ts src/runtimeEventOperationLifecycle.ts">
+    <h3>src/runtimeCollectionWrite.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/runtimeActionRegistry.ts</code>, <code>src/runtimeEventOperationLifecycle.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/runtimeDynamicStateBindings.test.tsx src/registry.tsx src/runtimeStateAdapter.ts">
     <h3>src/runtimeDynamicStateBindings.test.tsx</h3>
     <p class="muted">Referenced module</p>
@@ -5169,6 +5199,7 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_features_eventDispatch_createCommitFailureStep_ts[&quot;src/features/eventDispatch/createCommitFailureStep.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_createCommitFailureStep_ts
   module_src_features_eventDispatch_createCommitFailureStep_ts --&gt; module_src_features_eventDispatch_createSliceDispatchArgs_ts
+  module_src_features_eventDispatch_createCommitFailureStep_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_createCommitFailureStep_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_createSliceDispatchArgs_ts[&quot;src/features/eventDispatch/createSliceDispatchArgs.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_createSliceDispatchArgs_ts
@@ -5178,6 +5209,7 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts[&quot;src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --&gt; module_src_features_eventDispatch_createSliceDispatchArgs_ts
+  module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --&gt; module_src_features_eventDispatch_isDebouncedInvocation_ts
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts[&quot;src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts&quot;]
@@ -5185,6 +5217,7 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts
+  module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_isDebouncedInvocation_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_writeSequences_resolveWriteSequenceIdentity_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_types_eventDispatch_ts
@@ -5193,8 +5226,12 @@ ordinary event results stay bound even when the host has no invalidation subscri
   package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_features_eventDispatch_createSliceDispatchArgs_ts
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_features_eventDispatch_failUndispatchedInvocation_ts
+  module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_types_writeSequences_ts
+  module_src_features_eventDispatch_executeRuntimeBindingCollectionInvocationAsync_ts[&quot;src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_executeRuntimeBindingCollectionInvocationAsync_ts
+  module_src_features_eventDispatch_executeRuntimeBindingCollectionInvocationAsync_ts --&gt; module_src_runtimeBindings_ts
   module_src_features_eventDispatch_failUndispatchedInvocation_ts[&quot;src/features/eventDispatch/failUndispatchedInvocation.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_failUndispatchedInvocation_ts
   module_src_features_eventDispatch_failUndispatchedInvocation_ts --&gt; module_src_features_eventDispatch_createUndispatchedDiagnostic_ts
@@ -5204,9 +5241,14 @@ ordinary event results stay bound even when the host has no invalidation subscri
   package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_createBindingOperation_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_createCommitFailureStep_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_executeRuntimeBindingCollectionInvocationAsync_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_failUndispatchedInvocation_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_resolveEventOperationErrorCode_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_runtimeBindings_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_types_eventDispatch_ts
+  module_src_features_eventDispatch_isCollectionInvocation_ts[&quot;src/features/eventDispatch/isCollectionInvocation.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_isDebouncedInvocation_ts[&quot;src/features/eventDispatch/isDebouncedInvocation.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_isDebouncedInvocation_ts
   module_src_features_eventDispatch_resolveEventOperationErrorCode_ts[&quot;src/features/eventDispatch/resolveEventOperationErrorCode.ts&quot;]
@@ -5338,6 +5380,10 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_runtimeCapabilityExecutor_ts --&gt; module_src_executeRuntimeFlowCapabilityAsync_ts
   module_src_runtimeCapabilityExecutor_ts --&gt; module_src_runtimeBindings_ts
   module_src_runtimeCapabilityExecutor_ts --&gt; module_src_types_runtimeFlow_ts
+  module_src_runtimeCollectionWrite_test_ts[&quot;src/runtimeCollectionWrite.test.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_runtimeCollectionWrite_test_ts
+  module_src_runtimeCollectionWrite_test_ts --&gt; module_src_runtimeActionRegistry_ts
+  module_src_runtimeCollectionWrite_test_ts --&gt; module_src_runtimeEventOperationLifecycle_ts
   module_src_runtimeDynamicStateBindings_test_tsx[&quot;src/runtimeDynamicStateBindings.test.tsx&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimeDynamicStateBindings_test_tsx
   module_src_runtimeDynamicStateBindings_test_tsx --&gt; module_src_registry_tsx
@@ -5686,6 +5732,7 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_features_eventDispatch_createCommitFailureStep_ts[&quot;src/features/eventDispatch/createCommitFailureStep.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_createCommitFailureStep_ts
   module_src_features_eventDispatch_createCommitFailureStep_ts --&gt; module_src_features_eventDispatch_createSliceDispatchArgs_ts
+  module_src_features_eventDispatch_createCommitFailureStep_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_createCommitFailureStep_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_createSliceDispatchArgs_ts[&quot;src/features/eventDispatch/createSliceDispatchArgs.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_createSliceDispatchArgs_ts
@@ -5695,6 +5742,7 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts[&quot;src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --&gt; module_src_features_eventDispatch_createSliceDispatchArgs_ts
+  module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --&gt; module_src_features_eventDispatch_isDebouncedInvocation_ts
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts[&quot;src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts&quot;]
@@ -5702,6 +5750,7 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts
+  module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_isDebouncedInvocation_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_writeSequences_resolveWriteSequenceIdentity_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_types_eventDispatch_ts
@@ -5710,8 +5759,12 @@ ordinary event results stay bound even when the host has no invalidation subscri
   package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_features_eventDispatch_createSliceDispatchArgs_ts
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_features_eventDispatch_failUndispatchedInvocation_ts
+  module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_types_writeSequences_ts
+  module_src_features_eventDispatch_executeRuntimeBindingCollectionInvocationAsync_ts[&quot;src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_executeRuntimeBindingCollectionInvocationAsync_ts
+  module_src_features_eventDispatch_executeRuntimeBindingCollectionInvocationAsync_ts --&gt; module_src_runtimeBindings_ts
   module_src_features_eventDispatch_failUndispatchedInvocation_ts[&quot;src/features/eventDispatch/failUndispatchedInvocation.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_failUndispatchedInvocation_ts
   module_src_features_eventDispatch_failUndispatchedInvocation_ts --&gt; module_src_features_eventDispatch_createUndispatchedDiagnostic_ts
@@ -5721,9 +5774,14 @@ ordinary event results stay bound even when the host has no invalidation subscri
   package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_createBindingOperation_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_createCommitFailureStep_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_executeRuntimeBindingCollectionInvocationAsync_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_failUndispatchedInvocation_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_resolveEventOperationErrorCode_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_runtimeBindings_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_types_eventDispatch_ts
+  module_src_features_eventDispatch_isCollectionInvocation_ts[&quot;src/features/eventDispatch/isCollectionInvocation.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_isDebouncedInvocation_ts[&quot;src/features/eventDispatch/isDebouncedInvocation.ts&quot;]
   package__ankhorage_runtime -.-&gt; module_src_features_eventDispatch_isDebouncedInvocation_ts
   module_src_features_eventDispatch_resolveEventOperationErrorCode_ts[&quot;src/features/eventDispatch/resolveEventOperationErrorCode.ts&quot;]
@@ -5855,6 +5913,10 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_runtimeCapabilityExecutor_ts --&gt; module_src_executeRuntimeFlowCapabilityAsync_ts
   module_src_runtimeCapabilityExecutor_ts --&gt; module_src_runtimeBindings_ts
   module_src_runtimeCapabilityExecutor_ts --&gt; module_src_types_runtimeFlow_ts
+  module_src_runtimeCollectionWrite_test_ts[&quot;src/runtimeCollectionWrite.test.ts&quot;]
+  package__ankhorage_runtime -.-&gt; module_src_runtimeCollectionWrite_test_ts
+  module_src_runtimeCollectionWrite_test_ts --&gt; module_src_runtimeActionRegistry_ts
+  module_src_runtimeCollectionWrite_test_ts --&gt; module_src_runtimeEventOperationLifecycle_ts
   module_src_runtimeDynamicStateBindings_test_tsx[&quot;src/runtimeDynamicStateBindings.test.tsx&quot;]
   package__ankhorage_runtime -.-&gt; module_src_runtimeDynamicStateBindings_test_tsx
   module_src_runtimeDynamicStateBindings_test_tsx --&gt; module_src_registry_tsx
@@ -6153,8 +6215,10 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts[&quot;src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts&quot;]
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts[&quot;src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts&quot;]
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts[&quot;src/features/eventDispatch/dispatchSequenceWriteAsync.ts&quot;]
+  module_src_features_eventDispatch_executeRuntimeBindingCollectionInvocationAsync_ts[&quot;src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts&quot;]
   module_src_features_eventDispatch_failUndispatchedInvocation_ts[&quot;src/features/eventDispatch/failUndispatchedInvocation.ts&quot;]
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts[&quot;src/features/eventDispatch/invokeRuntimeBindingAsync.ts&quot;]
+  module_src_features_eventDispatch_isCollectionInvocation_ts[&quot;src/features/eventDispatch/isCollectionInvocation.ts&quot;]
   module_src_features_eventDispatch_isDebouncedInvocation_ts[&quot;src/features/eventDispatch/isDebouncedInvocation.ts&quot;]
   module_src_features_eventDispatch_resolveEventOperationErrorCode_ts[&quot;src/features/eventDispatch/resolveEventOperationErrorCode.ts&quot;]
   module_src_features_operationInvalidation_useOperationInvalidationSubscription_ts[&quot;src/features/operationInvalidation/useOperationInvalidationSubscription.ts&quot;]
@@ -6189,6 +6253,7 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_runtimeBindings_ts[&quot;src/runtimeBindings.ts&quot;]
   module_src_runtimeCapabilityExecutor_test_ts[&quot;src/runtimeCapabilityExecutor.test.ts&quot;]
   module_src_runtimeCapabilityExecutor_ts[&quot;src/runtimeCapabilityExecutor.ts&quot;]
+  module_src_runtimeCollectionWrite_test_ts[&quot;src/runtimeCollectionWrite.test.ts&quot;]
   module_src_runtimeDynamicStateBindings_test_tsx[&quot;src/runtimeDynamicStateBindings.test.tsx&quot;]
   module_src_runtimeEventExecution_ts[&quot;src/runtimeEventExecution.ts&quot;]
   module_src_runtimeEventOperationErrorCode_test_ts[&quot;src/runtimeEventOperationErrorCode.test.ts&quot;]
@@ -6275,28 +6340,36 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_features_eventDispatch_createBindingOperation_ts --&gt; module_src_runtimeEventOperationLifecycle_ts
   module_src_features_eventDispatch_createBindingOperation_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_createCommitFailureStep_ts --&gt; module_src_features_eventDispatch_createSliceDispatchArgs_ts
+  module_src_features_eventDispatch_createCommitFailureStep_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_createCommitFailureStep_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_createSliceDispatchArgs_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --&gt; module_src_features_eventDispatch_createSliceDispatchArgs_ts
+  module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --&gt; module_src_features_eventDispatch_isDebouncedInvocation_ts
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts
+  module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_isDebouncedInvocation_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_writeSequences_resolveWriteSequenceIdentity_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_types_writeSequences_ts
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_features_eventDispatch_createSliceDispatchArgs_ts
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_features_eventDispatch_failUndispatchedInvocation_ts
+  module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_types_writeSequences_ts
+  module_src_features_eventDispatch_executeRuntimeBindingCollectionInvocationAsync_ts --&gt; module_src_runtimeBindings_ts
   module_src_features_eventDispatch_failUndispatchedInvocation_ts --&gt; module_src_features_eventDispatch_createUndispatchedDiagnostic_ts
   module_src_features_eventDispatch_failUndispatchedInvocation_ts --&gt; module_src_runtimeEventOperationLifecycle_ts
   module_src_features_eventDispatch_failUndispatchedInvocation_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_createBindingOperation_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_createCommitFailureStep_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_executeRuntimeBindingCollectionInvocationAsync_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_failUndispatchedInvocation_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_resolveEventOperationErrorCode_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_runtimeBindings_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_resolveEventOperationErrorCode_ts --&gt; module_src_features_apiCapabilities_resolveApiCapabilityTarget_ts
@@ -6363,6 +6436,8 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_runtimeCapabilityExecutor_ts --&gt; module_src_executeRuntimeFlowCapabilityAsync_ts
   module_src_runtimeCapabilityExecutor_ts --&gt; module_src_runtimeBindings_ts
   module_src_runtimeCapabilityExecutor_ts --&gt; module_src_types_runtimeFlow_ts
+  module_src_runtimeCollectionWrite_test_ts --&gt; module_src_runtimeActionRegistry_ts
+  module_src_runtimeCollectionWrite_test_ts --&gt; module_src_runtimeEventOperationLifecycle_ts
   module_src_runtimeDynamicStateBindings_test_tsx --&gt; module_src_registry_tsx
   module_src_runtimeDynamicStateBindings_test_tsx --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeEventExecution_ts --&gt; module_src_runtimeActionRegistry_ts
@@ -6541,8 +6616,10 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts[&quot;src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts&quot;]
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts[&quot;src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts&quot;]
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts[&quot;src/features/eventDispatch/dispatchSequenceWriteAsync.ts&quot;]
+  module_src_features_eventDispatch_executeRuntimeBindingCollectionInvocationAsync_ts[&quot;src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts&quot;]
   module_src_features_eventDispatch_failUndispatchedInvocation_ts[&quot;src/features/eventDispatch/failUndispatchedInvocation.ts&quot;]
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts[&quot;src/features/eventDispatch/invokeRuntimeBindingAsync.ts&quot;]
+  module_src_features_eventDispatch_isCollectionInvocation_ts[&quot;src/features/eventDispatch/isCollectionInvocation.ts&quot;]
   module_src_features_eventDispatch_isDebouncedInvocation_ts[&quot;src/features/eventDispatch/isDebouncedInvocation.ts&quot;]
   module_src_features_eventDispatch_resolveEventOperationErrorCode_ts[&quot;src/features/eventDispatch/resolveEventOperationErrorCode.ts&quot;]
   module_src_features_operationInvalidation_useOperationInvalidationSubscription_ts[&quot;src/features/operationInvalidation/useOperationInvalidationSubscription.ts&quot;]
@@ -6577,6 +6654,7 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_runtimeBindings_ts[&quot;src/runtimeBindings.ts&quot;]
   module_src_runtimeCapabilityExecutor_test_ts[&quot;src/runtimeCapabilityExecutor.test.ts&quot;]
   module_src_runtimeCapabilityExecutor_ts[&quot;src/runtimeCapabilityExecutor.ts&quot;]
+  module_src_runtimeCollectionWrite_test_ts[&quot;src/runtimeCollectionWrite.test.ts&quot;]
   module_src_runtimeDynamicStateBindings_test_tsx[&quot;src/runtimeDynamicStateBindings.test.tsx&quot;]
   module_src_runtimeEventExecution_ts[&quot;src/runtimeEventExecution.ts&quot;]
   module_src_runtimeEventOperationErrorCode_test_ts[&quot;src/runtimeEventOperationErrorCode.test.ts&quot;]
@@ -6663,28 +6741,36 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_features_eventDispatch_createBindingOperation_ts --&gt; module_src_runtimeEventOperationLifecycle_ts
   module_src_features_eventDispatch_createBindingOperation_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_createCommitFailureStep_ts --&gt; module_src_features_eventDispatch_createSliceDispatchArgs_ts
+  module_src_features_eventDispatch_createCommitFailureStep_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_createCommitFailureStep_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_createSliceDispatchArgs_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --&gt; module_src_features_eventDispatch_createSliceDispatchArgs_ts
+  module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --&gt; module_src_features_eventDispatch_isDebouncedInvocation_ts
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts
+  module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_eventDispatch_isDebouncedInvocation_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_features_writeSequences_resolveWriteSequenceIdentity_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts --&gt; module_src_types_writeSequences_ts
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_features_eventDispatch_createSliceDispatchArgs_ts
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_features_eventDispatch_failUndispatchedInvocation_ts
+  module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts --&gt; module_src_types_writeSequences_ts
+  module_src_features_eventDispatch_executeRuntimeBindingCollectionInvocationAsync_ts --&gt; module_src_runtimeBindings_ts
   module_src_features_eventDispatch_failUndispatchedInvocation_ts --&gt; module_src_features_eventDispatch_createUndispatchedDiagnostic_ts
   module_src_features_eventDispatch_failUndispatchedInvocation_ts --&gt; module_src_runtimeEventOperationLifecycle_ts
   module_src_features_eventDispatch_failUndispatchedInvocation_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_createBindingOperation_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_createCommitFailureStep_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_executeRuntimeBindingCollectionInvocationAsync_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_failUndispatchedInvocation_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_isCollectionInvocation_ts
+  module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_features_eventDispatch_resolveEventOperationErrorCode_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_runtimeBindings_ts
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts --&gt; module_src_types_eventDispatch_ts
   module_src_features_eventDispatch_resolveEventOperationErrorCode_ts --&gt; module_src_features_apiCapabilities_resolveApiCapabilityTarget_ts
@@ -6751,6 +6837,8 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_runtimeCapabilityExecutor_ts --&gt; module_src_executeRuntimeFlowCapabilityAsync_ts
   module_src_runtimeCapabilityExecutor_ts --&gt; module_src_runtimeBindings_ts
   module_src_runtimeCapabilityExecutor_ts --&gt; module_src_types_runtimeFlow_ts
+  module_src_runtimeCollectionWrite_test_ts --&gt; module_src_runtimeActionRegistry_ts
+  module_src_runtimeCollectionWrite_test_ts --&gt; module_src_runtimeEventOperationLifecycle_ts
   module_src_runtimeDynamicStateBindings_test_tsx --&gt; module_src_registry_tsx
   module_src_runtimeDynamicStateBindings_test_tsx --&gt; module_src_runtimeStateAdapter_ts
   module_src_runtimeEventExecution_ts --&gt; module_src_runtimeActionRegistry_ts
@@ -6931,8 +7019,10 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts[&quot;src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts&quot;]
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts[&quot;src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts&quot;]
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts[&quot;src/features/eventDispatch/dispatchSequenceWriteAsync.ts&quot;]
+  module_src_features_eventDispatch_executeRuntimeBindingCollectionInvocationAsync_ts[&quot;src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts&quot;]
   module_src_features_eventDispatch_failUndispatchedInvocation_ts[&quot;src/features/eventDispatch/failUndispatchedInvocation.ts&quot;]
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts[&quot;src/features/eventDispatch/invokeRuntimeBindingAsync.ts&quot;]
+  module_src_features_eventDispatch_isCollectionInvocation_ts[&quot;src/features/eventDispatch/isCollectionInvocation.ts&quot;]
   module_src_features_eventDispatch_isDebouncedInvocation_ts[&quot;src/features/eventDispatch/isDebouncedInvocation.ts&quot;]
   module_src_features_eventDispatch_resolveEventOperationErrorCode_ts[&quot;src/features/eventDispatch/resolveEventOperationErrorCode.ts&quot;]
   module_src_features_operationInvalidation_useOperationInvalidationSubscription_ts[&quot;src/features/operationInvalidation/useOperationInvalidationSubscription.ts&quot;]
@@ -6967,6 +7057,7 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_runtimeBindings_ts[&quot;src/runtimeBindings.ts&quot;]
   module_src_runtimeCapabilityExecutor_test_ts[&quot;src/runtimeCapabilityExecutor.test.ts&quot;]
   module_src_runtimeCapabilityExecutor_ts[&quot;src/runtimeCapabilityExecutor.ts&quot;]
+  module_src_runtimeCollectionWrite_test_ts[&quot;src/runtimeCollectionWrite.test.ts&quot;]
   module_src_runtimeDynamicStateBindings_test_tsx[&quot;src/runtimeDynamicStateBindings.test.tsx&quot;]
   module_src_runtimeEventExecution_ts[&quot;src/runtimeEventExecution.ts&quot;]
   module_src_runtimeEventOperationErrorCode_test_ts[&quot;src/runtimeEventOperationErrorCode.test.ts&quot;]
@@ -7392,8 +7483,10 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_features_eventDispatch_dispatchDebouncedBindingsAsync_ts[&quot;src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts&quot;]
   module_src_features_eventDispatch_dispatchRuntimeEventBindingsAsync_ts[&quot;src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts&quot;]
   module_src_features_eventDispatch_dispatchSequenceWriteAsync_ts[&quot;src/features/eventDispatch/dispatchSequenceWriteAsync.ts&quot;]
+  module_src_features_eventDispatch_executeRuntimeBindingCollectionInvocationAsync_ts[&quot;src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts&quot;]
   module_src_features_eventDispatch_failUndispatchedInvocation_ts[&quot;src/features/eventDispatch/failUndispatchedInvocation.ts&quot;]
   module_src_features_eventDispatch_invokeRuntimeBindingAsync_ts[&quot;src/features/eventDispatch/invokeRuntimeBindingAsync.ts&quot;]
+  module_src_features_eventDispatch_isCollectionInvocation_ts[&quot;src/features/eventDispatch/isCollectionInvocation.ts&quot;]
   module_src_features_eventDispatch_isDebouncedInvocation_ts[&quot;src/features/eventDispatch/isDebouncedInvocation.ts&quot;]
   module_src_features_eventDispatch_resolveEventOperationErrorCode_ts[&quot;src/features/eventDispatch/resolveEventOperationErrorCode.ts&quot;]
   module_src_features_operationInvalidation_useOperationInvalidationSubscription_ts[&quot;src/features/operationInvalidation/useOperationInvalidationSubscription.ts&quot;]
@@ -7428,6 +7521,7 @@ ordinary event results stay bound even when the host has no invalidation subscri
   module_src_runtimeBindings_ts[&quot;src/runtimeBindings.ts&quot;]
   module_src_runtimeCapabilityExecutor_test_ts[&quot;src/runtimeCapabilityExecutor.test.ts&quot;]
   module_src_runtimeCapabilityExecutor_ts[&quot;src/runtimeCapabilityExecutor.ts&quot;]
+  module_src_runtimeCollectionWrite_test_ts[&quot;src/runtimeCollectionWrite.test.ts&quot;]
   module_src_runtimeDynamicStateBindings_test_tsx[&quot;src/runtimeDynamicStateBindings.test.tsx&quot;]
   module_src_runtimeEventExecution_ts[&quot;src/runtimeEventExecution.ts&quot;]
   module_src_runtimeEventOperationErrorCode_test_ts[&quot;src/runtimeEventOperationErrorCode.test.ts&quot;]
@@ -8750,7 +8844,7 @@ write or a local state update storing its outcome, neither occupies it nor is re
       <h2>src/features/eventDispatch/createCommitFailureStep.ts</h2>
       <article class="item" data-search="createCommitFailureStep src/features/eventDispatch/createCommitFailureStep.ts Ends a member whose state step could not store a write&#39;s outcome. The failed step and the state&#10;steps directly following it stay outstanding; other dependent actions are dropped.">
     <h3>createCommitFailureStep</h3>
-    <p class="muted"><code>src/features/eventDispatch/createCommitFailureStep.ts:9:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/createCommitFailureStep.ts:10:1</code></p>
     <p>Ends a member whose state step could not store a write&#39;s outcome. The failed step and the state
 steps directly following it stay outstanding; other dependent actions are dropped.</p>
 </article>
@@ -8778,8 +8872,12 @@ steps directly following it stay outstanding; other dependent actions are droppe
       <h2>src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts</h2>
       <article class="item" data-search="dispatchDebouncedBindingsAsync src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts Schedules this binding and all following ones as one cancellable trailing debounce.">
     <h3>dispatchDebouncedBindingsAsync</h3>
-    <p class="muted"><code>src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts:7:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts:8:1</code></p>
     <p>Schedules this binding and all following ones as one cancellable trailing debounce.</p>
+</article><article class="item" data-search="getDebounceDelay src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts Reads the delay only from an ordinary debounced invocation.">
+    <h3>getDebounceDelay</h3>
+    <p class="muted"><code>src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts:37:1</code></p>
+    <p>Reads the delay only from an ordinary debounced invocation.</p>
 </article>
     </section>
   </section><section id="view-src-features-eventdispatch-dispatchruntimeeventbindingsasync-ts" class="view" data-view="src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts" hidden>
@@ -8799,15 +8897,15 @@ steps directly following it stay outstanding; other dependent actions are droppe
     <p>Resolves both sequence identities of an invocation.</p>
 </article><article class="item" data-search="cancelDebouncedInvocations src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts Cancels superseded debounced invocations of this event; sequence writes are never cancelled.">
     <h3>cancelDebouncedInvocations</h3>
-    <p class="muted"><code>src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts:64:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts:65:1</code></p>
     <p>Cancels superseded debounced invocations of this event; sequence writes are never cancelled.</p>
 </article><article class="item" data-search="dispatchFromAsync src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts Dispatches bindings in authored order; a later commit failure outranks the leading write.">
     <h3>dispatchFromAsync</h3>
-    <p class="muted"><code>src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts:73:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts:74:1</code></p>
     <p>Dispatches bindings in authored order; a later commit failure outranks the leading write.</p>
 </article><article class="item" data-search="dispatchBindingAsync src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts Routes one binding to the debounce, the durable sequence or an immediate invocation.">
     <h3>dispatchBindingAsync</h3>
-    <p class="muted"><code>src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts:85:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts:86:1</code></p>
     <p>Routes one binding to the debounce, the durable sequence or an immediate invocation.</p>
 </article>
     </section>
@@ -8816,17 +8914,58 @@ steps directly following it stay outstanding; other dependent actions are droppe
       <h2>src/features/eventDispatch/dispatchSequenceWriteAsync.ts</h2>
       <article class="item" data-search="dispatchSequenceWriteAsync src/features/eventDispatch/dispatchSequenceWriteAsync.ts Joins a write and its dependent actions to the shared sequence and waits for its outcome.">
     <h3>dispatchSequenceWriteAsync</h3>
-    <p class="muted"><code>src/features/eventDispatch/dispatchSequenceWriteAsync.ts:10:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/dispatchSequenceWriteAsync.ts:11:1</code></p>
     <p>Joins a write and its dependent actions to the shared sequence and waits for its outcome.</p>
 </article><article class="item" data-search="findMemberEnd src/features/eventDispatch/dispatchSequenceWriteAsync.ts A member ends before the next sequence write and before a dependent action awaiting its own&#10;sequence, because either would wait for the member that contains it.">
     <h3>findMemberEnd</h3>
-    <p class="muted"><code>src/features/eventDispatch/dispatchSequenceWriteAsync.ts:38:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/dispatchSequenceWriteAsync.ts:40:1</code></p>
     <p>A member ends before the next sequence write and before a dependent action awaiting its own
 sequence, because either would wait for the member that contains it.</p>
 </article><article class="item" data-search="runMemberAsync src/features/eventDispatch/dispatchSequenceWriteAsync.ts Dispatches a due member against the current state and the results of earlier writes.">
     <h3>runMemberAsync</h3>
-    <p class="muted"><code>src/features/eventDispatch/dispatchSequenceWriteAsync.ts:50:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/dispatchSequenceWriteAsync.ts:53:1</code></p>
     <p>Dispatches a due member against the current state and the results of earlier writes.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-eventdispatch-executeruntimebindingcollectioninvocationasync-ts" class="view" data-view="src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts</h2>
+      <article class="item" data-search="executeRuntimeBindingCollectionInvocationAsync src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Executes one collection write in authored order and retains only contract-safe item outcomes.">
+    <h3>executeRuntimeBindingCollectionInvocationAsync</h3>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:24:1</code></p>
+    <p>Executes one collection write in authored order and retains only contract-safe item outcomes.</p>
+</article><article class="item" data-search="executeCollectionItemsAsync src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Runs each selected item once and records cancelled or lost responses without guessing success.">
+    <h3>executeCollectionItemsAsync</h3>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:44:1</code></p>
+    <p>Runs each selected item once and records cancelled or lost responses without guessing success.</p>
+</article><article class="item" data-search="executeCollectionItemAsync src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Executes one item through the ordinary capability boundary with an item-relative binding context.">
+    <h3>executeCollectionItemAsync</h3>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:69:1</code></p>
+    <p>Executes one item through the ordinary capability boundary with an item-relative binding context.</p>
+</article><article class="item" data-search="createMissingExecutorOutcome src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Reports the known local failure when the Runtime has no capability execution boundary.">
+    <h3>createMissingExecutorOutcome</h3>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:122:1</code></p>
+    <p>Reports the known local failure when the Runtime has no capability execution boundary.</p>
+</article><article class="item" data-search="createErrorDetail src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Projects only the declared public code and detail values into an item failure result.">
+    <h3>createErrorDetail</h3>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:136:1</code></p>
+    <p>Projects only the declared public code and detail values into an item failure result.</p>
+</article><article class="item" data-search="createUnattemptedOutcomes src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Marks the undispatched tail after cancellation or an outcome whose completion cannot be known.">
+    <h3>createUnattemptedOutcomes</h3>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:146:1</code></p>
+    <p>Marks the undispatched tail after cancellation or an outcome whose completion cannot be known.</p>
+</article><article class="item" data-search="createInvalidSourceResult src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Builds the declared invalid or missing-source aggregate without invoking an item capability.">
+    <h3>createInvalidSourceResult</h3>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:156:1</code></p>
+    <p>Builds the declared invalid or missing-source aggregate without invoking an item capability.</p>
+</article><article class="item" data-search="createResolvedResult src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Classifies an ordered resolved collection without turning partial or unknown work into success.">
+    <h3>createResolvedResult</h3>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:163:1</code></p>
+    <p>Classifies an ordered resolved collection without turning partial or unknown work into success.</p>
+</article><article class="item" data-search="isSuccessfulOutcome src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Narrows one aggregate outcome to the confirmed-success branch.">
+    <h3>isSuccessfulOutcome</h3>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:184:1</code></p>
+    <p>Narrows one aggregate outcome to the confirmed-success branch.</p>
 </article>
     </section>
   </section><section id="view-src-features-eventdispatch-failundispatchedinvocation-ts" class="view" data-view="src/features/eventDispatch/failUndispatchedInvocation.ts" hidden>
@@ -8843,37 +8982,66 @@ sequence, because either would wait for the member that contains it.</p>
       <h2>src/features/eventDispatch/invokeRuntimeBindingAsync.ts</h2>
       <article class="item" data-search="invokeRuntimeBindingAsync src/features/eventDispatch/invokeRuntimeBindingAsync.ts Executes one binding now. A dependent invocation first waits for its write sequence, so that its&#10;condition and input see the saved state and revision.">
     <h3>invokeRuntimeBindingAsync</h3>
-    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:29:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:36:1</code></p>
     <p>Executes one binding now. A dependent invocation first waits for its write sequence, so that its
 condition and input see the saved state and revision.</p>
+</article><article class="item" data-search="invokeCollectionAsync src/features/eventDispatch/invokeRuntimeBindingAsync.ts Executes one event collection-write target through its dedicated aggregate-result contract.">
+    <h3>invokeCollectionAsync</h3>
+    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:74:1</code></p>
+    <p>Executes one event collection-write target through its dedicated aggregate-result contract.</p>
+</article><article class="item" data-search="cancel src/features/eventDispatch/invokeRuntimeBindingAsync.ts ">
+    <h3>cancel</h3>
+    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:87:9</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="createCollectionResultSlotValue src/features/eventDispatch/invokeRuntimeBindingAsync.ts Converts the serializable published aggregate to the Runtime binding-value representation.">
+    <h3>createCollectionResultSlotValue</h3>
+    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:127:1</code></p>
+    <p>Converts the serializable published aggregate to the Runtime binding-value representation.</p>
+</article><article class="item" data-search="createCollectionOutcomeSlotValue src/features/eventDispatch/invokeRuntimeBindingAsync.ts Converts one published outcome to the recursively serializable binding-value representation.">
+    <h3>createCollectionOutcomeSlotValue</h3>
+    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:138:1</code></p>
+    <p>Converts one published outcome to the recursively serializable binding-value representation.</p>
+</article><article class="item" data-search="createCollectionErrorSlotValue src/features/eventDispatch/invokeRuntimeBindingAsync.ts Converts the contract&#39;s safe error projection without exposing an untyped provider response.">
+    <h3>createCollectionErrorSlotValue</h3>
+    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:161:1</code></p>
+    <p>Converts the contract&#39;s safe error projection without exposing an untyped provider response.</p>
 </article><article class="item" data-search="settleAwaitedSequenceAsync src/features/eventDispatch/invokeRuntimeBindingAsync.ts Flushes and awaits the sequence of a dependent invocation and adopts its results.">
     <h3>settleAwaitedSequenceAsync</h3>
-    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:57:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:178:1</code></p>
     <p>Flushes and awaits the sequence of a dependent invocation and adopts its results.</p>
 </article><article class="item" data-search="createInvocationContext src/features/eventDispatch/invokeRuntimeBindingAsync.ts Exposes the shared result slots of the event to binding resolution and execution.">
     <h3>createInvocationContext</h3>
-    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:70:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:191:1</code></p>
     <p>Exposes the shared result slots of the event to binding resolution and execution.</p>
 </article><article class="item" data-search="clearResultSlot src/features/eventDispatch/invokeRuntimeBindingAsync.ts Resets the declared result; a sequence write keeps it, as its input may read the last one.">
     <h3>clearResultSlot</h3>
-    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:88:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:209:1</code></p>
     <p>Resets the declared result; a sequence write keeps it, as its input may read the last one.</p>
 </article><article class="item" data-search="executeClaimedAsync src/features/eventDispatch/invokeRuntimeBindingAsync.ts Claims the event operation and executes, cancelling both together with the debounce.">
     <h3>executeClaimedAsync</h3>
-    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:95:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:216:1</code></p>
     <p>Claims the event operation and executes, cancelling both together with the debounce.</p>
 </article><article class="item" data-search="cancel src/features/eventDispatch/invokeRuntimeBindingAsync.ts ">
     <h3>cancel</h3>
-    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:102:9</code></p>
+    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:223:9</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="getFailureDetail src/features/eventDispatch/invokeRuntimeBindingAsync.ts Returns a detail only from the explicit failure branch of an execution result.">
     <h3>getFailureDetail</h3>
-    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:141:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:262:1</code></p>
     <p>Returns a detail only from the explicit failure branch of an execution result.</p>
 </article><article class="item" data-search="createStep src/features/eventDispatch/invokeRuntimeBindingAsync.ts A failed sequence write or commit step blocks the dependent actions.">
     <h3>createStep</h3>
-    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:148:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/invokeRuntimeBindingAsync.ts:269:1</code></p>
     <p>A failed sequence write or commit step blocks the dependent actions.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-eventdispatch-iscollectioninvocation-ts" class="view" data-view="src/features/eventDispatch/isCollectionInvocation.ts" hidden>
+    <section class="panel">
+      <h2>src/features/eventDispatch/isCollectionInvocation.ts</h2>
+      <article class="item" data-search="isCollectionInvocation src/features/eventDispatch/isCollectionInvocation.ts Identifies the published aggregate collection-write event target.">
+    <h3>isCollectionInvocation</h3>
+    <p class="muted"><code>src/features/eventDispatch/isCollectionInvocation.ts:4:1</code></p>
+    <p>Identifies the published aggregate collection-write event target.</p>
 </article>
     </section>
   </section><section id="view-src-features-eventdispatch-isdebouncedinvocation-ts" class="view" data-view="src/features/eventDispatch/isDebouncedInvocation.ts" hidden>
@@ -9619,6 +9787,31 @@ or null, and parts that are not strings or finite numbers are never implicitly c
     <h3>invalidStateUpdateInputResult</h3>
     <p class="muted"><code>src/runtimeCapabilityExecutor.ts:325:1</code></p>
     <p>Reports malformed state-update descriptors at the Runtime capability boundary.</p>
+</article>
+    </section>
+  </section><section id="view-src-runtimecollectionwrite-test-ts" class="view" data-view="src/runtimeCollectionWrite.test.ts" hidden>
+    <section class="panel">
+      <h2>src/runtimeCollectionWrite.test.ts</h2>
+      <article class="item" data-search="dispatch src/runtimeCollectionWrite.test.ts ">
+    <h3>dispatch</h3>
+    <p class="muted"><code>src/runtimeCollectionWrite.test.ts:67:9</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="collectionBindings src/runtimeCollectionWrite.test.ts ">
+    <h3>collectionBindings</h3>
+    <p class="muted"><code>src/runtimeCollectionWrite.test.ts:173:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="createPartialExecutor src/runtimeCollectionWrite.test.ts ">
+    <h3>createPartialExecutor</h3>
+    <p class="muted"><code>src/runtimeCollectionWrite.test.ts:202:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="isItemInput src/runtimeCollectionWrite.test.ts ">
+    <h3>isItemInput</h3>
+    <p class="muted"><code>src/runtimeCollectionWrite.test.ts:220:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="itemId src/runtimeCollectionWrite.test.ts ">
+    <h3>itemId</h3>
+    <p class="muted"><code>src/runtimeCollectionWrite.test.ts:224:1</code></p>
+    <p class="empty">No description available.</p>
 </article>
     </section>
   </section><section id="view-src-runtimedynamicstatebindings-test-tsx" class="view" data-view="src/runtimeDynamicStateBindings.test.tsx" hidden>

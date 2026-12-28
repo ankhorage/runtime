@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.11.0
+
+### Minor Changes
+
+- 143c47d: Execute published event collection writes in order and retain truthful aggregate item outcomes.
+
 ## 6.10.3
 
 ### Patch Changes
