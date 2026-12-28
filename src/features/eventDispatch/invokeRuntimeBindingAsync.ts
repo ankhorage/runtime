@@ -1,4 +1,8 @@
-import type { BindingValue } from '@ankhorage/contracts';
+import type {
+  BindingEventCollectionInvocation,
+  BindingInvocation,
+  BindingValue,
+} from '@ankhorage/contracts';
 
 import {
   executeRuntimeBindingInvocation,
@@ -11,10 +15,13 @@ import type { EventBinding, EventBindingStep, EventDispatch } from '../../types/
 
 import { createBindingOperation } from './createBindingOperation.js';
 import { createCommitFailureStep } from './createCommitFailureStep.js';
+import { executeRuntimeBindingCollectionInvocationAsync } from './executeRuntimeBindingCollectionInvocationAsync.js';
 import { failUndispatchedInvocation } from './failUndispatchedInvocation.js';
+import { isCollectionInvocation } from './isCollectionInvocation.js';
+import { resolveEventOperationErrorCode } from './resolveEventOperationErrorCode.js';
 
 interface Invocation {
-  readonly binding: EventBinding;
+  readonly binding: EventBinding & { readonly target: BindingInvocation };
   readonly context: RuntimeBindingResolutionContext;
   readonly dispatch: EventDispatch;
   readonly index: number;
@@ -32,15 +39,18 @@ export async function invokeRuntimeBindingAsync(
 ): Promise<EventBindingStep> {
   const binding = dispatch.bindings.at(index);
   if (binding === undefined) return {};
+  const { target } = binding;
+  if (isCollectionInvocation(target))
+    return invokeCollectionAsync(dispatch, target, binding.when, index);
   const { recommit, sequenceMember } = dispatch.args;
   const isSequenceWrite = sequenceMember === true && recommit !== true && index === 0;
   const isCommitStep =
-    sequenceMember === true && !isSequenceWrite && binding.target.capability.startsWith('state.');
-  if (binding.target.awaitSequence !== undefined) {
+    sequenceMember === true && !isSequenceWrite && target.capability.startsWith('state.');
+  if (target.awaitSequence !== undefined) {
     const saved = await settleAwaitedSequenceAsync(dispatch, index);
     if (dispatch.args.signal?.aborted) return {};
     if (!saved) {
-      failUndispatchedInvocation(dispatch, binding.target.capability);
+      failUndispatchedInvocation(dispatch, target.capability);
       return isCommitStep ? createCommitFailureStep(dispatch, index) : {};
     }
   }
@@ -48,9 +58,120 @@ export async function invokeRuntimeBindingAsync(
   const context = createInvocationContext(dispatch);
   if (!matchesRuntimeBindingCondition(binding.when, context)) return { next: index + 1 };
 
-  const invocation = { binding, context, dispatch, index, isCommitStep, isSequenceWrite };
+  const invocation = {
+    binding: { ...binding, target },
+    context,
+    dispatch,
+    index,
+    isCommitStep,
+    isSequenceWrite,
+  };
   clearResultSlot(invocation);
   return executeClaimedAsync(invocation);
+}
+
+/*** Executes one event collection-write target through its dedicated aggregate-result contract. */
+async function invokeCollectionAsync(
+  dispatch: EventDispatch,
+  target: BindingEventCollectionInvocation,
+  when: EventBinding['when'],
+  index: number,
+): Promise<EventBindingStep> {
+  const { args, diagnostics } = dispatch;
+  const context = createInvocationContext(dispatch);
+  if (!matchesRuntimeBindingCondition(when, context)) return { next: index + 1 };
+  context.writeResultSlot?.(target.result, undefined);
+
+  const operation = createBindingOperation(dispatch, target.item.capability, false);
+  if (operation.rejected || args.signal?.aborted) return {};
+  const cancel = () => operation.cancel();
+  args.signal?.addEventListener('abort', cancel, { once: true });
+
+  try {
+    const execution = await executeRuntimeBindingCollectionInvocationAsync({
+      context,
+      diagnostics,
+      executionArgs: { event: args.event, node: args.node, signal: args.signal },
+      invocation: target,
+      resolveFailureCode: (itemDiagnostics) =>
+        resolveEventOperationErrorCode(args.apis, target.item.capability, itemDiagnostics),
+    });
+    if (args.signal?.aborted) {
+      cancel();
+      return {};
+    }
+    context.writeResultSlot?.(target.result, createCollectionResultSlotValue(execution.result));
+    operation.settle(
+      execution.result.status === 'success' || execution.result.status === 'empty',
+      execution.failureDetail,
+    );
+    return { next: index + 1 };
+  } catch {
+    if (args.signal?.aborted) {
+      cancel();
+      return {};
+    }
+    diagnostics.push({
+      code: 'adapter-error',
+      message: `Capability '${target.item.capability}' could not be completed. Please try again.`,
+      severity: 'error',
+    });
+    operation.settle(false);
+    return { next: index + 1 };
+  } finally {
+    args.signal?.removeEventListener('abort', cancel);
+  }
+}
+
+/*** Converts the serializable published aggregate to the Runtime binding-value representation. */
+function createCollectionResultSlotValue(
+  result: Awaited<ReturnType<typeof executeRuntimeBindingCollectionInvocationAsync>>['result'],
+): BindingValue {
+  return {
+    outcomes: result.outcomes.map(createCollectionOutcomeSlotValue),
+    source: result.source,
+    status: result.status,
+  };
+}
+
+/*** Converts one published outcome to the recursively serializable binding-value representation. */
+function createCollectionOutcomeSlotValue(
+  outcome: Awaited<
+    ReturnType<typeof executeRuntimeBindingCollectionInvocationAsync>
+  >['result']['outcomes'][number],
+): BindingValue {
+  if (outcome.status === 'success')
+    return {
+      index: outcome.index,
+      item: outcome.item,
+      result: outcome.result,
+      status: outcome.status,
+    };
+  return {
+    ...(outcome.status === 'error' && outcome.error !== undefined
+      ? { error: createCollectionErrorSlotValue(outcome.error) }
+      : {}),
+    index: outcome.index,
+    item: outcome.item,
+    status: outcome.status,
+  };
+}
+
+/*** Converts the contract's safe error projection without exposing an untyped provider response. */
+function createCollectionErrorSlotValue(
+  error: NonNullable<
+    Extract<
+      Awaited<
+        ReturnType<typeof executeRuntimeBindingCollectionInvocationAsync>
+      >['result']['outcomes'][number],
+      { status: 'error' }
+    >['error']
+  >,
+): BindingValue {
+  return {
+    ...(error.code === undefined ? {} : { code: error.code }),
+    ...(error.details === undefined ? {} : { details: error.details }),
+  };
 }
 
 /*** Flushes and awaits the sequence of a dependent invocation and adopts its results. */
