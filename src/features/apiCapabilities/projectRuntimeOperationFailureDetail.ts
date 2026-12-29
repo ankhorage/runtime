@@ -1,4 +1,9 @@
-import type { DataOperationConfig, DataOperationFailureDetailField } from '@ankhorage/contracts';
+import type {
+  DataOperationConfig,
+  DataOperationFailureDetailField,
+  DataOperationFailureDetailOutcomeArrayField,
+  DataOperationFailureOutcome,
+} from '@ankhorage/contracts';
 import { isRecord } from '@ankhorage/utility/object';
 
 import type { RuntimeOperationFailureDetail } from '../../runtimeBindings.js';
@@ -53,10 +58,37 @@ function isSafePathSegment(segment: string): boolean {
 function projectFailureDetailValue(
   field: DataOperationFailureDetailField,
   value: unknown,
-): number | readonly number[] | string | undefined {
+): number | readonly DataOperationFailureOutcome[] | readonly number[] | string | undefined {
   if (field.type === 'integer') return isInteger(value) ? value : undefined;
   if (field.type === 'integer-array') return isIntegerArray(value) ? value : undefined;
+  if (field.type === 'outcome-array') return projectOutcomeArray(field, value);
   return typeof value === 'string' && field.codes.includes(value) ? value : undefined;
+}
+
+/*** Copy only validated outcome fields from a bounded response array. */
+function projectOutcomeArray(
+  field: DataOperationFailureDetailOutcomeArrayField,
+  value: unknown,
+): readonly DataOperationFailureOutcome[] | undefined {
+  if (!Array.isArray(value) || value.length > field.maxItems) return undefined;
+  const outcomes = Array.from(value, (item: unknown) => {
+    const rowIndex = readDataPath(item, 'rowIndex');
+    const status = readDataPath(item, 'status');
+    const code = readDataPath(item, 'code');
+    if (
+      !isInteger(rowIndex) ||
+      !Number.isSafeInteger(rowIndex) ||
+      rowIndex < 0 ||
+      typeof status !== 'string' ||
+      !field.statuses.includes(status) ||
+      (code !== undefined && (typeof code !== 'string' || !field.codes.includes(code)))
+    )
+      return undefined;
+    return code === undefined ? { rowIndex, status } : { rowIndex, status, code };
+  });
+  if (outcomes.some((item) => item === undefined)) return undefined;
+  const valid = outcomes.filter((item): item is DataOperationFailureOutcome => item !== undefined);
+  return new Set(valid.map((item) => item.rowIndex)).size === valid.length ? valid : undefined;
 }
 
 /*** Narrows a JSON number to the declared integer subset. */

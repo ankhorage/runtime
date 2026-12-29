@@ -35,6 +35,81 @@ const OPERATION = {
   protocol: 'http',
 } satisfies DataOperationConfig;
 
+const OUTCOME_OPERATION = {
+  ...OPERATION,
+  failureDetail: {
+    codePath: 'error.code',
+    cases: [
+      {
+        status: 409,
+        code: 'import_incomplete',
+        details: [
+          {
+            type: 'outcome-array',
+            name: 'outcomes',
+            path: 'data.outcomes',
+            maxItems: 3,
+            statuses: ['created', 'conflict'],
+            codes: ['identity_conflict'],
+          },
+        ],
+      },
+    ],
+  },
+} satisfies DataOperationConfig;
+
+it('projects only bounded, allow-listed outcome values after exact failure matching', () => {
+  const body = {
+    error: { code: 'import_incomplete' },
+    data: {
+      outcomes: [
+        { identity: 'secret', message: 'private', rowIndex: 0, status: 'created' },
+        { code: 'identity_conflict', internalId: 42, rowIndex: 2, status: 'conflict' },
+      ],
+    },
+  };
+  const detail = projectRuntimeOperationFailureDetail({
+    body,
+    operation: OUTCOME_OPERATION,
+    status: 409,
+  });
+  expect(detail).toEqual({
+    outcomes: [
+      { rowIndex: 0, status: 'created' },
+      { code: 'identity_conflict', rowIndex: 2, status: 'conflict' },
+    ],
+  });
+  expect(JSON.stringify(detail)).not.toContain('secret');
+  expect(
+    projectRuntimeOperationFailureDetail({ body, operation: OUTCOME_OPERATION, status: 422 }),
+  ).toBeUndefined();
+});
+
+it.each([
+  [
+    { rowIndex: 0, status: 'created' },
+    { rowIndex: 0, status: 'conflict' },
+  ],
+  [{ rowIndex: -1, status: 'created' }],
+  [{ rowIndex: 1.5, status: 'created' }],
+  [{ rowIndex: 0, status: 'unknown' }],
+  [{ rowIndex: 0, status: 'conflict', code: 'server_only' }],
+  [
+    { rowIndex: 0, status: 'created' },
+    { rowIndex: 1, status: 'created' },
+    { rowIndex: 2, status: 'created' },
+    { rowIndex: 3, status: 'created' },
+  ],
+])('withholds a malformed outcome array %j', (...outcomes) => {
+  expect(
+    projectRuntimeOperationFailureDetail({
+      body: { error: { code: 'import_incomplete' }, data: { outcomes } },
+      operation: OUTCOME_OPERATION,
+      status: 409,
+    }),
+  ).toBeUndefined();
+});
+
 it('projects only declared fields for the exact declared status and code pair', () => {
   const body = {
     error: {
@@ -121,6 +196,30 @@ it('exposes a failure detail only in the failing event-operation context and cle
     ['importResult', undefined],
     ['importResult', undefined],
   ]);
+});
+
+it('carries sanitized outcomes through the existing event-operation failure context', async () => {
+  const states: RuntimeEventOperationState[] = [];
+  const lifecycle = createRuntimeEventOperationLifecycle((state) => states.push(state));
+  const failureDetail = projectRuntimeOperationFailureDetail({
+    body: {
+      error: { code: 'import_incomplete' },
+      data: { outcomes: [{ identity: 'secret', rowIndex: 0, status: 'created' }] },
+    },
+    operation: OUTCOME_OPERATION,
+    status: 409,
+  });
+  const results: RuntimeCapabilityExecutionResult[] = [
+    { ok: false, diagnostics: [], failureDetail },
+  ];
+  await dispatchFailureDetail({ lifecycle, results, writes: [] });
+  const failure = states.at(-1);
+  if (failure === undefined) throw new Error('Expected a failed event operation.');
+  expect(createRuntimeEventOperationBindingContext({}, failure)).toMatchObject({
+    runtime: {
+      eventOperation: { failureDetail: { outcomes: [{ rowIndex: 0, status: 'created' }] } },
+    },
+  });
 });
 
 function expectFailureDetailState(
