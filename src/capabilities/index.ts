@@ -173,6 +173,17 @@ export const CAPABILITIES = [
     },
   },
   {
+    id: 'runtime.repeat.index',
+    owner: '@ankhorage/runtime',
+    access: ['read'],
+    binding: {
+      kind: 'context',
+      bindableAs: ['source'],
+    },
+    label: 'Runtime repeat index',
+    output: { schema: { type: 'integer' } },
+  },
+  {
     id: 'runtime.repeat.item',
     owner: '@ankhorage/runtime',
     access: ['read'],

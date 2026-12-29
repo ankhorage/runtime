@@ -128,11 +128,12 @@ export async function resolveRuntimeBindingExpression(
   if (isCapabilityReference(expression)) {
     return resolveCapabilityReferenceAsync(expression, context, diagnostics);
   }
-  if (expression.kind === 'state') {
+  if (expression.kind === 'state')
     return resolveStateExpressionAsync(expression.path, context, diagnostics);
-  }
   if (expression.kind === 'literal') return expression.value;
   if (expression.kind === 'array') return resolveArrayAsync(expression.items, context, diagnostics);
+  if (expression.kind === 'arrayItem')
+    return resolveArrayItemAsync(expression, context, diagnostics);
   if (expression.kind === 'filter')
     return resolveBindingArrayFilterAsync(expression, context, diagnostics);
   if (expression.kind === 'project')
@@ -179,11 +180,12 @@ export function resolveRuntimeBindingExpressionSync(
 ): BindingValue | undefined {
   if (isCapabilityReference(expression))
     return resolveCapabilityReferenceSync(expression, context, diagnostics);
-  if (expression.kind === 'state') {
+  if (expression.kind === 'state')
     return resolveStateExpressionSync(expression.path, context, diagnostics);
-  }
   if (expression.kind === 'literal') return expression.value;
   if (expression.kind === 'array') return resolveArraySync(expression.items, context, diagnostics);
+  if (expression.kind === 'arrayItem')
+    return resolveArrayItemSync(expression, context, diagnostics);
   if (expression.kind === 'filter')
     return resolveBindingArrayFilterSync(expression, context, diagnostics);
   if (expression.kind === 'project')
@@ -317,6 +319,10 @@ function collectRuntimeBindingResultSlots(expression: BindingExpression): readon
   if (expression.kind === 'state' || expression.kind === 'literal') return [];
   if (expression.kind === 'array')
     return expression.items.flatMap((item) => collectRuntimeBindingResultSlots(item));
+  if (expression.kind === 'arrayItem')
+    return [expression.source, expression.index, ...Object.values(expression.fields ?? {})].flatMap(
+      collectRuntimeBindingResultSlots,
+    );
   if (expression.kind === 'filter')
     return [
       ...collectRuntimeBindingResultSlots(expression.source),
@@ -704,7 +710,11 @@ async function resolveStatePathExpressionAsync(
     );
     return values.every(isBindingValue) ? values : undefined;
   }
-  if (expression.kind === 'filter' || expression.kind === 'project')
+  if (
+    expression.kind === 'arrayItem' ||
+    expression.kind === 'filter' ||
+    expression.kind === 'project'
+  )
     return resolveRuntimeBindingExpression(expression, context, diagnostics);
   if (expression.kind === 'object')
     return resolveRuntimeBindingExpression(expression, context, diagnostics);
@@ -753,7 +763,11 @@ export function resolveStatePathExpressionSync(
     );
     return values.every(isBindingValue) ? values : undefined;
   }
-  if (expression.kind === 'filter' || expression.kind === 'project')
+  if (
+    expression.kind === 'arrayItem' ||
+    expression.kind === 'filter' ||
+    expression.kind === 'project'
+  )
     return resolveRuntimeBindingExpressionSync(expression, context, diagnostics);
   if (expression.kind === 'object')
     return resolveRuntimeBindingExpressionSync(expression, context, diagnostics);
@@ -811,6 +825,60 @@ function resolveArraySync(
   return items
     .map((item) => resolveRuntimeBindingExpressionSync(item, context, diagnostics))
     .filter((value): value is BindingValue => value !== undefined);
+}
+
+/*** Resolve an indexed array operation in authored operand order. */
+async function resolveArrayItemAsync(
+  expression: Extract<BindingExpression, { readonly kind: 'arrayItem' }>,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): Promise<BindingValue | undefined> {
+  const source = await resolveRuntimeBindingExpression(expression.source, context, diagnostics);
+  const index = await resolveRuntimeBindingExpression(expression.index, context, diagnostics);
+  if (!Array.isArray(source) || !isValidArrayItemIndex(source, index)) return undefined;
+  const fields =
+    expression.operation === 'edit'
+      ? await resolveObjectAsync(expression.fields ?? {}, context, diagnostics)
+      : undefined;
+  return applyArrayItemOperation(source, index, expression.operation, fields);
+}
+
+/*** Resolve the same operation from already materialized values during render. */
+function resolveArrayItemSync(
+  expression: Extract<BindingExpression, { readonly kind: 'arrayItem' }>,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): BindingValue | undefined {
+  const source = resolveRuntimeBindingExpressionSync(expression.source, context, diagnostics);
+  const index = resolveRuntimeBindingExpressionSync(expression.index, context, diagnostics);
+  if (!Array.isArray(source) || !isValidArrayItemIndex(source, index)) return undefined;
+  const fields =
+    expression.operation === 'edit'
+      ? resolveObjectSync(expression.fields ?? {}, context, diagnostics)
+      : undefined;
+  return applyArrayItemOperation(source, index, expression.operation, fields);
+}
+
+function isValidArrayItemIndex(
+  source: readonly BindingValue[],
+  index: BindingValue | undefined,
+): index is number {
+  return (
+    typeof index === 'number' && Number.isSafeInteger(index) && index >= 0 && index < source.length
+  );
+}
+
+function applyArrayItemOperation(
+  source: readonly BindingValue[],
+  index: number,
+  operation: 'edit' | 'remove' | 'select',
+  fields: BindingValue | undefined,
+): BindingValue | undefined {
+  if (operation === 'select') return source[index];
+  if (operation === 'remove') return source.filter((_, position) => position !== index);
+  const record = source[index];
+  if (record === undefined || !isRecord(record) || !isRecord(fields)) return undefined;
+  return source.map((item, position) => (position === index ? { ...record, ...fields } : item));
 }
 
 /*** Resolves an array source and each enabled equality rule before preserving matching records. */

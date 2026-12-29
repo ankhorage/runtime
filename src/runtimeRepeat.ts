@@ -4,6 +4,7 @@ import type {
   UiNode,
   UiNodeRepeatSpec,
 } from '@ankhorage/contracts';
+import { isRecord } from '@ankhorage/utility/object';
 
 import {
   resolveRuntimeBindingExpression,
@@ -53,9 +54,23 @@ export async function resolveRuntimeRepeatItemsAsync(
 export function createRuntimeRepeatBindingContext(args: {
   readonly item: BindingValue;
   readonly baseContext?: Record<string, unknown>;
+  readonly index?: number;
   readonly itemAlias?: string;
 }): Record<string, unknown> {
-  return { ...(args.baseContext ?? {}), [args.itemAlias ?? 'item']: args.item };
+  const runtime = isRecord(args.baseContext?.runtime) ? args.baseContext.runtime : {};
+  const repeat = isRecord(runtime.repeat) ? runtime.repeat : {};
+  return {
+    ...(args.baseContext ?? {}),
+    runtime: {
+      ...runtime,
+      repeat: {
+        ...repeat,
+        item: args.item,
+        ...(args.index === undefined ? {} : { index: args.index }),
+      },
+    },
+    [args.itemAlias ?? 'item']: args.item,
+  };
 }
 
 /*** Selects a stable primitive key from the repeat item, falling back to its index. */

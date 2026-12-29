@@ -18,9 +18,11 @@ describe('runtime contracts', () => {
       'state.update',
       'state.delete',
       'runtime.eventOperation',
+      'runtime.repeat.index',
       'runtime.repeat.item',
     ]);
     expect(CAPABILITIES.map((capability) => capability.owner)).toEqual([
+      '@ankhorage/runtime',
       '@ankhorage/runtime',
       '@ankhorage/runtime',
       '@ankhorage/runtime',
@@ -37,6 +39,7 @@ describe('runtime contracts', () => {
       { kind: 'state', bindableAs: ['target'] },
       { kind: 'state', bindableAs: ['target'] },
       { kind: 'state', bindableAs: ['target'] },
+      { kind: 'context', bindableAs: ['source'] },
       { kind: 'context', bindableAs: ['source'] },
       { kind: 'context', bindableAs: ['source'] },
     ]);
