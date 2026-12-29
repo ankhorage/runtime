@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.14.0
+
+### Minor Changes
+
+- fcfcc07: Resolve portable indexed array selection, removal, and field edits while preserving repeat context and state subscriptions.
+
 ## 6.13.1
 
 ### Patch Changes

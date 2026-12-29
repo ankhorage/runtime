@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:585:1`
+Source: `src/runtimeBindings.ts:591:1`
 
 Applies a dotted path to a serializable binding value.
 
@@ -365,7 +365,7 @@ Source: `src/runtimeEventExecution.ts:13:1`
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:410:1`
+Source: `src/runtimeBindings.ts:416:1`
 
 Invokes one capability, enriches its successful collection result, and records its declared slot.
 
@@ -417,7 +417,7 @@ Source: `src/runtimeEventOperationLifecycle.ts:40:14`
 
 Kind: `function`
 Module: `src/capabilities/resolveRuntimeContextCapability.ts`
-Source: `src/capabilities/resolveRuntimeContextCapability.ts:45:1`
+Source: `src/capabilities/resolveRuntimeContextCapability.ts:46:1`
 
 Determines whether a dot-separated path is exposed by a capability output schema.
 
@@ -500,7 +500,7 @@ message or an undeclared field.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:390:1`
+Source: `src/runtimeBindings.ts:396:1`
 
 Resolves an invocation input map recursively.
 
@@ -516,7 +516,7 @@ Resolves an invocation input map recursively.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:401:1`
+Source: `src/runtimeBindings.ts:407:1`
 
 Resolves an invocation input map without executing a capability.
 
@@ -563,7 +563,7 @@ Resolves one recursive Contracts expression, executing a capability only when ne
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:175:1`
+Source: `src/runtimeBindings.ts:176:1`
 
 Resolves one expression without side effects for synchronous rendering.
 
@@ -607,7 +607,7 @@ Resolves every property binding through the canonical expression boundary.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:234:1`
+Source: `src/runtimeBindings.ts:236:1`
 
 Resolves a property binding expression.
 
@@ -623,7 +623,7 @@ Resolves a property binding expression.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:270:1`
+Source: `src/runtimeBindings.ts:272:1`
 
 Resolves a property binding expression without executing a capability.
 
@@ -639,7 +639,7 @@ Resolves a property binding expression without executing a capability.
 
 Kind: `function`
 Module: `src/capabilities/resolveRuntimeContextCapability.ts`
-Source: `src/capabilities/resolveRuntimeContextCapability.ts:16:1`
+Source: `src/capabilities/resolveRuntimeContextCapability.ts:17:1`
 
 Materializes a Runtime-owned context capability for the active renderer scope.
 
@@ -1003,7 +1003,7 @@ Source: `src/capabilities/resolveRuntimeContextCapability.ts:6:1`
 
 Kind: `unknown`
 Module: `src/capabilities/resolveRuntimeContextCapability.ts`
-Source: `src/capabilities/resolveRuntimeContextCapability.ts:8:1`
+Source: `src/capabilities/resolveRuntimeContextCapability.ts:9:1`
 
 ## RuntimeEventCapabilityResolver
 

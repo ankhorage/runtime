@@ -226,6 +226,13 @@ graph TD
   module_src_runtimeAuthoringOverlay_ts["src/runtimeAuthoringOverlay.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeAuthoringOverlay_ts
   module_src_runtimeAuthoringOverlay_ts --> module_src_RuntimeRendererConfig_tsx
+  module_src_runtimeBindings_arrayItem_test_ts["src/runtimeBindings.arrayItem.test.ts"]
+  package__ankhorage_runtime -.-> module_src_runtimeBindings_arrayItem_test_ts
+  module_src_runtimeBindings_arrayItem_test_ts --> module_src_runtimeBindings_ts
+  module_src_runtimeBindings_arrayItem_test_ts --> module_src_runtimeRepeat_ts
+  module_src_runtimeBindings_arrayItemState_test_tsx["src/runtimeBindings.arrayItemState.test.tsx"]
+  package__ankhorage_runtime -.-> module_src_runtimeBindings_arrayItemState_test_tsx
+  module_src_runtimeBindings_arrayItemState_test_tsx --> module_src_runtimeStateAdapter_ts
   module_src_runtimeBindings_contracts26_test_ts["src/runtimeBindings.contracts26.test.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeBindings_contracts26_test_ts
   module_src_runtimeBindings_contracts26_test_ts --> module_src_runtimeActionRegistry_ts
