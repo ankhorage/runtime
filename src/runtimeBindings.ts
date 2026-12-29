@@ -12,6 +12,7 @@ import type {
   BindingValueTransform,
   ComponentDataBindingRegistry,
   ComponentEventDto,
+  DataOperationFailureOutcome,
   DataSourceDiagnostic,
   PropBinding,
   StateAdapter,
@@ -34,7 +35,7 @@ export interface RuntimeCapabilityExecutionArgs {
 
 /** Public, sanitized detail values that a declared API failure may expose to a binding. */
 export type RuntimeOperationFailureDetail = Readonly<
-  Record<string, number | readonly number[] | string>
+  Record<string, number | readonly DataOperationFailureOutcome[] | readonly number[] | string>
 >;
 
 /** A failed capability result may carry only a caller-safe, declared failure detail. */

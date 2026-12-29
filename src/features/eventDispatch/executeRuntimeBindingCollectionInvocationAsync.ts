@@ -1,3 +1,4 @@
+import { isSerializableValue } from '@ankhorage/contracts';
 import type {
   BindingEventCollectionInvocation,
   BindingEventCollectionInvocationErrorDetail,
@@ -137,9 +138,14 @@ function createErrorDetail(
   code: string | undefined,
   details: RuntimeOperationFailureDetail | undefined,
 ): BindingEventCollectionInvocationErrorDetail | undefined {
-  return code === undefined && details === undefined
+  const serializableDetails =
+    details !== undefined && isSerializableValue(details) ? details : undefined;
+  return code === undefined && serializableDetails === undefined
     ? undefined
-    : { ...(code === undefined ? {} : { code }), ...(details === undefined ? {} : { details }) };
+    : {
+        ...(code === undefined ? {} : { code }),
+        ...(serializableDetails === undefined ? {} : { details: serializableDetails }),
+      };
 }
 
 /*** Marks the undispatched tail after cancellation or an outcome whose completion cannot be known. */
