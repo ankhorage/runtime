@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:584:1`
+Source: `src/runtimeBindings.ts:585:1`
 
 Applies a dotted path to a serializable binding value.
 
@@ -365,18 +365,18 @@ Source: `src/runtimeEventExecution.ts:13:1`
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:409:1`
+Source: `src/runtimeBindings.ts:410:1`
 
 Invokes one capability, enriches its successful collection result, and records its declared slot.
 
 ### Signatures
 
-- `(invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick<RuntimeCapabilityExecutionArgs, "event" | "node" | "signal">, diagnostics?: DataSourceDiagnostic[]) => Promise<RuntimeCapabilityExecutionResult<Readonly<Record<string, string | number | readonly number[]>>> | undefined>`
+- `(invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick<RuntimeCapabilityExecutionArgs, "event" | "node" | "signal">, diagnostics?: DataSourceDiagnostic[]) => Promise<RuntimeCapabilityExecutionResult<Readonly<Record<string, string | number | readonly DataOperationFailureOutcome[] | readonly number[]>>> | undefined>`
   - args: `Pick<RuntimeCapabilityExecutionArgs, "event" | "node" | "signal">` (optional)
   - context: `RuntimeBindingResolutionContext`
   - diagnostics: `DataSourceDiagnostic[]` (optional)
   - invocation: `BindingInvocation`
-  - returns: `Promise<RuntimeCapabilityExecutionResult<Readonly<Record<string, string | number | readonly number[]>>> | undefined>`
+  - returns: `Promise<RuntimeCapabilityExecutionResult<Readonly<Record<string, string | number | readonly DataOperationFailureOutcome[] | readonly number[]>>> | undefined>`
 
 ## executeRuntimeScreenOperationLoaders
 
@@ -482,7 +482,7 @@ projection context.
 
 Kind: `function`
 Module: `src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts`
-Source: `src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:13:1`
+Source: `src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:18:1`
 
 Projects only declared, typed details from an exact API failure response.
 
@@ -492,15 +492,15 @@ message or an undeclared field.
 
 ### Signatures
 
-- `(args: { readonly body: unknown; readonly operation: DataOperationConfig; readonly status: number; }) => Readonly<Record<string, string | number | readonly number[]>> | undefined`
+- `(args: { readonly body: unknown; readonly operation: DataOperationConfig; readonly status: number; }) => Readonly<Record<string, string | number | readonly DataOperationFailureOutcome[] | readonly number[]>> | undefined`
   - args: `{ readonly body: unknown; readonly operation: DataOperationConfig; readonly status: number; }`
-  - returns: `Readonly<Record<string, string | number | readonly number[]>> | undefined`
+  - returns: `Readonly<Record<string, string | number | readonly DataOperationFailureOutcome[] | readonly number[]>> | undefined`
 
 ## resolveBindingInputMap
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:389:1`
+Source: `src/runtimeBindings.ts:390:1`
 
 Resolves an invocation input map recursively.
 
@@ -516,7 +516,7 @@ Resolves an invocation input map recursively.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:400:1`
+Source: `src/runtimeBindings.ts:401:1`
 
 Resolves an invocation input map without executing a capability.
 
@@ -547,7 +547,7 @@ Resolves an authored expression-shaped payload for imperative consumers.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:122:1`
+Source: `src/runtimeBindings.ts:123:1`
 
 Resolves one recursive Contracts expression, executing a capability only when needed.
 
@@ -563,7 +563,7 @@ Resolves one recursive Contracts expression, executing a capability only when ne
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:174:1`
+Source: `src/runtimeBindings.ts:175:1`
 
 Resolves one expression without side effects for synchronous rendering.
 
@@ -579,7 +579,7 @@ Resolves one expression without side effects for synchronous rendering.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:99:1`
+Source: `src/runtimeBindings.ts:100:1`
 
 Resolves property bindings using only already materialized capability values.
 
@@ -593,7 +593,7 @@ Resolves property bindings using only already materialized capability values.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:86:1`
+Source: `src/runtimeBindings.ts:87:1`
 
 Resolves every property binding through the canonical expression boundary.
 
@@ -607,7 +607,7 @@ Resolves every property binding through the canonical expression boundary.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:233:1`
+Source: `src/runtimeBindings.ts:234:1`
 
 Resolves a property binding expression.
 
@@ -623,7 +623,7 @@ Resolves a property binding expression.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:269:1`
+Source: `src/runtimeBindings.ts:270:1`
 
 Resolves a property binding expression without executing a capability.
 
@@ -841,7 +841,7 @@ Source: `src/runtimeAuthoringOverlay.ts:23:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:75:1`
+Source: `src/runtimeBindings.ts:76:1`
 
 ### Members
 
@@ -863,7 +863,7 @@ Source: `src/runtimeBindings.ts:75:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:63:1`
+Source: `src/runtimeBindings.ts:64:1`
 
 ### Members
 
@@ -883,7 +883,7 @@ Source: `src/runtimeBindings.ts:63:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:80:1`
+Source: `src/runtimeBindings.ts:81:1`
 
 ### Members
 
@@ -896,25 +896,25 @@ Source: `src/runtimeBindings.ts:80:1`
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:23:1`
+Source: `src/runtimeBindings.ts:24:1`
 
 ## RuntimeBindingResultLifecycle
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:24:1`
+Source: `src/runtimeBindings.ts:25:1`
 
 ## RuntimeBindingResultWriter
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:25:1`
+Source: `src/runtimeBindings.ts:26:1`
 
 ## RuntimeCapabilityExecutionArgs
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:27:1`
+Source: `src/runtimeBindings.ts:28:1`
 
 ### Members
 
@@ -930,13 +930,13 @@ Source: `src/runtimeBindings.ts:27:1`
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:49:1`
+Source: `src/runtimeBindings.ts:50:1`
 
 ## RuntimeCapabilityExecutor
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:59:1`
+Source: `src/runtimeBindings.ts:60:1`
 
 ## RuntimeCapabilityExecutorComposition
 
@@ -957,7 +957,7 @@ Source: `src/runtimeCapabilityExecutor.ts:12:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:41:1`
+Source: `src/runtimeBindings.ts:42:1`
 
 ### Members
 
@@ -1064,7 +1064,7 @@ Source: `src/runtimeEventOperationLifecycle.ts:9:1`
 | capability | property | ``${string}.${string}` \| undefined` | no |  |
 | errorCode | property | `string \| undefined` | no |  |
 | errorMessage | property | `string` | yes |  |
-| failureDetail | property | `Readonly<Record<string, string \| number \| readonly number[]>> \| undefined` | no |  |
+| failureDetail | property | `Readonly<Record<string, string \| number \| readonly import("@ankhorage/contracts").DataOperationFailureOutcome[] \| readonly number[]>> \| undefined` | no |  |
 | loading | property | `boolean` | yes |  |
 | nodeId | property | `string \| undefined` | no |  |
 | status | property | `RuntimeEventOperationStatus` | yes |  |
@@ -1158,7 +1158,7 @@ Source: `node_modules/@ankhorage/contracts/dist/runtimeCallbacks.d.ts:6:1`
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:36:1`
+Source: `src/runtimeBindings.ts:37:1`
 
 ## RuntimeOperationInvalidation
 

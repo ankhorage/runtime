@@ -160,7 +160,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts">
       src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts
-      <small>6 functions</small>
+      <small>7 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/apiCapabilities/resolveApiCapabilityTarget.ts">
@@ -1560,10 +1560,10 @@ inject it at the runtime boundary.</p>
             </section>
             <section>
               <h3>src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts</h3>
-              <article class="item" id="symbol-projectruntimeoperationfailuredetail" data-search="projectRuntimeOperationFailureDetail  function src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts Projects only declared, typed details from an exact API failure response.&#10;&#10;A host transport supplies the invoked operation, response status and parsed body. The returned&#10;value belongs only on a failed Runtime capability result; it never contains the body, a server&#10;message or an undeclared field. (args: { readonly body: unknown; readonly operation: DataOperationConfig; readonly status: number; }) =&gt; Readonly&lt;Record&lt;string, string | number | readonly number[]&gt;&gt; | undefined">
+              <article class="item" id="symbol-projectruntimeoperationfailuredetail" data-search="projectRuntimeOperationFailureDetail  function src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts Projects only declared, typed details from an exact API failure response.&#10;&#10;A host transport supplies the invoked operation, response status and parsed body. The returned&#10;value belongs only on a failed Runtime capability result; it never contains the body, a server&#10;message or an undeclared field. (args: { readonly body: unknown; readonly operation: DataOperationConfig; readonly status: number; }) =&gt; Readonly&lt;Record&lt;string, string | number | readonly DataOperationFailureOutcome[] | readonly number[]&gt;&gt; | undefined">
     <h4>projectRuntimeOperationFailureDetail</h4>
     
-    <p class="muted">function • <code>src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:13:1</code></p>
+    <p class="muted">function • <code>src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:18:1</code></p>
     <p>Projects only declared, typed details from an exact API failure response.
 
 A host transport supplies the invoked operation, response status and parsed body. The returned
@@ -1574,7 +1574,7 @@ message or an undeclared field.</p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     <div>
         <h5>Signature</h5>
-        <pre>(args: { readonly body: unknown; readonly operation: DataOperationConfig; readonly status: number; }) =&gt; Readonly&lt;Record&lt;string, string | number | readonly number[]&gt;&gt; | undefined</pre>
+        <pre>(args: { readonly body: unknown; readonly operation: DataOperationConfig; readonly status: number; }) =&gt; Readonly&lt;Record&lt;string, string | number | readonly DataOperationFailureOutcome[] | readonly number[]&gt;&gt; | undefined</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
@@ -1586,7 +1586,7 @@ message or an undeclared field.</p>
                       </tr>
                 </tbody>
               </table>
-        <p><strong>Returns:</strong> <code>Readonly&lt;Record&lt;string, string | number | readonly number[]&gt;&gt; | undefined</code></p>
+        <p><strong>Returns:</strong> <code>Readonly&lt;Record&lt;string, string | number | readonly DataOperationFailureOutcome[] | readonly number[]&gt;&gt; | undefined</code></p>
       </div>
     
   </article>
@@ -2542,7 +2542,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
               <article class="item" id="symbol-applyruntimebindingdatapath" data-search="applyRuntimeBindingDataPath  function src/runtimeBindings.ts Applies a dotted path to a serializable binding value. (value: import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined, path: string | undefined) =&gt; import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined">
     <h4>applyRuntimeBindingDataPath</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:584:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:585:1</code></p>
     <p>Applies a dotted path to a serializable binding value.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2569,17 +2569,17 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
         <p><strong>Returns:</strong> <code>import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined</code></p>
       </div>
     
-  </article><article class="item" id="symbol-executeruntimebindinginvocation" data-search="executeRuntimeBindingInvocation  function src/runtimeBindings.ts Invokes one capability, enriches its successful collection result, and records its declared slot. RuntimeBindingResolutionContext RuntimeCapabilityExecutionArgs RuntimeCapabilityExecutionResult (invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick&lt;RuntimeCapabilityExecutionArgs, &quot;event&quot; | &quot;node&quot; | &quot;signal&quot;&gt;, diagnostics?: DataSourceDiagnostic[]) =&gt; Promise&lt;RuntimeCapabilityExecutionResult&lt;Readonly&lt;Record&lt;string, string | number | readonly number[]&gt;&gt;&gt; | undefined&gt;">
+  </article><article class="item" id="symbol-executeruntimebindinginvocation" data-search="executeRuntimeBindingInvocation  function src/runtimeBindings.ts Invokes one capability, enriches its successful collection result, and records its declared slot. RuntimeBindingResolutionContext RuntimeCapabilityExecutionArgs RuntimeCapabilityExecutionResult (invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick&lt;RuntimeCapabilityExecutionArgs, &quot;event&quot; | &quot;node&quot; | &quot;signal&quot;&gt;, diagnostics?: DataSourceDiagnostic[]) =&gt; Promise&lt;RuntimeCapabilityExecutionResult&lt;Readonly&lt;Record&lt;string, string | number | readonly DataOperationFailureOutcome[] | readonly number[]&gt;&gt;&gt; | undefined&gt;">
     <h4>executeRuntimeBindingInvocation</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:409:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:410:1</code></p>
     <p>Invokes one capability, enriches its successful collection result, and records its declared slot.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">RuntimeBindingResolutionContext</li><li class="chip">RuntimeCapabilityExecutionArgs</li><li class="chip">RuntimeCapabilityExecutionResult</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick&lt;RuntimeCapabilityExecutionArgs, &quot;event&quot; | &quot;node&quot; | &quot;signal&quot;&gt;, diagnostics?: DataSourceDiagnostic[]) =&gt; Promise&lt;RuntimeCapabilityExecutionResult&lt;Readonly&lt;Record&lt;string, string | number | readonly number[]&gt;&gt;&gt; | undefined&gt;</pre>
+        <pre>(invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick&lt;RuntimeCapabilityExecutionArgs, &quot;event&quot; | &quot;node&quot; | &quot;signal&quot;&gt;, diagnostics?: DataSourceDiagnostic[]) =&gt; Promise&lt;RuntimeCapabilityExecutionResult&lt;Readonly&lt;Record&lt;string, string | number | readonly DataOperationFailureOutcome[] | readonly number[]&gt;&gt;&gt; | undefined&gt;</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
@@ -2606,13 +2606,13 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
                       </tr>
                 </tbody>
               </table>
-        <p><strong>Returns:</strong> <code>Promise&lt;RuntimeCapabilityExecutionResult&lt;Readonly&lt;Record&lt;string, string | number | readonly number[]&gt;&gt;&gt; | undefined&gt;</code></p>
+        <p><strong>Returns:</strong> <code>Promise&lt;RuntimeCapabilityExecutionResult&lt;Readonly&lt;Record&lt;string, string | number | readonly DataOperationFailureOutcome[] | readonly number[]&gt;&gt;&gt; | undefined&gt;</code></p>
       </div>
     
   </article><article class="item" id="symbol-resolvebindinginputmap" data-search="resolveBindingInputMap  function src/runtimeBindings.ts Resolves an invocation input map recursively. RuntimeBindingResolutionContext (input: Readonly&lt;Record&lt;string, BindingExpression&gt;&gt; | undefined, context: RuntimeBindingResolutionContext, diagnostics?: DataSourceDiagnostic[]) =&gt; Promise&lt;import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined&gt;">
     <h4>resolveBindingInputMap</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:389:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:390:1</code></p>
     <p>Resolves an invocation input map recursively.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2647,7 +2647,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-resolvebindinginputmapsync" data-search="resolveBindingInputMapSync  function src/runtimeBindings.ts Resolves an invocation input map without executing a capability. RuntimeBindingResolutionContext (input: Readonly&lt;Record&lt;string, BindingExpression&gt;&gt; | undefined, context: RuntimeBindingResolutionContext, diagnostics?: DataSourceDiagnostic[]) =&gt; import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined">
     <h4>resolveBindingInputMapSync</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:400:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:401:1</code></p>
     <p>Resolves an invocation input map without executing a capability.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2682,7 +2682,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-resolveruntimebindingexpression" data-search="resolveRuntimeBindingExpression  function src/runtimeBindings.ts Resolves one recursive Contracts expression, executing a capability only when needed. RuntimeBindingResolutionContext (expression: BindingExpression, context: RuntimeBindingResolutionContext, diagnostics?: DataSourceDiagnostic[]) =&gt; Promise&lt;import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined&gt;">
     <h4>resolveRuntimeBindingExpression</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:122:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:123:1</code></p>
     <p>Resolves one recursive Contracts expression, executing a capability only when needed.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2717,7 +2717,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-resolveruntimebindingexpressionsync" data-search="resolveRuntimeBindingExpressionSync  function src/runtimeBindings.ts Resolves one expression without side effects for synchronous rendering. RuntimeBindingResolutionContext (expression: BindingExpression, context: RuntimeBindingResolutionContext, diagnostics?: DataSourceDiagnostic[]) =&gt; import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined">
     <h4>resolveRuntimeBindingExpressionSync</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:174:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:175:1</code></p>
     <p>Resolves one expression without side effects for synchronous rendering.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2752,7 +2752,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-resolveruntimebindings" data-search="resolveRuntimeBindings  function src/runtimeBindings.ts Resolves property bindings using only already materialized capability values. RuntimeBindingResolutionArgs RuntimeBindingResolutionResult (args: RuntimeBindingResolutionArgs) =&gt; RuntimeBindingResolutionResult">
     <h4>resolveRuntimeBindings</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:99:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:100:1</code></p>
     <p>Resolves property bindings using only already materialized capability values.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2777,7 +2777,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-resolveruntimebindingsasync" data-search="resolveRuntimeBindingsAsync  function src/runtimeBindings.ts Resolves every property binding through the canonical expression boundary. RuntimeBindingResolutionArgs RuntimeBindingResolutionResult (args: RuntimeBindingResolutionArgs) =&gt; Promise&lt;RuntimeBindingResolutionResult&gt;">
     <h4>resolveRuntimeBindingsAsync</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:86:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:87:1</code></p>
     <p>Resolves every property binding through the canonical expression boundary.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2802,7 +2802,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-resolveruntimebindingvalue" data-search="resolveRuntimeBindingValue  function src/runtimeBindings.ts Resolves a property binding expression. RuntimeBindingResolutionContext (binding: PropBinding, context: RuntimeBindingResolutionContext, diagnostics?: DataSourceDiagnostic[]) =&gt; Promise&lt;import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined&gt;">
     <h4>resolveRuntimeBindingValue</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:233:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:234:1</code></p>
     <p>Resolves a property binding expression.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2837,7 +2837,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-resolveruntimebindingvaluesync" data-search="resolveRuntimeBindingValueSync  function src/runtimeBindings.ts Resolves a property binding expression without executing a capability. RuntimeBindingResolutionContext (binding: PropBinding, context: RuntimeBindingResolutionContext, diagnostics?: DataSourceDiagnostic[]) =&gt; import(&quot;@ankhorage/contracts&quot;).SerializableValue | undefined">
     <h4>resolveRuntimeBindingValueSync</h4>
     
-    <p class="muted">function • <code>src/runtimeBindings.ts:269:1</code></p>
+    <p class="muted">function • <code>src/runtimeBindings.ts:270:1</code></p>
     <p>Resolves a property binding expression without executing a capability.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2872,7 +2872,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-runtimebindingresolutionargs" data-search="RuntimeBindingResolutionArgs  type src/runtimeBindings.ts  RuntimeBindingResultWriter RuntimeCapabilityExecutor">
     <h4>RuntimeBindingResolutionArgs</h4>
     
-    <p class="muted">type • <code>src/runtimeBindings.ts:75:1</code></p>
+    <p class="muted">type • <code>src/runtimeBindings.ts:76:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2953,7 +2953,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-runtimebindingresolutioncontext" data-search="RuntimeBindingResolutionContext  type src/runtimeBindings.ts  RuntimeBindingResultWriter RuntimeCapabilityExecutor">
     <h4>RuntimeBindingResolutionContext</h4>
     
-    <p class="muted">type • <code>src/runtimeBindings.ts:63:1</code></p>
+    <p class="muted">type • <code>src/runtimeBindings.ts:64:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3022,7 +3022,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-runtimebindingresolutionresult" data-search="RuntimeBindingResolutionResult  type src/runtimeBindings.ts ">
     <h4>RuntimeBindingResolutionResult</h4>
     
-    <p class="muted">type • <code>src/runtimeBindings.ts:80:1</code></p>
+    <p class="muted">type • <code>src/runtimeBindings.ts:81:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3049,7 +3049,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-runtimebindingresultcache" data-search="RuntimeBindingResultCache  unknown src/runtimeBindings.ts ">
     <h4>RuntimeBindingResultCache</h4>
     
-    <p class="muted">unknown • <code>src/runtimeBindings.ts:23:1</code></p>
+    <p class="muted">unknown • <code>src/runtimeBindings.ts:24:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3059,7 +3059,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-runtimebindingresultlifecycle" data-search="RuntimeBindingResultLifecycle  unknown src/runtimeBindings.ts ">
     <h4>RuntimeBindingResultLifecycle</h4>
     
-    <p class="muted">unknown • <code>src/runtimeBindings.ts:24:1</code></p>
+    <p class="muted">unknown • <code>src/runtimeBindings.ts:25:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3069,7 +3069,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-runtimebindingresultwriter" data-search="RuntimeBindingResultWriter  unknown src/runtimeBindings.ts ">
     <h4>RuntimeBindingResultWriter</h4>
     
-    <p class="muted">unknown • <code>src/runtimeBindings.ts:25:1</code></p>
+    <p class="muted">unknown • <code>src/runtimeBindings.ts:26:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3079,7 +3079,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-runtimecapabilityexecutionargs" data-search="RuntimeCapabilityExecutionArgs  type src/runtimeBindings.ts ">
     <h4>RuntimeCapabilityExecutionArgs</h4>
     
-    <p class="muted">type • <code>src/runtimeBindings.ts:27:1</code></p>
+    <p class="muted">type • <code>src/runtimeBindings.ts:28:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3124,7 +3124,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-runtimecapabilityexecutionresult" data-search="RuntimeCapabilityExecutionResult  unknown src/runtimeBindings.ts ">
     <h4>RuntimeCapabilityExecutionResult</h4>
     
-    <p class="muted">unknown • <code>src/runtimeBindings.ts:49:1</code></p>
+    <p class="muted">unknown • <code>src/runtimeBindings.ts:50:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3134,7 +3134,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-runtimecapabilityexecutor" data-search="RuntimeCapabilityExecutor  unknown src/runtimeBindings.ts ">
     <h4>RuntimeCapabilityExecutor</h4>
     
-    <p class="muted">unknown • <code>src/runtimeBindings.ts:59:1</code></p>
+    <p class="muted">unknown • <code>src/runtimeBindings.ts:60:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3144,7 +3144,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-runtimecapabilityfailureresult" data-search="RuntimeCapabilityFailureResult  type src/runtimeBindings.ts ">
     <h4>RuntimeCapabilityFailureResult</h4>
     
-    <p class="muted">type • <code>src/runtimeBindings.ts:41:1</code></p>
+    <p class="muted">type • <code>src/runtimeBindings.ts:42:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3177,7 +3177,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
   </article><article class="item" id="symbol-runtimeoperationfailuredetail" data-search="RuntimeOperationFailureDetail  unknown src/runtimeBindings.ts ">
     <h4>RuntimeOperationFailureDetail</h4>
     
-    <p class="muted">unknown • <code>src/runtimeBindings.ts:36:1</code></p>
+    <p class="muted">unknown • <code>src/runtimeBindings.ts:37:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3495,7 +3495,7 @@ to `projectRuntimeOperationFailureDetail`, then attach that value only to an `ok
           </tr><tr>
             <td><code>failureDetail</code></td>
             <td>property</td>
-            <td><code>Readonly&lt;Record&lt;string, string | number | readonly number[]&gt;&gt; | undefined</code></td>
+            <td><code>Readonly&lt;Record&lt;string, string | number | readonly import(&quot;@ankhorage/contracts&quot;).DataOperationFailureOutcome[] | readonly number[]&gt;&gt; | undefined</code></td>
             <td>no</td>
             <td></td>
           </tr><tr>
@@ -8576,7 +8576,7 @@ ordinary event results stay bound even when the host has no invalidation subscri
       <h2>src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts</h2>
       <article class="item" data-search="projectRuntimeOperationFailureDetail src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts Projects only declared, typed details from an exact API failure response.&#10;&#10;A host transport supplies the invoked operation, response status and parsed body. The returned&#10;value belongs only on a failed Runtime capability result; it never contains the body, a server&#10;message or an undeclared field.">
     <h3>projectRuntimeOperationFailureDetail</h3>
-    <p class="muted"><code>src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:13:1</code></p>
+    <p class="muted"><code>src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:18:1</code></p>
     <p>Projects only declared, typed details from an exact API failure response.
 
 A host transport supplies the invoked operation, response status and parsed body. The returned
@@ -8584,23 +8584,27 @@ value belongs only on a failed Runtime capability result; it never contains the 
 message or an undeclared field.</p>
 </article><article class="item" data-search="readDataPath src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts Reads a dot-separated declaration path without traversing inherited or special properties.">
     <h3>readDataPath</h3>
-    <p class="muted"><code>src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:39:1</code></p>
+    <p class="muted"><code>src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:44:1</code></p>
     <p>Reads a dot-separated declaration path without traversing inherited or special properties.</p>
 </article><article class="item" data-search="isSafePathSegment src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts Rejects prototype-mutating names even when an unvalidated caller supplies the declaration.">
     <h3>isSafePathSegment</h3>
-    <p class="muted"><code>src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:48:1</code></p>
+    <p class="muted"><code>src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:53:1</code></p>
     <p>Rejects prototype-mutating names even when an unvalidated caller supplies the declaration.</p>
 </article><article class="item" data-search="projectFailureDetailValue src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts Preserves a field only when its response value has the exact declared safe type.">
     <h3>projectFailureDetailValue</h3>
-    <p class="muted"><code>src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:53:1</code></p>
+    <p class="muted"><code>src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:58:1</code></p>
     <p>Preserves a field only when its response value has the exact declared safe type.</p>
+</article><article class="item" data-search="projectOutcomeArray src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts Copy only validated outcome fields from a bounded response array.">
+    <h3>projectOutcomeArray</h3>
+    <p class="muted"><code>src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:69:1</code></p>
+    <p>Copy only validated outcome fields from a bounded response array.</p>
 </article><article class="item" data-search="isInteger src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts Narrows a JSON number to the declared integer subset.">
     <h3>isInteger</h3>
-    <p class="muted"><code>src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:63:1</code></p>
+    <p class="muted"><code>src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:95:1</code></p>
     <p>Narrows a JSON number to the declared integer subset.</p>
 </article><article class="item" data-search="isIntegerArray src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts Narrows a JSON array to a safe list of integer values.">
     <h3>isIntegerArray</h3>
-    <p class="muted"><code>src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:68:1</code></p>
+    <p class="muted"><code>src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts:100:1</code></p>
     <p>Narrows a JSON array to a safe list of integer values.</p>
 </article>
     </section>
@@ -8954,39 +8958,39 @@ sequence, because either would wait for the member that contains it.</p>
       <h2>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts</h2>
       <article class="item" data-search="executeRuntimeBindingCollectionInvocationAsync src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Executes one collection write in authored order and retains only contract-safe item outcomes.">
     <h3>executeRuntimeBindingCollectionInvocationAsync</h3>
-    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:24:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:25:1</code></p>
     <p>Executes one collection write in authored order and retains only contract-safe item outcomes.</p>
 </article><article class="item" data-search="executeCollectionItemsAsync src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Runs each selected item once and records cancelled or lost responses without guessing success.">
     <h3>executeCollectionItemsAsync</h3>
-    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:44:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:45:1</code></p>
     <p>Runs each selected item once and records cancelled or lost responses without guessing success.</p>
 </article><article class="item" data-search="executeCollectionItemAsync src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Executes one item through the ordinary capability boundary with an item-relative binding context.">
     <h3>executeCollectionItemAsync</h3>
-    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:69:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:70:1</code></p>
     <p>Executes one item through the ordinary capability boundary with an item-relative binding context.</p>
 </article><article class="item" data-search="createMissingExecutorOutcome src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Reports the known local failure when the Runtime has no capability execution boundary.">
     <h3>createMissingExecutorOutcome</h3>
-    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:122:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:123:1</code></p>
     <p>Reports the known local failure when the Runtime has no capability execution boundary.</p>
 </article><article class="item" data-search="createErrorDetail src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Projects only the declared public code and detail values into an item failure result.">
     <h3>createErrorDetail</h3>
-    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:136:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:137:1</code></p>
     <p>Projects only the declared public code and detail values into an item failure result.</p>
 </article><article class="item" data-search="createUnattemptedOutcomes src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Marks the undispatched tail after cancellation or an outcome whose completion cannot be known.">
     <h3>createUnattemptedOutcomes</h3>
-    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:146:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:152:1</code></p>
     <p>Marks the undispatched tail after cancellation or an outcome whose completion cannot be known.</p>
 </article><article class="item" data-search="createInvalidSourceResult src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Builds the declared invalid or missing-source aggregate without invoking an item capability.">
     <h3>createInvalidSourceResult</h3>
-    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:156:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:162:1</code></p>
     <p>Builds the declared invalid or missing-source aggregate without invoking an item capability.</p>
 </article><article class="item" data-search="createResolvedResult src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Classifies an ordered resolved collection without turning partial or unknown work into success.">
     <h3>createResolvedResult</h3>
-    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:163:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:169:1</code></p>
     <p>Classifies an ordered resolved collection without turning partial or unknown work into success.</p>
 </article><article class="item" data-search="isSuccessfulOutcome src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts Narrows one aggregate outcome to the confirmed-success branch.">
     <h3>isSuccessfulOutcome</h3>
-    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:184:1</code></p>
+    <p class="muted"><code>src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts:190:1</code></p>
     <p>Narrows one aggregate outcome to the confirmed-success branch.</p>
 </article>
     </section>
@@ -9488,241 +9492,241 @@ Slots the metadata does not declare are not rendered.</p>
       <h2>src/runtimeBindings.ts</h2>
       <article class="item" data-search="resolveRuntimeBindingsAsync src/runtimeBindings.ts Resolves every property binding through the canonical expression boundary.">
     <h3>resolveRuntimeBindingsAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:86:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:87:1</code></p>
     <p>Resolves every property binding through the canonical expression boundary.</p>
 </article><article class="item" data-search="resolveRuntimeBindings src/runtimeBindings.ts Resolves property bindings using only already materialized capability values.">
     <h3>resolveRuntimeBindings</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:99:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:100:1</code></p>
     <p>Resolves property bindings using only already materialized capability values.</p>
 </article><article class="item" data-search="prepareRuntimeBindingResolution src/runtimeBindings.ts Prepare the caller-owned property copy, diagnostics and authored binding entries.">
     <h3>prepareRuntimeBindingResolution</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:112:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:113:1</code></p>
     <p>Prepare the caller-owned property copy, diagnostics and authored binding entries.</p>
 </article><article class="item" data-search="resolveRuntimeBindingExpression src/runtimeBindings.ts Resolves one recursive Contracts expression, executing a capability only when needed.">
     <h3>resolveRuntimeBindingExpression</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:122:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:123:1</code></p>
     <p>Resolves one recursive Contracts expression, executing a capability only when needed.</p>
 </article><article class="item" data-search="resolveRuntimeBindingExpressionSync src/runtimeBindings.ts Resolves one expression without side effects for synchronous rendering.">
     <h3>resolveRuntimeBindingExpressionSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:174:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:175:1</code></p>
     <p>Resolves one expression without side effects for synchronous rendering.</p>
 </article><article class="item" data-search="selectLookupExpression src/runtimeBindings.ts Select the authored lookup case by primitive identity, retaining the declared fallback.">
     <h3>selectLookupExpression</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:225:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:226:1</code></p>
     <p>Select the authored lookup case by primitive identity, retaining the declared fallback.</p>
 </article><article class="item" data-search="resolveRuntimeBindingValue src/runtimeBindings.ts Resolves a property binding expression.">
     <h3>resolveRuntimeBindingValue</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:233:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:234:1</code></p>
     <p>Resolves a property binding expression.</p>
 </article><article class="item" data-search="resolveRuntimeBindingValueAsync src/runtimeBindings.ts Resolves a prop value or the expression declared for its current result lifecycle.">
     <h3>resolveRuntimeBindingValueAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:242:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:243:1</code></p>
     <p>Resolves a prop value or the expression declared for its current result lifecycle.</p>
 </article><article class="item" data-search="resolveRuntimeBindingLifecycleValueAsync src/runtimeBindings.ts Resolves the expression declared for the result&#39;s current lifecycle state.">
     <h3>resolveRuntimeBindingLifecycleValueAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:256:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:257:1</code></p>
     <p>Resolves the expression declared for the result&#39;s current lifecycle state.</p>
 </article><article class="item" data-search="resolveRuntimeBindingValueSync src/runtimeBindings.ts Resolves a property binding expression without executing a capability.">
     <h3>resolveRuntimeBindingValueSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:269:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:270:1</code></p>
     <p>Resolves a property binding expression without executing a capability.</p>
 </article><article class="item" data-search="resolveRuntimeBindingLifecycleValueSync src/runtimeBindings.ts Resolves the expression declared for the result&#39;s current lifecycle state without side effects.">
     <h3>resolveRuntimeBindingLifecycleValueSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:283:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:284:1</code></p>
     <p>Resolves the expression declared for the result&#39;s current lifecycle state without side effects.</p>
 </article><article class="item" data-search="resolveRuntimeBindingLifecycleState src/runtimeBindings.ts Finds the single result lifecycle governing an unavailable binding expression.">
     <h3>resolveRuntimeBindingLifecycleState</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:296:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:297:1</code></p>
     <p>Finds the single result lifecycle governing an unavailable binding expression.</p>
 </article><article class="item" data-search="collectRuntimeBindingResultSlots src/runtimeBindings.ts Collects result slots referenced by a portable expression.">
     <h3>collectRuntimeBindingResultSlots</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:313:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:314:1</code></p>
     <p>Collects result slots referenced by a portable expression.</p>
 </article><article class="item" data-search="collectRuntimeBindingConditionResultSlots src/runtimeBindings.ts Collects result slots used while evaluating one portable condition.">
     <h3>collectRuntimeBindingConditionResultSlots</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:351:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:352:1</code></p>
     <p>Collects result slots used while evaluating one portable condition.</p>
 </article><article class="item" data-search="matchesRuntimeBindingCondition src/runtimeBindings.ts Evaluates one portable condition without executing a capability.">
     <h3>matchesRuntimeBindingCondition</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:359:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:360:1</code></p>
     <p>Evaluates one portable condition without executing a capability.</p>
 </article><article class="item" data-search="matchesRuntimeBindingConditionAsync src/runtimeBindings.ts Evaluates one portable condition, resolving each operand at most once.">
     <h3>matchesRuntimeBindingConditionAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:374:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:375:1</code></p>
     <p>Evaluates one portable condition, resolving each operand at most once.</p>
 </article><article class="item" data-search="resolveBindingInputMap src/runtimeBindings.ts Resolves an invocation input map recursively.">
     <h3>resolveBindingInputMap</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:389:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:390:1</code></p>
     <p>Resolves an invocation input map recursively.</p>
 </article><article class="item" data-search="resolveBindingInputMapSync src/runtimeBindings.ts Resolves an invocation input map without executing a capability.">
     <h3>resolveBindingInputMapSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:400:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:401:1</code></p>
     <p>Resolves an invocation input map without executing a capability.</p>
 </article><article class="item" data-search="executeRuntimeBindingInvocation src/runtimeBindings.ts Invokes one capability, enriches its successful collection result, and records its declared slot.">
     <h3>executeRuntimeBindingInvocation</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:409:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:410:1</code></p>
     <p>Invokes one capability, enriches its successful collection result, and records its declared slot.</p>
 </article><article class="item" data-search="enrichRuntimeBindingInvocationCollectionAsync src/runtimeBindings.ts Enriches each result collection item sequentially while retaining the result shape and source records.">
     <h3>enrichRuntimeBindingInvocationCollectionAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:454:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:455:1</code></p>
     <p>Enriches each result collection item sequentially while retaining the result shape and source records.</p>
 </article><article class="item" data-search="enrichRuntimeBindingInvocationItemAsync src/runtimeBindings.ts Reads one collection item through the invocation boundary without replacing the source item.">
     <h3>enrichRuntimeBindingInvocationItemAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:481:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:482:1</code></p>
     <p>Reads one collection item through the invocation boundary without replacing the source item.</p>
 </article><article class="item" data-search="addRuntimeBindingRecordDataPath src/runtimeBindings.ts Adds a value at a safe nested record path only when every parent record already exists.">
     <h3>addRuntimeBindingRecordDataPath</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:519:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:520:1</code></p>
     <p>Adds a value at a safe nested record path only when every parent record already exists.</p>
 </article><article class="item" data-search="isSafeRuntimeBindingTargetPathSegment src/runtimeBindings.ts Accepts non-empty object keys that cannot address JavaScript prototype properties.">
     <h3>isSafeRuntimeBindingTargetPathSegment</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:535:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:536:1</code></p>
     <p>Accepts non-empty object keys that cannot address JavaScript prototype properties.</p>
 </article><article class="item" data-search="replaceRuntimeBindingDataPath src/runtimeBindings.ts Replaces an existing dotted data path without creating or removing parent values.">
     <h3>replaceRuntimeBindingDataPath</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:545:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:546:1</code></p>
     <p>Replaces an existing dotted data path without creating or removing parent values.</p>
 </article><article class="item" data-search="isRuntimeBindingRecord src/runtimeBindings.ts Narrows a serializable binding value to a record with serializable fields.">
     <h3>isRuntimeBindingRecord</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:572:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:573:1</code></p>
     <p>Narrows a serializable binding value to a record with serializable fields.</p>
 </article><article class="item" data-search="isRuntimeBindingArray src/runtimeBindings.ts Narrows a serializable binding value to an array with serializable entries.">
     <h3>isRuntimeBindingArray</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:579:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:580:1</code></p>
     <p>Narrows a serializable binding value to an array with serializable entries.</p>
 </article><article class="item" data-search="applyRuntimeBindingDataPath src/runtimeBindings.ts Applies a dotted path to a serializable binding value.">
     <h3>applyRuntimeBindingDataPath</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:584:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:585:1</code></p>
     <p>Applies a dotted path to a serializable binding value.</p>
 </article><article class="item" data-search="isCapabilityReference src/runtimeBindings.ts ">
     <h3>isCapabilityReference</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:591:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:592:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveCapabilityReferenceAsync src/runtimeBindings.ts ">
     <h3>resolveCapabilityReferenceAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:597:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:598:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveCapabilityReferenceSync src/runtimeBindings.ts ">
     <h3>resolveCapabilityReferenceSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:611:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:612:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveReadableCapability src/runtimeBindings.ts ">
     <h3>resolveReadableCapability</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:636:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:637:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveStateExpressionAsync src/runtimeBindings.ts Resolves a dynamic state path before reading it through the configured StateAdapter.">
     <h3>resolveStateExpressionAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:653:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:654:1</code></p>
     <p>Resolves a dynamic state path before reading it through the configured StateAdapter.</p>
 </article><article class="item" data-search="resolveStateExpressionSync src/runtimeBindings.ts Resolves an already materialized dynamic state path without side effects.">
     <h3>resolveStateExpressionSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:666:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:667:1</code></p>
     <p>Resolves an already materialized dynamic state path without side effects.</p>
 </article><article class="item" data-search="asStatePath src/runtimeBindings.ts Narrows a resolved binding value to the portable StateAdapter path input.">
     <h3>asStatePath</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:677:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:678:1</code></p>
     <p>Narrows a resolved binding value to the portable StateAdapter path input.</p>
 </article><article class="item" data-search="isNonEmptyString src/runtimeBindings.ts Narrows one serializable binding value to a non-empty path segment.">
     <h3>isNonEmptyString</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:685:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:686:1</code></p>
     <p>Narrows one serializable binding value to a non-empty path segment.</p>
 </article><article class="item" data-search="resolveStatePathExpressionAsync src/runtimeBindings.ts Resolves a state path without allowing unresolved array segments to collapse it.">
     <h3>resolveStatePathExpressionAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:690:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:691:1</code></p>
     <p>Resolves a state path without allowing unresolved array segments to collapse it.</p>
 </article><article class="item" data-search="resolveStatePathExpressionSync src/runtimeBindings.ts Resolves a synchronous state path without allowing unresolved array segments to collapse it.">
     <h3>resolveStatePathExpressionSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:739:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:740:1</code></p>
     <p>Resolves a synchronous state path without allowing unresolved array segments to collapse it.</p>
 </article><article class="item" data-search="resolveStateMutationBindingInputMap src/runtimeBindings.ts Resolves state-mutation inputs while preserving every dynamic path segment.">
     <h3>resolveStateMutationBindingInputMap</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:786:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:787:1</code></p>
     <p>Resolves state-mutation inputs while preserving every dynamic path segment.</p>
 </article><article class="item" data-search="resolveArrayAsync src/runtimeBindings.ts ">
     <h3>resolveArrayAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:794:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:795:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveArraySync src/runtimeBindings.ts ">
     <h3>resolveArraySync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:805:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:806:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveBindingArrayFilterAsync src/runtimeBindings.ts Resolves an array source and each enabled equality rule before preserving matching records.">
     <h3>resolveBindingArrayFilterAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:816:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:817:1</code></p>
     <p>Resolves an array source and each enabled equality rule before preserving matching records.</p>
 </article><article class="item" data-search="resolveBindingArrayFilterSync src/runtimeBindings.ts Resolves an already materialized array source and each enabled equality rule.">
     <h3>resolveBindingArrayFilterSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:833:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:834:1</code></p>
     <p>Resolves an already materialized array source and each enabled equality rule.</p>
 </article><article class="item" data-search="resolveBindingArrayFilterRulesAsync src/runtimeBindings.ts Resolves every enabled filter value once in authored order.">
     <h3>resolveBindingArrayFilterRulesAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:848:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:849:1</code></p>
     <p>Resolves every enabled filter value once in authored order.</p>
 </article><article class="item" data-search="resolveBindingArrayExistenceRulesAsync src/runtimeBindings.ts Keeps the existence rules whose optional enablement condition holds, in authored order.">
     <h3>resolveBindingArrayExistenceRulesAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:865:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:866:1</code></p>
     <p>Keeps the existence rules whose optional enablement condition holds, in authored order.</p>
 </article><article class="item" data-search="resolveBindingArrayFilterRulesSync src/runtimeBindings.ts Resolves every enabled filter value once in authored order without side effects.">
     <h3>resolveBindingArrayFilterRulesSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:880:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:881:1</code></p>
     <p>Resolves every enabled filter value once in authored order without side effects.</p>
 </article><article class="item" data-search="filterBindingArray src/runtimeBindings.ts Retains records that satisfy every enabled equality and existence rule without changing their order.">
     <h3>filterBindingArray</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:898:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:899:1</code></p>
     <p>Retains records that satisfy every enabled equality and existence rule without changing their order.</p>
 </article><article class="item" data-search="projectBindingArray src/runtimeBindings.ts Maps each record of a resolved array to an object of the declared output fields; a field takes the first existing value of its primary path followed by its ordered fallback paths.">
     <h3>projectBindingArray</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:917:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:918:1</code></p>
     <p>Maps each record of a resolved array to an object of the declared output fields; a field takes the first existing value of its primary path followed by its ordered fallback paths.</p>
 </article><article class="item" data-search="matchesResolvedBindingCondition src/runtimeBindings.ts Compares already resolved portable condition operands with canonical condition semantics.">
     <h3>matchesResolvedBindingCondition</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:936:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:937:1</code></p>
     <p>Compares already resolved portable condition operands with canonical condition semantics.</p>
 </article><article class="item" data-search="resolveObjectAsync src/runtimeBindings.ts Resolve object fields, preserving strict path segments for state mutation inputs.">
     <h3>resolveObjectAsync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:953:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:954:1</code></p>
     <p>Resolve object fields, preserving strict path segments for state mutation inputs.</p>
 </article><article class="item" data-search="resolveObjectSync src/runtimeBindings.ts ">
     <h3>resolveObjectSync</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:972:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:973:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="applyBindingValueTransforms src/runtimeBindings.ts ">
     <h3>applyBindingValueTransforms</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:986:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:987:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="applyBindingValueTransform src/runtimeBindings.ts Applies one binding value transform, resolving unsupported input to `undefined`.">
     <h3>applyBindingValueTransform</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:996:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:997:1</code></p>
     <p>Applies one binding value transform, resolving unsupported input to `undefined`.</p>
 </article><article class="item" data-search="transformToNumber src/runtimeBindings.ts Converts finite numbers and numeric strings to numbers without coercing blank or malformed input.">
     <h3>transformToNumber</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:1013:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:1014:1</code></p>
     <p>Converts finite numbers and numeric strings to numbers without coercing blank or malformed input.</p>
 </article><article class="item" data-search="transformToString src/runtimeBindings.ts Preserves strings and converts finite numbers to strings; null, objects, arrays, booleans, and&#10;non-finite numbers are rejected rather than implicitly coerced.">
     <h3>transformToString</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:1024:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:1025:1</code></p>
     <p>Preserves strings and converts finite numbers to strings; null, objects, arrays, booleans, and
 non-finite numbers are rejected rather than implicitly coerced.</p>
 </article><article class="item" data-search="composeBindingString src/runtimeBindings.ts Concatenates resolved string parts in order. The composition is missing when any part is missing&#10;or null, and parts that are not strings or finite numbers are never implicitly coerced.">
     <h3>composeBindingString</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:1033:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:1034:1</code></p>
     <p>Concatenates resolved string parts in order. The composition is missing when any part is missing
 or null, and parts that are not strings or finite numbers are never implicitly coerced.</p>
 </article><article class="item" data-search="createMissingCapabilityExecutorDiagnostic src/runtimeBindings.ts ">
     <h3>createMissingCapabilityExecutorDiagnostic</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:1040:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:1041:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="readPath src/runtimeBindings.ts ">
     <h3>readPath</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:1048:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:1049:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="asBindingValue src/runtimeBindings.ts ">
     <h3>asBindingValue</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:1057:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:1058:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isBindingValue src/runtimeBindings.ts ">
     <h3>isBindingValue</h3>
-    <p class="muted"><code>src/runtimeBindings.ts:1061:1</code></p>
+    <p class="muted"><code>src/runtimeBindings.ts:1062:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -10198,19 +10202,19 @@ or null, and parts that are not strings or finite numbers are never implicitly c
       <h2>src/runtimeOperationFailureDetail.test.ts</h2>
       <article class="item" data-search="expectFailureDetailState src/runtimeOperationFailureDetail.test.ts ">
     <h3>expectFailureDetailState</h3>
-    <p class="muted"><code>src/runtimeOperationFailureDetail.test.ts:126:1</code></p>
+    <p class="muted"><code>src/runtimeOperationFailureDetail.test.ts:225:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createFailureDetailTestContext src/runtimeOperationFailureDetail.test.ts ">
     <h3>createFailureDetailTestContext</h3>
-    <p class="muted"><code>src/runtimeOperationFailureDetail.test.ts:142:1</code></p>
+    <p class="muted"><code>src/runtimeOperationFailureDetail.test.ts:241:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="dispatchFailureDetail src/runtimeOperationFailureDetail.test.ts ">
     <h3>dispatchFailureDetail</h3>
-    <p class="muted"><code>src/runtimeOperationFailureDetail.test.ts:164:1</code></p>
+    <p class="muted"><code>src/runtimeOperationFailureDetail.test.ts:263:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveFailureDetailResult src/runtimeOperationFailureDetail.test.ts ">
     <h3>resolveFailureDetailResult</h3>
-    <p class="muted"><code>src/runtimeOperationFailureDetail.test.ts:182:1</code></p>
+    <p class="muted"><code>src/runtimeOperationFailureDetail.test.ts:281:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>

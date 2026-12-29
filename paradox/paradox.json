@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v6.12.1",
+      "value": "v6.13.0",
       "color": "cb3837"
     },
     {
@@ -1764,7 +1764,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 584,
+        "line": 585,
         "column": 1
       },
       "exportPaths": [
@@ -2819,7 +2819,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 409,
+        "line": 410,
         "column": 1
       },
       "exportPaths": [
@@ -2832,7 +2832,7 @@
       ],
       "signatures": [
         {
-          "label": "(invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick<RuntimeCapabilityExecutionArgs, \"event\" | \"node\" | \"signal\">, diagnostics?: DataSourceDiagnostic[]) => Promise<RuntimeCapabilityExecutionResult<Readonly<Record<string, string | number | readonly number[]>>> | undefined>",
+          "label": "(invocation: BindingInvocation, context: RuntimeBindingResolutionContext, args?: Pick<RuntimeCapabilityExecutionArgs, \"event\" | \"node\" | \"signal\">, diagnostics?: DataSourceDiagnostic[]) => Promise<RuntimeCapabilityExecutionResult<Readonly<Record<string, string | number | readonly DataOperationFailureOutcome[] | readonly number[]>>> | undefined>",
           "parameters": [
             {
               "name": "args",
@@ -2859,7 +2859,7 @@
               "description": null
             }
           ],
-          "returnType": "Promise<RuntimeCapabilityExecutionResult<Readonly<Record<string, string | number | readonly number[]>>> | undefined>",
+          "returnType": "Promise<RuntimeCapabilityExecutionResult<Readonly<Record<string, string | number | readonly DataOperationFailureOutcome[] | readonly number[]>>> | undefined>",
           "returnDescription": null
         }
       ],
@@ -3162,7 +3162,7 @@
       "modulePath": "src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts",
       "sourceLocation": {
         "filePath": "src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts",
-        "line": 13,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -3171,7 +3171,7 @@
       "relatedSymbols": [],
       "signatures": [
         {
-          "label": "(args: { readonly body: unknown; readonly operation: DataOperationConfig; readonly status: number; }) => Readonly<Record<string, string | number | readonly number[]>> | undefined",
+          "label": "(args: { readonly body: unknown; readonly operation: DataOperationConfig; readonly status: number; }) => Readonly<Record<string, string | number | readonly DataOperationFailureOutcome[] | readonly number[]>> | undefined",
           "parameters": [
             {
               "name": "args",
@@ -3180,7 +3180,7 @@
               "description": null
             }
           ],
-          "returnType": "Readonly<Record<string, string | number | readonly number[]>> | undefined",
+          "returnType": "Readonly<Record<string, string | number | readonly DataOperationFailureOutcome[] | readonly number[]>> | undefined",
           "returnDescription": null
         }
       ],
@@ -3198,7 +3198,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 389,
+        "line": 390,
         "column": 1
       },
       "exportPaths": [
@@ -3248,7 +3248,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 400,
+        "line": 401,
         "column": 1
       },
       "exportPaths": [
@@ -3342,7 +3342,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 122,
+        "line": 123,
         "column": 1
       },
       "exportPaths": [
@@ -3392,7 +3392,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 174,
+        "line": 175,
         "column": 1
       },
       "exportPaths": [
@@ -3442,7 +3442,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 99,
+        "line": 100,
         "column": 1
       },
       "exportPaths": [
@@ -3481,7 +3481,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 86,
+        "line": 87,
         "column": 1
       },
       "exportPaths": [
@@ -3520,7 +3520,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 233,
+        "line": 234,
         "column": 1
       },
       "exportPaths": [
@@ -3570,7 +3570,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 269,
+        "line": 270,
         "column": 1
       },
       "exportPaths": [
@@ -4269,7 +4269,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 75,
+        "line": 76,
         "column": 1
       },
       "exportPaths": [
@@ -4372,7 +4372,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 63,
+        "line": 64,
         "column": 1
       },
       "exportPaths": [
@@ -4461,7 +4461,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 80,
+        "line": 81,
         "column": 1
       },
       "exportPaths": [
@@ -4498,7 +4498,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 23,
+        "line": 24,
         "column": 1
       },
       "exportPaths": [
@@ -4520,7 +4520,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -4542,7 +4542,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 25,
+        "line": 26,
         "column": 1
       },
       "exportPaths": [
@@ -4564,7 +4564,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 27,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -4622,7 +4622,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 49,
+        "line": 50,
         "column": 1
       },
       "exportPaths": [
@@ -4644,7 +4644,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 59,
+        "line": 60,
         "column": 1
       },
       "exportPaths": [
@@ -4720,7 +4720,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 41,
+        "line": 42,
         "column": 1
       },
       "exportPaths": [
@@ -5118,7 +5118,7 @@
         {
           "name": "failureDetail",
           "kind": "property",
-          "type": "Readonly<Record<string, string | number | readonly number[]>> | undefined",
+          "type": "Readonly<Record<string, string | number | readonly import(\"@ankhorage/contracts\").DataOperationFailureOutcome[] | readonly number[]>> | undefined",
           "required": false,
           "description": null
         },
@@ -5461,7 +5461,7 @@
       "modulePath": "src/runtimeBindings.ts",
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 36,
+        "line": 37,
         "column": 1
       },
       "exportPaths": [
@@ -7348,7 +7348,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts",
-        "line": 13,
+        "line": 18,
         "column": 1
       }
     },
@@ -7359,7 +7359,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts",
-        "line": 39,
+        "line": 44,
         "column": 1
       }
     },
@@ -7370,7 +7370,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts",
-        "line": 48,
+        "line": 53,
         "column": 1
       }
     },
@@ -7381,7 +7381,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts",
-        "line": 53,
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectOutcomeArray",
+      "description": "Copy only validated outcome fields from a bounded response array.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts",
+        "line": 69,
         "column": 1
       }
     },
@@ -7392,7 +7403,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts",
-        "line": 63,
+        "line": 95,
         "column": 1
       }
     },
@@ -7403,7 +7414,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts",
-        "line": 68,
+        "line": 100,
         "column": 1
       }
     },
@@ -8074,7 +8085,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       }
     },
@@ -8085,7 +8096,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
-        "line": 44,
+        "line": 45,
         "column": 1
       }
     },
@@ -8096,7 +8107,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
-        "line": 69,
+        "line": 70,
         "column": 1
       }
     },
@@ -8107,7 +8118,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
-        "line": 122,
+        "line": 123,
         "column": 1
       }
     },
@@ -8118,7 +8129,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
-        "line": 136,
+        "line": 137,
         "column": 1
       }
     },
@@ -8129,7 +8140,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
-        "line": 146,
+        "line": 152,
         "column": 1
       }
     },
@@ -8140,7 +8151,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
-        "line": 156,
+        "line": 162,
         "column": 1
       }
     },
@@ -8151,7 +8162,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
-        "line": 163,
+        "line": 169,
         "column": 1
       }
     },
@@ -8162,7 +8173,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
-        "line": 184,
+        "line": 190,
         "column": 1
       }
     },
@@ -9097,7 +9108,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 86,
+        "line": 87,
         "column": 1
       }
     },
@@ -9108,7 +9119,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 99,
+        "line": 100,
         "column": 1
       }
     },
@@ -9119,7 +9130,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 112,
+        "line": 113,
         "column": 1
       }
     },
@@ -9130,7 +9141,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 122,
+        "line": 123,
         "column": 1
       }
     },
@@ -9141,7 +9152,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 174,
+        "line": 175,
         "column": 1
       }
     },
@@ -9152,7 +9163,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 225,
+        "line": 226,
         "column": 1
       }
     },
@@ -9163,7 +9174,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 233,
+        "line": 234,
         "column": 1
       }
     },
@@ -9174,7 +9185,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 242,
+        "line": 243,
         "column": 1
       }
     },
@@ -9185,7 +9196,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 256,
+        "line": 257,
         "column": 1
       }
     },
@@ -9196,7 +9207,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 269,
+        "line": 270,
         "column": 1
       }
     },
@@ -9207,7 +9218,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 283,
+        "line": 284,
         "column": 1
       }
     },
@@ -9218,7 +9229,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 296,
+        "line": 297,
         "column": 1
       }
     },
@@ -9229,7 +9240,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 313,
+        "line": 314,
         "column": 1
       }
     },
@@ -9240,7 +9251,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 351,
+        "line": 352,
         "column": 1
       }
     },
@@ -9251,7 +9262,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 359,
+        "line": 360,
         "column": 1
       }
     },
@@ -9262,7 +9273,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 374,
+        "line": 375,
         "column": 1
       }
     },
@@ -9273,7 +9284,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 389,
+        "line": 390,
         "column": 1
       }
     },
@@ -9284,7 +9295,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 400,
+        "line": 401,
         "column": 1
       }
     },
@@ -9295,7 +9306,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 409,
+        "line": 410,
         "column": 1
       }
     },
@@ -9306,7 +9317,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 454,
+        "line": 455,
         "column": 1
       }
     },
@@ -9317,7 +9328,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 481,
+        "line": 482,
         "column": 1
       }
     },
@@ -9328,7 +9339,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 519,
+        "line": 520,
         "column": 1
       }
     },
@@ -9339,7 +9350,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 535,
+        "line": 536,
         "column": 1
       }
     },
@@ -9350,7 +9361,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 545,
+        "line": 546,
         "column": 1
       }
     },
@@ -9361,7 +9372,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 572,
+        "line": 573,
         "column": 1
       }
     },
@@ -9372,7 +9383,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 579,
+        "line": 580,
         "column": 1
       }
     },
@@ -9383,7 +9394,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 584,
+        "line": 585,
         "column": 1
       }
     },
@@ -9394,7 +9405,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 591,
+        "line": 592,
         "column": 1
       }
     },
@@ -9405,7 +9416,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 597,
+        "line": 598,
         "column": 1
       }
     },
@@ -9416,7 +9427,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 611,
+        "line": 612,
         "column": 1
       }
     },
@@ -9427,7 +9438,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 636,
+        "line": 637,
         "column": 1
       }
     },
@@ -9438,7 +9449,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 653,
+        "line": 654,
         "column": 1
       }
     },
@@ -9449,7 +9460,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 666,
+        "line": 667,
         "column": 1
       }
     },
@@ -9460,7 +9471,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 677,
+        "line": 678,
         "column": 1
       }
     },
@@ -9471,7 +9482,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 685,
+        "line": 686,
         "column": 1
       }
     },
@@ -9482,7 +9493,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 690,
+        "line": 691,
         "column": 1
       }
     },
@@ -9493,7 +9504,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 739,
+        "line": 740,
         "column": 1
       }
     },
@@ -9504,7 +9515,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 786,
+        "line": 787,
         "column": 1
       }
     },
@@ -9515,7 +9526,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 794,
+        "line": 795,
         "column": 1
       }
     },
@@ -9526,7 +9537,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 805,
+        "line": 806,
         "column": 1
       }
     },
@@ -9537,7 +9548,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 816,
+        "line": 817,
         "column": 1
       }
     },
@@ -9548,7 +9559,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 833,
+        "line": 834,
         "column": 1
       }
     },
@@ -9559,7 +9570,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 848,
+        "line": 849,
         "column": 1
       }
     },
@@ -9570,7 +9581,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 865,
+        "line": 866,
         "column": 1
       }
     },
@@ -9581,7 +9592,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 880,
+        "line": 881,
         "column": 1
       }
     },
@@ -9592,7 +9603,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 898,
+        "line": 899,
         "column": 1
       }
     },
@@ -9603,7 +9614,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 917,
+        "line": 918,
         "column": 1
       }
     },
@@ -9614,7 +9625,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 936,
+        "line": 937,
         "column": 1
       }
     },
@@ -9625,7 +9636,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 953,
+        "line": 954,
         "column": 1
       }
     },
@@ -9636,7 +9647,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 972,
+        "line": 973,
         "column": 1
       }
     },
@@ -9647,7 +9658,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 986,
+        "line": 987,
         "column": 1
       }
     },
@@ -9658,7 +9669,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 996,
+        "line": 997,
         "column": 1
       }
     },
@@ -9669,7 +9680,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 1013,
+        "line": 1014,
         "column": 1
       }
     },
@@ -9680,7 +9691,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 1024,
+        "line": 1025,
         "column": 1
       }
     },
@@ -9691,7 +9702,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 1033,
+        "line": 1034,
         "column": 1
       }
     },
@@ -9702,7 +9713,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 1040,
+        "line": 1041,
         "column": 1
       }
     },
@@ -9713,7 +9724,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 1048,
+        "line": 1049,
         "column": 1
       }
     },
@@ -9724,7 +9735,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 1057,
+        "line": 1058,
         "column": 1
       }
     },
@@ -9735,7 +9746,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeBindings.ts",
-        "line": 1061,
+        "line": 1062,
         "column": 1
       }
     },
@@ -10769,7 +10780,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeOperationFailureDetail.test.ts",
-        "line": 126,
+        "line": 225,
         "column": 1
       }
     },
@@ -10780,7 +10791,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeOperationFailureDetail.test.ts",
-        "line": 142,
+        "line": 241,
         "column": 1
       }
     },
@@ -10791,7 +10802,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeOperationFailureDetail.test.ts",
-        "line": 164,
+        "line": 263,
         "column": 1
       }
     },
@@ -10802,7 +10813,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeOperationFailureDetail.test.ts",
-        "line": 182,
+        "line": 281,
         "column": 1
       }
     },
@@ -17240,6 +17251,18 @@
         "sourcePath": "src/runtimeOperationFailureDetail.test.ts"
       },
       {
+        "fromSymbol": "src/runtimeOperationFailureDetail.test.ts",
+        "toSymbol": "createRuntimeEventOperationLifecycle",
+        "callExpression": "createRuntimeEventOperationLifecycle",
+        "sourcePath": "src/runtimeOperationFailureDetail.test.ts"
+      },
+      {
+        "fromSymbol": "src/runtimeOperationFailureDetail.test.ts",
+        "toSymbol": "createRuntimeEventOperationBindingContext",
+        "callExpression": "createRuntimeEventOperationBindingContext",
+        "sourcePath": "src/runtimeOperationFailureDetail.test.ts"
+      },
+      {
         "fromSymbol": "expectFailureDetailState",
         "toSymbol": "expect",
         "callExpression": "expect",
@@ -19538,6 +19561,18 @@
         "sourcePath": "src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts"
       },
       {
+        "fromSymbol": "projectFailureDetailValue",
+        "toSymbol": "projectOutcomeArray",
+        "callExpression": "projectOutcomeArray",
+        "sourcePath": "src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts"
+      },
+      {
+        "fromSymbol": "src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts",
+        "toSymbol": "isInteger",
+        "callExpression": "isInteger",
+        "sourcePath": "src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts"
+      },
+      {
         "fromSymbol": "src/features/bindingMetadata/bindingMetadata.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
@@ -20228,6 +20263,12 @@
         "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
       },
       {
+        "fromSymbol": "createErrorDetail",
+        "toSymbol": "isSerializableValue",
+        "callExpression": "isSerializableValue",
+        "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
+      },
+      {
         "fromSymbol": "failUndispatchedInvocation",
         "toSymbol": "createUndispatchedDiagnostic",
         "callExpression": "createUndispatchedDiagnostic",
@@ -20622,6 +20663,11 @@
       {
         "fromSymbol": "projectRuntimeOperationFailureDetail",
         "toType": "DataOperationConfig",
+        "sourcePath": "src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts"
+      },
+      {
+        "fromSymbol": "projectRuntimeOperationFailureDetail",
+        "toType": "DataOperationFailureOutcome",
         "sourcePath": "src/features/apiCapabilities/projectRuntimeOperationFailureDetail.ts"
       },
       {
@@ -21201,6 +21247,11 @@
       },
       {
         "fromSymbol": "executeRuntimeBindingInvocation",
+        "toType": "DataOperationFailureOutcome",
+        "sourcePath": "src/runtimeBindings.ts"
+      },
+      {
+        "fromSymbol": "executeRuntimeBindingInvocation",
         "toType": "DataSourceDiagnostic",
         "sourcePath": "src/runtimeBindings.ts"
       },
@@ -21447,6 +21498,11 @@
       {
         "fromSymbol": "RuntimeEventOperationLifecycle",
         "toType": "RuntimeOperationFailureDetail",
+        "sourcePath": "src/runtimeEventOperationLifecycle.ts"
+      },
+      {
+        "fromSymbol": "RuntimeEventOperationState",
+        "toType": "DataOperationFailureOutcome",
         "sourcePath": "src/runtimeEventOperationLifecycle.ts"
       },
       {

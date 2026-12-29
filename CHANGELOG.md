@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.13.0
+
+### Minor Changes
+
+- be684a5: Project declared outcome records through the existing failure-detail binding path.
+
 ## 6.12.1
 
 ### Patch Changes
