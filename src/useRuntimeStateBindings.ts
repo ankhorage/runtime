@@ -100,6 +100,8 @@ function collectStateExpressionPaths(
   if (expression.kind === 'literal') return [];
   if (expression.kind === 'array')
     return expression.items.flatMap((item) => collectStateExpressionPaths(item, context));
+  if (expression.kind === 'arrayItem')
+    return collectArrayItemStateExpressionPaths(expression, context);
   if (expression.kind === 'filter') return collectFilterStateExpressionPaths(expression, context);
   if (expression.kind === 'project') return collectStateExpressionPaths(expression.source, context);
   if (expression.kind === 'object')
@@ -108,18 +110,39 @@ function collectStateExpressionPaths(
     );
   if (expression.kind === 'string')
     return expression.parts.flatMap((part) => collectStateExpressionPaths(part, context));
-  if (expression.kind === 'lookup')
-    return [
-      ...collectStateExpressionPaths(expression.source, context),
-      ...expression.cases.flatMap((entry) => collectStateExpressionPaths(entry.value, context)),
-      ...collectStateExpressionPaths(expression.fallback, context),
-    ];
+  if (expression.kind === 'lookup') return collectLookupStateExpressionPaths(expression, context);
   if (expression.kind === 'transform')
     return collectStateExpressionPaths(expression.value, context);
   return [
     ...collectStateExpressionPaths(expression.value, context),
     ...collectStateExpressionPaths(expression.fallback, context),
   ];
+}
+
+function collectLookupStateExpressionPaths(
+  expression: Extract<BindingExpression, { readonly kind: 'lookup' }>,
+  context: {
+    readonly bindingContext?: Record<string, unknown>;
+    readonly stateAdapter?: StateAdapter;
+  },
+): readonly StatePath[] {
+  return [
+    expression.source,
+    ...expression.cases.map((entry) => entry.value),
+    expression.fallback,
+  ].flatMap((part) => collectStateExpressionPaths(part, context));
+}
+
+function collectArrayItemStateExpressionPaths(
+  expression: Extract<BindingExpression, { readonly kind: 'arrayItem' }>,
+  context: {
+    readonly bindingContext?: Record<string, unknown>;
+    readonly stateAdapter?: StateAdapter;
+  },
+): readonly StatePath[] {
+  return [expression.source, expression.index, ...Object.values(expression.fields ?? {})].flatMap(
+    (part) => collectStateExpressionPaths(part, context),
+  );
 }
 
 /*** Collects state paths used by a filter source, rule values, and rule conditions. */

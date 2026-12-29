@@ -448,6 +448,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
                   bindingContext={createRuntimeRepeatBindingContext({
                     baseContext: effectiveConfig.bindingContext,
                     item,
+                    index: itemIndex,
                     itemAlias,
                   })}
                   node={child}

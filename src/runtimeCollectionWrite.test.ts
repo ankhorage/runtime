@@ -23,6 +23,7 @@ it('executes a collection write in item order after its preceding result and ret
     dataBindings: collectionBindings(
       { capability: 'api.reports.create', path: 'items', result: 'report' },
       { capability: 'api.reports.create', result: 'report' },
+      true,
     ),
     event: { payload: {}, sourceNodeId: node.id, type: 'press' },
     eventName: 'press',
@@ -33,9 +34,9 @@ it('executes a collection write in item order after its preceding result and ret
 
   expect(calls).toEqual([
     ['api.reports.create', undefined],
-    ['api.media.create', { itemId: 'one', reportId: 'report-1' }],
-    ['api.media.create', { itemId: 'two', reportId: 'report-1' }],
-    ['api.media.create', { itemId: 'three', reportId: 'report-1' }],
+    ['api.media.create', { destinationIndex: 0, itemId: 'one', reportId: 'report-1' }],
+    ['api.media.create', { destinationIndex: 1, itemId: 'two', reportId: 'report-1' }],
+    ['api.media.create', { destinationIndex: 2, itemId: 'three', reportId: 'report-1' }],
   ]);
   expect(writes).toEqual([
     ['report', undefined],
@@ -173,6 +174,7 @@ it('cancels stale collection writes without replacing their aggregate result', a
 function collectionBindings(
   source: BindingExpression,
   preceding?: BindingInvocation,
+  includeIndex = false,
 ): ComponentDataBindingRegistry {
   return {
     submit: {
@@ -185,6 +187,9 @@ function collectionBindings(
               item: {
                 capability: 'api.media.create',
                 input: {
+                  ...(includeIndex
+                    ? { destinationIndex: { capability: 'runtime.repeat.index' } }
+                    : {}),
                   itemId: { capability: 'runtime.repeat.item', path: 'id' },
                   reportId: { capability: 'api.reports.create', path: 'id', result: 'report' },
                 },

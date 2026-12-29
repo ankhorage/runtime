@@ -3,7 +3,8 @@ import type { Capability } from '@ankhorage/contracts/capability';
 
 import { CAPABILITIES } from './index.js';
 
-export type RuntimeContextCapabilityId = 'runtime.eventOperation' | 'runtime.repeat.item';
+export type RuntimeContextCapabilityId =
+  'runtime.eventOperation' | 'runtime.repeat.index' | 'runtime.repeat.item';
 
 export type RuntimeContextCapabilityResolution =
   | { readonly capability: Capability; readonly ok: true }

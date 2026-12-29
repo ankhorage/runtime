@@ -74,6 +74,15 @@ describe('runtime.repeat.item capability', () => {
   });
 });
 
+describe('runtime.repeat.index capability', () => {
+  it('exposes a portable integer for a collection invocation item', () => {
+    expect(resolveRuntimeContextCapability({ id: 'runtime.repeat.index' })).toMatchObject({
+      ok: true,
+      capability: { id: 'runtime.repeat.index', output: { schema: { type: 'integer' } } },
+    });
+  });
+});
+
 describe('Runtime context capability ownership', () => {
   it('rejects host context instead of creating a catch-all capability', () => {
     expect(resolveRuntimeContextCapability({ id: 'route.params' })).toEqual({

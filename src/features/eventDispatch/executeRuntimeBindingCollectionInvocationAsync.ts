@@ -84,7 +84,7 @@ async function executeCollectionItemAsync(
       args.invocation.item.input,
       {
         ...args.context,
-        capabilityValues: { ...args.context.capabilityValues, 'runtime.repeat.item': item },
+        capabilityValues: collectionItemCapabilityValues(args.context, item, index),
       },
       args.diagnostics,
     );
@@ -117,6 +117,18 @@ async function executeCollectionItemAsync(
   } catch {
     return { outcome: { index, item, status: 'unknown' }, stop: true };
   }
+}
+
+function collectionItemCapabilityValues(
+  context: RuntimeBindingResolutionContext,
+  item: BindingValue,
+  index: number,
+): RuntimeBindingResolutionContext['capabilityValues'] {
+  return {
+    ...context.capabilityValues,
+    'runtime.repeat.index': index,
+    'runtime.repeat.item': item,
+  };
 }
 
 /*** Reports the known local failure when the Runtime has no capability execution boundary. */
