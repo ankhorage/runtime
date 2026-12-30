@@ -484,7 +484,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 111,
+      "line": 114,
       "column": 1
     },
     "exportPaths": [
@@ -528,7 +528,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 96,
+      "line": 99,
       "column": 1
     },
     "exportPaths": [
@@ -572,7 +572,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 141,
+      "line": 146,
       "column": 1
     },
     "exportPaths": [
@@ -682,7 +682,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 82,
+      "line": 86,
       "column": 1
     },
     "exportPaths": [
@@ -988,7 +988,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 103,
+      "line": 108,
       "column": 1
     },
     "exportPaths": [
@@ -1324,7 +1324,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 129,
+      "line": 132,
       "column": 1
     },
     "exportPaths": [
@@ -1544,7 +1544,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 160,
+      "line": 165,
       "column": 1
     },
     "exportPaths": [
@@ -1976,7 +1976,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 37,
+      "line": 39,
       "column": 1
     },
     "exportPaths": [
@@ -2008,7 +2008,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 47,
+      "line": 49,
       "column": 1
     },
     "exportPaths": [
@@ -2059,7 +2059,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 41,
+      "line": 43,
       "column": 1
     },
     "exportPaths": [
@@ -3010,7 +3010,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 51,
+      "line": 53,
       "column": 1
     },
     "exportPaths": [
@@ -3092,6 +3092,13 @@
         "type": "Readonly<Record<string, import(\"@ankhorage/contracts\").SerializableValue | undefined>> | undefined",
         "required": false,
         "description": null
+      },
+      {
+        "name": "searchSessions",
+        "kind": "property",
+        "type": "SearchSessions | undefined",
+        "required": false,
+        "description": "Federated searches of the owning renderer; search bindings fail without them."
       },
       {
         "name": "signal",
@@ -3186,7 +3193,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 32,
+      "line": 34,
       "column": 1
     },
     "exportPaths": [
@@ -3425,7 +3432,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 68,
+      "line": 72,
       "column": 1
     },
     "exportPaths": [
@@ -3791,7 +3798,7 @@
     "modulePath": "src/RuntimeRenderer.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRenderer.tsx",
-      "line": 89,
+      "line": 90,
       "column": 1
     },
     "exportPaths": [
@@ -3829,7 +3836,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 45,
+      "line": 46,
       "column": 1
     },
     "exportPaths": [
@@ -3997,6 +4004,13 @@
         "description": null
       },
       {
+        "name": "searchSessions",
+        "kind": "property",
+        "type": "SearchSessions | undefined",
+        "required": false,
+        "description": "Federated searches of the root renderer or screen that owns the result slots."
+      },
+      {
         "name": "stateAdapter",
         "kind": "property",
         "type": "StateAdapter | undefined",
@@ -4038,7 +4052,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 178,
+      "line": 182,
       "column": 1
     },
     "exportPaths": [
@@ -4076,7 +4090,7 @@
     "modulePath": "src/RuntimeRenderer.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRenderer.tsx",
-      "line": 67,
+      "line": 68,
       "column": 1
     },
     "exportPaths": [
@@ -4237,7 +4251,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 39,
+      "line": 40,
       "column": 1
     },
     "exportPaths": [
@@ -4393,7 +4407,7 @@
     "modulePath": "src/RuntimeScreen.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeScreen.tsx",
-      "line": 26,
+      "line": 27,
       "column": 1
     },
     "exportPaths": [
@@ -4540,7 +4554,7 @@
     "modulePath": "src/RuntimeScreen.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeScreen.tsx",
-      "line": 19,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -4745,7 +4759,7 @@
     "modulePath": "src/RuntimeRendererConfig.tsx",
     "sourceLocation": {
       "filePath": "src/RuntimeRendererConfig.tsx",
-      "line": 192,
+      "line": 196,
       "column": 1
     },
     "exportPaths": [
@@ -4819,7 +4833,7 @@
     "modulePath": "src/runtimeActionRegistry.ts",
     "sourceLocation": {
       "filePath": "src/runtimeActionRegistry.ts",
-      "line": 110,
+      "line": 115,
       "column": 1
     },
     "exportPaths": [

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v6.14.7",
+      "value": "v6.15.0",
       "color": "cb3837"
     },
     {
@@ -116,42 +116,42 @@
       "severity": "warning",
       "message": "Exported function RuntimeRenderer has no documentation description.",
       "sourcePath": "src/RuntimeRenderer.tsx",
-      "line": 89
+      "line": 90
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function composeRuntimeNodePropsResolver has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 111
+      "line": 114
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function composeRuntimeRendererWrapNode has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 96
+      "line": 99
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function mergeRuntimeRendererConfig has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 129
+      "line": 132
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function RuntimeRendererConfigProvider has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 178
+      "line": 182
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function useRuntimeRendererConfig has no documentation description.",
       "sourcePath": "src/RuntimeRendererConfig.tsx",
-      "line": 192
+      "line": 196
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -165,7 +165,7 @@
       "severity": "warning",
       "message": "Exported function RuntimeScreen has no documentation description.",
       "sourcePath": "src/RuntimeScreen.tsx",
-      "line": 26
+      "line": 27
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -462,11 +462,21 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/eventDispatch/createSliceDispatchArgs.ts",
-        "src/features/eventDispatch/isCollectionInvocation.ts",
+        "src/features/eventDispatch/isInvocationTarget.ts",
         "src/types/eventDispatch.ts"
       ],
       "exports": [
         "createCommitFailureStep"
+      ]
+    },
+    {
+      "path": "src/features/eventDispatch/createInvocationErrorDetail.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeBindings.ts"
+      ],
+      "exports": [
+        "createInvocationErrorDetail"
       ]
     },
     {
@@ -509,6 +519,7 @@
         "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
         "src/features/eventDispatch/isCollectionInvocation.ts",
         "src/features/eventDispatch/isDebouncedInvocation.ts",
+        "src/features/eventDispatch/isSearchTarget.ts",
         "src/features/writeSequences/resolveWriteSequenceIdentity.ts",
         "src/types/eventDispatch.ts",
         "src/types/writeSequences.ts"
@@ -518,12 +529,24 @@
       ]
     },
     {
+      "path": "src/features/eventDispatch/dispatchSearchBindingAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/federatedSearch/createSearchPlanAsync.ts",
+        "src/runtimeBindings.ts",
+        "src/types/eventDispatch.ts"
+      ],
+      "exports": [
+        "dispatchSearchBindingAsync"
+      ]
+    },
+    {
       "path": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/eventDispatch/createSliceDispatchArgs.ts",
         "src/features/eventDispatch/failUndispatchedInvocation.ts",
-        "src/features/eventDispatch/isCollectionInvocation.ts",
+        "src/features/eventDispatch/isInvocationTarget.ts",
         "src/types/eventDispatch.ts",
         "src/types/writeSequences.ts"
       ],
@@ -535,6 +558,7 @@
       "path": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/eventDispatch/createInvocationErrorDetail.ts",
         "src/runtimeBindings.ts"
       ],
       "exports": [
@@ -559,9 +583,11 @@
       "dependencies": [
         "src/features/eventDispatch/createBindingOperation.ts",
         "src/features/eventDispatch/createCommitFailureStep.ts",
+        "src/features/eventDispatch/dispatchSearchBindingAsync.ts",
         "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
         "src/features/eventDispatch/failUndispatchedInvocation.ts",
         "src/features/eventDispatch/isCollectionInvocation.ts",
+        "src/features/eventDispatch/isSearchTarget.ts",
         "src/features/eventDispatch/resolveEventOperationErrorCode.ts",
         "src/runtimeBindings.ts",
         "src/types/eventDispatch.ts"
@@ -573,7 +599,9 @@
     {
       "path": "src/features/eventDispatch/isCollectionInvocation.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/types/eventDispatch.ts"
+      ],
       "exports": [
         "isCollectionInvocation"
       ]
@@ -587,6 +615,26 @@
       ]
     },
     {
+      "path": "src/features/eventDispatch/isInvocationTarget.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/eventDispatch.ts"
+      ],
+      "exports": [
+        "isInvocationTarget"
+      ]
+    },
+    {
+      "path": "src/features/eventDispatch/isSearchTarget.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/eventDispatch.ts"
+      ],
+      "exports": [
+        "isSearchTarget"
+      ]
+    },
+    {
       "path": "src/features/eventDispatch/resolveEventOperationErrorCode.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -594,6 +642,103 @@
       ],
       "exports": [
         "resolveEventOperationErrorCode"
+      ]
+    },
+    {
+      "path": "src/features/federatedSearch/createSearchPlanAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/federatedSearch/selectSearchRule.ts",
+        "src/runtimeBindings.ts",
+        "src/types/federatedSearch.ts"
+      ],
+      "exports": [
+        "createSearchPlanAsync"
+      ]
+    },
+    {
+      "path": "src/features/federatedSearch/createSearchSessions.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeActionRegistry.ts",
+        "src/runtimeBindings.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/federatedSearch/createSearchSessions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/federatedSearch/executeSearchPageAsync.ts",
+        "src/features/federatedSearch/projectSearchResult.ts",
+        "src/types/federatedSearch.ts"
+      ],
+      "exports": [
+        "createSearchSessions"
+      ]
+    },
+    {
+      "path": "src/features/federatedSearch/executeSearchPageAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/eventDispatch/createInvocationErrorDetail.ts",
+        "src/features/eventDispatch/resolveEventOperationErrorCode.ts",
+        "src/runtimeBindings.ts",
+        "src/types/federatedSearch.ts"
+      ],
+      "exports": [
+        "executeSearchPageAsync"
+      ]
+    },
+    {
+      "path": "src/features/federatedSearch/mergeSearchItems.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/federatedSearch/normalizeSearchText.ts",
+        "src/types/federatedSearch.ts"
+      ],
+      "exports": [
+        "mergeSearchItems"
+      ]
+    },
+    {
+      "path": "src/features/federatedSearch/normalizeSearchText.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "normalizeSearchText"
+      ]
+    },
+    {
+      "path": "src/features/federatedSearch/projectSearchResult.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/federatedSearch/mergeSearchItems.ts",
+        "src/types/federatedSearch.ts"
+      ],
+      "exports": [
+        "projectSearchResult"
+      ]
+    },
+    {
+      "path": "src/features/federatedSearch/selectSearchRule.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/federatedSearch/normalizeSearchText.ts"
+      ],
+      "exports": [
+        "selectSearchRule"
+      ]
+    },
+    {
+      "path": "src/features/federatedSearch/useSearchSessions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/federatedSearch/createSearchSessions.ts",
+        "src/types/federatedSearch.ts"
+      ],
+      "exports": [
+        "useSearchSessions"
       ]
     },
     {
@@ -898,10 +1043,12 @@
         "src/features/componentEvents/isPayloadlessComponentEvent.ts",
         "src/features/componentEvents/omitUndefinedPayloadProperties.ts",
         "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "src/features/federatedSearch/createSearchSessions.ts",
         "src/features/writeSequences/createWriteSequences.ts",
         "src/runtimeBindings.ts",
         "src/runtimeEventOperationLifecycle.ts",
         "src/runtimeInvocationScheduling.ts",
+        "src/types/federatedSearch.ts",
         "src/types/writeSequences.ts"
       ],
       "exports": [
@@ -1167,6 +1314,17 @@
       ]
     },
     {
+      "path": "src/runtimeFederatedSearchRenderer.test.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/registry.tsx",
+        "src/runtimeBindings.ts",
+        "src/RuntimeRendererConfig.tsx",
+        "src/RuntimeScreen.tsx"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/runtimeFlowCapabilities.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1349,6 +1507,7 @@
       "dependencies": [
         "src/features/apiCapabilities/resolveManifestApis.ts",
         "src/features/componentEvents/useRuntimeEventProps.ts",
+        "src/features/federatedSearch/useSearchSessions.ts",
         "src/features/writeSequences/useDurableEventOperationState.ts",
         "src/features/writeSequences/useWriteSequences.ts",
         "src/ManifestContext.tsx",
@@ -1385,6 +1544,7 @@
         "src/runtimeBindings.ts",
         "src/runtimeEventOperationLifecycle.ts",
         "src/runtimeMedia.ts",
+        "src/types/federatedSearch.ts",
         "src/types/operationInvalidation.ts",
         "src/types/runtimeFlow.ts",
         "src/types/writeSequences.ts"
@@ -1480,6 +1640,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/apiCapabilities/resolveManifestApis.ts",
+        "src/features/federatedSearch/useSearchSessions.ts",
         "src/features/writeSequences/useWriteSequencesConfig.ts",
         "src/ManifestContext.tsx",
         "src/registry.tsx",
@@ -1647,6 +1808,22 @@
         "EventDispatch",
         "RuntimeEventBindingsDispatchArgs",
         "SequenceIdentities"
+      ]
+    },
+    {
+      "path": "src/types/federatedSearch.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/runtimeBindings.ts"
+      ],
+      "exports": [
+        "SearchPageResponse",
+        "SearchPlan",
+        "SearchPort",
+        "SearchProviderPlan",
+        "SearchProviderState",
+        "SearchRecord",
+        "SearchSessions"
       ]
     },
     {
@@ -2255,7 +2432,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 111,
+        "line": 114,
         "column": 1
       },
       "exportPaths": [
@@ -2299,7 +2476,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 96,
+        "line": 99,
         "column": 1
       },
       "exportPaths": [
@@ -2343,7 +2520,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 141,
+        "line": 146,
         "column": 1
       },
       "exportPaths": [
@@ -2453,7 +2630,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 82,
+        "line": 86,
         "column": 1
       },
       "exportPaths": [
@@ -2759,7 +2936,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 103,
+        "line": 108,
         "column": 1
       },
       "exportPaths": [
@@ -3095,7 +3272,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 129,
+        "line": 132,
         "column": 1
       },
       "exportPaths": [
@@ -3315,7 +3492,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 160,
+        "line": 165,
         "column": 1
       },
       "exportPaths": [
@@ -3747,7 +3924,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 37,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -3779,7 +3956,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 47,
+        "line": 49,
         "column": 1
       },
       "exportPaths": [
@@ -3830,7 +4007,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 41,
+        "line": 43,
         "column": 1
       },
       "exportPaths": [
@@ -4781,7 +4958,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 51,
+        "line": 53,
         "column": 1
       },
       "exportPaths": [
@@ -4863,6 +5040,13 @@
           "type": "Readonly<Record<string, import(\"@ankhorage/contracts\").SerializableValue | undefined>> | undefined",
           "required": false,
           "description": null
+        },
+        {
+          "name": "searchSessions",
+          "kind": "property",
+          "type": "SearchSessions | undefined",
+          "required": false,
+          "description": "Federated searches of the owning renderer; search bindings fail without them."
         },
         {
           "name": "signal",
@@ -4957,7 +5141,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 32,
+        "line": 34,
         "column": 1
       },
       "exportPaths": [
@@ -5196,7 +5380,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 68,
+        "line": 72,
         "column": 1
       },
       "exportPaths": [
@@ -5562,7 +5746,7 @@
       "modulePath": "src/RuntimeRenderer.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRenderer.tsx",
-        "line": 89,
+        "line": 90,
         "column": 1
       },
       "exportPaths": [
@@ -5600,7 +5784,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 45,
+        "line": 46,
         "column": 1
       },
       "exportPaths": [
@@ -5768,6 +5952,13 @@
           "description": null
         },
         {
+          "name": "searchSessions",
+          "kind": "property",
+          "type": "SearchSessions | undefined",
+          "required": false,
+          "description": "Federated searches of the root renderer or screen that owns the result slots."
+        },
+        {
           "name": "stateAdapter",
           "kind": "property",
           "type": "StateAdapter | undefined",
@@ -5809,7 +6000,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 178,
+        "line": 182,
         "column": 1
       },
       "exportPaths": [
@@ -5847,7 +6038,7 @@
       "modulePath": "src/RuntimeRenderer.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRenderer.tsx",
-        "line": 67,
+        "line": 68,
         "column": 1
       },
       "exportPaths": [
@@ -6008,7 +6199,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 39,
+        "line": 40,
         "column": 1
       },
       "exportPaths": [
@@ -6164,7 +6355,7 @@
       "modulePath": "src/RuntimeScreen.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.tsx",
-        "line": 26,
+        "line": 27,
         "column": 1
       },
       "exportPaths": [
@@ -6311,7 +6502,7 @@
       "modulePath": "src/RuntimeScreen.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.tsx",
-        "line": 19,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -6516,7 +6707,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 192,
+        "line": 196,
         "column": 1
       },
       "exportPaths": [
@@ -6590,7 +6781,7 @@
       "modulePath": "src/runtimeActionRegistry.ts",
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 110,
+        "line": 115,
         "column": 1
       },
       "exportPaths": [
@@ -6781,7 +6972,7 @@
       "modulePath": "src/RuntimeRenderer.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRenderer.tsx",
-        "line": 89,
+        "line": 90,
         "column": 1
       },
       "exportPaths": [
@@ -6913,7 +7104,7 @@
       "modulePath": "src/RuntimeRendererConfig.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 178,
+        "line": 182,
         "column": 1
       },
       "exportPaths": [
@@ -6949,7 +7140,7 @@
       "modulePath": "src/RuntimeScreen.tsx",
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.tsx",
-        "line": 26,
+        "line": 27,
         "column": 1
       },
       "exportPaths": [
@@ -7953,6 +8144,17 @@
       }
     },
     {
+      "name": "createInvocationErrorDetail",
+      "description": "Projects only the declared public code and detail values into a failure result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/createInvocationErrorDetail.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
       "name": "createSliceDispatchArgs",
       "description": "Narrows a dispatch to part of the current event's bindings for later execution.",
       "see": [],
@@ -7992,7 +8194,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/dispatchDebouncedBindingsAsync.ts",
-        "line": 37,
+        "line": 39,
         "column": 1
       }
     },
@@ -8003,7 +8205,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
-        "line": 18,
+        "line": 19,
         "column": 1
       }
     },
@@ -8014,7 +8216,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
-        "line": 28,
+        "line": 29,
         "column": 1
       }
     },
@@ -8025,7 +8227,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
-        "line": 47,
+        "line": 48,
         "column": 1
       }
     },
@@ -8036,7 +8238,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
-        "line": 65,
+        "line": 66,
         "column": 1
       }
     },
@@ -8047,18 +8249,40 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
-        "line": 74,
+        "line": 75,
         "column": 1
       }
     },
     {
       "name": "dispatchBindingAsync",
-      "description": "Routes one binding to the debounce, the durable sequence or an immediate invocation.",
+      "description": "Routes one binding to the debounce, the durable sequence or an immediate dispatch.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
-        "line": 86,
+        "line": 87,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDebounced",
+      "description": "A next-page request is never debounced; searches and invocations may declare a delay.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "dispatchSearchBindingAsync",
+      "description": "Commits or continues a federated search. A search owns its own lifecycle in its result slot, so it\nneither occupies the single-flight event operation nor is rejected by it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/dispatchSearchBindingAsync.ts",
+        "line": 18,
         "column": 1
       }
     },
@@ -8151,24 +8375,13 @@
       }
     },
     {
-      "name": "createErrorDetail",
-      "description": "Projects only the declared public code and detail values into an item failure result.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
-        "line": 149,
-        "column": 1
-      }
-    },
-    {
       "name": "createUnattemptedOutcomes",
       "description": "Marks the undispatched tail after cancellation or an outcome whose completion cannot be known.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
-        "line": 164,
+        "line": 149,
         "column": 1
       }
     },
@@ -8179,7 +8392,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
-        "line": 174,
+        "line": 159,
         "column": 1
       }
     },
@@ -8190,7 +8403,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
-        "line": 181,
+        "line": 166,
         "column": 1
       }
     },
@@ -8201,7 +8414,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
-        "line": 202,
+        "line": 187,
         "column": 1
       }
     },
@@ -8223,7 +8436,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 36,
+        "line": 38,
         "column": 1
       }
     },
@@ -8234,7 +8447,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 74,
+        "line": 77,
         "column": 1
       }
     },
@@ -8245,7 +8458,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 87,
+        "line": 90,
         "column": 9
       }
     },
@@ -8256,7 +8469,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 127,
+        "line": 130,
         "column": 1
       }
     },
@@ -8267,7 +8480,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 138,
+        "line": 141,
         "column": 1
       }
     },
@@ -8278,7 +8491,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 161,
+        "line": 164,
         "column": 1
       }
     },
@@ -8289,7 +8502,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 178,
+        "line": 181,
         "column": 1
       }
     },
@@ -8300,7 +8513,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 191,
+        "line": 194,
         "column": 1
       }
     },
@@ -8311,7 +8524,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 209,
+        "line": 212,
         "column": 1
       }
     },
@@ -8322,7 +8535,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 216,
+        "line": 219,
         "column": 1
       }
     },
@@ -8333,7 +8546,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 223,
+        "line": 226,
         "column": 9
       }
     },
@@ -8344,7 +8557,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 262,
+        "line": 265,
         "column": 1
       }
     },
@@ -8355,7 +8568,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
-        "line": 269,
+        "line": 272,
         "column": 1
       }
     },
@@ -8366,7 +8579,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/isCollectionInvocation.ts",
-        "line": 4,
+        "line": 6,
         "column": 1
       }
     },
@@ -8382,12 +8595,353 @@
       }
     },
     {
+      "name": "isInvocationTarget",
+      "description": "Identifies a single capability invocation, the only target that can join a write sequence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/isInvocationTarget.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSearchTarget",
+      "description": "Identifies a federated search or the request for its next page.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eventDispatch/isSearchTarget.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveEventOperationErrorCode",
       "description": "Returns the failure code of one invocation that may be bound publicly: an error diagnostic code\nthat exactly equals a `validationError` or `conflictError` code declared by the invoked API\noperation. Every other diagnostic code, and every message, stays private to diagnostics.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/eventDispatch/resolveEventOperationErrorCode.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSearchPlanAsync",
+      "description": "Resolves the query and filters of one search and plans its providers. A blank or unmatched query\nhas no plan.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/createSearchPlanAsync.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveActiveFiltersAsync",
+      "description": "Keeps the filters that have a value, ordered by name so that equal filters identify equally.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/createSearchPlanAsync.ts",
+        "line": 54,
+        "column": 1
+      }
+    },
+    {
+      "name": "planProviderAsync",
+      "description": "Maps the declared inputs and filters of one provider; a filter is never dropped or emulated.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/createSearchPlanAsync.ts",
+        "line": 68,
+        "column": 1
+      }
+    },
+    {
+      "name": "createHarness",
+      "description": "Drives one search binding through the action registry with a controllable capability port.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "line": 71,
+        "column": 1
+      }
+    },
+    {
+      "name": "dispatch",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "line": 88,
+        "column": 9
+      }
+    },
+    {
+      "name": "flushAsync",
+      "description": "Lets queued dispatch continuations run.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "line": 105,
+        "column": 1
+      }
+    },
+    {
+      "name": "page",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "line": 109,
+        "column": 7
+      }
+    },
+    {
+      "name": "createSearchSessions",
+      "description": "Retains one search per result slot. A newer query, a filter change or a clear cancels the previous\nsearch, whose late responses are discarded.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/createSearchSessions.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "cancel",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/createSearchSessions.ts",
+        "line": 26,
+        "column": 9
+      }
+    },
+    {
+      "name": "isContinuable",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/createSearchSessions.ts",
+        "line": 60,
+        "column": 13
+      }
+    },
+    {
+      "name": "createInitialState",
+      "description": "Skipped providers are never dispatched; every other provider starts loading its first page.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/createSearchSessions.ts",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "isLoading",
+      "description": "Whether any provider request of the session is still in flight.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/createSearchSessions.ts",
+        "line": 92,
+        "column": 1
+      }
+    },
+    {
+      "name": "requestPagesAsync",
+      "description": "Requests one page from each selected provider independently and publishes every outcome.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/createSearchSessions.ts",
+        "line": 97,
+        "column": 1
+      }
+    },
+    {
+      "name": "publish",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/createSearchSessions.ts",
+        "line": 107,
+        "column": 9
+      }
+    },
+    {
+      "name": "executeSearchPageAsync",
+      "description": "Requests exactly one page of one provider through the capability boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/executeSearchPageAsync.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "createFailure",
+      "description": "Retains only the public code and declared detail values of a failed provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/executeSearchPageAsync.ts",
+        "line": 59,
+        "column": 1
+      }
+    },
+    {
+      "name": "readPage",
+      "description": "Projects the records of one successful page and derives its continuation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/executeSearchPageAsync.ts",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "pushAdapterError",
+      "description": "Reports a provider failure without disclosing provider detail.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/executeSearchPageAsync.ts",
+        "line": 103,
+        "column": 1
+      }
+    },
+    {
+      "name": "mergeSearchItems",
+      "description": "Merges the pages of every provider into one collection. Earlier continuation rounds come first,\nthen provider priority and provider-native order, so later pages never reorder existing items.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/mergeSearchItems.ts",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "readIdentity",
+      "description": "Reads the normalized identity of a record; a record without one never merges.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/mergeSearchItems.ts",
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "createItem",
+      "description": "Lets the highest priority supply each field; others only fill missing or null fields.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/mergeSearchItems.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeSearchText",
+      "description": "Removes the declared literals and then applies the transforms in their declared order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/normalizeSearchText.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectSearchResult",
+      "description": "Projects the retained provider states, in priority order, into the public search result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/projectSearchResult.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveStatus",
+      "description": "Aggregates provider states: partial when only some settled providers succeeded.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/projectSearchResult.ts",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "name": "createOutcome",
+      "description": "Creates the public outcome of one provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/projectSearchResult.ts",
+        "line": 44,
+        "column": 1
+      }
+    },
+    {
+      "name": "toSlotValue",
+      "description": "Converts the published result to the Runtime binding-value representation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/projectSearchResult.ts",
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
+      "name": "toOutcomeSlotValue",
+      "description": "Converts one provider outcome, including its optional public error detail.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/projectSearchResult.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectSearchRule",
+      "description": "Classifies a committed query by the first rule whose whole normalized query matches.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/selectSearchRule.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "useSearchSessions",
+      "description": "Resolves the searches of the surrounding renderer, and otherwise owns them for the calling\ncomponent and scope, cancelling them when either ends.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/federatedSearch/useSearchSessions.ts",
         "line": 11,
         "column": 1
       }
@@ -8762,7 +9316,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 82,
+        "line": 86,
         "column": 1
       }
     },
@@ -8773,7 +9327,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 103,
+        "line": 108,
         "column": 1
       }
     },
@@ -8784,7 +9338,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 110,
+        "line": 115,
         "column": 1
       }
     },
@@ -8795,7 +9349,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 141,
+        "line": 146,
         "column": 1
       }
     },
@@ -8806,7 +9360,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 160,
+        "line": 165,
         "column": 1
       }
     },
@@ -8817,7 +9371,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 168,
+        "line": 173,
         "column": 1
       }
     },
@@ -8828,7 +9382,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 189,
+        "line": 194,
         "column": 1
       }
     },
@@ -8839,7 +9393,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 198,
+        "line": 203,
         "column": 1
       }
     },
@@ -8850,7 +9404,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 202,
+        "line": 207,
         "column": 1
       }
     },
@@ -8861,7 +9415,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 206,
+        "line": 211,
         "column": 1
       }
     },
@@ -8872,7 +9426,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/runtimeActionRegistry.ts",
-        "line": 211,
+        "line": 216,
         "column": 1
       }
     },
@@ -10450,6 +11004,72 @@
       }
     },
     {
+      "name": "Stack",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "line": 69,
+        "column": 7
+      }
+    },
+    {
+      "name": "Input",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "line": 70,
+        "column": 7
+      }
+    },
+    {
+      "name": "List",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "line": 71,
+        "column": 7
+      }
+    },
+    {
+      "name": "executeCapability",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "line": 77,
+        "column": 11
+      }
+    },
+    {
+      "name": "props",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "line": 89,
+        "column": 11
+      }
+    },
+    {
+      "name": "sleep",
+      "description": "Lets debounce delays and queued dispatches progress.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "line": 108,
+        "column": 1
+      }
+    },
+    {
       "name": "createFlowPort",
       "description": null,
       "see": [],
@@ -10984,7 +11604,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRenderer.tsx",
-        "line": 89,
+        "line": 90,
         "column": 1
       }
     },
@@ -10995,7 +11615,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 96,
+        "line": 99,
         "column": 1
       }
     },
@@ -11006,7 +11626,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 111,
+        "line": 114,
         "column": 1
       }
     },
@@ -11017,7 +11637,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 129,
+        "line": 132,
         "column": 1
       }
     },
@@ -11028,7 +11648,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 178,
+        "line": 182,
         "column": 1
       }
     },
@@ -11039,7 +11659,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 192,
+        "line": 196,
         "column": 1
       }
     },
@@ -11050,7 +11670,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 197,
+        "line": 201,
         "column": 1
       }
     },
@@ -11061,7 +11681,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeRendererConfig.tsx",
-        "line": 214,
+        "line": 218,
         "column": 1
       }
     },
@@ -11314,18 +11934,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.tsx",
-        "line": 26,
+        "line": 27,
         "column": 1
       }
     },
     {
       "name": "useScreenRendererConfig",
-      "description": "Adds the screen's APIs and, unless the host owns result slots, its replaceable slot writer.",
+      "description": "Adds the screen's APIs, its searches and, unless the host owns result slots, its slot writer.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/RuntimeScreen.tsx",
-        "line": 79,
+        "line": 80,
         "column": 1
       }
     },
@@ -12872,6 +13492,11 @@
       },
       {
         "fromPath": "src/runtimeActionRegistry.ts",
+        "toPath": "src/features/federatedSearch/createSearchSessions.ts",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromPath": "src/runtimeActionRegistry.ts",
         "toPath": "src/features/writeSequences/createWriteSequences.ts",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
@@ -12888,6 +13513,11 @@
       {
         "fromPath": "src/runtimeActionRegistry.ts",
         "toPath": "src/runtimeInvocationScheduling.ts",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromPath": "src/runtimeActionRegistry.ts",
+        "toPath": "src/types/federatedSearch.ts",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
       {
@@ -13111,6 +13741,26 @@
         "sourcePath": "src/runtimeEventOperationLifecycle.ts"
       },
       {
+        "fromPath": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "toPath": "src/registry.tsx",
+        "sourcePath": "src/runtimeFederatedSearchRenderer.test.tsx"
+      },
+      {
+        "fromPath": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/runtimeFederatedSearchRenderer.test.tsx"
+      },
+      {
+        "fromPath": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "toPath": "src/RuntimeRendererConfig.tsx",
+        "sourcePath": "src/runtimeFederatedSearchRenderer.test.tsx"
+      },
+      {
+        "fromPath": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "toPath": "src/RuntimeScreen.tsx",
+        "sourcePath": "src/runtimeFederatedSearchRenderer.test.tsx"
+      },
+      {
         "fromPath": "src/runtimeFlowCapabilities.test.ts",
         "toPath": "src/runtimeActionRegistry.ts",
         "sourcePath": "src/runtimeFlowCapabilities.test.ts"
@@ -13327,6 +13977,11 @@
       },
       {
         "fromPath": "src/RuntimeRenderer.tsx",
+        "toPath": "src/features/federatedSearch/useSearchSessions.ts",
+        "sourcePath": "src/RuntimeRenderer.tsx"
+      },
+      {
+        "fromPath": "src/RuntimeRenderer.tsx",
         "toPath": "src/features/writeSequences/useDurableEventOperationState.ts",
         "sourcePath": "src/RuntimeRenderer.tsx"
       },
@@ -13452,6 +14107,11 @@
       },
       {
         "fromPath": "src/RuntimeRendererConfig.tsx",
+        "toPath": "src/types/federatedSearch.ts",
+        "sourcePath": "src/RuntimeRendererConfig.tsx"
+      },
+      {
+        "fromPath": "src/RuntimeRendererConfig.tsx",
         "toPath": "src/types/operationInvalidation.ts",
         "sourcePath": "src/RuntimeRendererConfig.tsx"
       },
@@ -13513,6 +14173,11 @@
       {
         "fromPath": "src/RuntimeScreen.tsx",
         "toPath": "src/features/apiCapabilities/resolveManifestApis.ts",
+        "sourcePath": "src/RuntimeScreen.tsx"
+      },
+      {
+        "fromPath": "src/RuntimeScreen.tsx",
+        "toPath": "src/features/federatedSearch/useSearchSessions.ts",
         "sourcePath": "src/RuntimeScreen.tsx"
       },
       {
@@ -13771,6 +14436,11 @@
         "sourcePath": "src/types/eventDispatch.ts"
       },
       {
+        "fromPath": "src/types/federatedSearch.ts",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/types/federatedSearch.ts"
+      },
+      {
         "fromPath": "src/types/writeSequences.ts",
         "toPath": "src/runtimeEventOperationLifecycle.ts",
         "sourcePath": "src/types/writeSequences.ts"
@@ -13867,8 +14537,13 @@
       },
       {
         "fromPath": "src/features/eventDispatch/createCommitFailureStep.ts",
-        "toPath": "src/features/eventDispatch/isCollectionInvocation.ts",
+        "toPath": "src/features/eventDispatch/isInvocationTarget.ts",
         "sourcePath": "src/features/eventDispatch/createCommitFailureStep.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/createInvocationErrorDetail.ts",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/features/eventDispatch/createInvocationErrorDetail.ts"
       },
       {
         "fromPath": "src/features/eventDispatch/createSliceDispatchArgs.ts",
@@ -13936,6 +14611,26 @@
         "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
       },
       {
+        "fromPath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts",
+        "toPath": "src/features/eventDispatch/isSearchTarget.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchSearchBindingAsync.ts",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchSearchBindingAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchSearchBindingAsync.ts",
+        "toPath": "src/types/eventDispatch.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchSearchBindingAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/dispatchSearchBindingAsync.ts",
+        "toPath": "src/features/federatedSearch/createSearchPlanAsync.ts",
+        "sourcePath": "src/features/eventDispatch/dispatchSearchBindingAsync.ts"
+      },
+      {
         "fromPath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
         "toPath": "src/types/eventDispatch.ts",
         "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
@@ -13957,12 +14652,17 @@
       },
       {
         "fromPath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
-        "toPath": "src/features/eventDispatch/isCollectionInvocation.ts",
+        "toPath": "src/features/eventDispatch/isInvocationTarget.ts",
         "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
       },
       {
         "fromPath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
         "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
+        "toPath": "src/features/eventDispatch/createInvocationErrorDetail.ts",
         "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
       },
       {
@@ -14002,6 +14702,11 @@
       },
       {
         "fromPath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "toPath": "src/features/eventDispatch/dispatchSearchBindingAsync.ts",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
         "toPath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts",
         "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
       },
@@ -14017,13 +14722,128 @@
       },
       {
         "fromPath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
+        "toPath": "src/features/eventDispatch/isSearchTarget.ts",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts",
         "toPath": "src/features/eventDispatch/resolveEventOperationErrorCode.ts",
         "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/isCollectionInvocation.ts",
+        "toPath": "src/types/eventDispatch.ts",
+        "sourcePath": "src/features/eventDispatch/isCollectionInvocation.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/isInvocationTarget.ts",
+        "toPath": "src/types/eventDispatch.ts",
+        "sourcePath": "src/features/eventDispatch/isInvocationTarget.ts"
+      },
+      {
+        "fromPath": "src/features/eventDispatch/isSearchTarget.ts",
+        "toPath": "src/types/eventDispatch.ts",
+        "sourcePath": "src/features/eventDispatch/isSearchTarget.ts"
       },
       {
         "fromPath": "src/features/eventDispatch/resolveEventOperationErrorCode.ts",
         "toPath": "src/features/apiCapabilities/resolveApiCapabilityTarget.ts",
         "sourcePath": "src/features/eventDispatch/resolveEventOperationErrorCode.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/createSearchPlanAsync.ts",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/features/federatedSearch/createSearchPlanAsync.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/createSearchPlanAsync.ts",
+        "toPath": "src/types/federatedSearch.ts",
+        "sourcePath": "src/features/federatedSearch/createSearchPlanAsync.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/createSearchPlanAsync.ts",
+        "toPath": "src/features/federatedSearch/selectSearchRule.ts",
+        "sourcePath": "src/features/federatedSearch/createSearchPlanAsync.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "toPath": "src/runtimeActionRegistry.ts",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/createSearchSessions.ts",
+        "toPath": "src/types/federatedSearch.ts",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/createSearchSessions.ts",
+        "toPath": "src/features/federatedSearch/executeSearchPageAsync.ts",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/createSearchSessions.ts",
+        "toPath": "src/features/federatedSearch/projectSearchResult.ts",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/executeSearchPageAsync.ts",
+        "toPath": "src/runtimeBindings.ts",
+        "sourcePath": "src/features/federatedSearch/executeSearchPageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/executeSearchPageAsync.ts",
+        "toPath": "src/types/federatedSearch.ts",
+        "sourcePath": "src/features/federatedSearch/executeSearchPageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/executeSearchPageAsync.ts",
+        "toPath": "src/features/eventDispatch/createInvocationErrorDetail.ts",
+        "sourcePath": "src/features/federatedSearch/executeSearchPageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/executeSearchPageAsync.ts",
+        "toPath": "src/features/eventDispatch/resolveEventOperationErrorCode.ts",
+        "sourcePath": "src/features/federatedSearch/executeSearchPageAsync.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/mergeSearchItems.ts",
+        "toPath": "src/types/federatedSearch.ts",
+        "sourcePath": "src/features/federatedSearch/mergeSearchItems.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/mergeSearchItems.ts",
+        "toPath": "src/features/federatedSearch/normalizeSearchText.ts",
+        "sourcePath": "src/features/federatedSearch/mergeSearchItems.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/projectSearchResult.ts",
+        "toPath": "src/types/federatedSearch.ts",
+        "sourcePath": "src/features/federatedSearch/projectSearchResult.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/projectSearchResult.ts",
+        "toPath": "src/features/federatedSearch/mergeSearchItems.ts",
+        "sourcePath": "src/features/federatedSearch/projectSearchResult.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/selectSearchRule.ts",
+        "toPath": "src/features/federatedSearch/normalizeSearchText.ts",
+        "sourcePath": "src/features/federatedSearch/selectSearchRule.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/useSearchSessions.ts",
+        "toPath": "src/types/federatedSearch.ts",
+        "sourcePath": "src/features/federatedSearch/useSearchSessions.ts"
+      },
+      {
+        "fromPath": "src/features/federatedSearch/useSearchSessions.ts",
+        "toPath": "src/features/federatedSearch/createSearchSessions.ts",
+        "sourcePath": "src/features/federatedSearch/useSearchSessions.ts"
       },
       {
         "fromPath": "src/features/operationInvalidation/useOperationInvalidationSubscription.ts",
@@ -14709,6 +15529,12 @@
         "fromSymbol": "createRuntimeActionRegistry",
         "toSymbol": "createWriteSequences",
         "callExpression": "createWriteSequences",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "createRuntimeActionRegistry",
+        "toSymbol": "createSearchSessions",
+        "callExpression": "createSearchSessions",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
       {
@@ -16806,6 +17632,60 @@
         "sourcePath": "src/runtimeEventOperationLifecycle.ts"
       },
       {
+        "fromSymbol": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "toSymbol": "createComponentRegistry",
+        "callExpression": "createComponentRegistry",
+        "sourcePath": "src/runtimeFederatedSearchRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/runtimeFederatedSearchRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/runtimeFederatedSearchRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "toSymbol": "act",
+        "callExpression": "act",
+        "sourcePath": "src/runtimeFederatedSearchRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "toSymbol": "onSubmitEditing",
+        "callExpression": "props(Input).onSubmitEditing",
+        "sourcePath": "src/runtimeFederatedSearchRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "toSymbol": "props",
+        "callExpression": "props",
+        "sourcePath": "src/runtimeFederatedSearchRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "toSymbol": "sleep",
+        "callExpression": "sleep",
+        "sourcePath": "src/runtimeFederatedSearchRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "toSymbol": "onEndReached",
+        "callExpression": "props(List).onEndReached",
+        "sourcePath": "src/runtimeFederatedSearchRenderer.test.tsx"
+      },
+      {
+        "fromSymbol": "src/runtimeFederatedSearchRenderer.test.tsx",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/runtimeFederatedSearchRenderer.test.tsx"
+      },
+      {
         "fromSymbol": "createFlowPort",
         "toSymbol": "mock",
         "callExpression": "mock",
@@ -17833,6 +18713,12 @@
       },
       {
         "fromSymbol": "RuntimeRenderer",
+        "toSymbol": "useSearchSessions",
+        "callExpression": "useSearchSessions",
+        "sourcePath": "src/RuntimeRenderer.tsx"
+      },
+      {
+        "fromSymbol": "RuntimeRenderer",
         "toSymbol": "useDurableEventOperationState",
         "callExpression": "useDurableEventOperationState",
         "sourcePath": "src/RuntimeRenderer.tsx"
@@ -18321,6 +19207,12 @@
         "fromSymbol": "useScreenRendererConfig",
         "toSymbol": "resolveManifestApis",
         "callExpression": "resolveManifestApis",
+        "sourcePath": "src/RuntimeScreen.tsx"
+      },
+      {
+        "fromSymbol": "useScreenRendererConfig",
+        "toSymbol": "useSearchSessions",
+        "callExpression": "useSearchSessions",
         "sourcePath": "src/RuntimeScreen.tsx"
       },
       {
@@ -20269,8 +21161,8 @@
       },
       {
         "fromSymbol": "src/features/eventDispatch/createCommitFailureStep.ts",
-        "toSymbol": "isCollectionInvocation",
-        "callExpression": "isCollectionInvocation",
+        "toSymbol": "isInvocationTarget",
+        "callExpression": "isInvocationTarget",
         "sourcePath": "src/features/eventDispatch/createCommitFailureStep.ts"
       },
       {
@@ -20284,6 +21176,12 @@
         "toSymbol": "dispatchAsync",
         "callExpression": "dispatch.dispatchAsync",
         "sourcePath": "src/features/eventDispatch/createCommitFailureStep.ts"
+      },
+      {
+        "fromSymbol": "createInvocationErrorDetail",
+        "toSymbol": "isSerializableValue",
+        "callExpression": "isSerializableValue",
+        "sourcePath": "src/features/eventDispatch/createInvocationErrorDetail.ts"
       },
       {
         "fromSymbol": "dispatchDebouncedBindingsAsync",
@@ -20359,6 +21257,12 @@
       },
       {
         "fromSymbol": "resolveSequenceIdentities",
+        "toSymbol": "isSearchTarget",
+        "callExpression": "isSearchTarget",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveSequenceIdentities",
         "toSymbol": "resolveWriteSequenceIdentity",
         "callExpression": "resolveWriteSequenceIdentity",
         "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
@@ -20371,8 +21275,8 @@
       },
       {
         "fromSymbol": "cancelDebouncedInvocations",
-        "toSymbol": "isDebouncedInvocation",
-        "callExpression": "isDebouncedInvocation",
+        "toSymbol": "isDebounced",
+        "callExpression": "isDebounced",
         "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
       },
       {
@@ -20413,8 +21317,8 @@
       },
       {
         "fromSymbol": "dispatchBindingAsync",
-        "toSymbol": "isDebouncedInvocation",
-        "callExpression": "isDebouncedInvocation",
+        "toSymbol": "isDebounced",
+        "callExpression": "isDebounced",
         "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
       },
       {
@@ -20424,9 +21328,51 @@
         "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
       },
       {
-        "fromSymbol": "dispatchSequenceWriteAsync",
+        "fromSymbol": "isDebounced",
         "toSymbol": "isCollectionInvocation",
         "callExpression": "isCollectionInvocation",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "isDebounced",
+        "toSymbol": "isDebouncedInvocation",
+        "callExpression": "isDebouncedInvocation",
+        "sourcePath": "src/features/eventDispatch/dispatchRuntimeEventBindingsAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchSearchBindingAsync",
+        "toSymbol": "matchesRuntimeBindingCondition",
+        "callExpression": "matchesRuntimeBindingCondition",
+        "sourcePath": "src/features/eventDispatch/dispatchSearchBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "write",
+        "toSymbol": "writeResultSlot",
+        "callExpression": "args.writeResultSlot",
+        "sourcePath": "src/features/eventDispatch/dispatchSearchBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchSearchBindingAsync",
+        "toSymbol": "continueAsync",
+        "callExpression": "args.searchSessions.continueAsync",
+        "sourcePath": "src/features/eventDispatch/dispatchSearchBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchSearchBindingAsync",
+        "toSymbol": "createSearchPlanAsync",
+        "callExpression": "createSearchPlanAsync",
+        "sourcePath": "src/features/eventDispatch/dispatchSearchBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchSearchBindingAsync",
+        "toSymbol": "searchAsync",
+        "callExpression": "args.searchSessions.searchAsync",
+        "sourcePath": "src/features/eventDispatch/dispatchSearchBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "dispatchSequenceWriteAsync",
+        "toSymbol": "isInvocationTarget",
+        "callExpression": "isInvocationTarget",
         "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
       },
       {
@@ -20455,8 +21401,8 @@
       },
       {
         "fromSymbol": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts",
-        "toSymbol": "isCollectionInvocation",
-        "callExpression": "isCollectionInvocation",
+        "toSymbol": "isInvocationTarget",
+        "callExpression": "isInvocationTarget",
         "sourcePath": "src/features/eventDispatch/dispatchSequenceWriteAsync.ts"
       },
       {
@@ -20539,20 +21485,14 @@
       },
       {
         "fromSymbol": "executeCollectionItemAsync",
-        "toSymbol": "createErrorDetail",
-        "callExpression": "createErrorDetail",
+        "toSymbol": "createInvocationErrorDetail",
+        "callExpression": "createInvocationErrorDetail",
         "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
       },
       {
         "fromSymbol": "executeCollectionItemAsync",
         "toSymbol": "resolveFailureCode",
         "callExpression": "args.resolveFailureCode",
-        "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
-      },
-      {
-        "fromSymbol": "createErrorDetail",
-        "toSymbol": "isSerializableValue",
-        "callExpression": "isSerializableValue",
         "sourcePath": "src/features/eventDispatch/executeRuntimeBindingCollectionInvocationAsync.ts"
       },
       {
@@ -20578,6 +21518,18 @@
         "toSymbol": "resolveRuntimeEventOperationErrorMessage",
         "callExpression": "resolveRuntimeEventOperationErrorMessage",
         "sourcePath": "src/features/eventDispatch/failUndispatchedInvocation.ts"
+      },
+      {
+        "fromSymbol": "invokeRuntimeBindingAsync",
+        "toSymbol": "isSearchTarget",
+        "callExpression": "isSearchTarget",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
+      },
+      {
+        "fromSymbol": "invokeRuntimeBindingAsync",
+        "toSymbol": "dispatchSearchBindingAsync",
+        "callExpression": "dispatchSearchBindingAsync",
+        "sourcePath": "src/features/eventDispatch/invokeRuntimeBindingAsync.ts"
       },
       {
         "fromSymbol": "invokeRuntimeBindingAsync",
@@ -20770,6 +21722,324 @@
         "toSymbol": "resolveApiCapabilityTarget",
         "callExpression": "resolveApiCapabilityTarget",
         "sourcePath": "src/features/eventDispatch/resolveEventOperationErrorCode.ts"
+      },
+      {
+        "fromSymbol": "createSearchPlanAsync",
+        "toSymbol": "resolveRuntimeBindingExpression",
+        "callExpression": "resolveRuntimeBindingExpression",
+        "sourcePath": "src/features/federatedSearch/createSearchPlanAsync.ts"
+      },
+      {
+        "fromSymbol": "createSearchPlanAsync",
+        "toSymbol": "selectSearchRule",
+        "callExpression": "selectSearchRule",
+        "sourcePath": "src/features/federatedSearch/createSearchPlanAsync.ts"
+      },
+      {
+        "fromSymbol": "createSearchPlanAsync",
+        "toSymbol": "resolveActiveFiltersAsync",
+        "callExpression": "resolveActiveFiltersAsync",
+        "sourcePath": "src/features/federatedSearch/createSearchPlanAsync.ts"
+      },
+      {
+        "fromSymbol": "createSearchPlanAsync",
+        "toSymbol": "planProviderAsync",
+        "callExpression": "planProviderAsync",
+        "sourcePath": "src/features/federatedSearch/createSearchPlanAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveActiveFiltersAsync",
+        "toSymbol": "resolveRuntimeBindingExpression",
+        "callExpression": "resolveRuntimeBindingExpression",
+        "sourcePath": "src/features/federatedSearch/createSearchPlanAsync.ts"
+      },
+      {
+        "fromSymbol": "planProviderAsync",
+        "toSymbol": "resolveBindingInputMap",
+        "callExpression": "resolveBindingInputMap",
+        "sourcePath": "src/features/federatedSearch/createSearchPlanAsync.ts"
+      },
+      {
+        "fromSymbol": "createHarness",
+        "toSymbol": "createRuntimeActionRegistry",
+        "callExpression": "createRuntimeActionRegistry",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromSymbol": "dispatch",
+        "toSymbol": "dispatchComponentEvent",
+        "callExpression": "registry.dispatchComponentEvent",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromSymbol": "end",
+        "toSymbol": "dispatch",
+        "callExpression": "dispatch",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromSymbol": "submit",
+        "toSymbol": "dispatch",
+        "callExpression": "dispatch",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "toSymbol": "createHarness",
+        "callExpression": "createHarness",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "toSymbol": "submit",
+        "callExpression": "harness.submit",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "toSymbol": "flushAsync",
+        "callExpression": "flushAsync",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "toSymbol": "settle",
+        "callExpression": "harness.calls[0]?.settle",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "toSymbol": "result",
+        "callExpression": "harness.result",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "toSymbol": "settle",
+        "callExpression": "harness.calls[1]?.settle",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "toSymbol": "page",
+        "callExpression": "page",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "toSymbol": "end",
+        "callExpression": "harness.end",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "toSymbol": "settle",
+        "callExpression": "harness.calls[2]?.settle",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/createSearchSessions.test.ts",
+        "toSymbol": "settle",
+        "callExpression": "harness.calls[3]?.settle",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.test.ts"
+      },
+      {
+        "fromSymbol": "searchAsync",
+        "toSymbol": "cancel",
+        "callExpression": "cancel",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.ts"
+      },
+      {
+        "fromSymbol": "searchAsync",
+        "toSymbol": "write",
+        "callExpression": "port.write",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.ts"
+      },
+      {
+        "fromSymbol": "searchAsync",
+        "toSymbol": "isLoading",
+        "callExpression": "isLoading",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.ts"
+      },
+      {
+        "fromSymbol": "searchAsync",
+        "toSymbol": "requestPagesAsync",
+        "callExpression": "requestPagesAsync",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.ts"
+      },
+      {
+        "fromSymbol": "continueAsync",
+        "toSymbol": "requestPagesAsync",
+        "callExpression": "requestPagesAsync",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.ts"
+      },
+      {
+        "fromSymbol": "dispose",
+        "toSymbol": "cancel",
+        "callExpression": "cancel",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/createSearchSessions.ts",
+        "toSymbol": "isSelected",
+        "callExpression": "isSelected",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.ts"
+      },
+      {
+        "fromSymbol": "publish",
+        "toSymbol": "write",
+        "callExpression": "port.write",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.ts"
+      },
+      {
+        "fromSymbol": "publish",
+        "toSymbol": "projectSearchResult",
+        "callExpression": "projectSearchResult",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.ts"
+      },
+      {
+        "fromSymbol": "requestPagesAsync",
+        "toSymbol": "publish",
+        "callExpression": "publish",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/createSearchSessions.ts",
+        "toSymbol": "executeSearchPageAsync",
+        "callExpression": "executeSearchPageAsync",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/createSearchSessions.ts",
+        "toSymbol": "publish",
+        "callExpression": "publish",
+        "sourcePath": "src/features/federatedSearch/createSearchSessions.ts"
+      },
+      {
+        "fromSymbol": "executeSearchPageAsync",
+        "toSymbol": "executeCapability",
+        "callExpression": "port.executeCapability",
+        "sourcePath": "src/features/federatedSearch/executeSearchPageAsync.ts"
+      },
+      {
+        "fromSymbol": "executeSearchPageAsync",
+        "toSymbol": "readPage",
+        "callExpression": "readPage",
+        "sourcePath": "src/features/federatedSearch/executeSearchPageAsync.ts"
+      },
+      {
+        "fromSymbol": "executeSearchPageAsync",
+        "toSymbol": "createFailure",
+        "callExpression": "createFailure",
+        "sourcePath": "src/features/federatedSearch/executeSearchPageAsync.ts"
+      },
+      {
+        "fromSymbol": "executeSearchPageAsync",
+        "toSymbol": "pushAdapterError",
+        "callExpression": "pushAdapterError",
+        "sourcePath": "src/features/federatedSearch/executeSearchPageAsync.ts"
+      },
+      {
+        "fromSymbol": "createFailure",
+        "toSymbol": "resolveEventOperationErrorCode",
+        "callExpression": "resolveEventOperationErrorCode",
+        "sourcePath": "src/features/federatedSearch/executeSearchPageAsync.ts"
+      },
+      {
+        "fromSymbol": "createFailure",
+        "toSymbol": "createInvocationErrorDetail",
+        "callExpression": "createInvocationErrorDetail",
+        "sourcePath": "src/features/federatedSearch/executeSearchPageAsync.ts"
+      },
+      {
+        "fromSymbol": "readPage",
+        "toSymbol": "applyRuntimeBindingDataPath",
+        "callExpression": "applyRuntimeBindingDataPath",
+        "sourcePath": "src/features/federatedSearch/executeSearchPageAsync.ts"
+      },
+      {
+        "fromSymbol": "readPage",
+        "toSymbol": "pushAdapterError",
+        "callExpression": "pushAdapterError",
+        "sourcePath": "src/features/federatedSearch/executeSearchPageAsync.ts"
+      },
+      {
+        "fromSymbol": "readPage",
+        "toSymbol": "resolveRuntimeBindingExpressionSync",
+        "callExpression": "resolveRuntimeBindingExpressionSync",
+        "sourcePath": "src/features/federatedSearch/executeSearchPageAsync.ts"
+      },
+      {
+        "fromSymbol": "mergeSearchItems",
+        "toSymbol": "readIdentity",
+        "callExpression": "readIdentity",
+        "sourcePath": "src/features/federatedSearch/mergeSearchItems.ts"
+      },
+      {
+        "fromSymbol": "readIdentity",
+        "toSymbol": "normalizeSearchText",
+        "callExpression": "normalizeSearchText",
+        "sourcePath": "src/features/federatedSearch/mergeSearchItems.ts"
+      },
+      {
+        "fromSymbol": "projectSearchResult",
+        "toSymbol": "mergeSearchItems",
+        "callExpression": "mergeSearchItems",
+        "sourcePath": "src/features/federatedSearch/projectSearchResult.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/projectSearchResult.ts",
+        "toSymbol": "createOutcome",
+        "callExpression": "createOutcome",
+        "sourcePath": "src/features/federatedSearch/projectSearchResult.ts"
+      },
+      {
+        "fromSymbol": "projectSearchResult",
+        "toSymbol": "toSlotValue",
+        "callExpression": "toSlotValue",
+        "sourcePath": "src/features/federatedSearch/projectSearchResult.ts"
+      },
+      {
+        "fromSymbol": "projectSearchResult",
+        "toSymbol": "resolveStatus",
+        "callExpression": "resolveStatus",
+        "sourcePath": "src/features/federatedSearch/projectSearchResult.ts"
+      },
+      {
+        "fromSymbol": "selectSearchRule",
+        "toSymbol": "normalizeSearchText",
+        "callExpression": "normalizeSearchText",
+        "sourcePath": "src/features/federatedSearch/selectSearchRule.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/useSearchSessions.ts",
+        "toSymbol": "createSearchSessions",
+        "callExpression": "createSearchSessions",
+        "sourcePath": "src/features/federatedSearch/useSearchSessions.ts"
+      },
+      {
+        "fromSymbol": "src/features/federatedSearch/useSearchSessions.ts",
+        "toSymbol": "dispose",
+        "callExpression": "owned.sessions.dispose",
+        "sourcePath": "src/features/federatedSearch/useSearchSessions.ts"
       },
       {
         "fromSymbol": "src/features/operationInvalidation/useOperationInvalidationSubscription.ts",
@@ -21140,6 +22410,11 @@
       {
         "fromSymbol": "RuntimeComponentEventDispatchArgs",
         "toType": "RuntimeInvocationSchedulingContext",
+        "sourcePath": "src/runtimeActionRegistry.ts"
+      },
+      {
+        "fromSymbol": "RuntimeComponentEventDispatchArgs",
+        "toType": "SearchSessions",
         "sourcePath": "src/runtimeActionRegistry.ts"
       },
       {
@@ -22080,6 +23355,11 @@
       {
         "fromSymbol": "RuntimeRendererConfig",
         "toType": "RuntimeRendererWrapArgs",
+        "sourcePath": "src/RuntimeRendererConfig.tsx"
+      },
+      {
+        "fromSymbol": "RuntimeRendererConfig",
+        "toType": "SearchSessions",
         "sourcePath": "src/RuntimeRendererConfig.tsx"
       },
       {

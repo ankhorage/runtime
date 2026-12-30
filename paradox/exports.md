@@ -167,7 +167,7 @@ Keeps local state mutations while preferring the configured host executor for AP
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:111:1`
+Source: `src/RuntimeRendererConfig.tsx:114:1`
 
 ### Signatures
 
@@ -180,7 +180,7 @@ Source: `src/RuntimeRendererConfig.tsx:111:1`
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:96:1`
+Source: `src/RuntimeRendererConfig.tsx:99:1`
 
 ### Signatures
 
@@ -193,7 +193,7 @@ Source: `src/RuntimeRendererConfig.tsx:96:1`
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:141:1`
+Source: `src/runtimeActionRegistry.ts:146:1`
 
 Maps a platform callback invocation to the portable component event representation.
 
@@ -233,7 +233,7 @@ Constructs a pending state for capability-backed screen loaders.
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:82:1`
+Source: `src/runtimeActionRegistry.ts:86:1`
 
 Creates a registry that dispatches every authored event through one capability executor.
 
@@ -339,7 +339,7 @@ Tracks one active screen-loader request per effective dependency key.
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:103:1`
+Source: `src/runtimeActionRegistry.ts:108:1`
 
 Executes every matching event invocation through the canonical capability path.
 
@@ -451,7 +451,7 @@ Owns the state adapter and write sequences shared by every screen of one applica
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:129:1`
+Source: `src/RuntimeRendererConfig.tsx:132:1`
 
 ### Signatures
 
@@ -532,7 +532,7 @@ Resolves an invocation input map without executing a capability.
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:160:1`
+Source: `src/runtimeActionRegistry.ts:165:1`
 
 Resolves an authored expression-shaped payload for imperative consumers.
 
@@ -681,7 +681,7 @@ Returns the portable capability invocations authored on a screen.
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:37:1`
+Source: `src/runtimeActionRegistry.ts:39:1`
 
 ### Members
 
@@ -693,7 +693,7 @@ Source: `src/runtimeActionRegistry.ts:37:1`
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:47:1`
+Source: `src/runtimeActionRegistry.ts:49:1`
 
 ### Members
 
@@ -708,7 +708,7 @@ Source: `src/runtimeActionRegistry.ts:47:1`
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:41:1`
+Source: `src/runtimeActionRegistry.ts:43:1`
 
 ### Members
 
@@ -971,7 +971,7 @@ Source: `src/runtimeBindings.ts:42:1`
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:51:1`
+Source: `src/runtimeActionRegistry.ts:53:1`
 
 ### Members
 
@@ -987,6 +987,7 @@ Source: `src/runtimeActionRegistry.ts:51:1`
 | invocationSchedulingContext | property | `RuntimeInvocationSchedulingContext \| undefined` | no |  |
 | node | property | `UiNode` | yes |  |
 | resultSlots | property | `Readonly<Record<string, import("@ankhorage/contracts").SerializableValue \| undefined>> \| undefined` | no |  |
+| searchSessions | property | `SearchSessions \| undefined` | no | Federated searches of the owning renderer; search bindings fail without them. |
 | signal | property | `AbortSignal \| undefined` | no |  |
 | state | property | `Record<string, unknown> \| undefined` | no |  |
 | stateAdapter | property | `import("@ankhorage/contracts").StateAdapter \| undefined` | no |  |
@@ -1009,7 +1010,7 @@ Source: `src/capabilities/resolveRuntimeContextCapability.ts:9:1`
 
 Kind: `unknown`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:32:1`
+Source: `src/runtimeActionRegistry.ts:34:1`
 
 ## RuntimeEventDiagnosticsReporter
 
@@ -1079,7 +1080,7 @@ Source: `src/runtimeEventOperationLifecycle.ts:7:1`
 
 Kind: `type`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:68:1`
+Source: `src/runtimeActionRegistry.ts:72:1`
 
 ### Members
 
@@ -1192,7 +1193,7 @@ Trusted host boundary that announces stale operation results, already scoped to 
 
 Kind: `function`
 Module: `src/RuntimeRenderer.tsx`
-Source: `src/RuntimeRenderer.tsx:89:1`
+Source: `src/RuntimeRenderer.tsx:90:1`
 
 ### Signatures
 
@@ -1204,7 +1205,7 @@ Source: `src/RuntimeRenderer.tsx:89:1`
 
 Kind: `type`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:45:1`
+Source: `src/RuntimeRendererConfig.tsx:46:1`
 
 ### Members
 
@@ -1239,6 +1240,7 @@ A host that also supplies `writeResultSlot` owns replacement of the slots it wri
 | resolveNodeProps | property | `RuntimeNodePropsResolver \| undefined` | no |  |
 | resultLifecycle | property | `Readonly<Record<string, import("@ankhorage/contracts").BindingLifecycleState>> \| undefined` | no |  |
 | resultSlots | property | `Readonly<Record<string, import("@ankhorage/contracts").SerializableValue \| undefined>> \| undefined` | no |  |
+| searchSessions | property | `SearchSessions \| undefined` | no | Federated searches of the root renderer or screen that owns the result slots. |
 | stateAdapter | property | `StateAdapter \| undefined` | no |  |
 | wrapNode | property | `((args: RuntimeRendererWrapArgs) => React.ReactNode) \| undefined` | no |  |
 | writeResultSlot | property | `RuntimeBindingResultWriter \| undefined` | no |  |
@@ -1248,7 +1250,7 @@ A host that also supplies `writeResultSlot` owns replacement of the slots it wri
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:178:1`
+Source: `src/RuntimeRendererConfig.tsx:182:1`
 
 ### Signatures
 
@@ -1260,7 +1262,7 @@ Source: `src/RuntimeRendererConfig.tsx:178:1`
 
 Kind: `type`
 Module: `src/RuntimeRenderer.tsx`
-Source: `src/RuntimeRenderer.tsx:67:1`
+Source: `src/RuntimeRenderer.tsx:68:1`
 
 ### Members
 
@@ -1290,7 +1292,7 @@ Source: `src/RuntimeRenderer.tsx:67:1`
 
 Kind: `type`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:39:1`
+Source: `src/RuntimeRendererConfig.tsx:40:1`
 
 ### Members
 
@@ -1338,7 +1340,7 @@ Source: `node_modules/@ankhorage/contracts/dist/runtimeCallbacks.d.ts:2:1`
 
 Kind: `function`
 Module: `src/RuntimeScreen.tsx`
-Source: `src/RuntimeScreen.tsx:26:1`
+Source: `src/RuntimeScreen.tsx:27:1`
 
 ### Signatures
 
@@ -1381,7 +1383,7 @@ Source: `src/runtimeScreenLoaders.ts:24:1`
 
 Kind: `type`
 Module: `src/RuntimeScreen.tsx`
-Source: `src/RuntimeScreen.tsx:19:1`
+Source: `src/RuntimeScreen.tsx:20:1`
 
 ### Members
 
@@ -1460,7 +1462,7 @@ Reads an enclosing manifest scope without requiring hosts to provide one.
 
 Kind: `function`
 Module: `src/RuntimeRendererConfig.tsx`
-Source: `src/RuntimeRendererConfig.tsx:192:1`
+Source: `src/RuntimeRendererConfig.tsx:196:1`
 
 ### Signatures
 
@@ -1490,7 +1492,7 @@ ordinary event results stay bound even when the host has no invalidation subscri
 
 Kind: `function`
 Module: `src/runtimeActionRegistry.ts`
-Source: `src/runtimeActionRegistry.ts:110:1`
+Source: `src/runtimeActionRegistry.ts:115:1`
 
 Wraps component callbacks so manifest event bindings retain the original callback behavior.
 
