@@ -13,6 +13,7 @@ import { dispatchSequenceWriteAsync } from './dispatchSequenceWriteAsync.js';
 import { invokeRuntimeBindingAsync } from './invokeRuntimeBindingAsync.js';
 import { isCollectionInvocation } from './isCollectionInvocation.js';
 import { isDebouncedInvocation } from './isDebouncedInvocation.js';
+import { isSearchTarget } from './isSearchTarget.js';
 
 /*** Dispatches the bindings of one event and reports the outcome of a leading sequence write. */
 export async function dispatchRuntimeEventBindingsAsync(
@@ -48,7 +49,7 @@ function resolveSequenceIdentities(
   invocation: EventBinding['target'],
   args: RuntimeEventBindingsDispatchArgs,
 ): SequenceIdentities {
-  if (isCollectionInvocation(invocation)) return {};
+  if (isCollectionInvocation(invocation) || isSearchTarget(invocation)) return {};
   const context = {
     context: args.context,
     event: args.event,
@@ -64,7 +65,7 @@ function resolveSequenceIdentities(
 /*** Cancels superseded debounced invocations of this event; sequence writes are never cancelled. */
 function cancelDebouncedInvocations({ args, bindings, eventName }: EventDispatch): void {
   for (const [index, { target }] of bindings.entries()) {
-    if (!isCollectionInvocation(target) && isDebouncedInvocation(target)) {
+    if (!isCollectionInvocation(target) && isDebounced(target)) {
       args.invocationSchedulingContext?.cancel(`${args.node.id}:${eventName}:${index}`);
     }
   }
@@ -82,15 +83,23 @@ async function dispatchFromAsync(
   return { errorCode, recommitAsync, status: status ?? 'skipped' };
 }
 
-/*** Routes one binding to the debounce, the durable sequence or an immediate invocation. */
+/*** Routes one binding to the debounce, the durable sequence or an immediate dispatch. */
 function dispatchBindingAsync(dispatch: EventDispatch, index: number): Promise<EventBindingStep> {
   const target = dispatch.bindings.at(index)?.target;
-  if (target !== undefined && isCollectionInvocation(target))
+  if (target === undefined || isCollectionInvocation(target))
     return invokeRuntimeBindingAsync(dispatch, index);
-  if (target?.schedule?.sequence !== undefined) return dispatchSequenceWriteAsync(dispatch, index);
-  return target !== undefined &&
-    isDebouncedInvocation(target) &&
-    dispatch.args.invocationSchedulingContext !== undefined
-    ? dispatchDebouncedBindingsAsync(dispatch, index)
-    : invokeRuntimeBindingAsync(dispatch, index);
+  if ('schedule' in target && target.schedule !== undefined && 'sequence' in target.schedule)
+    return dispatchSequenceWriteAsync(dispatch, index);
+  if (isDebounced(target) && dispatch.args.invocationSchedulingContext !== undefined)
+    return dispatchDebouncedBindingsAsync(dispatch, index);
+  return invokeRuntimeBindingAsync(dispatch, index);
+}
+
+/*** A next-page request is never debounced; searches and invocations may declare a delay. */
+function isDebounced(target: EventDispatch['bindings'][number]['target']): boolean {
+  return (
+    !isCollectionInvocation(target) &&
+    !('continueSearch' in target) &&
+    isDebouncedInvocation(target)
+  );
 }

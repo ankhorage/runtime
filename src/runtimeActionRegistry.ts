@@ -14,6 +14,7 @@ import { isRecord } from '@ankhorage/utility/object';
 import { isPayloadlessComponentEvent } from './features/componentEvents/isPayloadlessComponentEvent.js';
 import { omitUndefinedPayloadProperties } from './features/componentEvents/omitUndefinedPayloadProperties.js';
 import { dispatchRuntimeEventBindingsAsync } from './features/eventDispatch/dispatchRuntimeEventBindingsAsync.js';
+import { createSearchSessions } from './features/federatedSearch/createSearchSessions.js';
 import { createWriteSequences } from './features/writeSequences/createWriteSequences.js';
 import {
   resolveRuntimeBindingExpressionSync,
@@ -24,6 +25,7 @@ import {
 } from './runtimeBindings.js';
 import type { RuntimeEventOperationLifecycle } from './runtimeEventOperationLifecycle.js';
 import type { RuntimeInvocationSchedulingContext } from './runtimeInvocationScheduling.js';
+import type { SearchSessions } from './types/federatedSearch.js';
 import type { WriteSequences } from './types/writeSequences.js';
 
 type RuntimeEventPayload = Record<string, unknown>;
@@ -58,6 +60,8 @@ export interface RuntimeComponentEventDispatchArgs extends RuntimeActionResoluti
   readonly eventOperationLifecycle?: RuntimeEventOperationLifecycle;
   readonly executeCapability?: RuntimeCapabilityExecutor;
   readonly invocationSchedulingContext?: RuntimeInvocationSchedulingContext;
+  /*** Federated searches of the owning renderer; search bindings fail without them. */
+  readonly searchSessions?: SearchSessions;
   readonly signal?: AbortSignal;
   readonly stateAdapter?: RuntimeBindingResolutionContext['stateAdapter'];
   readonly writeResultSlot?: RuntimeBindingResultWriter;
@@ -92,9 +96,10 @@ export function createRuntimeActionRegistry(
   > = {},
 ): RuntimeActionRegistry {
   const writeSequences = createWriteSequences();
+  const searchSessions = createSearchSessions();
   return {
     async dispatchComponentEvent(args) {
-      await dispatchRuntimeComponentEvent({ writeSequences, ...options, ...args });
+      await dispatchRuntimeComponentEvent({ searchSessions, writeSequences, ...options, ...args });
     },
   };
 }

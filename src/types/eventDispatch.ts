@@ -1,7 +1,9 @@
 import type {
   BindingCondition,
   BindingEventCollectionInvocation,
+  BindingFederatedSearch,
   BindingInvocation,
+  BindingSearchContinuation,
   BindingValue,
   DataSourceDiagnostic,
 } from '@ankhorage/contracts';
@@ -11,7 +13,11 @@ import type { RuntimeComponentEventDispatchArgs } from '../runtimeActionRegistry
 import type { WriteSequenceRun, WriteStatus } from './writeSequences.js';
 
 export interface EventBinding {
-  readonly target: BindingEventCollectionInvocation | BindingInvocation;
+  readonly target:
+    | BindingEventCollectionInvocation
+    | BindingFederatedSearch
+    | BindingInvocation
+    | BindingSearchContinuation;
   readonly when?: BindingCondition;
 }
 

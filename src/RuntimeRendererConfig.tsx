@@ -27,6 +27,7 @@ import type {
   RuntimeEventOperationState,
 } from './runtimeEventOperationLifecycle.js';
 import type { RuntimeMediaAssetResolver } from './runtimeMedia.js';
+import type { SearchSessions } from './types/federatedSearch.js';
 import type { RuntimeOperationInvalidationSource } from './types/operationInvalidation.js';
 import type { RuntimeFlowPort } from './types/runtimeFlow.js';
 import type { WriteSequences } from './types/writeSequences.js';
@@ -79,6 +80,8 @@ export interface RuntimeRendererConfig {
   resolveNodeProps?: RuntimeNodePropsResolver;
   resultLifecycle?: RuntimeBindingResultLifecycle;
   resultSlots?: RuntimeBindingResultCache;
+  /*** Federated searches of the root renderer or screen that owns the result slots. */
+  searchSessions?: SearchSessions;
   stateAdapter?: StateAdapter;
   writeResultSlot?: RuntimeBindingResultWriter;
   /*** Write sequences of the application instance, supplied by its provider or root renderer. */
@@ -167,6 +170,7 @@ export function mergeRuntimeRendererConfig(
     resultLifecycle: localConfig?.resultLifecycle ?? inheritedConfig?.resultLifecycle,
     writeResultSlot: localConfig?.writeResultSlot ?? inheritedConfig?.writeResultSlot,
     writeSequences: localConfig?.writeSequences ?? inheritedConfig?.writeSequences,
+    searchSessions: localConfig?.searchSessions ?? inheritedConfig?.searchSessions,
     ...mergeHostPortConfig(localConfig, inheritedConfig),
     onDiagnostics: localConfig?.onDiagnostics ?? inheritedConfig?.onDiagnostics,
     eventOperationLifecycle:

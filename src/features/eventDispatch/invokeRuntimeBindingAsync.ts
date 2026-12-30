@@ -15,9 +15,11 @@ import type { EventBinding, EventBindingStep, EventDispatch } from '../../types/
 
 import { createBindingOperation } from './createBindingOperation.js';
 import { createCommitFailureStep } from './createCommitFailureStep.js';
+import { dispatchSearchBindingAsync } from './dispatchSearchBindingAsync.js';
 import { executeRuntimeBindingCollectionInvocationAsync } from './executeRuntimeBindingCollectionInvocationAsync.js';
 import { failUndispatchedInvocation } from './failUndispatchedInvocation.js';
 import { isCollectionInvocation } from './isCollectionInvocation.js';
+import { isSearchTarget } from './isSearchTarget.js';
 import { resolveEventOperationErrorCode } from './resolveEventOperationErrorCode.js';
 
 interface Invocation {
@@ -40,6 +42,7 @@ export async function invokeRuntimeBindingAsync(
   const binding = dispatch.bindings.at(index);
   if (binding === undefined) return {};
   const { target } = binding;
+  if (isSearchTarget(target)) return dispatchSearchBindingAsync(dispatch, index, target);
   if (isCollectionInvocation(target))
     return invokeCollectionAsync(dispatch, target, binding.when, index);
   const { recommit, sequenceMember } = dispatch.args;

@@ -1,7 +1,5 @@
-import { isSerializableValue } from '@ankhorage/contracts';
 import type {
   BindingEventCollectionInvocation,
-  BindingEventCollectionInvocationErrorDetail,
   BindingEventCollectionInvocationOutcome,
   BindingEventCollectionInvocationResult,
   BindingValue,
@@ -15,6 +13,8 @@ import {
   type RuntimeCapabilityExecutionArgs,
   type RuntimeOperationFailureDetail,
 } from '../../runtimeBindings.js';
+
+import { createInvocationErrorDetail } from './createInvocationErrorDetail.js';
 
 interface CollectionInvocationExecution {
   readonly result: BindingEventCollectionInvocationResult;
@@ -102,7 +102,7 @@ async function executeCollectionItemAsync(
     if (result.ok)
       return { outcome: { index, item, result: result.data, status: 'success' }, stop: false };
 
-    const error = createErrorDetail(
+    const error = createInvocationErrorDetail(
       args.resolveFailureCode(result.diagnostics),
       result.failureDetail,
     );
@@ -143,21 +143,6 @@ function createMissingExecutorOutcome(
     severity: 'error',
   });
   return { outcome: { index, item, status: 'error' }, stop: false };
-}
-
-/*** Projects only the declared public code and detail values into an item failure result. */
-function createErrorDetail(
-  code: string | undefined,
-  details: RuntimeOperationFailureDetail | undefined,
-): BindingEventCollectionInvocationErrorDetail | undefined {
-  const serializableDetails =
-    details !== undefined && isSerializableValue(details) ? details : undefined;
-  return code === undefined && serializableDetails === undefined
-    ? undefined
-    : {
-        ...(code === undefined ? {} : { code }),
-        ...(serializableDetails === undefined ? {} : { details: serializableDetails }),
-      };
 }
 
 /*** Marks the undispatched tail after cancellation or an outcome whose completion cannot be known. */

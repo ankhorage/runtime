@@ -15,6 +15,7 @@ import type {
 
 import { resolveManifestApis } from './features/apiCapabilities/resolveManifestApis.js';
 import { useRuntimeEventProps } from './features/componentEvents/useRuntimeEventProps.js';
+import { useSearchSessions } from './features/federatedSearch/useSearchSessions.js';
 import { useDurableEventOperationState } from './features/writeSequences/useDurableEventOperationState.js';
 import { useWriteSequences } from './features/writeSequences/useWriteSequences.js';
 import { useOptionalManifestContext } from './ManifestContext.js';
@@ -126,6 +127,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
     manifestContext?.writeSequences,
     inheritedConfig.writeSequences,
   );
+  const searchSessions = useSearchSessions(inheritedConfig.searchSessions);
   const durableEventOperationState = useDurableEventOperationState({
     foregroundState: rootEventOperationState,
     onSaved: setRootEventOperationState,
@@ -189,6 +191,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
       wrapNode,
       writeResultSlot: inheritedConfig.writeResultSlot ?? writeLocalResultSlot,
       writeSequences,
+      searchSessions,
       eventOperationLifecycle: isRoot
         ? rootEventOperationLifecycle
         : inheritedConfig.eventOperationLifecycle,
@@ -221,6 +224,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
       eventOperationState,
       rootEventOperationLifecycle,
       writeSequences,
+      searchSessions,
     ],
   );
   const effectiveConfig = React.useMemo(
@@ -246,6 +250,7 @@ export function RuntimeRenderer(props: RuntimeRendererProps) {
         stateAdapter: eventArgs.stateAdapter ?? effectiveConfig.stateAdapter,
         writeResultSlot: eventArgs.writeResultSlot ?? effectiveConfig.writeResultSlot,
         writeSequences: eventArgs.writeSequences ?? effectiveConfig.writeSequences,
+        searchSessions: eventArgs.searchSessions ?? effectiveConfig.searchSessions,
         eventOperationLifecycle:
           eventArgs.eventOperationLifecycle ?? effectiveConfig.eventOperationLifecycle,
         invocationSchedulingContext,

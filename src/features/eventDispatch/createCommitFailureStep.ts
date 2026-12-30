@@ -1,7 +1,7 @@
 import type { EventBindingStep, EventDispatch } from '../../types/eventDispatch.js';
 
 import { createSliceDispatchArgs } from './createSliceDispatchArgs.js';
-import { isCollectionInvocation } from './isCollectionInvocation.js';
+import { isInvocationTarget } from './isInvocationTarget.js';
 
 /***
  * Ends a member whose state step could not store a write's outcome. The failed step and the state
@@ -10,8 +10,7 @@ import { isCollectionInvocation } from './isCollectionInvocation.js';
 export function createCommitFailureStep(dispatch: EventDispatch, index: number): EventBindingStep {
   const end = dispatch.bindings.findIndex(
     ({ target }, position) =>
-      position > index &&
-      (isCollectionInvocation(target) || !target.capability.startsWith('state.')),
+      position > index && (!isInvocationTarget(target) || !target.capability.startsWith('state.')),
   );
   const steps = dispatch.bindings.slice(index, end === -1 ? undefined : end);
   const args = {
