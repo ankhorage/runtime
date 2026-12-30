@@ -3,6 +3,7 @@ import React from 'react';
 import type { AppManifest, ScreenSpec, StateAdapter } from '@ankhorage/contracts';
 
 import { resolveManifestApis } from './features/apiCapabilities/resolveManifestApis.js';
+import { useSearchSessions } from './features/federatedSearch/useSearchSessions.js';
 import { useWriteSequencesConfig } from './features/writeSequences/useWriteSequencesConfig.js';
 import { useOptionalManifestContext } from './ManifestContext.js';
 import type { ComponentRegistry } from './registry.js';
@@ -55,7 +56,7 @@ export function RuntimeScreen(props: RuntimeScreenProps) {
     stateAdapter,
   });
   const { writeResultSlot } = screenOperationLoaders;
-  const rendererConfig = useScreenRendererConfig(screenConfig, manifest, writeResultSlot);
+  const rendererConfig = useScreenRendererConfig(screenConfig, manifest, screen, writeResultSlot);
 
   return (
     <RuntimeRendererConfigProvider replace value={rendererConfig}>
@@ -75,16 +76,18 @@ export function RuntimeScreen(props: RuntimeScreenProps) {
   );
 }
 
-/*** Adds the screen's APIs and, unless the host owns result slots, its replaceable slot writer. */
+/*** Adds the screen's APIs, its searches and, unless the host owns result slots, its slot writer. */
 function useScreenRendererConfig(
   screenConfig: RuntimeRendererConfig,
   manifest: AppManifest,
+  screen: ScreenSpec,
   screenWriteResultSlot: RuntimeRendererConfig['writeResultSlot'],
 ): RuntimeRendererConfig {
   const apis = resolveManifestApis(manifest);
+  const searchSessions = useSearchSessions(screenConfig.searchSessions, screen.id);
   const writeResultSlot = screenConfig.writeResultSlot ?? screenWriteResultSlot;
   return React.useMemo(
-    () => ({ ...screenConfig, apis, writeResultSlot }),
-    [apis, screenConfig, writeResultSlot],
+    () => ({ ...screenConfig, apis, searchSessions, writeResultSlot }),
+    [apis, screenConfig, searchSessions, writeResultSlot],
   );
 }

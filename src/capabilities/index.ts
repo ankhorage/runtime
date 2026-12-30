@@ -173,6 +173,45 @@ export const CAPABILITIES = [
     },
   },
   {
+    id: 'runtime.search',
+    owner: '@ankhorage/runtime',
+    access: ['invoke', 'read'],
+    binding: {
+      kind: 'state',
+      bindableAs: ['source', 'target'],
+    },
+    label: 'Runtime federated search',
+    output: {
+      schema: {
+        type: 'object',
+        required: ['hasMore', 'items', 'providers', 'query', 'status'],
+        properties: {
+          hasMore: { type: 'boolean' },
+          items: { type: 'array', items: { type: 'object' } },
+          providers: { type: 'array', items: { type: 'object' } },
+          query: { type: 'string' },
+          status: {
+            type: 'string',
+            enum: ['idle', 'loading', 'success', 'empty', 'partial', 'error'],
+          },
+          queryId: { type: 'string' },
+          ruleId: { type: 'string' },
+        },
+      },
+    },
+  },
+  {
+    id: 'runtime.search.query',
+    owner: '@ankhorage/runtime',
+    access: ['read'],
+    binding: {
+      kind: 'context',
+      bindableAs: ['source'],
+    },
+    label: 'Runtime search query',
+    output: { schema: { type: 'string' } },
+  },
+  {
     id: 'runtime.repeat.index',
     owner: '@ankhorage/runtime',
     access: ['read'],

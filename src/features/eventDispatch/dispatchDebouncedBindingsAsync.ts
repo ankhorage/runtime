@@ -16,7 +16,9 @@ export async function dispatchDebouncedBindingsAsync(
     runAsync: async (signal) => {
       const remaining = bindings.slice(index).map(({ target, when }) => ({
         target:
-          !isCollectionInvocation(target) && isDebouncedInvocation(target)
+          !isCollectionInvocation(target) &&
+          !('continueSearch' in target) &&
+          isDebouncedInvocation(target)
             ? { ...target, schedule: undefined }
             : target,
         when,
@@ -35,7 +37,7 @@ export async function dispatchDebouncedBindingsAsync(
 
 /*** Reads the delay only from an ordinary debounced invocation. */
 function getDebounceDelay(target: EventDispatch['bindings'][number]['target'] | undefined): number {
-  return target === undefined || isCollectionInvocation(target)
+  return target === undefined || isCollectionInvocation(target) || 'continueSearch' in target
     ? 0
     : (target.schedule?.delayMs ?? 0);
 }

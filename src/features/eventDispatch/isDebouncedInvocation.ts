@@ -1,6 +1,11 @@
-import type { BindingInvocation } from '@ankhorage/contracts';
+import type { BindingFederatedSearch, BindingInvocation } from '@ankhorage/contracts';
 
 /*** Distinguishes the cancellable trailing debounce from a durable sequence member. */
-export function isDebouncedInvocation(invocation: BindingInvocation): boolean {
-  return invocation.schedule !== undefined && invocation.schedule.sequence === undefined;
+export function isDebouncedInvocation(
+  invocation: BindingFederatedSearch | BindingInvocation,
+): boolean {
+  return (
+    invocation.schedule !== undefined &&
+    !('sequence' in invocation.schedule && invocation.schedule.sequence !== undefined)
+  );
 }
