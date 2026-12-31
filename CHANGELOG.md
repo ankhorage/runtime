@@ -1,5 +1,11 @@
 # @ankhorage/runtime
 
+## 6.15.7
+
+### Patch Changes
+
+- 8795d23: Update dependencies: `@ankhorage/utility`.
+
 ## 6.15.6
 
 ### Patch Changes
