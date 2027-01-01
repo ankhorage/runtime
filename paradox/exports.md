@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:591:1`
+Source: `src/runtimeBindings.ts:632:1`
 
 Applies a dotted path to a serializable binding value.
 
@@ -365,7 +365,7 @@ Source: `src/runtimeEventExecution.ts:13:1`
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:416:1`
+Source: `src/runtimeBindings.ts:418:1`
 
 Invokes one capability, enriches its successful collection result, and records its declared slot.
 
@@ -500,7 +500,7 @@ message or an undeclared field.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:396:1`
+Source: `src/runtimeBindings.ts:398:1`
 
 Resolves an invocation input map recursively.
 
@@ -516,7 +516,7 @@ Resolves an invocation input map recursively.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:407:1`
+Source: `src/runtimeBindings.ts:409:1`
 
 Resolves an invocation input map without executing a capability.
 
@@ -547,7 +547,7 @@ Resolves an authored expression-shaped payload for imperative consumers.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:123:1`
+Source: `src/runtimeBindings.ts:125:1`
 
 Resolves one recursive Contracts expression, executing a capability only when needed.
 
@@ -563,7 +563,7 @@ Resolves one recursive Contracts expression, executing a capability only when ne
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:176:1`
+Source: `src/runtimeBindings.ts:178:1`
 
 Resolves one expression without side effects for synchronous rendering.
 
@@ -579,7 +579,7 @@ Resolves one expression without side effects for synchronous rendering.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:100:1`
+Source: `src/runtimeBindings.ts:102:1`
 
 Resolves property bindings using only already materialized capability values.
 
@@ -593,7 +593,7 @@ Resolves property bindings using only already materialized capability values.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:87:1`
+Source: `src/runtimeBindings.ts:89:1`
 
 Resolves every property binding through the canonical expression boundary.
 
@@ -607,7 +607,7 @@ Resolves every property binding through the canonical expression boundary.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:236:1`
+Source: `src/runtimeBindings.ts:238:1`
 
 Resolves a property binding expression.
 
@@ -623,7 +623,7 @@ Resolves a property binding expression.
 
 Kind: `function`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:272:1`
+Source: `src/runtimeBindings.ts:274:1`
 
 Resolves a property binding expression without executing a capability.
 
@@ -841,7 +841,7 @@ Source: `src/runtimeAuthoringOverlay.ts:23:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:76:1`
+Source: `src/runtimeBindings.ts:78:1`
 
 ### Members
 
@@ -863,7 +863,7 @@ Source: `src/runtimeBindings.ts:76:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:64:1`
+Source: `src/runtimeBindings.ts:66:1`
 
 ### Members
 
@@ -883,7 +883,7 @@ Source: `src/runtimeBindings.ts:64:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:81:1`
+Source: `src/runtimeBindings.ts:83:1`
 
 ### Members
 
@@ -896,25 +896,25 @@ Source: `src/runtimeBindings.ts:81:1`
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:24:1`
+Source: `src/runtimeBindings.ts:26:1`
 
 ## RuntimeBindingResultLifecycle
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:25:1`
+Source: `src/runtimeBindings.ts:27:1`
 
 ## RuntimeBindingResultWriter
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:26:1`
+Source: `src/runtimeBindings.ts:28:1`
 
 ## RuntimeCapabilityExecutionArgs
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:28:1`
+Source: `src/runtimeBindings.ts:30:1`
 
 ### Members
 
@@ -930,13 +930,13 @@ Source: `src/runtimeBindings.ts:28:1`
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:50:1`
+Source: `src/runtimeBindings.ts:52:1`
 
 ## RuntimeCapabilityExecutor
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:60:1`
+Source: `src/runtimeBindings.ts:62:1`
 
 ## RuntimeCapabilityExecutorComposition
 
@@ -957,7 +957,7 @@ Source: `src/runtimeCapabilityExecutor.ts:12:1`
 
 Kind: `type`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:42:1`
+Source: `src/runtimeBindings.ts:44:1`
 
 ### Members
 
@@ -1159,7 +1159,7 @@ Source: `node_modules/@ankhorage/contracts/dist/runtimeCallbacks.d.ts:6:1`
 
 Kind: `unknown`
 Module: `src/runtimeBindings.ts`
-Source: `src/runtimeBindings.ts:37:1`
+Source: `src/runtimeBindings.ts:39:1`
 
 ## RuntimeOperationInvalidation
 

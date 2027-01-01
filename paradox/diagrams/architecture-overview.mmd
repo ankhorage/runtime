@@ -43,6 +43,11 @@ graph TD
   package__ankhorage_runtime -.-> module_src_features_apiCapabilities_resolveApiCapabilityTarget_ts
   module_src_features_apiCapabilities_resolveManifestApis_ts["src/features/apiCapabilities/resolveManifestApis.ts"]
   package__ankhorage_runtime -.-> module_src_features_apiCapabilities_resolveManifestApis_ts
+  module_src_features_bindingInputs_hasOnlyMaterializedCapabilities_test_ts["src/features/bindingInputs/hasOnlyMaterializedCapabilities.test.ts"]
+  package__ankhorage_runtime -.-> module_src_features_bindingInputs_hasOnlyMaterializedCapabilities_test_ts
+  module_src_features_bindingInputs_hasOnlyMaterializedCapabilities_test_ts --> module_src_features_bindingInputs_hasOnlyMaterializedCapabilities_ts
+  module_src_features_bindingInputs_hasOnlyMaterializedCapabilities_ts["src/features/bindingInputs/hasOnlyMaterializedCapabilities.ts"]
+  package__ankhorage_runtime -.-> module_src_features_bindingInputs_hasOnlyMaterializedCapabilities_ts
   module_src_features_bindingMetadata_bindingMetadata_test_ts["src/features/bindingMetadata/bindingMetadata.test.ts"]
   package__ankhorage_runtime -.-> module_src_features_bindingMetadata_bindingMetadata_test_ts
   module_src_features_bindingMetadata_bindingMetadata_test_ts --> module_src_bindings_ts
@@ -320,6 +325,7 @@ graph TD
   module_src_runtimeBindings_transforms_test_ts --> module_src_runtimeBindings_ts
   module_src_runtimeBindings_ts["src/runtimeBindings.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeBindings_ts
+  module_src_runtimeBindings_ts --> module_src_features_bindingInputs_hasOnlyMaterializedCapabilities_ts
   module_src_runtimeCapabilityExecutor_test_ts["src/runtimeCapabilityExecutor.test.ts"]
   package__ankhorage_runtime -.-> module_src_runtimeCapabilityExecutor_test_ts
   module_src_runtimeCapabilityExecutor_test_ts --> module_src_runtimeActionRegistry_ts
@@ -336,6 +342,10 @@ graph TD
   package__ankhorage_runtime -.-> module_src_runtimeCollectionWrite_test_ts
   module_src_runtimeCollectionWrite_test_ts --> module_src_runtimeActionRegistry_ts
   module_src_runtimeCollectionWrite_test_ts --> module_src_runtimeEventOperationLifecycle_ts
+  module_src_runtimeControlledInputState_test_tsx["src/runtimeControlledInputState.test.tsx"]
+  package__ankhorage_runtime -.-> module_src_runtimeControlledInputState_test_tsx
+  module_src_runtimeControlledInputState_test_tsx --> module_src_registry_tsx
+  module_src_runtimeControlledInputState_test_tsx --> module_src_runtimeStateAdapter_ts
   module_src_runtimeDynamicStateBindings_test_tsx["src/runtimeDynamicStateBindings.test.tsx"]
   package__ankhorage_runtime -.-> module_src_runtimeDynamicStateBindings_test_tsx
   module_src_runtimeDynamicStateBindings_test_tsx --> module_src_registry_tsx

@@ -1,5 +1,13 @@
 # @ankhorage/runtime
 
+## 6.15.10
+
+### Patch Changes
+
+- e97909a: Apply `state.set`, `state.update` and `state.delete` before the component callback returns when their
+  input needs no capability execution, so controlled inputs keep typed, deleted, pasted and cleared
+  text instead of being reset to the previous value.
+
 ## 6.15.9
 
 ### Patch Changes
