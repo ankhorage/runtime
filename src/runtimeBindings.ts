@@ -21,6 +21,8 @@ import type {
 import type { Capability } from '@ankhorage/contracts/capability';
 import { isRecord } from '@ankhorage/utility/object';
 
+import { hasOnlyMaterializedCapabilities } from './features/bindingInputs/hasOnlyMaterializedCapabilities.js';
+
 export type RuntimeBindingResultCache = Readonly<Record<string, BindingValue | undefined>>;
 export type RuntimeBindingResultLifecycle = Readonly<Record<string, BindingLifecycleState>>;
 export type RuntimeBindingResultWriter = (slot: string, value: BindingValue | undefined) => void;
@@ -424,10 +426,11 @@ export async function executeRuntimeBindingInvocation(
     return undefined;
   }
 
-  const input = await (invocation.capability === 'state.set' ||
-  invocation.capability === 'state.delete'
-    ? resolveStateMutationBindingInputMap(invocation.input, context, diagnostics)
-    : resolveBindingInputMap(invocation.input, context, diagnostics));
+  const input = canResolveInputSynchronously(invocation, context)
+    ? resolveStateMutationBindingInputMapSync(invocation, context, diagnostics)
+    : await (preservesStatePath(invocation.capability)
+        ? resolveStateMutationBindingInputMap(invocation.input, context, diagnostics)
+        : resolveBindingInputMap(invocation.input, context, diagnostics));
   if (args.signal?.aborted) return undefined;
   const result = await context.executeCapability({
     capability: invocation.capability,
@@ -455,6 +458,44 @@ export async function executeRuntimeBindingInvocation(
   }
 
   return enrichedResult;
+}
+
+/***
+ * A local state mutation whose input needs no capability execution reaches the StateAdapter before
+ * the callback that raised it returns, so a controlled component reads its new value in that turn.
+ */
+function canResolveInputSynchronously(
+  invocation: BindingInvocation,
+  context: RuntimeBindingResolutionContext,
+): boolean {
+  return (
+    (preservesStatePath(invocation.capability) || invocation.capability === 'state.update') &&
+    hasOnlyMaterializedCapabilities(
+      invocation.input,
+      (reference) => resolveCapabilityReferenceSync(reference, context, [], false) !== undefined,
+    )
+  );
+}
+
+/*** Set and delete address state by path segments, which must not collapse while resolving. */
+function preservesStatePath(capability: BindingInvocation['capability']): boolean {
+  return capability === 'state.set' || capability === 'state.delete';
+}
+
+/*** Synchronous counterpart of the state-mutation and input-map resolution. */
+function resolveStateMutationBindingInputMapSync(
+  invocation: BindingInvocation,
+  context: RuntimeBindingResolutionContext,
+  diagnostics: DataSourceDiagnostic[],
+): BindingValue | undefined {
+  return invocation.input === undefined
+    ? undefined
+    : resolveObjectSync(
+        invocation.input,
+        context,
+        diagnostics,
+        preservesStatePath(invocation.capability),
+      );
 }
 
 /*** Enriches each result collection item sequentially while retaining the result shape and source records. */
@@ -1042,9 +1083,13 @@ function resolveObjectSync(
   fields: Readonly<Record<string, BindingExpression>>,
   context: RuntimeBindingResolutionContext,
   diagnostics: DataSourceDiagnostic[],
+  preserveStatePath = false,
 ): BindingValue {
   const entries = Object.entries(fields).map(([key, expression]) => {
-    const value = resolveRuntimeBindingExpressionSync(expression, context, diagnostics);
+    const value =
+      preserveStatePath && key === 'path'
+        ? resolveStatePathExpressionSync(expression, context, diagnostics)
+        : resolveRuntimeBindingExpressionSync(expression, context, diagnostics);
     return value === undefined ? undefined : ([key, value] as const);
   });
   return Object.fromEntries(
